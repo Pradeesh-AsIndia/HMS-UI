@@ -65,3 +65,22 @@
     break-inside: auto;
   }
 }
+
+/* After-state from LA-P05 Save (#rewash-new): the new record is shown as the first row, with a toast. */
+.rw-new {
+  display: none;
+}
+
+body:has(#rewash-new:target) .rw-new {
+  display: table-row;
+  background: color-mix(in srgb, var(--gold, #C8A96A) 16%, transparent);
+}
+
+.rw-new small {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+body:has(#rewash-new:target) .rw-toast {
+  display: flex;
+}

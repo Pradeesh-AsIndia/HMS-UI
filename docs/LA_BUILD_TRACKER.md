@@ -60,10 +60,15 @@ Links to modules that are not built yet go to `/housekeeping-setup/coming-next/#
 - **AN-P02 Report schedule** (LA-11) → `/housekeeping-setup/coming-next/#AN-P02`.
 - **LN-02 Linen stock by location** (LA-06, LA-08) → `/housekeeping-setup/coming-next/#LN-02`.
 - **FN bill passing / Accounts Payable** (LA-08) → `/housekeeping-setup/coming-next/#FN-AP`.
-- **ST chemical stock** (LA-07) → `/housekeeping-setup/coming-next/#ST-STOCK`.
+- **ST chemical stock** (LA-07) – no link; the batch screens say the chemicals are taken off the Stores stock (ST, prompt 23).
 - **LN uniform room** (LA-09 Damaged / Replace) → `/housekeeping-setup/coming-next/#LN-UNIFORM`.
 - **MT-03 Engineering work orders** (LA-10 work order link) → `/housekeeping-setup/coming-next/#MT-03`.
 - **HM-P04 mobile pickup** – the Housekeeping Mobile App was skipped by the user (2026-10-29); pickups are recorded with LA-P01.
+
+## Workflow runs (Part F)
+
+- 2026-10-31 F1 … F5 checked end to end: `python tools/flow-check.py docs/checks/la-flows.txt` → 10 / 10 click paths PASS (every step reached by a link / button of the previous page, every after-state anchor exists); after-states screenshot at 1440 px. Details: `docs/LA_FLOW_INDEX.md`.
+- 2026-10-31 Final-gate fixes: HK-03 Laundry pickup now opens LA-P01 (`#la-p01-room`) and LAS-10 Preview bill opens LA-O01 (both were placeholders); FD-11 got a **Laundry order** button (→ LA-03 #new) for F2; LA-R04 gained the `#rewash-new` after-state of LA-P05; LA-04 gained `#moved-o20261022-010` (on-hold order 402 released to production) and the LA-P05 record for order 004; LA-03 gained order LDY-20261022-014 (the new pickup of LA-P01); coming-next got LN-02, LN-UNIFORM and FN-AP panels (the obsolete LA-P01 / LA-O01 panels were removed).
 
 ## Pending workflows
 

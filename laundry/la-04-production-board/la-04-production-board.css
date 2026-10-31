@@ -236,3 +236,6 @@ body:has(#next-o20261022-005:target) #t-next-o20261022-005 { display: flex; }
 #la-p05:has(#p05-o20261021-005:target) .p5o--o20261021-005 { display: grid; }
 .pbw:not(:has(:is(#v-exp, #v-hour, #v-all):target)) .hv__v[data-v="v-all"], .pbw:has(#v-all:target) .hv__v[data-v="v-all"], .pbw:has(#v-exp:target) .hv__v[data-v="v-exp"], .pbw:has(#v-hour:target) .hv__v[data-v="v-hour"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
 .pbw:has(#v-exp:target) .pb-c:not(.is-exp), .pbw:has(#v-hour:target) .pb-c:not(.pb-c--late, .pb-c--soon) { display: none; }
+body:has(#moved-o20261022-010:target) .pb-c--copy-o20261022-010 { display: grid; }
+body:has(#moved-o20261022-010:target) #t-moved-o20261022-010 { display: flex; }
+#la-p05:has(#p05-o20261022-004:target) .p5o--o20261022-004 { display: grid; }

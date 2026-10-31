@@ -1,0 +1,11 @@
+# LA Part F workflows – checked by: python tools/flow-check.py docs/checks/la-flows.txt
+F1a Pickup at the room: /housekeeping/hk-03-room-detail/ -> /laundry/la-02-guest-laundry-orders/#la-p01-room -> #picked-new
+F1b Receive at the laundry and count: /laundry/la-02-guest-laundry-orders/ -> #la-p01 -> #received-008
+F1c Count difference: /laundry/la-02-guest-laundry-orders/ -> /laundry/la-03-guest-laundry-order/#o20261022-003 -> #la-p02 -> /laundry/la-o06-guest-message/#count-o20261022-003
+F1d Production and rewash: /laundry/la-03-guest-laundry-order/ -> /laundry/la-04-production-board/#moved-o20261022-003 -> #p05-o20261022-001 -> /laundry/la-r04-rewash-and-damage/#rewash-new
+F1e Delivery and bill: /laundry/la-04-production-board/ -> /laundry/la-05-delivery-and-billing/#la-05-1 -> ~/laundry/la-03-guest-laundry-order/#p04-o20261022-007 -> /laundry/la-05-delivery-and-billing/#delivered-o20261022-007 -> #la-05-2 -> #posted-sel
+F1f Late charge: /laundry/la-05-delivery-and-billing/ -> #la-05-3 -> /front-desk/fd-08-guest-folio/#FD-P09
+F2 Express from the desk: /front-desk/fd-11-requests-complaints/ -> /laundry/la-03-guest-laundry-order/#new -> /laundry/la-03-guest-laundry-order/#saved-o20261022-013 -> ~/laundry/la-04-production-board/#v-hour -> ~/laundry/la-01-laundry-dashboard/
+F3 Damage claim: /laundry/la-03-guest-laundry-order/ -> #p03-o20261022-002 -> /reservation/rs-20-approvals/
+F4 Linen exchange and washing: /laundry/la-06-house-linen-exchange/ -> #saved-09 -> /laundry/la-07-washing-batches/#from-lex -> /laundry/la-10-machines-and-run-log/#started-07
+F5 Outsourced laundry: /laundry/la-08-vendor-laundry-challans/ -> /laundry/la-o03-vendor-challan/#0411 -> ~/laundry/la-08-vendor-laundry-challans/#p06-0411 -> /laundry/la-08-vendor-laundry-challans/#received-0411 -> #claim-0407 -> #matched-0408 -> /housekeeping-setup/coming-next/#FN-AP

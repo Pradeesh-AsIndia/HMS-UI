@@ -3,7 +3,7 @@
 **Say to Claude Code on any account:** "Continue the build by reading `PMS_Claude_Code_Build_Prompts/CONTINUE_BUILD.md`."
 
 > **Status line (updated after every screen):**
-> <!--STATUS-->2026-10-31 · Prompt 05 LA: all 40 tracker rows Done (screens, pop-ups, tabs, LA-X01…X05, outputs LA-O01…O06, reports LA-R01…R09); check-links 0 broken. NEXT: LA final gate – click workflows F1…F5 end to end and write docs/LA_NAVIGATION_MAP.md, docs/LA_FLOW_INDEX.md, docs/LA_FINAL_VERIFICATION.md (brief Part F / I); then prompt 06 MBS Minibar Setup. Builders (la_lib.py, la_data.py, build_la01…11.py, build_lao.py, write_docs.py, state.py) in ../live screens_ARCHIVE/la-builders-2026-10-31/. Repo: github.com/Pradeesh-AsIndia/HMS-UI (branch main). Finished: 01 HKS, 02 HK, 04 LAS · Skipped: 03 HM<!--/STATUS-->
+> <!--STATUS-->2026-10-31 · Prompt 05 LA **finished** (40 / 40 Done, final gate passed: workflows F1…F5 PASS with tools/flow-check.py, docs/LA_NAVIGATION_MAP.md, LA_FLOW_INDEX.md, LA_FINAL_VERIFICATION.md). NOW: prompt 06 MBS Minibar Setup – see docs/MBS_BUILD_TRACKER.md (first row not Done). Repo: github.com/Pradeesh-AsIndia/HMS-UI (branch main). Finished: 01 HKS, 02 HK, 04 LAS, 05 LA · Skipped: 03 HM<!--/STATUS-->
 
 ## 1. What to read, in this order
 1. `CLAUDE.md` (project rules) and `docs/DESIGN_RULES_FROM_FEEDBACK.md` (the user's design rules – they win over the prompts).
@@ -35,6 +35,7 @@ Mark the half-done screen `Building` in its tracker with what is missing, update
 | 2026-10-29 | **Prompt 04 LAS finished** (18 / 18 Done, 0 broken links). Prompt 03 HM skipped by the user (marked SKIPPED in BUILD_PROGRESS via `SKIPPED` in tools/build-progress.py). |
 | 2026-10-31 | Project put under git (repo Pradeesh-AsIndia/HMS-UI). LA-08 verified and fixed (challan column widths, LA-P06 select per challan, Save button); built LA-09 Uniform Exchange, LA-10 Machines & Run Log (with HK-P08 copy and the #started-07 after-state from LA-07), LA-11 Laundry Reports + LA-R01…R09; LA-X01…X05 recorded as static equivalents. 34 / 40 LA rows Done; only the six outputs LA-O01…O06 remain. |
 | 2026-10-31 | Built outputs LA-O01 bill, O02 tags, O03 vendor challan (2 copies), O04 delivery slip, O05 linen exchange slip, O06 guest message – every anchor the screens link to exists; LA tracker 40 / 40 Done. Final gate (workflows + final documents) still to do. |
+| 2026-10-31 | **Prompt 05 LA finished** – final gate: new tools `tools/nav-map.py` (navigation map of a module) and `tools/flow-check.py` (workflow click paths from `docs/checks/<code>-flows.txt`); fixed 4 dangling anchors and 2 stale placeholder links; FD-11 Laundry order button. |
 | 2026-10-29 | **Prompt 02 HK finished**: HK-02 … HK-23 with all pop-ups, outputs HK-O01…O07, reports HK-R01…R13, background processes (System notes). 80 / 80 rows Done; check-links 0 broken; check-housekeeping 0 problems. Final documents: `docs/HK_NAVIGATION_MAP.md`, `docs/HK_FLOW_INDEX.md`, `docs/HK_FINAL_VERIFICATION.md`. Shared HK patterns added to `css/aviv/housekeeping.css` (.hkh, .hv, .pm, .pr, .hk-sys). |
 
 ## 6. Next: prompt 05 LA – Laundry Module (03 HM was skipped by the user on 2026-10-29)

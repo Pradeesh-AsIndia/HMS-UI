@@ -2,7 +2,7 @@
 
 Run: `python tools/check-housekeeping.py`
 
-- 1. links and fragments: 8398 local links checked
+- 1. links and fragments: 8387 local links checked
 - 2. no <script>, on…= or javascript: in 69 pages
 - 3b. HK tracker: 80 rows · Done 80 (each Done row has a data-code)
 - 3. tracker rows: 48 · Done 48 · data-code present for all Done rows: yes

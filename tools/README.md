@@ -4,6 +4,8 @@ Small maintenance scripts. None of them is needed to run the app.
 
 | Script | Purpose |
 |---|---|
+| `nav-map.py` | `python tools/nav-map.py <folder> <CODE> "<name>"` writes `docs/<CODE>_NAVIGATION_MAP.md` (every link / trigger / submit inside `<main>` of each page). |
+| `flow-check.py` | `python tools/flow-check.py docs/checks/<code>-flows.txt` checks workflow click paths: each step linked from the previous page, each `#after-state` present. |
 | `check-links.py` | Verifies that every `href`, `src` and form `action` in every page points at an existing file. Run it after moving or renaming a screen. |
 
 ## Earlier page generators
