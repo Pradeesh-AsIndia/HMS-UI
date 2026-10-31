@@ -26,31 +26,31 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 | LA-05-3 | Late charges tab | Sub-screen | laundry/la-05-delivery-and-billing/#la-05-3 | Done | 2026-10-31 checked in Chrome (headless 1440 + browser pane): 102 Mr Ajay Reddy ₹849.60 and 411 Mr Sanjay Joseph ₹1,026.60; Late charge menu → FD-08 #FD-P09 / FD-17 company / write-off confirmation → RS-20. |
 | LA-06 | House Linen Exchange | Main screen | laundry/la-06-house-linen-exchange/ | Done | 2026-10-31 checked in Chrome (headless 1440 + browser pane): new exchange LEX-20261022-09 (Banquets) with location, type, item lines (soiled / stained / clean / difference), signatures; Save → #saved-09 (row + toast, LN stock), Print slip → LA-O05 #lex-09, Send to batch → LA-07 #from-lex; today's 8 exchanges (889 / 883). |
 | LA-07 | Washing Batches | Main screen | laundry/la-07-washing-batches/ | Done | 2026-10-31 checked in Chrome (headless 1440 + browser pane): new batch WB-20261022-07 (machine, programme, kg ≤ capacity, items, chemicals from dosage), Start batch → LA-10 #started-07; running WB-05 / WB-06 with result + End batch → #ended-05/06; machine views #m-WE-01 … (#m-WE-02 empty state). |
-| LA-08 | Vendor Laundry Challans | Main screen | laundry/la-08-vendor-laundry-challans/ | Verifying | 2026-10-31 built (views, challans 0405–0411, receipt / new challan / match bill pop-ups, after-states); screenshot not yet reviewed. |
-| LA-P06 | Challan Receipt | Pop-up | laundry/la-08-vendor-laundry-challans/#la-p06 | Verifying | 2026-10-31 built – marker per open challan #p06-<nnnn>; Save → #received-<nnnn>; screenshot not yet reviewed. |
-| LA-09 | Uniform Exchange | Main screen | laundry/la-09-uniform-exchange/ | Not started |  |
-| LA-10 | Machines & Run Log | Main screen | laundry/la-10-machines-and-run-log/ | Not started |  |
-| LA-11 | Laundry Reports | Main screen | laundry/la-11-laundry-reports/ | Not started |  |
-| LA-X01 | Due time calculator | Background process |  | Not started |  |
-| LA-X02 | Folio posting | Background process |  | Not started |  |
-| LA-X03 | Overdue and departure alerts | Background process |  | Not started |  |
-| LA-X04 | Vendor challan reconciliation | Background process |  | Not started |  |
-| LA-X05 | Linen stock update | Background process |  | Not started |  |
+| LA-08 | Vendor Laundry Challans | Main screen | laundry/la-08-vendor-laundry-challans/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): hero, :target views (Open 4, Due back today 2, Overdue 1, Received, Billed, Closed, All 7), 7 challans LCH-2026-0405…0411 with item lines in <details>, sent / back / short / damaged, amount (received × rate, expected for Sent), sortable columns; Receive → LA-P06 per challan, Shortage claim → #claim-0407 (debit note toast), Print → LA-O03 #<nnnn>; New challan LCH-2026-0412 → LA-O03 #new; Match vendor bill → #matched-0408 (Billed now + toast); links LN-02 / FN-AP / LAS-06. Fixed 2026-10-31: challan numbers no longer wrap, action buttons fit at 1440. |
+| LA-P06 | Challan Receipt | Pop-up | laundry/la-08-vendor-laundry-challans/#la-p06 | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): marker per open challan #p06-0411/0410/0409/0407 – the Challan select now shows the chosen challan (one select per challan block), item lines with received now / damaged, photos, remarks; Save → #received-<nnnn> (row Received now, stock updated toast). Save button icon fixed (inline-flex). |
+| LA-09 | Uniform Exchange | Main screen | laundry/la-09-uniform-exchange/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): hero (12 exchanges, 22 in / 23 out, 2 to uniform room, 1 extra waiting); new exchange UX-20261022-13: Employee lookup (13 active staff, EMP-2009 Remya K scanned), Scan ID captured, uniform lines (item from the LNS uniform types, soiled received, clean issued, condition OK / Damaged / Replace, one-for-one check), entitlement card; Save → #saved-13 (row highlighted + toast, damaged trousers to the uniform room); today's 12 exchanges with views All / Damaged-replace 2 / Extra issues 2, sortable; extra above entitlement → Approval RS-20; Uniform room → LN (coming next). |
+| LA-10 | Machines & Run Log | Main screen | laundry/la-10-machines-and-run-log/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): hero (5 running, 3 idle, 1 down, 92.5 kg), 9 machine cards (name, type, capacity, asset, status colour + icon + label, what runs now, batches / kg / running time, utilisation since 06:00); WE-02 Down since 21 Oct 16:40 with reason and WO-2231 → MT-03; Open batches → LA-07 #m-<machine>; Report breakdown → HK-P08 copy (#p08-<machine>, location = the machine) → #wo-<machine> (Down + toast); run log of 12 runs with views Washers / Dryers & ironer / Presses; downtime list; #started-07 from LA-07 (WE-04 Running, WB-20261022-07 in the run log + toast). |
+| LA-11 | Laundry Reports | Main screen | laundry/la-11-laundry-reports/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): hero with sales / on-time / cost per kg, one filter bar (dates, service, department, vendor, machine), 9 report cards (code, group, filters, used by, last run, schedule) with Run → LA-R0n, PDF / Excel → LA-R0n #exported, Schedule → AN-P02 (coming next). |
+| LA-X01 | Due time calculator | Background process |  | Done | 2026-10-31 static equivalent (Part G): result shown as due times on LA-02 / LA-03 (service, pickup, cut-off) and the late / due-soon flags on LA-01, LA-04; System note on LA-03. |
+| LA-X02 | Folio posting | Background process |  | Done | 2026-10-31 static equivalent (Part G): result shown as posting toasts and Billed rows on LA-03 (#posted-) and LA-05 (#posted-sel, #delivered-); POS checks on FD-08; System note on LA-05. |
+| LA-X03 | Overdue and departure alerts | Background process |  | Done | 2026-10-31 static equivalent (Part G): result shown as overdue / departure alerts on LA-01, LA-02, LA-04 (red within 1 h), LA-05 and the overdue challan on LA-08. |
+| LA-X04 | Vendor challan reconciliation | Background process |  | Done | 2026-10-31 static equivalent (Part G): result shown as shortages, amounts and differences on LA-08 receipt and bill matching (#received-, #matched-0408); System note on LA-08. |
+| LA-X05 | Linen stock update | Background process |  | Done | 2026-10-31 static equivalent (Part G): result shown as stock-updated toasts on LA-06 (#saved-09), LA-07 and LA-08 receipts; System notes on LA-06 / LA-08. |
 | LA-O01 | Laundry bill / voucher | Output / report | laundry/la-o01-laundry-bill-voucher/ | Not started |  |
 | LA-O02 | Bag and item tags | Output / report | laundry/la-o02-bag-and-item-tags/ | Not started |  |
 | LA-O03 | Vendor challan | Output / report | laundry/la-o03-vendor-challan/ | Not started |  |
 | LA-O04 | Delivery slip | Output / report | laundry/la-o04-delivery-slip/ | Not started |  |
 | LA-O05 | Linen exchange slip | Output / report | laundry/la-o05-linen-exchange-slip/ | Not started |  |
 | LA-O06 | Guest message | Output / report | laundry/la-o06-guest-message/ | Not started |  |
-| LA-R01 | Guest laundry sales | Output / report | laundry/la-r01-guest-laundry-sales/ | Not started |  |
-| LA-R02 | Turnaround and late deliveries | Output / report | laundry/la-r02-turnaround-and-late-deliveries/ | Not started |  |
-| LA-R03 | Not billed / late charges | Output / report | laundry/la-r03-not-billed-late-charges/ | Not started |  |
-| LA-R04 | Rewash and damage | Output / report | laundry/la-r04-rewash-and-damage/ | Not started |  |
-| LA-R05 | House linen processed | Output / report | laundry/la-r05-house-linen-processed/ | Not started |  |
-| LA-R06 | Vendor challans | Output / report | laundry/la-r06-vendor-challans/ | Not started |  |
-| LA-R07 | Machine utilisation | Output / report | laundry/la-r07-machine-utilisation/ | Not started |  |
-| LA-R08 | Chemical consumption | Output / report | laundry/la-r08-chemical-consumption/ | Not started |  |
-| LA-R09 | Cost per kg | Output / report | laundry/la-r09-cost-per-kg/ | Not started |  |
+| LA-R01 | Guest laundry sales | Output / report | laundry/la-r01-guest-laundry-sales/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 20 orders / 106 pieces / ₹21,124.94 by service + top items. |
+| LA-R02 | Turnaround and late deliveries | Output / report | laundry/la-r02-turnaround-and-late-deliveries/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 9 returned orders, 6 on time (67 %), by service and per order. |
+| LA-R03 | Not billed / late charges | Output / report | laundry/la-r03-not-billed-late-charges/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 2 not billed + 2 late charges = the LA-05 tabs. |
+| LA-R04 | Rewash and damage | Output / report | laundry/la-r04-rewash-and-damage/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 3 rewash records, 4 claims LCL-2026-0028…0031, ₹2,500.00 asked. |
+| LA-R05 | House linen processed | Output / report | laundry/la-r05-house-linen-processed/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; today's linen by item and department = LA-06 totals. |
+| LA-R06 | Vendor challans | Output / report | laundry/la-r06-vendor-challans/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 7 challans = LA-08. |
+| LA-R07 | Machine utilisation | Output / report | laundry/la-r07-machine-utilisation/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; 9 machines = LA-10. |
+| LA-R08 | Chemical consumption | Output / report | laundry/la-r08-chemical-consumption/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; chemicals of the 6 batches per kg (CH-101 8.0 g/kg). |
+| LA-R09 | Cost per kg | Output / report | laundry/la-r09-cost-per-kg/ | Done | 2026-10-31 checked in Chrome (headless 1440 / 1280 + browser pane): A4 report page (hotel header, summary strip, tables, footnote), Export → #exported toast, Schedule → AN-P02, ← Laundry Reports; October 1–21: 6,480 kg, cost ₹54.70 per kg (budget ₹56.00). |
 
 ## Open links
 
@@ -61,6 +61,8 @@ Links to modules that are not built yet go to `/housekeeping-setup/coming-next/#
 - **LN-02 Linen stock by location** (LA-06, LA-08) → `/housekeeping-setup/coming-next/#LN-02`.
 - **FN bill passing / Accounts Payable** (LA-08) → `/housekeeping-setup/coming-next/#FN-AP`.
 - **ST chemical stock** (LA-07) → `/housekeeping-setup/coming-next/#ST-STOCK`.
+- **LN uniform room** (LA-09 Damaged / Replace) → `/housekeeping-setup/coming-next/#LN-UNIFORM`.
+- **MT-03 Engineering work orders** (LA-10 work order link) → `/housekeeping-setup/coming-next/#MT-03`.
 - **HM-P04 mobile pickup** – the Housekeeping Mobile App was skipped by the user (2026-10-29); pickups are recorded with LA-P01.
 
 ## Pending workflows
@@ -79,6 +81,11 @@ Links to modules that are not built yet go to `/housekeeping-setup/coming-next/#
 - 2026-10-31 Drag and drop on the production board is shown by a grip on each card plus a next-stage button (B6).
 - 2026-10-31 DA-03 approvals: the existing Reservation approvals screen RS-20 is used until the Department module is built (same as LAS).
 - 2026-10-31 Laundry sidebar group (9 entry screens) added after Housekeeping on every page and in `js/core/nav.js`.
+- 2026-10-31 LA-09 exchange numbers `UX-YYYYMMDD-nn` (not in the spec). Uniform types and entitlements (UN-HK-01 … UN-EN-01) stand in for the LNS uniform setup until prompt 08 LNS is built; non-housekeeping staff numbers EMP-30xx/31xx added for the story (housekeeping staff keep their HKS-04 numbers).
+- 2026-10-31 LA-09 extra issue above the entitlement is held and sent to approvals (RS-20, DA-03 not built); Damaged / Replace pieces link to the LN uniform room (coming next).
+- 2026-10-31 LA-10 HK-P08 is a copy of the Housekeeping pop-up with a marker per machine (location = machine + asset number, category Laundry equipment); Send returns to LA-10 #wo-<machine> showing the machine Down instead of jumping to MT-03 (not built), the work order link goes to MT-03 coming next.
+- 2026-10-31 Machine running hours in the demo data corrected to match the batch times at 09:42 (WE-01 2 h 27 min, WE-03 0 h 57 min, TD-01 1 h 47 min) – they were not shown on any page before.
+- 2026-10-31 Reports LA-R01 … R09 are A4 report pages (pattern of HK-R01) computed from the same demo records as the lists; Export = #exported toast, Schedule = AN-P02 coming next.
 
 ## Design issues
 

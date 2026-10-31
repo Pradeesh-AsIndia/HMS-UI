@@ -1,0 +1,188 @@
+/* la-09-uniform-exchange.css: hero, the new-exchange form (employee scan, uniform lines with condition and the one-for-one check),
+   the entitlement card of the scanned employee and today's exchanges with views and the saved row as after-state. */
+.ux-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 16px;
+}
+
+.ux-form {
+  gap: 14px;
+}
+
+.ux-head {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.2fr) minmax(200px, 1fr) minmax(220px, 1fr);
+  align-items: end;
+  gap: 16px;
+}
+
+.ux-scan {
+  min-height: 40px;
+}
+
+.ux-emp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.ux-emp__av {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--em-50);
+  color: var(--em-800);
+  font-weight: 700;
+}
+
+.ux-emp b,
+.ux-emp small {
+  display: block;
+}
+
+.ux-emp small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ux-lines td,
+.ux-lines th {
+  vertical-align: middle;
+}
+
+.ux-lines tfoot :is(th, td) {
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.ux-lines .lo3-in--n {
+  width: 80px;
+}
+
+.ux-lines .lo3-in--sel {
+  min-width: 200px;
+}
+
+.ux-lines .ux-cond {
+  min-width: 120px;
+  max-width: 140px;
+}
+
+.ux-lines :is(td, th):last-child {
+  white-space: nowrap;
+}
+
+.lx-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.lx-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ux-ent {
+  gap: 12px;
+}
+
+.ux-ent__l {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ux-ent__l li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.ux-ent__l b {
+  text-align: right;
+}
+
+.ux-ent__l .ux-ent__h {
+  padding-top: 0;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ux-ent__n {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.ux-t td {
+  vertical-align: top;
+}
+
+.ux-c {
+  font-weight: 600;
+}
+
+.ux-c--damaged {
+  color: var(--hk-pu, #b7791f);
+}
+
+.ux-c--replace {
+  color: #c53030;
+}
+
+.uxw .ux-t tr.ux-new {
+  display: none;
+}
+
+body:has(#saved-13:target) .uxw .ux-t tr.ux-new {
+  display: grid;
+}
+
+body:has(#saved-13:target) .ux-new > td {
+  background: var(--ok-bg);
+}
+
+body:has(#saved-13:target) .ux-now,
+body:has(#saved-13:target) #t-saved {
+  display: flex;
+}
+
+.la-views .hv__v {
+  text-decoration: none;
+}
+
+@media (max-width: 1360px) {
+  .ux-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ux-head {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.uxw:not(:has(:is(#v-all, #v-dmg, #v-extra):target)) .hv__v[data-v="v-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.uxw:has(#v-all:target) .hv__v[data-v="v-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.uxw:has(#v-dmg:target) .hv__v[data-v="v-dmg"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.uxw:has(#v-dmg:target) .ux-r:not(.is-dmg) { display: none; }
+.uxw:has(#v-extra:target) .hv__v[data-v="v-extra"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.uxw:has(#v-extra:target) .ux-r:not(.is-extra) { display: none; }

@@ -57,8 +57,22 @@
   font-size: 12.5px;
 }
 
+.p6o {
+  gap: 12px;
+}
+
 .p6o table {
-  margin-top: 10px;
+  margin-top: 0;
+}
+
+.ch-t td:first-child strong,
+.ch-t td:nth-child(3) {
+  white-space: nowrap;
+}
+
+/* sortable grid (tools/add-table-sort.py): vendor column takes the rest, the others hug their content */
+.ch-t.srt {
+  --srt-cols: max-content minmax(200px, 1fr) max-content minmax(120px, max-content) max-content max-content minmax(0, 240px) !important;
 }
 
 .la-views .hv__v {
@@ -78,35 +92,40 @@
 .chw:has(#v-closed:target) .hv__v[data-v="v-closed"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
 .chw:has(#v-closed:target) .ch-r:not(.st-closed) { display: none; }
 .chw:has(#v-all:target) .hv__v[data-v="v-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-#la-p06:has(#p06-0411:target) :is(.p6o--0411, .p6b--0411) { display: block; }
+#la-p06:has(#p06-0411:target) .p6o--0411 { display: grid; }
+#la-p06:has(#p06-0411:target) .p6b--0411 { display: inline-flex; }
 body:has(#received-0411:target) #c-0411 > td { background: var(--ok-bg); }
 body:has(#received-0411:target) :is(.ch-now-0411, #t-rec-0411) { display: flex; }
 body:has(#received-0411:target) .ch-now-0411 .ch-now-t::after { content: "Received now – stock updated"; }
 body:has(#received-0411:target) #c-0411 .ch-was { display: none; }
 body:has(#received-0411:target) #c-0411 .ch-is { display: inline; }
 body:has(#received-0411:target) .chw .ch-t #c-0411 { display: grid; }
-#la-p06:has(#p06-0410:target) :is(.p6o--0410, .p6b--0410) { display: block; }
+#la-p06:has(#p06-0410:target) .p6o--0410 { display: grid; }
+#la-p06:has(#p06-0410:target) .p6b--0410 { display: inline-flex; }
 body:has(#received-0410:target) #c-0410 > td { background: var(--ok-bg); }
 body:has(#received-0410:target) :is(.ch-now-0410, #t-rec-0410) { display: flex; }
 body:has(#received-0410:target) .ch-now-0410 .ch-now-t::after { content: "Received now – stock updated"; }
 body:has(#received-0410:target) #c-0410 .ch-was { display: none; }
 body:has(#received-0410:target) #c-0410 .ch-is { display: inline; }
 body:has(#received-0410:target) .chw .ch-t #c-0410 { display: grid; }
-#la-p06:has(#p06-0409:target) :is(.p6o--0409, .p6b--0409) { display: block; }
+#la-p06:has(#p06-0409:target) .p6o--0409 { display: grid; }
+#la-p06:has(#p06-0409:target) .p6b--0409 { display: inline-flex; }
 body:has(#received-0409:target) #c-0409 > td { background: var(--ok-bg); }
 body:has(#received-0409:target) :is(.ch-now-0409, #t-rec-0409) { display: flex; }
 body:has(#received-0409:target) .ch-now-0409 .ch-now-t::after { content: "Received now – stock updated"; }
 body:has(#received-0409:target) #c-0409 .ch-was { display: none; }
 body:has(#received-0409:target) #c-0409 .ch-is { display: inline; }
 body:has(#received-0409:target) .chw .ch-t #c-0409 { display: grid; }
-#la-p06:has(#p06-0407:target) :is(.p6o--0407, .p6b--0407) { display: block; }
+#la-p06:has(#p06-0407:target) .p6o--0407 { display: grid; }
+#la-p06:has(#p06-0407:target) .p6b--0407 { display: inline-flex; }
 body:has(#received-0407:target) #c-0407 > td { background: var(--ok-bg); }
 body:has(#received-0407:target) :is(.ch-now-0407, #t-rec-0407) { display: flex; }
 body:has(#received-0407:target) .ch-now-0407 .ch-now-t::after { content: "Received now – stock updated"; }
 body:has(#received-0407:target) #c-0407 .ch-was { display: none; }
 body:has(#received-0407:target) #c-0407 .ch-is { display: inline; }
 body:has(#received-0407:target) .chw .ch-t #c-0407 { display: grid; }
-#la-p06:target :is(.p6o--0411, .p6b--0411) { display: block; }
+#la-p06:target .p6o--0411 { display: grid; }
+#la-p06:target .p6b--0411 { display: inline-flex; }
 body:has(#claim-0407:target) #c-0407 > td, body:has(#matched-0408:target) #c-0408 > td { background: var(--ok-bg); }
 body:has(#claim-0407:target) :is(.ch-now-0407, #t-claim), body:has(#matched-0408:target) :is(.ch-now-0408, #t-match) { display: flex; }
 body:has(#claim-0407:target) .ch-now-0407 .ch-now-t::after { content: "Debit note requested now (3 pieces)"; }

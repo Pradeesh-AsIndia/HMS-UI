@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Machines &amp; Run Log · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="/css/aviv/laundry.css">
+    <link rel="stylesheet" href="la-10-machines-and-run-log.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="LA-10" data-code="LA-10" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry" open>
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item is-active" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" aria-current="page" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="LA-10" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/laundry/la-01-laundry-dashboard/">Laundry</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Machines &amp; Run Log</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Machines &amp; Run Log</h1>
+              </div>
+              <span class="code-chip" title="Screen code">LA-10</span>
+              <div class="page-header__actions"><a class="btn " href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Washing batches</a><a class="btn " href="/laundry/la-r07-machine-utilisation/" data-leads-to="LA-R07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>Machine utilisation</a><a class="btn btn--primary" href="#p08-WE-01" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></div>
+            </div>
+          </header>
+          <div class="law mcw" data-code="LA-10-list">
+            <div class="hb-mks" aria-hidden="true"><i class="pm" id="started-07"></i><i class="pm" id="wo-WE-01"></i><i class="pm" id="wo-WE-03"></i><i class="pm" id="wo-WE-04"></i><i class="pm" id="wo-TD-01"></i><i class="pm" id="wo-TD-02"></i><i class="pm" id="wo-FI-01"></i><i class="pm" id="wo-SP-01"></i><i class="pm" id="wo-SP-02"></i><i class="pm" id="r-all"></i><i class="pm" id="r-w"></i><i class="pm" id="r-d"></i><i class="pm" id="r-p"></i></div>
+            <section class="hkh" aria-label="Laundry machines now">
+              <div><span class="hkh__kick">Machines · Thu 22 Oct 2026 · 09:42 · laundry opened 06:00</span>
+                <p class="hkh__lead"><b>5</b> machines running, <b>3</b> free and <b>WE-02</b> still down (door lock, WO-2231) – linen overflow went to Sparkle Linen on LCH-2026-0410. WE-01 is the busiest at <b>66 %</b> of the day.</p></div>
+              <ul class="hkh__k"><li><b class="num">5</b>running</li><li><b class="num">3</b>idle</li><li><b class="num">1</b>down</li><li><b class="num">92.5</b>kg washed</li></ul>
+            </section>
+            <section class="mc-grid" aria-label="Machines"><article class="mc mc--running" id="mc-WE-01">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg></span>
+                  <span class="mc__t"><b>WE-01 · Washer-extractor 25 kg</b><small>Washer · capacity 25 kg · AS-LDY-001</small></span><span class="mc-st mc-st-WE-01"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-WE-01"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-WE-01">WB-20261022-05 · P3 Heavily soiled · 22.0 kg · until 10:15</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">3</b></dd></div><div><dt>kg today</dt><dd><b class="num">70.5</b></dd></div><div><dt>Running</dt><dd><b class="num">2h 27m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:66%"></i></span><span class="num">66% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/#m-WE-01" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-WE-01" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--down" id="mc-WE-02">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg></span>
+                  <span class="mc__t"><b>WE-02 · Washer-extractor 15 kg</b><small>Washer · capacity 15 kg · AS-LDY-002</small></span><span class="mc-st mc-st-WE-02"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span><span class="mc-wo-WE-02"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-down"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><span><b>Down since 21 Oct 16:40</b> – door lock will not release. WO-2231 with Engineering (Suresh K).</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">0</b></dd></div><div><dt>kg today</dt><dd><b class="num">–</b></dd></div><div><dt>Running</dt><dd><b class="num">0 h</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:0%"></i></span><span class="num">0% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/#m-WE-02" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="/housekeeping-setup/coming-next/#MT-03" data-leads-to="MT-03"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#external"/></svg>Work order WO-2231</a></footer>
+              </article><article class="mc mc--running" id="mc-WE-03">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg></span>
+                  <span class="mc__t"><b>WE-03 · Washer-extractor 8 kg (guest laundry)</b><small>Washer · capacity 8 kg · AS-LDY-003</small></span><span class="mc-st mc-st-WE-03"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-WE-03"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-WE-03">WB-20261022-06 · P4 Delicates · 5.0 kg · until 09:55</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">2</b></dd></div><div><dt>kg today</dt><dd><b class="num">11.0</b></dd></div><div><dt>Running</dt><dd><b class="num">0h 57m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:26%"></i></span><span class="num">26% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/#m-WE-03" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-WE-03" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--idle" id="mc-WE-04">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg></span>
+                  <span class="mc__t"><b>WE-04 · Washer-extractor 12 kg</b><small>Washer · capacity 12 kg · AS-LDY-009</small></span><span class="mc-st mc-st-WE-04"><span class="pill hk-pill lo--cxl"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg>Idle</span></span><span class="mc-st2-WE-04"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-WE-04"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-WE-04">Free – last batch WB-20261022-02 ended 07:45</span><span class="mc-is-WE-04">WB-20261022-07 · P5 F&amp;B linen · 11.5 kg · until 10:42</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num mc-nb0">1</b><b class="num mc-nb-WE-04">2</b></dd></div><div><dt>kg today</dt><dd><b class="num">11.0</b></dd></div><div><dt>Running</dt><dd><b class="num">1h 00m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:27%"></i></span><span class="num">27% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/#m-WE-04" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-WE-04" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--running" id="mc-TD-01">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sun"/></svg></span>
+                  <span class="mc__t"><b>TD-01 · Tumble dryer 35 kg</b><small>Dryer · capacity 35 kg · AS-LDY-004</small></span><span class="mc-st mc-st-TD-01"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-TD-01"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-TD-01">Load of WB-20261022-04 · 24.5 kg · until 09:45</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">2</b></dd></div><div><dt>kg today</dt><dd><b class="num">48.5</b></dd></div><div><dt>Running</dt><dd><b class="num">1h 47m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:48%"></i></span><span class="num">48% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-TD-01" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--idle" id="mc-TD-02">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sun"/></svg></span>
+                  <span class="mc__t"><b>TD-02 · Tumble dryer 25 kg</b><small>Dryer · capacity 25 kg · AS-LDY-005</small></span><span class="mc-st mc-st-TD-02"><span class="pill hk-pill lo--cxl"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg>Idle</span></span><span class="mc-wo-TD-02"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-TD-02">Free – last load ended 08:30</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">1</b></dd></div><div><dt>kg today</dt><dd><b class="num">11.0</b></dd></div><div><dt>Running</dt><dd><b class="num">0h 40m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:18%"></i></span><span class="num">18% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-TD-02" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--running" id="mc-FI-01">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg></span>
+                  <span class="mc__t"><b>FI-01 · Flatwork ironer 3 m</b><small>Ironer · capacity 60 kg / hour · AS-LDY-006</small></span><span class="mc-st mc-st-FI-01"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-FI-01"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-FI-01">Bed sheets of WB-20261022-01 · since 08:52</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">1</b></dd></div><div><dt>kg today</dt><dd><b class="num">24.0</b></dd></div><div><dt>Running</dt><dd><b class="num">0h 50m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:23%"></i></span><span class="num">23% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-FI-01" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--idle" id="mc-SP-01">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-down"/></svg></span>
+                  <span class="mc__t"><b>SP-01 · Steam press (utility)</b><small>Press · AS-LDY-007</small></span><span class="mc-st mc-st-SP-01"><span class="pill hk-pill lo--cxl"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg>Idle</span></span><span class="mc-wo-SP-01"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-SP-01">Free – last used 09:05</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">0</b></dd></div><div><dt>kg today</dt><dd><b class="num">–</b></dd></div><div><dt>Running</dt><dd><b class="num">0h 35m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:16%"></i></span><span class="num">16% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-SP-01" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article><article class="mc mc--running" id="mc-SP-02">
+                <header class="mc__h"><span class="mc__ic" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-down"/></svg></span>
+                  <span class="mc__t"><b>SP-02 · Form finisher (shirts)</b><small>Press · AS-LDY-008</small></span><span class="mc-st mc-st-SP-02"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Running</span></span><span class="mc-wo-SP-02"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Down</span></span></header>
+                <p class="mc-now"><span class="mc-was-SP-02">Guest shirts – LDY-20261022-001, -002 · since 08:32</span></p>
+                <dl class="mc__k"><div><dt>Batches / runs</dt><dd><b class="num">0</b></dd></div><div><dt>kg today</dt><dd><b class="num">–</b></dd></div><div><dt>Running</dt><dd><b class="num">1h 10m</b></dd></div></dl>
+                <div class="mc__u" title="Running time since 06:00"><span class="mc__bar"><i style="width:32%"></i></span><span class="num">32% of the day so far</span></div>
+                <footer class="mc__f"><a class="btn btn--sm" href="/laundry/la-07-washing-batches/" data-leads-to="LA-07"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Open batches</a><a class="btn btn--sm" href="#p08-SP-02" data-leads-to="HK-P08"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Report breakdown</a></footer>
+              </article></section>
+            <section class="la-card" aria-labelledby="rl-t"><h2 class="la-card__t" id="rl-t"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>Run log – today <small>12 runs · 92.5 kg washed</small></h2>
+              <nav class="hv la-views" aria-label="Views"><a class="hv__v la-v--def" href="#r-all" data-v="r-all"><span>All runs</span><b class="num">12</b></a><a class="hv__v" href="#r-w" data-v="r-w"><span>Washers</span><b class="num">6</b></a><a class="hv__v" href="#r-d" data-v="r-d"><span>Dryers & ironer</span><b class="num">4</b></a><a class="hv__v" href="#r-p" data-v="r-p"><span>Presses</span><b class="num">2</b></a></nav>
+              <div class="pgw"><div class="s-scroll"><table class="srt dt__table rl-t" style="--srt-cols:auto auto auto auto auto auto auto">
+                <caption class="sr-only">Machine runs today</caption>
+                <thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="stla100" id="stla100-0a" aria-label="Sort by Start, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stla100" id="stla100-0d" aria-label="Sort by Start, highest or Z first"><label class="srt-l srt-l--a" for="stla100-0a">Start</label><label class="srt-l srt-l--d" for="stla100-0d" aria-hidden="true">Start</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="stla100" id="stla100-1a" aria-label="Sort by Machine, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stla100" id="stla100-1d" aria-label="Sort by Machine, highest or Z first"><label class="srt-l srt-l--a" for="stla100-1a">Machine</label><label class="srt-l srt-l--d" for="stla100-1d" aria-hidden="true">Machine</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="stla100" id="stla100-2a" aria-label="Sort by Batch / load, lowest or A first"><input class="srt-i srt-d2" type="radio" name="stla100" id="stla100-2d" aria-label="Sort by Batch / load, highest or Z first"><label class="srt-l srt-l--a" for="stla100-2a">Batch / load</label><label class="srt-l srt-l--d" for="stla100-2d" aria-hidden="true">Batch / load</label></th><th scope="col" class="dt__th--right"><input class="srt-i srt-a3" type="radio" name="stla100" id="stla100-3a" aria-label="Sort by kg, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stla100" id="stla100-3d" aria-label="Sort by kg, highest or Z first"><label class="srt-l srt-l--a" for="stla100-3a">kg</label><label class="srt-l srt-l--d" for="stla100-3d" aria-hidden="true">kg</label></th><th scope="col"><input class="srt-i srt-a4" type="radio" name="stla100" id="stla100-4a" aria-label="Sort by End, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stla100" id="stla100-4d" aria-label="Sort by End, highest or Z first"><label class="srt-l srt-l--a" for="stla100-4a">End</label><label class="srt-l srt-l--d" for="stla100-4d" aria-hidden="true">End</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="stla100" id="stla100-5a" aria-label="Sort by Operator, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stla100" id="stla100-5d" aria-label="Sort by Operator, highest or Z first"><label class="srt-l srt-l--a" for="stla100-5a">Operator</label><label class="srt-l srt-l--d" for="stla100-5d" aria-hidden="true">Operator</label></th><th scope="col"><input class="srt-i srt-a6" type="radio" name="stla100" id="stla100-6a" aria-label="Sort by Result, lowest or A first"><input class="srt-i srt-d6" type="radio" name="stla100" id="stla100-6d" aria-label="Sort by Result, highest or Z first"><label class="srt-l srt-l--a" for="stla100-6a">Result</label><label class="srt-l srt-l--d" for="stla100-6d" aria-hidden="true">Result</label></th></tr></thead>
+                <tbody><tr class="rl-r rt-w rl-new" style="--k0:12;--k1:8;--k2:13;--k3:4;--k4:11;--k5:2;--k6:4"><td class="dt__td num">09:42</td><td class="dt__td"><strong>WE-04</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-07 · P5 F&amp;B linen</td><td class="dt__td dt__td--right num">11.5</td><td class="dt__td num">10:42 (expected)</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span><span class="la-now rl-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Started now from LA-07</span></td></tr><tr class="rl-r rt-w" style="--k0:1;--k1:6;--k2:7;--k3:6;--k4:1;--k5:2;--k6:1"><td class="dt__td num">06:30</td><td class="dt__td"><strong>WE-01</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-01 · P1 White cotton</td><td class="dt__td dt__td--right num">24.0</td><td class="dt__td num">07:25</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-w" style="--k0:2;--k1:8;--k2:8;--k3:3;--k4:2;--k5:2;--k6:1"><td class="dt__td num">06:45</td><td class="dt__td"><strong>WE-04</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-02 · P5 F&B linen</td><td class="dt__td dt__td--right num">11.0</td><td class="dt__td num">07:45</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-d" style="--k0:3;--k1:4;--k2:4;--k3:6;--k4:3;--k5:2;--k6:1"><td class="dt__td num">07:30</td><td class="dt__td"><strong>TD-01</strong><span class="fd-sub">Dryer</span></td><td class="dt__td">Load of WB-20261022-01</td><td class="dt__td dt__td--right num">24.0</td><td class="dt__td num">08:15</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-w" style="--k0:4;--k1:6;--k2:10;--k3:7;--k4:6;--k5:2;--k6:2"><td class="dt__td num">07:40</td><td class="dt__td"><strong>WE-01</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-04 · P1 White cotton</td><td class="dt__td dt__td--right num">24.5</td><td class="dt__td num">08:35</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--hold"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Rewash needed (3 pieces)</span></td></tr><tr class="rl-r rt-w" style="--k0:5;--k1:7;--k2:9;--k3:2;--k4:4;--k5:3;--k6:1"><td class="dt__td num">07:50</td><td class="dt__td"><strong>WE-03</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-03 · P4 Delicates</td><td class="dt__td dt__td--right num">6.0</td><td class="dt__td num">08:25</td><td class="dt__td">Suma K</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-d" style="--k0:5;--k1:5;--k2:5;--k3:3;--k4:5;--k5:2;--k6:1"><td class="dt__td num">07:50</td><td class="dt__td"><strong>TD-02</strong><span class="fd-sub">Dryer</span></td><td class="dt__td">Load of WB-20261022-02</td><td class="dt__td dt__td--right num">11.0</td><td class="dt__td num">08:30</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-p" style="--k0:6;--k1:2;--k2:2;--k3:8;--k4:7;--k5:1;--k6:1"><td class="dt__td num">08:30</td><td class="dt__td"><strong>SP-01</strong><span class="fd-sub">Press</span></td><td class="dt__td">Guest pressing LDY-20261022-002, -007</td><td class="dt__td dt__td--right num">–</td><td class="dt__td num">09:05</td><td class="dt__td">Bindu R</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>OK</span></td></tr><tr class="rl-r rt-p" style="--k0:7;--k1:3;--k2:3;--k3:8;--k4:12;--k5:3;--k6:3"><td class="dt__td num">08:32</td><td class="dt__td"><strong>SP-02</strong><span class="fd-sub">Press</span></td><td class="dt__td">Guest shirts LDY-20261022-001, -002</td><td class="dt__td dt__td--right num">–</td><td class="dt__td num">running</td><td class="dt__td">Suma K</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span></td></tr><tr class="rl-r rt-d" style="--k0:8;--k1:4;--k2:6;--k3:7;--k4:8;--k5:2;--k6:3"><td class="dt__td num">08:40</td><td class="dt__td"><strong>TD-01</strong><span class="fd-sub">Dryer</span></td><td class="dt__td">Load of WB-20261022-04</td><td class="dt__td dt__td--right num">24.5</td><td class="dt__td num">09:45 (expected)</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span></td></tr><tr class="rl-r rt-d" style="--k0:9;--k1:1;--k2:1;--k3:6;--k4:12;--k5:1;--k6:3"><td class="dt__td num">08:52</td><td class="dt__td"><strong>FI-01</strong><span class="fd-sub">Ironer</span></td><td class="dt__td">Bed sheets / pillow cases of WB-20261022-01</td><td class="dt__td dt__td--right num">24.0</td><td class="dt__td num">running</td><td class="dt__td">Bindu R</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span></td></tr><tr class="rl-r rt-w" style="--k0:10;--k1:6;--k2:11;--k3:5;--k4:10;--k5:2;--k6:3"><td class="dt__td num">09:05</td><td class="dt__td"><strong>WE-01</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-05 · P3 Heavily soiled</td><td class="dt__td dt__td--right num">22.0</td><td class="dt__td num">10:15 (expected)</td><td class="dt__td">Shaji P</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span></td></tr><tr class="rl-r rt-w" style="--k0:11;--k1:7;--k2:12;--k3:1;--k4:9;--k5:3;--k6:3"><td class="dt__td num">09:20</td><td class="dt__td"><strong>WE-03</strong><span class="fd-sub">Washer</span></td><td class="dt__td">WB-20261022-06 · P4 Delicates</td><td class="dt__td dt__td--right num">5.0</td><td class="dt__td num">09:55 (expected)</td><td class="dt__td">Suma K</td><td class="dt__td"><span class="pill hk-pill lo--proc"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>Running</span></td></tr></tbody></table></div></div></section>
+            <section class="la-card" aria-labelledby="dl-t"><h2 class="la-card__t" id="dl-t"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>Downtime <small>this month · 3 breakdowns · 20 h 12 min</small></h2>
+              <div class="s-scroll"><table class="srt dt__table dt--hug dl-t" style="--srt-cols:auto auto auto auto auto auto">
+                <caption class="sr-only">Machine downtime</caption>
+                <thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="stla101" id="stla101-0a" aria-label="Sort by Machine, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stla101" id="stla101-0d" aria-label="Sort by Machine, highest or Z first"><label class="srt-l srt-l--a" for="stla101-0a">Machine</label><label class="srt-l srt-l--d" for="stla101-0d" aria-hidden="true">Machine</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="stla101" id="stla101-1a" aria-label="Sort by Since, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stla101" id="stla101-1d" aria-label="Sort by Since, highest or Z first"><label class="srt-l srt-l--a" for="stla101-1a">Since</label><label class="srt-l srt-l--d" for="stla101-1d" aria-hidden="true">Since</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="stla101" id="stla101-2a" aria-label="Sort by Back, lowest or A first"><input class="srt-i srt-d2" type="radio" name="stla101" id="stla101-2d" aria-label="Sort by Back, highest or Z first"><label class="srt-l srt-l--a" for="stla101-2a">Back</label><label class="srt-l srt-l--d" for="stla101-2d" aria-hidden="true">Back</label></th><th scope="col"><input class="srt-i srt-a3" type="radio" name="stla101" id="stla101-3a" aria-label="Sort by Down for, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stla101" id="stla101-3d" aria-label="Sort by Down for, highest or Z first"><label class="srt-l srt-l--a" for="stla101-3a">Down for</label><label class="srt-l srt-l--d" for="stla101-3d" aria-hidden="true">Down for</label></th><th scope="col"><input class="srt-i srt-a4" type="radio" name="stla101" id="stla101-4a" aria-label="Sort by Reason, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stla101" id="stla101-4d" aria-label="Sort by Reason, highest or Z first"><label class="srt-l srt-l--a" for="stla101-4a">Reason</label><label class="srt-l srt-l--d" for="stla101-4d" aria-hidden="true">Reason</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="stla101" id="stla101-5a" aria-label="Sort by Work order, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stla101" id="stla101-5d" aria-label="Sort by Work order, highest or Z first"><label class="srt-l srt-l--a" for="stla101-5a">Work order</label><label class="srt-l srt-l--d" for="stla101-5d" aria-hidden="true">Work order</label></th></tr></thead>
+                <tbody><tr style="--k0:3;--k1:3;--k2:3;--k3:3;--k4:1;--k5:3"><td class="dt__td"><strong>WE-02</strong><span class="fd-sub">Washer-extractor 15 kg</span></td><td class="dt__td num">21 Oct 16:40</td><td class="dt__td num">–</td><td class="dt__td num">17 h 02 min so far</td><td class="dt__td">Door lock will not release</td><td class="dt__td"><a class="fd-link" href="/housekeeping-setup/coming-next/#MT-03" data-leads-to="MT-03">WO-2231</a><span class="fd-sub">Open · assigned Suresh K (Engineering)</span></td></tr><tr style="--k0:2;--k1:2;--k2:2;--k3:2;--k4:2;--k5:2"><td class="dt__td"><strong>TD-02</strong><span class="fd-sub">Tumble dryer 25 kg</span></td><td class="dt__td num">19 Oct 11:00</td><td class="dt__td num">19 Oct 13:20</td><td class="dt__td num">2 h 20 min</td><td class="dt__td">Lint filter blocked – drum overheating</td><td class="dt__td"><a class="fd-link" href="/housekeeping-setup/coming-next/#MT-03" data-leads-to="MT-03">WO-2207</a><span class="fd-sub">Closed</span></td></tr><tr style="--k0:1;--k1:1;--k2:1;--k3:1;--k4:3;--k5:1"><td class="dt__td"><strong>FI-01</strong><span class="fd-sub">Flatwork ironer 3 m</span></td><td class="dt__td num">16 Oct 14:10</td><td class="dt__td num">16 Oct 15:00</td><td class="dt__td num">0 h 50 min</td><td class="dt__td">Wax build-up on the roller</td><td class="dt__td"><a class="fd-link" href="/housekeeping-setup/coming-next/#MT-03" data-leads-to="MT-03">WO-2188</a><span class="fd-sub">Closed</span></td></tr></tbody></table></div></section>
+            <details class="hk-sys"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#cog"/></svg>System – what runs automatically on this screen</summary><ul><li>Status, batches, kg and running time come from the washing batches (LA-07) and the run log – nothing is typed here.</li><li>Utilisation = running time since the laundry opened at 06:00 (machine utilisation report LA-R07 shows it by period).</li><li>A machine with an open work order shows Down and cannot be chosen for a new batch on LA-07.</li></ul></details>
+            <div class="modal modal--lg" id="hk-p08" data-code="HK-P08" role="dialog" aria-modal="true" aria-labelledby="hk-p08-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/laundry/la-10-machines-and-run-log/" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="hk-p08-t">Raise work order <span class="code-chip">HK-P08</span></h2><p class="modal__desc">Report a machine breakdown to Engineering. The work order opens in Engineering (MT-03) with status Open; the machine shows Down here until it is fixed.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="pm-wrap field--wide"><i class="pm" id="p08-WE-01"></i><i class="pm" id="p08-WE-03"></i><i class="pm" id="p08-WE-04"></i><i class="pm" id="p08-TD-01"></i><i class="pm" id="p08-TD-02"></i><i class="pm" id="p08-FI-01"></i><i class="pm" id="p08-SP-01"></i><i class="pm" id="p08-SP-02"></i></div>
+                <div class="field--wide p8-locs"><div class="p8o p8o--WE-01"><div class="field field--wide "><label class="field__label" for="p08-loc-WE-01">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-WE-01" name="location" required><option value="LDY-WE-01" selected>Laundry – WE-01 Washer-extractor 25 kg (AS-LDY-001)</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--WE-03"><div class="field field--wide "><label class="field__label" for="p08-loc-WE-03">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-WE-03" name="location" required><option value="LDY-WE-03" selected>Laundry – WE-03 Washer-extractor 8 kg (guest laundry) (AS-LDY-003)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--WE-04"><div class="field field--wide "><label class="field__label" for="p08-loc-WE-04">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-WE-04" name="location" required><option value="LDY-WE-04" selected>Laundry – WE-04 Washer-extractor 12 kg (AS-LDY-009)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--TD-01"><div class="field field--wide "><label class="field__label" for="p08-loc-TD-01">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-TD-01" name="location" required><option value="LDY-TD-01" selected>Laundry – TD-01 Tumble dryer 35 kg (AS-LDY-004)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--TD-02"><div class="field field--wide "><label class="field__label" for="p08-loc-TD-02">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-TD-02" name="location" required><option value="LDY-TD-02" selected>Laundry – TD-02 Tumble dryer 25 kg (AS-LDY-005)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--FI-01"><div class="field field--wide "><label class="field__label" for="p08-loc-FI-01">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-FI-01" name="location" required><option value="LDY-FI-01" selected>Laundry – FI-01 Flatwork ironer 3 m (AS-LDY-006)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--SP-01"><div class="field field--wide "><label class="field__label" for="p08-loc-SP-01">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-SP-01" name="location" required><option value="LDY-SP-01" selected>Laundry – SP-01 Steam press (utility) (AS-LDY-007)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-02">Laundry – SP-02 Form finisher (shirts)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div><div class="p8o p8o--SP-02"><div class="field field--wide "><label class="field__label" for="p08-loc-SP-02">Room / location <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-loc-SP-02" name="location" required><option value="LDY-SP-02" selected>Laundry – SP-02 Form finisher (shirts) (AS-LDY-008)</option><option value="LDY-WE-01">Laundry – WE-01 Washer-extractor 25 kg</option><option value="LDY-WE-03">Laundry – WE-03 Washer-extractor 8 kg (guest laundry)</option><option value="LDY-WE-04">Laundry – WE-04 Washer-extractor 12 kg</option><option value="LDY-TD-01">Laundry – TD-01 Tumble dryer 35 kg</option><option value="LDY-TD-02">Laundry – TD-02 Tumble dryer 25 kg</option><option value="LDY-FI-01">Laundry – FI-01 Flatwork ironer 3 m</option><option value="LDY-SP-01">Laundry – SP-01 Steam press (utility)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Pre-filled with the machine; the asset number links the work order to the equipment register</span></div></div></div>
+                <div class="field "><label class="field__label" for="p08-cat">Category <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-cat" name="p08-cat" required><option value="LDY" selected>Laundry equipment</option><option value="ELE">Electrical</option><option value="PLB">Plumbing</option><option value="CIV">Civil</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Categories from Engineering Setup (MTS)</span></div>
+                <div class="field "><label class="field__label" for="p08-prob">Problem <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p08-prob" name="p08-prob" required><option value="" selected disabled>Choose the problem</option><option>Will not start</option><option>Door / lock fault</option><option>Leaking water</option><option>Not heating / drying</option><option>Noise or vibration</option><option>Error code on the panel</option><option>Other</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div>
+                <div class="field field--wide"><label class="field__label" for="p08-txt">Describe the problem</label><textarea class="field__input" id="p08-txt" name="p08-txt" rows="3" maxlength="250"></textarea><span class="field__hint">What happened, error code shown, since when</span></div>
+                <fieldset class="field fd-fieldset field--wide "><legend class="field__label">Priority <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="priority" value="low" required><span class="check__box"></span>Low</label><label class="check check--radio"><input class="check__input" type="radio" name="priority" value="normal" required><span class="check__box"></span>Normal</label><label class="check check--radio"><input class="check__input" type="radio" name="priority" value="high" checked required><span class="check__box"></span>High</label><label class="check check--radio"><input class="check__input" type="radio" name="priority" value="emergency" required><span class="check__box"></span>Emergency</label></div></fieldset>
+                <div class="field"><label class="field__label" for="p08-ph">Photo (up to 3)</label><input class="field__input" id="p08-ph" type="file" name="photo" accept="image/*" multiple></div>
+                <fieldset class="field fd-fieldset field--wide "><legend class="field__label">Machine usable? <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="usable" value="yes" required><span class="check__box"></span>Yes – keep using it until Engineering comes</label><label class="check check--radio"><input class="check__input" type="radio" name="usable" value="no" checked required><span class="check__box"></span>No – mark it Down now</label></div></fieldset></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary p8b p8b--WE-01" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-WE-01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--WE-03" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-WE-03"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--WE-04" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-WE-04"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--TD-01" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-TD-01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--TD-02" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-TD-02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--FI-01" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-FI-01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--SP-01" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-SP-01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button><button class="btn btn--primary p8b p8b--SP-02" type="submit" formaction="/laundry/la-10-machines-and-run-log/#wo-SP-02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send to Engineering</button></div></form></div>
+            <div class="fd-toast" id="t-started" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg><div class="fd-toast__text">WB-20261022-07 started on WE-04<small>P5 F&amp;B linen · 11.5 kg · until 10:42. WE-04 is now Running; chemicals will be deducted when the batch ends.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-WE-01" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – WE-01<small>WE-01 Washer-extractor 25 kg is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-WE-03" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – WE-03<small>WE-03 Washer-extractor 8 kg (guest laundry) is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-WE-04" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – WE-04<small>WE-04 Washer-extractor 12 kg is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-TD-01" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – TD-01<small>TD-01 Tumble dryer 35 kg is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-TD-02" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – TD-02<small>TD-02 Tumble dryer 25 kg is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-FI-01" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – FI-01<small>FI-01 Flatwork ironer 3 m is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-SP-01" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – SP-01<small>SP-01 Steam press (utility) is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-wo-SP-02" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg><div class="fd-toast__text">Work order WO-2236 sent to Engineering – SP-02<small>SP-02 Form finisher (shirts) is marked Down. Engineering (MT-03) sees it as Open, priority High.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

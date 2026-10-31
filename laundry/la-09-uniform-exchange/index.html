@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Uniform Exchange · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="/css/aviv/laundry.css">
+    <link rel="stylesheet" href="la-09-uniform-exchange.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="LA-09" data-code="LA-09" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry" open>
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item is-active" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" aria-current="page" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="LA-09" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/laundry/la-01-laundry-dashboard/">Laundry</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Uniform Exchange</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Uniform Exchange</h1>
+              </div>
+              <span class="code-chip" title="Screen code">LA-09</span>
+              <div class="page-header__actions"><a class="btn " href="/housekeeping-setup/coming-next/#LN-UNIFORM" data-leads-to="LN"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>Uniform room</a><a class="btn btn--primary" href="/laundry/la-09-uniform-exchange/#ux-emp"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>New exchange</a></div>
+            </div>
+          </header>
+          <div class="law uxw" data-code="LA-09-form">
+            <div class="hb-mks" aria-hidden="true"><i class="pm" id="saved-13"></i><i class="pm" id="v-all"></i><i class="pm" id="v-dmg"></i><i class="pm" id="v-extra"></i></div>
+            <section class="hkh" aria-label="Uniform room today">
+              <div><span class="hkh__kick">Uniforms · Thu 22 Oct 2026 · linen room Girija N (06:30) · Mini C (07:30)</span>
+                <p class="hkh__lead"><b>12</b> exchanges this morning. <b>2 pieces</b> went to the uniform room (a torn tunic and a burnt chef coat). Fathima S asked for an extra F&amp;B shirt above her entitlement – <b>waiting for Sunita Rao</b>.</p></div>
+              <ul class="hkh__k"><li><b class="num">22</b>soiled received</li><li><b class="num">23</b>clean issued</li><li><b class="num">2</b>to uniform room</li><li><b class="num">1</b>extra waiting</li></ul>
+            </section>
+            <div class="ux-grid"><form class="la-card ux-form" action="/laundry/la-09-uniform-exchange/" method="get" aria-label="New uniform exchange">
+              <h2 class="la-card__t"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>New exchange <small>UX-20261022-13 · 09:42 · Mini C (linen room)</small></h2>
+              <div class="ux-head">
+                <div class="field"><label class="field__label" for="ux-emp">Employee <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ux-emp" name="employee" required><option value="" disabled>Scan the ID card or choose a name</option><option value="EMP-2008">Anitha P · EMP-2008 · Housekeeping</option><option value="EMP-2009" selected>Remya K · EMP-2009 · Housekeeping</option><option value="EMP-2010">Divya M · EMP-2010 · Housekeeping</option><option value="EMP-2011">Shiny Joseph · EMP-2011 · Housekeeping</option><option value="EMP-2016">Rani V · EMP-2016 · Housekeeping</option><option value="EMP-2017">Biju K · EMP-2017 · Housekeeping</option><option value="EMP-3020">Sneha Joseph · EMP-3020 · Front office</option><option value="EMP-3024">Arjun Das · EMP-3024 · Front office</option><option value="EMP-3061">Joby F · EMP-3061 · Food & beverage</option><option value="EMP-3063">Fathima S · EMP-3063 · Food & beverage</option><option value="EMP-3088">Suresh K · EMP-3088 · Engineering</option><option value="EMP-3104">Ramesh N · EMP-3104 · Kitchen</option><option value="EMP-3112">Anil Kumar · EMP-3112 · Kitchen</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Active staff from HR – scanning the ID card fills this</span></div>
+                <div class="field"><span class="field__label">Scan ID</span><span class="la-ro ux-scan"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#scan"/></svg>ID card scanned 09:42 – EMP-2009</span></div>
+                <div class="ux-emp"><span class="ux-emp__av" aria-hidden="true">RK</span><span><b>Remya K</b><small>Room attendant · Housekeeping · section S1 · shift M</small></span></div>
+              </div>
+              <div class="s-scroll"><table class="dt__table ux-lines" data-nosort><caption class="sr-only">Uniform items</caption>
+                <thead><tr><th scope="col">Uniform item</th><th scope="col">Soiled received</th><th scope="col">Clean issued</th><th scope="col">Condition</th><th scope="col">Check</th></tr></thead>
+                <tbody><tr><td class="dt__td"><select class="lo3-in lo3-in--sel" name="item0" aria-label="Uniform item, line 1" required><option selected>Housekeeping tunic</option><option>Housekeeping trousers</option><option>Housekeeping apron</option><option>Front office saree</option><option>Front office blazer</option><option>F&amp;B shirt</option><option>F&amp;B trousers</option><option>F&amp;B waistcoat</option><option>Chef coat</option><option>Chef trousers</option><option>Chef cap</option><option>Engineering coverall</option></select><span class="fd-sub">UN-HK-01 · entitled 3</span></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="soiled0" value="1" min="0" max="9" required aria-label="Soiled received, Housekeeping tunic"></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="clean0" value="1" min="0" max="9" required aria-label="Clean issued, Housekeeping tunic"></td><td class="dt__td"><select class="lo3-in lo3-in--sel ux-cond" name="cond0" aria-label="Condition, Housekeeping tunic"><option selected>OK</option><option>Damaged</option><option>Replace</option></select></td><td class="dt__td"><span class="la-ok">one-for-one</span></td></tr><tr><td class="dt__td"><select class="lo3-in lo3-in--sel" name="item1" aria-label="Uniform item, line 2" required><option>Housekeeping tunic</option><option selected>Housekeeping trousers</option><option>Housekeeping apron</option><option>Front office saree</option><option>Front office blazer</option><option>F&amp;B shirt</option><option>F&amp;B trousers</option><option>F&amp;B waistcoat</option><option>Chef coat</option><option>Chef trousers</option><option>Chef cap</option><option>Engineering coverall</option></select><span class="fd-sub">UN-HK-02 · entitled 3</span></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="soiled1" value="1" min="0" max="9" required aria-label="Soiled received, Housekeeping trousers"></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="clean1" value="1" min="0" max="9" required aria-label="Clean issued, Housekeeping trousers"></td><td class="dt__td"><select class="lo3-in lo3-in--sel ux-cond" name="cond1" aria-label="Condition, Housekeeping trousers"><option>OK</option><option selected>Damaged</option><option>Replace</option></select></td><td class="dt__td"><span class="la-ok">one-for-one</span></td></tr><tr><td class="dt__td"><select class="lo3-in lo3-in--sel" name="item2" aria-label="Uniform item, line 3" required><option>Housekeeping tunic</option><option>Housekeeping trousers</option><option selected>Housekeeping apron</option><option>Front office saree</option><option>Front office blazer</option><option>F&amp;B shirt</option><option>F&amp;B trousers</option><option>F&amp;B waistcoat</option><option>Chef coat</option><option>Chef trousers</option><option>Chef cap</option><option>Engineering coverall</option></select><span class="fd-sub">UN-HK-03 · entitled 3</span></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="soiled2" value="1" min="0" max="9" required aria-label="Soiled received, Housekeeping apron"></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="clean2" value="1" min="0" max="9" required aria-label="Clean issued, Housekeeping apron"></td><td class="dt__td"><select class="lo3-in lo3-in--sel ux-cond" name="cond2" aria-label="Condition, Housekeeping apron"><option selected>OK</option><option>Damaged</option><option>Replace</option></select></td><td class="dt__td"><span class="la-ok">one-for-one</span></td></tr><tr class="lx-add"><td class="dt__td"><select class="lo3-in lo3-in--sel" name="item3" aria-label="Uniform item, new line"><option value="">Add a uniform item…</option><option>Housekeeping tunic</option><option>Housekeeping trousers</option><option>Housekeeping apron</option><option>Front office saree</option><option>Front office blazer</option><option>F&amp;B shirt</option><option>F&amp;B trousers</option><option>F&amp;B waistcoat</option><option>Chef coat</option><option>Chef trousers</option><option>Chef cap</option><option>Engineering coverall</option></select></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="soiled3" min="0" max="9" placeholder="0" aria-label="Soiled received, new line"></td><td class="dt__td"><input class="lo3-in lo3-in--n" type="number" name="clean3" min="0" max="9" placeholder="0" aria-label="Clean issued, new line"></td><td class="dt__td"><select class="lo3-in lo3-in--sel ux-cond" name="cond3" aria-label="Condition, new line"><option>OK</option><option>Damaged</option><option>Replace</option></select></td><td class="dt__td"><span class="fd-sub">checked on save</span></td></tr></tbody>
+                <tfoot><tr><th scope="row" class="dt__td">Total</th><td class="dt__td num">3</td><td class="dt__td num">3</td><td class="dt__td">1 damaged</td><td class="dt__td"><span class="la-ok">even</span></td></tr></tfoot></table></div>
+              <div class="fd-banner fd-banner--info "><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#info"/></svg><div class="fd-banner__t"><strong>Trousers marked Damaged</strong> The soiled pair goes to the uniform room in Linen &amp; Amenities for repair; she gets a clean pair now. Choose <b>Replace</b> when the piece cannot be repaired – a new one is issued from the uniform room.</div></div>
+              <p class="lx-rule"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#info"/></svg>One soiled piece in, one clean piece out. Issuing more than received is allowed only up to the employee's entitlement (Linen &amp; Amenities setup); above it the Executive Housekeeper approves.</p>
+              <div class="lx-acts">
+                <button class="btn btn--primary" type="submit" formaction="/laundry/la-09-uniform-exchange/#saved-13"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>Save</button>
+                <a class="btn" href="/laundry/la-09-uniform-exchange/#main">Clear</a>
+              </div>
+            </form><aside class="la-card ux-ent" aria-labelledby="ux-ent-t"><h2 class="la-card__t" id="ux-ent-t"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>Entitlement – Remya K</h2>
+              <ul class="ux-ent__l"><li class="ux-ent__h"><span>Item</span><b>Entitled</b><span>Now</span></li><li><span>Housekeeping tunic</span><b class="num">3</b><span class="num">2 with her · 1 here</span></li><li><span>Housekeeping trousers</span><b class="num">3</b><span class="num">2 with her · 1 here</span></li><li><span>Housekeeping apron</span><b class="num">3</b><span class="num">2 with her · 1 here</span></li></ul>
+              <p class="ux-ent__n">Every piece is accounted for: 3 sets – 2 worn this week, 1 at the laundry. No extra can be issued without approval.</p>
+              <a class="fd-link" href="/housekeeping-setup/coming-next/#LN-UNIFORM" data-leads-to="LN">Uniform room stock (Linen &amp; Amenities)</a>
+            </aside></div>
+            <section class="la-card ux-today" aria-labelledby="ux-today-t"><h2 class="la-card__t" id="ux-today-t"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>Today's uniform exchanges <small>12 · 22 soiled in · 23 clean out · 2 damaged / replace</small></h2>
+              <nav class="hv la-views" aria-label="Views"><a class="hv__v la-v--def" href="#v-all" data-v="v-all"><span>All today</span><b class="num">12</b></a><a class="hv__v" href="#v-dmg" data-v="v-dmg"><span>Damaged / replace</span><b class="num">2</b></a><a class="hv__v" href="#v-extra" data-v="v-extra"><span>Extra issues</span><b class="num">2</b></a></nav>
+              <div class="pgw"><div class="s-scroll"><table class="srt dt__table ux-t" style="--srt-cols:auto auto auto auto auto auto max-content">
+                <caption class="sr-only">Today's uniform exchanges</caption>
+                <thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="stla090" id="stla090-0a" aria-label="Sort by Exchange no., lowest or A first"><input class="srt-i srt-d0" type="radio" name="stla090" id="stla090-0d" aria-label="Sort by Exchange no., highest or Z first"><label class="srt-l srt-l--a" for="stla090-0a">Exchange no.</label><label class="srt-l srt-l--d" for="stla090-0d" aria-hidden="true">Exchange no.</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="stla090" id="stla090-1a" aria-label="Sort by Employee, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stla090" id="stla090-1d" aria-label="Sort by Employee, highest or Z first"><label class="srt-l srt-l--a" for="stla090-1a">Employee</label><label class="srt-l srt-l--d" for="stla090-1d" aria-hidden="true">Employee</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="stla090" id="stla090-2a" aria-label="Sort by Items, lowest or A first"><input class="srt-i srt-d2" type="radio" name="stla090" id="stla090-2d" aria-label="Sort by Items, highest or Z first"><label class="srt-l srt-l--a" for="stla090-2a">Items</label><label class="srt-l srt-l--d" for="stla090-2d" aria-hidden="true">Items</label></th><th scope="col" class="dt__th--right"><input class="srt-i srt-a3" type="radio" name="stla090" id="stla090-3a" aria-label="Sort by Soiled in, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stla090" id="stla090-3d" aria-label="Sort by Soiled in, highest or Z first"><label class="srt-l srt-l--a" for="stla090-3a">Soiled in</label><label class="srt-l srt-l--d" for="stla090-3d" aria-hidden="true">Soiled in</label></th><th scope="col" class="dt__th--right"><input class="srt-i srt-a4" type="radio" name="stla090" id="stla090-4a" aria-label="Sort by Clean out, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stla090" id="stla090-4d" aria-label="Sort by Clean out, highest or Z first"><label class="srt-l srt-l--a" for="stla090-4a">Clean out</label><label class="srt-l srt-l--d" for="stla090-4d" aria-hidden="true">Clean out</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="stla090" id="stla090-5a" aria-label="Sort by Result, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stla090" id="stla090-5d" aria-label="Sort by Result, highest or Z first"><label class="srt-l srt-l--a" for="stla090-5a">Result</label><label class="srt-l srt-l--d" for="stla090-5d" aria-hidden="true">Result</label></th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody><tr id="u-13" class="ux-r ux-new is-dmg" style="--k0:13;--k1:10;--k2:11;--k3:4;--k4:3;--k5:4"><td class="dt__td"><strong>UX-20261022-13</strong><span class="fd-sub">09:42 · Mini C</span></td><td class="dt__td">Remya K<span class="fd-sub">EMP-2009 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">1 in / 1 out</span><br>Housekeeping trousers <span class="num">1 in / 1 out</span> · <b class="ux-c ux-c--damaged">Damaged</b><br>Housekeeping apron <span class="num">1 in / 1 out</span><span class="la-now ux-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Saved now · trousers sent to the uniform room</span></td><td class="dt__td dt__td--right num">3</td><td class="dt__td dt__td--right num">3</td><td class="dt__td"><span class="pill hk-pill lo--hold"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>To uniform room</span></td><td class="dt__td"><a class="btn btn--sm" href="/housekeeping-setup/coming-next/#LN-UNIFORM" data-leads-to="LN"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>Uniform room</a></td></tr><tr id="u-01" class="ux-r" style="--k0:1;--k1:2;--k2:10;--k3:3;--k4:2;--k5:1"><td class="dt__td"><strong>UX-20261022-01</strong><span class="fd-sub">06:50 · Girija N</span></td><td class="dt__td">Anitha P<span class="fd-sub">EMP-2008 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">1 in / 1 out</span><br>Housekeeping trousers <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">2</td><td class="dt__td dt__td--right num">2</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-02" class="ux-r" style="--k0:2;--k1:5;--k2:9;--k3:3;--k4:2;--k5:1"><td class="dt__td"><strong>UX-20261022-02</strong><span class="fd-sub">06:55 · Girija N</span></td><td class="dt__td">Divya M<span class="fd-sub">EMP-2010 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">1 in / 1 out</span><br>Housekeeping apron <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">2</td><td class="dt__td dt__td--right num">2</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-03" class="ux-r is-dmg" style="--k0:3;--k1:11;--k2:12;--k3:3;--k4:2;--k5:4"><td class="dt__td"><strong>UX-20261022-03</strong><span class="fd-sub">07:05 · Girija N</span></td><td class="dt__td">Shiny Joseph<span class="fd-sub">EMP-2011 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">1 in / 1 out</span> · <b class="ux-c ux-c--damaged">Damaged</b><br>Housekeeping trousers <span class="num">1 in / 1 out</span><span class="fd-sub la-note">Pocket torn – repair at the uniform room</span></td><td class="dt__td dt__td--right num">2</td><td class="dt__td dt__td--right num">2</td><td class="dt__td"><span class="pill hk-pill lo--hold"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>To uniform room</span></td><td class="dt__td"><a class="btn btn--sm" href="/housekeeping-setup/coming-next/#LN-UNIFORM" data-leads-to="LN"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>Uniform room</a></td></tr><tr id="u-04" class="ux-r" style="--k0:4;--k1:8;--k2:2;--k3:5;--k4:4;--k5:1"><td class="dt__td"><strong>UX-20261022-04</strong><span class="fd-sub">07:10 · Girija N</span></td><td class="dt__td">Ramesh N<span class="fd-sub">EMP-3104 · Kitchen</span></td><td class="dt__td">Chef coat <span class="num">2 in / 2 out</span><br>Chef trousers <span class="num">1 in / 1 out</span><br>Chef cap <span class="num">2 in / 2 out</span></td><td class="dt__td dt__td--right num">5</td><td class="dt__td dt__td--right num">5</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-05" class="ux-r is-dmg" style="--k0:5;--k1:1;--k2:1;--k3:2;--k4:1;--k5:4"><td class="dt__td"><strong>UX-20261022-05</strong><span class="fd-sub">07:20 · Girija N</span></td><td class="dt__td">Anil Kumar<span class="fd-sub">EMP-3112 · Kitchen</span></td><td class="dt__td">Chef coat <span class="num">1 in / 1 out</span> · <b class="ux-c ux-c--replace">Replace</b><span class="fd-sub la-note">Burn hole on the sleeve – replacement issued from the uniform room</span></td><td class="dt__td dt__td--right num">1</td><td class="dt__td dt__td--right num">1</td><td class="dt__td"><span class="pill hk-pill lo--hold"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>To uniform room</span></td><td class="dt__td"><a class="btn btn--sm" href="/housekeeping-setup/coming-next/#LN-UNIFORM" data-leads-to="LN"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>Uniform room</a></td></tr><tr id="u-06" class="ux-r" style="--k0:6;--k1:7;--k2:4;--k3:4;--k4:3;--k5:1"><td class="dt__td"><strong>UX-20261022-06</strong><span class="fd-sub">07:40 · Mini C</span></td><td class="dt__td">Joby F<span class="fd-sub">EMP-3061 · Food & beverage</span></td><td class="dt__td">F&B shirt <span class="num">1 in / 1 out</span><br>F&B trousers <span class="num">1 in / 1 out</span><br>F&B waistcoat <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">3</td><td class="dt__td dt__td--right num">3</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-07" class="ux-r" style="--k0:7;--k1:12;--k2:7;--k3:2;--k4:1;--k5:1"><td class="dt__td"><strong>UX-20261022-07</strong><span class="fd-sub">07:55 · Mini C</span></td><td class="dt__td">Sneha Joseph<span class="fd-sub">EMP-3020 · Front office</span></td><td class="dt__td">Front office saree <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">1</td><td class="dt__td dt__td--right num">1</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-08" class="ux-r" style="--k0:8;--k1:4;--k2:10;--k3:3;--k4:2;--k5:1"><td class="dt__td"><strong>UX-20261022-08</strong><span class="fd-sub">08:10 · Mini C</span></td><td class="dt__td">Biju K<span class="fd-sub">EMP-2017 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">1 in / 1 out</span><br>Housekeeping trousers <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">2</td><td class="dt__td dt__td--right num">2</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-09" class="ux-r" style="--k0:9;--k1:13;--k2:3;--k3:2;--k4:1;--k5:1"><td class="dt__td"><strong>UX-20261022-09</strong><span class="fd-sub">08:30 · Mini C</span></td><td class="dt__td">Suresh K<span class="fd-sub">EMP-3088 · Engineering</span></td><td class="dt__td">Engineering coverall <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">1</td><td class="dt__td dt__td--right num">1</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-10" class="ux-r is-extra" style="--k0:10;--k1:9;--k2:8;--k3:1;--k4:1;--k5:3"><td class="dt__td"><strong>UX-20261022-10</strong><span class="fd-sub">08:45 · Mini C</span></td><td class="dt__td">Rani V<span class="fd-sub">EMP-2016 · Housekeeping</span></td><td class="dt__td">Housekeeping tunic <span class="num">0 in / 1 out</span><span class="fd-sub la-note">New joiner holds 2 of 3 – extra within entitlement</span></td><td class="dt__td dt__td--right num">0</td><td class="dt__td dt__td--right num">1</td><td class="dt__td"><span class="pill hk-pill lo--recv"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>Extra – entitled</span></td><td class="dt__td"></td></tr><tr id="u-11" class="ux-r" style="--k0:11;--k1:3;--k2:6;--k3:2;--k4:1;--k5:1"><td class="dt__td"><strong>UX-20261022-11</strong><span class="fd-sub">09:05 · Mini C</span></td><td class="dt__td">Arjun Das<span class="fd-sub">EMP-3024 · Front office</span></td><td class="dt__td">Front office blazer <span class="num">1 in / 1 out</span></td><td class="dt__td dt__td--right num">1</td><td class="dt__td dt__td--right num">1</td><td class="dt__td"><span class="pill hk-pill lo--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Exchanged</span></td><td class="dt__td"></td></tr><tr id="u-12" class="ux-r is-extra" style="--k0:12;--k1:6;--k2:5;--k3:3;--k4:2;--k5:2"><td class="dt__td"><strong>UX-20261022-12</strong><span class="fd-sub">09:30 · Mini C</span></td><td class="dt__td">Fathima S<span class="fd-sub">EMP-3063 · Food & beverage</span></td><td class="dt__td">F&B shirt <span class="num">2 in / 2 out</span><span class="fd-sub la-note">Asked for 1 extra – already holds 3 of 3; extra held for the Executive Housekeeper (approval AP-LA-0009)</span></td><td class="dt__td dt__td--right num">2</td><td class="dt__td dt__td--right num">2</td><td class="dt__td"><span class="pill hk-pill lo--late"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg>Extra held – approval</span></td><td class="dt__td"><a class="btn btn--sm" href="/reservation/rs-20-approvals/" data-leads-to="DA-03"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>Approval</a></td></tr></tbody></table></div></div></section>
+            <details class="la-help"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help-circle"/></svg>How this works</summary><div class="la-help__b"><ol><li>Scan the employee's ID card (or choose the name).</li><li>Choose each uniform item and enter the soiled pieces received and the clean pieces issued.</li><li>Set the condition: OK, Damaged (repair) or Replace.</li><li>Save – the exchange appears in today's list.</li></ol><ul><li>Clean issued = soiled received (one-for-one).</li><li>Extra pieces only within the entitlement; above it the Executive Housekeeper approves.</li><li>Damaged and Replace pieces go to the uniform room.</li></ul></div></details>
+            <details class="hk-sys"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#cog"/></svg>System – what runs automatically on this screen</summary><ul><li><b>One-for-one check</b> – when clean issued is more than soiled received, the employee's entitlement (Linen &amp; Amenities uniform setup) is checked; above it the extra is held for the Executive Housekeeper (approvals).</li><li><b>Damaged / Replace</b> – the soiled piece moves to the uniform room in Linen &amp; Amenities; Replace issues a new piece from the uniform room stock.</li><li>Every saved exchange is kept per employee, so the uniform room knows how many pieces each person holds.</li></ul></details>
+            <div class="fd-toast" id="t-saved" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><div class="fd-toast__text">UX-20261022-13 saved – Remya K<small>3 soiled in, 3 clean out. The damaged trousers went to the uniform room in Linen &amp; Amenities for repair.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

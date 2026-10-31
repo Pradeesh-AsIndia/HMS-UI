@@ -84,11 +84,11 @@ Totals by item (soiled / stained-torn / clean): Bed sheet king 84 / 2 / 84 · Be
 
 | Machine | Type | Capacity | Status | Batches | kg | Hours | Downtime |
 |---|---|---|---|---|---|---|---|
-| WE-01 Washer-extractor 25 kg | Washer | 25 kg | Running | 3 | 70.5 | 2 h 55 min |  |
+| WE-01 Washer-extractor 25 kg | Washer | 25 kg | Running | 3 | 70.5 | 2 h 27 min |  |
 | WE-02 Washer-extractor 15 kg | Washer | 15 kg | Down | 0 | 0 | 0 h | Since 21 Oct 16:40 · door lock will not release · WO-2231 (Engineering, assigned Suresh K) |
-| WE-03 Washer-extractor 8 kg (guest laundry) | Washer | 8 kg | Running | 2 | 11.0 | 1 h 05 min |  |
+| WE-03 Washer-extractor 8 kg (guest laundry) | Washer | 8 kg | Running | 2 | 11.0 | 0 h 57 min |  |
 | WE-04 Washer-extractor 12 kg | Washer | 12 kg | Idle | 1 | 11.0 | 1 h 00 min |  |
-| TD-01 Tumble dryer 35 kg | Dryer | 35 kg | Running | 2 | 48.5 | 1 h 50 min |  |
+| TD-01 Tumble dryer 35 kg | Dryer | 35 kg | Running | 2 | 48.5 | 1 h 47 min |  |
 | TD-02 Tumble dryer 25 kg | Dryer | 25 kg | Idle | 1 | 11.0 | 0 h 40 min |  |
 | FI-01 Flatwork ironer 3 m | Ironer | 60 kg / hour | Running | 1 | 24.0 | 0 h 50 min |  |
 | SP-01 Steam press (utility) | Press | – | Idle | 0 | 0 | 0 h 35 min |  |
@@ -99,3 +99,6 @@ Totals by item (soiled / stained-torn / clean): Bed sheet king 84 / 2 / 84 · Be
 - Late charges (checked out before billing): LDY-20261021-006 room 102 Mr Ajay Reddy FK-10047 ₹849.60; LDY-20261020-014 room 411 Mr Sanjay Joseph FK-10018 ₹1,026.60 (suit + tie, back from Kochi Dry Cleaners on LCH-2026-0408).
 - Delivered, not billed: LDY-20261021-010 room 408 (routing problem) ₹1,298.00; LDY-20261021-012 room 515 complimentary ₹700.00 waiting for Sunita Rao (AP-LA-0007).
 - Production board: 11 cards – Received 011, 003, 006 · Sorting 009 · Washing 004 · Drying none · Ironing 002 (late), 001 · Quality check 005 · Packed 007, 21-005, 20-014.
+- Uniform exchanges today (LA-09): UX-20261022-01 … 12 (22 soiled in, 23 clean out – Rani V got 1 extra within her entitlement; Fathima S's extra F&B shirt held for Sunita Rao, AP-LA-0009); torn tunic (Shiny Joseph) and burnt chef coat (Anil Kumar) to the uniform room. After-state UX-20261022-13 Remya K EMP-2009: tunic, trousers (damaged), apron 1 / 1 each.
+- Machines run log (LA-10): dryers TD-01 07:30–08:15 (24 kg) and 08:40–09:45 (24.5 kg), TD-02 07:50–08:30 (11 kg), ironer FI-01 since 08:52 (24 kg), presses SP-01 08:30–09:05, SP-02 since 08:32. Downtime this month: WE-02 since 21 Oct 16:40 (WO-2231), TD-02 19 Oct 2 h 20 min (WO-2207), FI-01 16 Oct 50 min (WO-2188).
+- Reports (LA-R01 … R09): guest sales 15–22 Oct ₹21,124.94 (20 orders, 106 pieces); on time 6 of 9 (67 %); cost per kg October 1–21 ₹54.70 (6,480 kg, total ₹3,54,480.00).

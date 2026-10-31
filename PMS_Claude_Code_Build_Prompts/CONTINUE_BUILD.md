@@ -3,7 +3,7 @@
 **Say to Claude Code on any account:** "Continue the build by reading `PMS_Claude_Code_Build_Prompts/CONTINUE_BUILD.md`."
 
 > **Status line (updated after every screen):**
-> <!--STATUS-->2026-10-31 · STOPPED (usage limit) building prompt 05 LA: LA-01 … LA-07 with LA-P01 … LA-P05 and LA-05-1/2/3 Done; LA-08 + LA-P06 built, need a screenshot check; NEXT: verify LA-08, then LA-09, LA-10, LA-11 and outputs LA-O01…O06, reports LA-R01…R09 (pages they link to do not exist yet – check-links will show them until built). Builders (la_lib.py, la_data.py, build_laNN.py, write_docs.py, state.py) archived in ../live screens_ARCHIVE/la-builders-2026-10-31/ – set the scratch path, run python build_laNN.py, then python write_docs.py. Finished: 01 HKS, 02 HK, 04 LAS · Skipped: 03 HM<!--/STATUS-->
+> <!--STATUS-->2026-10-31 · Building prompt 05 LA: LA-01 … LA-11 with every pop-up and tab, LA-X01…X05 and reports LA-R01…R09 Done (34 / 40). NEXT: outputs LA-O01 bill (#o<order>, #posted-<order>, #new), LA-O02 tags, LA-O03 vendor challan (#0405…#0411, #new), LA-O04 delivery slip, LA-O05 linen exchange slip (#lex-01…09), LA-O06 guest message (#count-o20261022-003) – `python tools/check-links.py` lists exactly the anchors the built pages expect; then Part F workflows + Part I final documents (LA_NAVIGATION_MAP, LA_FLOW_INDEX, LA_FINAL_VERIFICATION). Builders (la_lib.py, la_data.py, build_la01…11.py, write_docs.py, state.py) in ../live screens_ARCHIVE/la-builders-2026-10-31/ – copy to a scratch folder, run python build_laNN.py, then python write_docs.py; after a rebuild re-run python tools/add-table-sort.py <page>. Repo: github.com/Pradeesh-AsIndia/HMS-UI (branch main). Finished: 01 HKS, 02 HK, 04 LAS · Skipped: 03 HM<!--/STATUS-->
 
 ## 1. What to read, in this order
 1. `CLAUDE.md` (project rules) and `docs/DESIGN_RULES_FROM_FEEDBACK.md` (the user's design rules – they win over the prompts).
@@ -33,6 +33,7 @@ Mark the half-done screen `Building` in its tracker with what is missing, update
 |---|---|
 | 2026-10-29 | Verified HKS complete. Added `tools/build-progress.py` → `BUILD_PROGRESS.md` + `/dev-tools/build-progress/`. Started HK-02. |
 | 2026-10-29 | **Prompt 04 LAS finished** (18 / 18 Done, 0 broken links). Prompt 03 HM skipped by the user (marked SKIPPED in BUILD_PROGRESS via `SKIPPED` in tools/build-progress.py). |
+| 2026-10-31 | Project put under git (repo Pradeesh-AsIndia/HMS-UI). LA-08 verified and fixed (challan column widths, LA-P06 select per challan, Save button); built LA-09 Uniform Exchange, LA-10 Machines & Run Log (with HK-P08 copy and the #started-07 after-state from LA-07), LA-11 Laundry Reports + LA-R01…R09; LA-X01…X05 recorded as static equivalents. 34 / 40 LA rows Done; only the six outputs LA-O01…O06 remain. |
 | 2026-10-29 | **Prompt 02 HK finished**: HK-02 … HK-23 with all pop-ups, outputs HK-O01…O07, reports HK-R01…R13, background processes (System notes). 80 / 80 rows Done; check-links 0 broken; check-housekeeping 0 problems. Final documents: `docs/HK_NAVIGATION_MAP.md`, `docs/HK_FLOW_INDEX.md`, `docs/HK_FINAL_VERIFICATION.md`. Shared HK patterns added to `css/aviv/housekeeping.css` (.hkh, .hv, .pm, .pr, .hk-sys). |
 
 ## 6. Next: prompt 05 LA – Laundry Module (03 HM was skipped by the user on 2026-10-29)
