@@ -1,0 +1,1310 @@
+HOTEL PMS / HMS
+
+Minibar Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Minibar Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   MB
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                        Minibar Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Minibar consumption line . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Daily minibar check and posting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Departure check . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Dispute and reversal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.5 Stock control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MB-01 Minibar Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MB-02 Room Minibar Status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MB-P01 Minibar Count Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    MB-P04 Lock / Unlock . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    MB-P05 Room Minibar History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    MB-03 Posting Queue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    MB-P02 Dispute / Correction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    MB-P03 Late Charge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    MB-04 Replenishment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    MB-05 Minibar Store & Cart Stock . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    MB-P06 Stock Adjustment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    MB-06 Expiry Tracking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    MB-07 Locked & Alcohol-free Rooms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    MB-08 Minibar Stock Count . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    MB-09 Minibar Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+                                                                                         Page 2 of 27
+                                                                                                                                        Minibar Module - Functional Specification
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 27
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 27
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+
+                                                                                         Page 3 of 27
+                                                            Minibar Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Minibar module: checking in-room minibars, posting consumption to the
+guest folio, late charges after check-out, disputes and reversals, replenishment from the minibar store,
+expiry control, minibar locks, periodic stock counts with variance, and minibar reports.
+
+Items, prices, layouts per room type, grace periods and posting rules come from Minibar Setup (MBS).
+Counts are entered on the Housekeeping Mobile App (HM-P03) or here; charges post through the Front
+Desk posting engine (FD-X02).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                        Out of scope (other modules, interfaces only)
+                                                            Items, prices, layouts, posting rules (Minibar Setup -
+ In scope (Minibar Module)                                  MBS)
+ Minibar dashboard                                          Purchasing and main store stock (Purchase / Stores)
+
+ Room minibar status: last check, consumption, stock vs     Folio, payments and invoices (Front Desk)
+ layout, locked rooms
+ Minibar count entry (web and mobile) and departure         Sensor / smart minibar hardware interface (connection
+ checks                                                     point only)
+ Posting queue with grace period, automatic posting to
+ folio
+ Late charges after check-out; disputes, corrections and
+ reversals
+ Replenishment lists and cart loading; minibar store stock
+ and issues from main stores
+ Expiry tracking and swaps
+ Minibar lock / unlock and alcohol-free rooms
+ Periodic minibar stock count and variance
+ Complimentary minibar items (VIP / package)
+ Minibar reports
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     MB-nn main screens; MB-nn-n sub-screens (tabs, steps, panels); MB-Pnn pop-up windows;
+                MB-Xnn background (off-screen) processes; MB-Rnn reports; MB-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+                         Page 4 of 27
+                                                           Minibar Module - Functional Specification
+
+1.4 Users and roles
+
+Role                 Typical person            Main use of the module
+                                               Checks, replenishment, expiry swaps, counts
+Minibar Attendant    Minibar runner            Counts during cleaning (HM-P03)
+                                               Corrections, disputes within limit
+Room Attendant       Housekeeping              Departure minibar check request, guest dispute entry, view
+                                               charges
+Floor Supervisor     Housekeeping              Prices exceptions, write-offs, counts, reports
+
+Front Desk Agent     Receptionist              Variance, cost reports
+
+Minibar /            Executive Housekeeper or
+Housekeeping         F&B controller
+Manager
+
+Accounts / Cost      Accounts
+Controller
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module               What is shared
+
+Housekeeping Mobile  HM-P03 count during cleaning.
+App (HM)
+
+Front Desk (FD)      Folio posting (FD-X02), late charges, dispute reversal (FD-P11), departure check
+                     request from FD-14.
+
+Minibar Setup (MBS)  Items, prices, layouts, grace period, posting and lock rules, complimentary rules.
+
+Stores (ST)          Minibar store requisitions and issues; cost of items.
+
+Cost Control (CC)    Minibar cost and variance.
+
+                                             Page 5 of 27
+                                                                        Minibar Module - Functional Specification
+
+2. Screen Inventory
+
+The Minibar Module has 9 main screens, 4 sub-screens, 6 pop-up windows, 5 background processes
+and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                 Type           Purpose                                      Opened from
+MB-01    Minibar Dashboard      Dashboar       Minibar position today.                      Menu
+MB-02                           d
+         Room Minibar Status    List           Every room's minibar: last check, stock      MB-01
+MB-P01                                         against layout, consumption today, lock
+MB-P04   Minibar Count Entry    Pop-up         and complimentary flags.                     MB-01, MB-02
+                                Pop-up                                                      MB-02, MB-07
+MB-P05   Lock / Unlock                         Record what was consumed and what was
+MB-03                           Pop-up         refilled in a room.                          MB-02
+MB-03-1  Room Minibar History   List                                                        MB-01
+MB-03-2                         Tab            Lock a minibar (guest request, credit        MB-03
+MB-03-3  Posting Queue          Tab            control, minor) or mark the room             MB-03
+MB-03-4                         Tab            alcohol-free.                                MB-03
+MB-P02   Pending tab            Tab                                                         MB-03
+MB-P03   Posted tab             Pop-up         Checks, postings and corrections of a room   MB-P05, MB-03
+MB-04    Failed tab             Pop-up         for a period.                                MB-03
+MB-05    Disputed tab           List                                                        MB-01
+MB-P06   Dispute / Correction   List           Consumption waiting for the grace period,    MB-01, MB-04
+MB-06                           Pop-up         posted, failed or disputed.                  MB-05, MB-06
+MB-07    Late Charge            List                                                        MB-01
+MB-08                           List           Lines inside the grace period                Menu
+         Replenishment          Form                                                        Menu
+MB-09                                          Lines posted
+         Minibar Store & Cart   Report                                                      Menu
+         Stock                  library        Lines that could not post
+         Stock Adjustment
+         Expiry Tracking                       Lines disputed by guests
+
+         Locked & Alcohol-free                 Reverse or correct a minibar charge
+         Rooms                                 disputed by a guest or entered wrongly.
+         Minibar Stock Count
+                                               Decide what to do with consumption found
+         Minibar Reports                       after the guest checked out.
+
+                                               Items to refill per floor and room, cart
+                                               loading list and cart return.
+
+                                               Stock in the minibar store and on carts,
+                                               requisitions from main stores.
+
+                                               Adjust minibar stock with reason.
+
+                                               Items in rooms, carts and store that expire
+                                               soon, by batch.
+
+                                               Rooms with locked minibars or alcohol
+                                               removed.
+
+                                               Periodic count of all minibar stock (rooms,
+                                               carts, store) and variance against the
+                                               system.
+
+                                               All minibar reports.
+
+2.1 Background (off-screen) processes
+
+Code     Process                Runs when        What it does
+MB-X01   Grace-period poster    Every 5 minutes
+                                                 Posts pending consumption to the folio after the MBS
+                                                 grace period (e.g. 30 minutes) through FD-X02; failed
+                                                 postings go to MB-03-3
+
+MB-X02   Departure check        Guest due out    Creates a departure check task and alerts the front
+         reminder                                desk if no check before check-out
+
+MB-X03   Expiry monitor         Night audit      Flags items within the warning days and creates swap
+                                                 tasks
+
+                                                 Page 6 of 27
+                                                                   Minibar Module - Functional Specification
+
+Code    Process             Runs when                What it does
+MB-X04                      After each check         Builds refill lines and cart pick lists
+        Replenishment
+MB-X05  builder             Sensor event             Receives item removal / door events from smart
+                                                     minibars; creates pending consumption
+        Sensor interface
+        (optional)
+
+2.2 Outputs and reports
+
+Code    Name                Content                                     Format / filters
+MB-O01  Minibar voucher                                                 Print / PDF
+                            Items consumed and amount (guest copy on
+                            request)                                    Print / phone
+                                                                        Print
+MB-O02  Cart pick list      Items to load per floor                     Report: Period · PDF / Excel
+
+MB-O03  Count sheet         Items by location for counting              Report: Period
+
+MB-R01  Minibar sales       Items, quantity, revenue, by room type and  Report: Period
+                            period                                      Report: Count date
+                                                                        Report: Period
+MB-R02  Late charges and    Late charges, recovered, written off        Report: Period
+        recovery
+                                                                        Report: Month
+MB-R03  Disputes and reversals By reason and attendant
+
+MB-R04  Stock and variance  Count results, variance value
+
+MB-R05  Expiry write-offs   Items and value written off
+
+MB-R06  Departure check     Departures checked before check-out %
+        compliance
+
+MB-R07  Minibar cost %      Cost of sales ÷ revenue
+
+                                              Page 7 of 27
+                                                                                                                                        Minibar Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Minibar Module connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                       Figure 1. Minibar Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Dashboard      MB-01   Today's checks, postings, disputes, expiry
+
+Rooms          MB-02   Room minibar status
+
+Posting Queue  MB-03   Pending and posted consumption
+
+Replenishment  MB-04   Restock lists and carts
+
+Minibar Store  MB-05   Store stock and issues
+
+Expiry         MB-06   Items expiring
+
+Locks          MB-07   Locked rooms
+
+Stock Count    MB-08   Counts and variance
+
+Reports        MB-09   Report library
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 8 of 27
+                                                                 Minibar Module - Functional Specification
+
+4. Workflows
+
+4.1 Minibar consumption line
+
+                             Figure 2. Minibar consumption line
+
+Status       Meaning                                      Set by             Can move to
+Pending      Counted; within grace period                 Count entry        Posted, Disputed
+Posted       On the folio                                 MB-X01 / Post now  Disputed, Reversed
+Failed       Could not post (checked out / folio closed)  MB-X01             Late charge, Written
+                                                                             off
+Disputed     Guest disputes                               Front desk         Reversed, Posted
+                                                                             (kept)
+Reversed     Charge removed                               Front desk /       --
+                                                          supervisor
+Late charge  Posted after check-out                                          --
+Written off  Not recovered                                Front desk         --
+
+                                                          Manager
+
+4.2 Daily minibar check and posting
+
+                                                                 Figure 3. Daily minibar check and posting
+
+1. During room cleaning the attendant counts the minibar on the phone (HM-P03), or the minibar
+     attendant uses MB-P01.
+
+2. Consumption lines go to the posting queue as Pending; complimentary items are posted at zero.
+
+                                                                                         Page 9 of 27
+                                                                                                                                        Minibar Module - Functional Specification
+
+3. After the grace period MB-X01 posts the charges to the guest folio with GST.
+4. Refill lines are created; the minibar attendant loads the cart and refills rooms (MB-04).
+
+Screen path: HM-P03 / MB-P01  MB-03  MB-X01  FD-08  MB-04
+
+4.3 Departure check
+
+1. For guests due out, MB-X02 creates a departure check task.
+2. The front desk can ask for a check when the guest is at the desk; the result posts immediately (Post
+
+     now).
+3. If the guest leaves before the check, consumption found later goes to the Failed tab for a late-charge
+
+     decision.
+
+Screen path: FD-14  MB-X02  MB-P01  MB-03
+
+4.4 Dispute and reversal
+
+1. The guest disputes a minibar charge at the desk.
+2. The agent opens the line (MB-P02), chooses the outcome and reason; reversals above the agent's
+
+     limit go for approval.
+3. Reversals count against the attendant who counted (quality report).
+
+Screen path: FD-08  MB-P02  DA-03  FD-P11
+
+4.5 Stock control
+
+1. The minibar store requisitions from main stores when below minimum (MB-05  ST).
+2. Expiring items are swapped (MB-06) and written off with reason.
+3. Each month the full minibar stock is counted (MB-08); variances above tolerance need a reason and
+
+     Cost Controller approval.
+
+Screen path: MB-05  ST-02  MB-06  MB-08
+
+                                                                                        Page 10 of 27
+                                                                     Minibar Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+MB-01 Minibar Dashboard
+
+Type             Dashboard
+
+Purpose          Minibar position today.
+
+Used by          Minibar Manager, Minibar Attendant
+
+Opened from      Menu: Dashboard
+
+Leads to         MB-02, MB-03, MB-06, MB-05, MB-P01, MB-04
+
+Tiles                What it shows / does
+                     Departures and stayovers due for a check today
+ Item
+ Rooms checked / to  Guests checking out without a minibar check
+ check
+ Departure checks    Consumption within the grace period
+ pending             Amount and items
+ Pending postings    Charges after check-out, amount, not recovered
+ Posted today        Open disputes
+ Late charges        Items and rooms
+ Disputes            Items below minimum in the minibar store
+ Expiring this week
+ Store stock low
+
+Buttons and options (action flow)
+
+                 MB-01 Minibar Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                    Goes to
+Tile click           Opens MB-02, MB-03, MB-06 or MB-05 filtered
+                                                                     MB-02, MB-03,
+                                                                     MB-06, MB-05
+
+                                          Page 11 of 27
+                                                                           Minibar Module - Functional Specification
+
+Button / option           What happens                                                Goes to
+New count                 Opens MB-P01 Minibar Count Entry                            MB-P01
+Replenishment list        Opens MB-04 Replenishment                                   MB-04
+
+Data flow of this screen
+
+Reads               Shows: Rooms checked / to check; Departure checks pending; Pending postings; Posted today;
+                    Late charges; Disputes; Expiring this week; Store stock low
+
+Writes              Nothing (view only)
+
+Sends to            MB-02, MB-03, MB-06, MB-05, MB-P01, MB-04
+
+MB-02 Room Minibar Status
+
+Type                List
+
+Purpose             Every room's minibar: last check, stock against layout, consumption today, lock and
+                    complimentary flags.
+
+Used by             Minibar Attendant, Minibar Manager, Front Desk (view)
+
+Opened from         Menu: Rooms; MB-01
+
+Leads to            MB-P01, MB-P04, MB-P05
+
+Filters                   Type         Req  Rules / validation                        Default / source
+                                       .                                              All
+ Field                    Multi-selec  O    --                                        --
+ Floor / room type        t
+ Check due                Dropdown     O    Departure today, Stayover, Not checked >
+                                            24 h
+
+Columns                   What it shows / does
+                          Room, occupancy, departure today flag
+ Item                     Minibar layout (MBS) and par items
+ Room / guest status      Date-time and by whom
+ Layout                   Items to replenish
+ Last check               Items and amount (pending / posted)
+ Missing vs layout        Locked, Alcohol-free, Complimentary, Sensor fault
+ Today's consumption
+ Flags
+
+Buttons and options (action flow)
+
+                 MB-02 Room Minibar Status: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                Goes to
+Count                     Opens MB-P01 Minibar Count Entry for the room               MB-P01
+
+                                            Page 12 of 27
+                                                                             Minibar Module - Functional Specification
+
+Button / option   What happens                                                           Goes to
+Lock / unlock     Opens MB-P04 Lock / Unlock                                             MB-P04
+Room history      Opens MB-P05 Room Minibar History                                      MB-P05
+
+Sub-screens and pop-ups
+
+Code      Name                        Type         Purpose
+                                      Pop-up       Record consumption and replenishment
+MB-P01    Minibar Count Entry         Pop-up       Lock a minibar or mark alcohol-free
+                                      Pop-up       Checks and postings of a room
+MB-P04    Lock / Unlock
+
+MB-P05    Room Minibar History
+
+Data flow of this screen
+
+Reads            Shows: Room / guest status; Layout; Last check; Missing vs layout; Today's consumption; Flags
+
+Writes           Nothing (view only)
+
+Sends to         MB-P01, MB-P04, MB-P05
+
+MB-P01 Minibar Count Entry
+
+Type             Pop-up
+
+Purpose          Record what was consumed and what was refilled in a room.
+
+Used by          Minibar Attendant, Room Attendant (via HM-P03), Floor Supervisor
+
+Part of          MB-02 Room Minibar Status
+
+Opened from      MB-01, MB-02
+
+Field             Type          Req      Rules / validation                            Default / source
+                                .        --
+Room              Lookup /                                                             Selected
+                  Scan          M
+Check type        Radio                                                                Daily
+Item lines        Grid          M        Daily, Departure, Arrival (pre-check), Audit  MBS
+
+Consumed          Number        A        Items of the room layout with picture, par,   0
+Refilled now      Number                                                               Consumed
+Expired swapped   Number                 price                                         0
+Damaged / opened  Number                                                               0
+not consumed                    O        0 to par
+Complimentary                                                                          --
+                                O        Up to consumed + missing
+Nothing consumed                                                                       --
+Note                            O        Not charged; recorded for expiry write-off    --
+
+                                O        Charged as per MBS rule
+
+                  Display       A        Items marked complimentary for this stay
+
+                  Button                 (VIP / package) are posted at zero
+                  Text
+                                --       Records a zero check
+
+                                O        --
+
+Buttons and options (action flow)
+
+Button / option   What happens                                                           Goes to
+                                                                                         MB-03, MB-X01
+Save              Creates consumption lines in the posting queue (MB-03); posts
+                  automatically after the grace period (MB-X01); refills reduce cart     --
+                  stock                                                                  --
+
+Post now          Posts immediately (departure check, guest at desk)
+
+Cancel            Closes without saving
+
+                                                Page 13 of 27
+                                                                           Minibar Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Complimentary
+
+Writes           Minibar check, consumption, refill
+
+Sends to         MB-03, folio (FD-08), MB-05 cart stock
+
+MB-P04 Lock / Unlock
+
+Type             Pop-up
+Purpose          Lock a minibar (guest request, credit control, minor) or mark the room alcohol-free.
+Used by          Front Desk Agent, Minibar Manager
+Part of          MB-02 Room Minibar Status
+Opened from      MB-02, MB-07
+
+Field                Type      Req     Rules / validation                            Default / source
+Room                 Display   .                                                     --
+Action               Radio     A       --                                            Lock
+Reason               Dropdown  M       Lock, Unlock, Alcohol-free (remove alcohol),  --
+Until                Date              Restore                                       Departure
+                               M       Guest request, Credit / no deposit, Minor
+                                       guests, Religious / dietary, Management
+                               O       Default: departure
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                           Goes to
+                                                                                            FD-06, MB-02
+Save                 Sets the flag; minibar attendant task created to lock / remove items;
+                     shown on FD-06 and MB-02
+
+Data flow of this screen
+
+Reads            Shows: Room
+
+Writes           Saves: Action; Reason; Until
+
+Sends to         --
+
+MB-P05 Room Minibar History
+
+Type             Pop-up
+Purpose          Checks, postings and corrections of a room for a period.
+Used by          Minibar Manager, Front Desk Agent
+Part of          MB-02 Room Minibar Status
+Opened from      MB-02
+Leads to         MB-P02
+
+Field                Type      Req     Rules / validation                            Default / source
+Period                         .       --                                            Current stay
+Lines                Date                                                            --
+                     range     M
+                     Display
+                               A       Date, check type, by, items, amount, posting
+
+                                       status, disputes
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                           Goes to
+                                                                                            MB-P02
+Dispute a line       Opens MB-P02 Dispute / Correction
+
+                                               Page 14 of 27
+                                                                      Minibar Module - Functional Specification
+
+Button / option         What happens                                                     Goes to
+Close                   Closes                                                           --
+
+Data flow of this screen
+
+Reads             Shows: Lines
+
+Writes            Nothing (view only)
+
+Sends to          MB-P02
+
+MB-03 Posting Queue
+
+Type              List
+
+Purpose           Consumption waiting for the grace period, posted, failed or disputed.
+
+Used by           Minibar Manager, Front Desk Agent
+
+Opened from       Menu: Posting Queue; MB-01
+
+Leads to          MB-P03, MB-P02, MB-03-1, MB-03-2, MB-03-3, MB-03-4
+
+Tabs                      What it shows / does
+                          Within grace period; time left
+ Item                     Posted to folio with posting no.
+ Pending (MB-03-1)        Room checked out / folio closed / no folio - needs late-charge decision
+ Posted (MB-03-2)         Guest disputes
+ Failed (MB-03-3)
+ Disputed (MB-03-4)
+
+Columns                   What it shows / does
+                          Item, quantity, price, tax, total
+ Item                     Pending, Posted, Failed, Disputed, Reversed, Written off
+ Room / guest
+ Items / amount
+ Counted by / at
+ Status
+
+                                              Page 15 of 27
+                                                                     Minibar Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 MB-03 Posting Queue: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                             Goes to
+Post now                Posts selected pending lines                                             --
+Late charge             Opens MB-P03 Late Charge                                                 MB-P03
+Dispute                 Opens MB-P02 Dispute / Correction                                        MB-P02
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Tab     Lines inside the grace period
+MB-03-1   Pending tab                 Tab     Lines posted
+                                      Tab     Lines that could not post
+MB-03-2   Posted tab                  Tab     Lines disputed by guests
+                                      Pop-up  Reverse or correct a charge
+MB-03-3   Failed tab                  Pop-up  Post or write off a charge after check-out
+
+MB-03-4   Disputed tab
+
+MB-P02    Dispute / Correction
+
+MB-P03    Late Charge
+
+Data flow of this screen
+
+Reads            Shows: Pending (MB-03-1); Posted (MB-03-2); Failed (MB-03-3); Disputed (MB-03-4); Room /
+                 guest; Items / amount; Counted by / at; Status
+
+Writes           Nothing (view only)
+
+Sends to         MB-P03, MB-P02, MB-03-1, MB-03-2, MB-03-3, MB-03-4
+
+                                              Page 16 of 27
+                                                               Minibar Module - Functional Specification
+
+MB-P02 Dispute / Correction
+
+Type              Pop-up
+Purpose           Reverse or correct a minibar charge disputed by a guest or entered wrongly.
+Used by           Front Desk Agent, Floor Supervisor, Minibar Manager
+Part of           MB-03 Posting Queue
+Opened from       MB-P05, MB-03
+
+Field                 Type      Req    Rules / validation                                Default / source
+Line                  Display   .                                                        --
+Outcome               Radio     A      Room, item, quantity, amount, counted by          --
+Reason                Dropdown  M      Reverse fully, Reduce quantity, Keep charge       --
+Note                  Text             (guest informed)                                  --
+                                M      Guest did not consume, Counting error, Item
+                                       expired / damaged, Goodwill, Other
+                                M      --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                             Goes to
+
+Save                  Reverses through FD-P11 Void Posting or allowance FD-P10 (after          FD-P11, FD-P10,
+                      posting); above the user's limit sends to approval (DA-03); counter is   DA-03
+                      shown on the attendant's quality report
+
+Data flow of this screen
+
+Reads             Shows: Line
+
+Writes            Saves: Outcome; Reason; Note
+
+Sends to          --
+
+MB-P03 Late Charge
+
+Type              Pop-up
+
+Purpose           Decide what to do with consumption found after the guest checked out.
+
+Used by           Front Desk Agent, Front Office Manager
+
+Part of           MB-03 Posting Queue
+
+Opened from       MB-03
+
+Field                 Type      Req    Rules / validation                                Default / source
+Line                  Display   .                                                        --
+Action                Radio     A      Room, guest, departure time, items, amount        --
+                                M      Post to closed folio as late charge (card on
+Write-off reason      Dropdown         file / company), Send payment link to guest,      --
+                                C      Write off
+                                       Below recovery limit, Guest unreachable,
+                                       Goodwill
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                             Goes to
+                                                                                               FD-P09
+Save                  Posts late charge (FD-P09) and sends the invoice, or sends a
+                      payment link (CM payment gateway), or writes off (approval above
+                      limit)
+
+                                                Page 17 of 27
+                                                                  Minibar Module - Functional Specification
+
+Data flow of this screen
+
+Reads             Shows: Line
+
+Writes            Saves: Action; Write-off reason
+
+Sends to          --
+
+MB-04 Replenishment
+
+Type              List
+
+Purpose           Items to refill per floor and room, cart loading list and cart return.
+
+Used by           Minibar Attendant
+
+Opened from       Menu: Replenishment; MB-01
+
+Leads to          MB-05
+
+Filters                 Type         Req  Rules / validation                                  Default / source
+                                     .    --                                                  All
+ Field                  Multi-selec
+                        t            O
+ Floor
+
+Columns                  What it shows / does
+                         Room and access status (DND, occupied, vacant)
+ Item                    Item and quantity (consumed + missing vs layout)
+ Room                    Tick when refilled
+ Items to refill
+ Done
+
+Cart                     What it shows / does
+                         Totals by item for the selected floors (pick list from minibar store)
+ Item                    Items brought back at end of shift
+ Cart load
+ Cart return
+
+Buttons and options (action flow)
+
+                  MB-04 Replenishment: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                              Goes to
+Load cart               Issues the cart load from the minibar store (MB-05) to the attendant      MB-05
+Mark refilled           Updates room stock                                                        --
+Return cart             Returns unused items to the store; cart variance shown                    --
+
+                                                   Page 18 of 27
+                                                                              Minibar Module - Functional Specification
+
+Data flow of this screen
+
+Reads             Shows: Room; Items to refill; Done; Cart load; Cart return
+
+Writes            Nothing (view only)
+
+Sends to          MB-05
+
+MB-05 Minibar Store & Cart Stock
+
+Type              List
+Purpose           Stock in the minibar store and on carts, requisitions from main stores.
+Used by           Minibar Manager, Minibar Attendant
+Opened from       Menu: Minibar Store; MB-01, MB-04
+Leads to          ST-02, MB-P06
+
+Field               Type         Req   Rules / validation                                  Default / source
+                                 .
+Item                Display            Item, unit, cost, selling price                     --
+Store stock / cart  Display      A     Quantities by location                              --
+stock / in rooms
+Minimum / maximum   Display      A                                                         --
+Below minimum       Display                                                                --
+                                 A     From MBS
+
+                                 A     Flag
+
+Buttons and options (action flow)
+
+             MB-05 Minibar Store & Cart Stock: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                           Goes to
+Requisition from    Creates a material requisition to Stores (ST-02) for items below       ST-02
+stores              minimum
+Receive issue       Receives the store issue into the minibar store                        --
+Stock adjustment    Opens MB-P06 Stock Adjustment (breakage, expiry write-off)             MB-P06
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Breakage, expiry or correction
+MB-P06    Stock Adjustment
+
+Data flow of this screen
+
+Reads             Shows: Item; Store stock / cart stock / in rooms; Minimum / maximum; Below minimum
+
+Writes            Nothing (view only)
+
+Sends to          ST-02, MB-P06
+
+                                               Page 19 of 27
+                                                                              Minibar Module - Functional Specification
+
+MB-P06 Stock Adjustment
+
+Type             Pop-up
+Purpose          Adjust minibar stock with reason.
+Used by          Minibar Manager
+Part of          MB-05 Minibar Store & Cart Stock
+Opened from      MB-05, MB-06
+
+Field                  Type      Req  Rules / validation                                Default / source
+Location                         .                                                      Store
+Item / quantity        Dropdown  M    Store, Cart, Room                                 --
+Reason                 Lookup /  M    Quantity + or -                                   --
+                       Number
+                       Dropdown  M    Expired, Breakage, Correction, Spoilt, Theft           Goes to
+                                      suspected                                              --
+
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Adjusts stock; value above limit needs approval; cost posted to
+                       minibar cost (CC)
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Location; Item / quantity; Reason
+
+Sends to         --
+
+MB-06 Expiry Tracking
+
+Type             List
+Purpose          Items in rooms, carts and store that expire soon, by batch.
+Used by          Minibar Manager, Minibar Attendant
+Opened from      Menu: Expiry; MB-01
+Leads to         MB-P06
+
+Field                  Type      Req  Rules / validation                                Default / source
+                                 .    --                                                --
+Item / batch / expiry  Display                                                          --
+date                             A                                                      --
+                       Display
+Location               Display   A    Room / cart / store
+
+Days left                        A    Red under MBS warning days
+
+Buttons and options (action flow)
+
+                 MB-06 Expiry Tracking: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                     Page 20 of 27
+                                                                              Minibar Module - Functional Specification
+
+Button / option        What happens                                                          Goes to
+Swap list                                                                                    --
+                       Creates a swap task for rooms with items expiring within the warning
+Write off              days                                                                  MB-P06
+
+                       Opens MB-P06 Stock Adjustment with reason Expired
+
+Data flow of this screen
+
+Reads            Shows: Item / batch / expiry date; Location; Days left
+
+Writes           Nothing (view only)
+
+Sends to         MB-P06
+
+MB-07 Locked & Alcohol-free Rooms
+
+Type             List
+Purpose          Rooms with locked minibars or alcohol removed.
+Used by          Front Desk Agent, Minibar Manager
+Opened from      Menu: Locks
+Leads to         MB-P04
+
+Field                  Type         Req  Rules / validation                   Default / source
+                                    .    --                                   --
+Room / guest / flag /  Display
+reason / until / by                 A
+
+Buttons and options (action flow)
+
+            MB-07 Locked & Alcohol-free Rooms: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                          Goes to
+Unlock                 Opens MB-P04 Lock / Unlock                                            MB-P04
+
+Data flow of this screen
+
+Reads            Shows: Room / guest / flag / reason / until / by
+
+Writes           Nothing (view only)
+
+Sends to         MB-P04
+
+MB-08 Minibar Stock Count
+
+Type             Form
+Purpose          Periodic count of all minibar stock (rooms, carts, store) and variance against the system.
+Used by          Minibar Manager, Cost Controller
+Opened from      Menu: Stock Count
+
+Field                  Type         Req  Rules / validation                   Default / source
+                                    .
+Count date             Date              --                                   Today
+Scope                  Multi-selec  M    Store, Carts, Rooms (all or floors)  All
+                       t
+                                    M
+
+                                         Page 21 of 27
+                                                                         Minibar Module - Functional Specification
+
+Field                  Type         Req  Rules / validation                        Default / source
+Lines                  Grid         .                                              --
+Variance               Display      M    Item, location, system quantity, counted
+Variance reason        Dropdown          quantity                                  --
+                                    A    Counted - system, value at cost           --
+                                    C    Required above tolerance (MBS)
+                                                                                        Goes to
+Buttons and options (action flow)                                                       --
+                                                                                        --
+Button / option        What happens                                                     --
+
+Freeze system stock Takes the system snapshot at count start
+
+Submit count           Posts variance adjustments after Cost Controller approval
+
+Print count sheet      Prints the count sheet
+
+Data flow of this screen
+
+Reads              Shows: Variance
+
+Writes             Saves: Count date; Scope; Lines; Variance reason
+
+Sends to           --
+
+MB-09 Minibar Reports
+
+Type               Report library
+Purpose            All minibar reports.
+Used by            Minibar Manager, Executive Housekeeper, Accounts, GM
+Opened from        Menu: Reports
+
+Item                   What it shows / does
+Reports                MB-R01 to MB-R07 with filters, PDF / Excel, schedule
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                Goes to
+                                                                                   --
+Run                    Shows the report
+
+Data flow of this screen
+
+Reads              Shows: Reports
+
+Writes             Nothing (view only)
+
+Sends to           --
+
+                                               Page 22 of 27
+                                                                            Minibar Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+From             To             Figure 4. Minibar Module data flow with other modules  When
+Housekeeping     Minibar                       Data passed                             On save
+Mobile App                                     Counts during cleaning
+Front Desk                                                                             Live
+Minibar Setup    Minibar               In-house guests, departures, folio status       On change
+Minibar          Minibar               Items, prices, layouts, grace period, rules     After grace period
+Minibar          Front Desk            Charges to folio, late charges, reversals       When below
+                 Stores                Requisitions; receives issues                   minimum
+Minibar                                                                                Daily / monthly
+                 Cost Control          Cost of sales, write-offs, variance
+
+Event            Data written                                               Who uses it
+Count saved      Check, consumption lines                                   Posting queue, refill
+Charge posted    Posting link                                               Folio, revenue
+Dispute decided  Reversal / allowance                                       Folio, audit, attendant quality
+Stock counted    Variance adjustments                                       Cost Control
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+MinibarCheck                    Type           Notes
+                                               --
+One check of a room's minibar.                 daily, departure, arrival, audit
+ Field                                         web, mobile, sensor
+
+room_id / reservation_id FK                    item_id, consumed, refilled, expired, damaged, price, tax,
+                                               complimentary
+type                            enum
+
+counted_by / at / source        FK / datetime
+                                / enum
+
+lines                           child
+
+                                               Page 23 of 27
+MinibarCharge                                                                                  Minibar Module - Functional Specification
+
+Consumption line in the posting queue.   Notes
+                                         --
+Field                          Type      pending, posted, failed, disputed, reversed, late_charge, written_off
+                                         Grace period end
+check_line_id                  FK        Front Desk postings
+
+status                         enum      Notes
+                                         item_id, location (store/cart/room), batch, expiry, qty
+post_after                     datetime  date, scope, lines (item, location, system, counted, variance,
+                                         reason), approved_by
+posting_id / reversal_id FK
+
+MinibarStock / StockCount
+
+Stock by location and counts.
+
+Field                          Type
+
+MinibarStock                   record
+
+StockCount                     record
+
+                                         Page 24 of 27
+                                                      Minibar Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Consumption posts only after the grace period (MBS) unless posted now at departure.
+BR-02  Prices and tax come from the MBS item master valid on the count date; manual price change is not
+       allowed.
+BR-03  Complimentary items (VIP level, package, rate plan) post at zero value and are reported as complimentary
+       cost.
+BR-04  Expired swaps are never charged to the guest.
+BR-05  Consumption found after check-out becomes a late charge within the MBS window; otherwise written off
+       with approval.
+BR-06  Reversals need a reason; above the user's limit need approval; reversals are reported per attendant.
+BR-07  Locked rooms cannot have consumption except in an audit check.
+BR-08  Stock moves only through issues, refills, adjustments and counts; every move has a reason and user.
+BR-09  Variance above tolerance needs a reason and Cost Controller approval.
+
+8. Notifications and Messages
+
+Trigger                                Who is notified                Channel
+Departure today without minibar check  Front desk, minibar attendant  In-app
+Posting failed (guest checked out)     Front Office Manager           In-app
+Dispute above limit                    Approver                       Approvals inbox
+Store below minimum                    Minibar Manager                In-app
+Items expiring in 7 days               Minibar Manager                In-app
+
+                                       Page 25 of 27
+                                                                           Minibar Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                      MB Att.  Room Att.  Superviso  Front           MB Mgr      Cost Ctrl GM
+                                                r          Desk
+Count / refill                                                                               --      --
+Post now                                  --                    --
+Dispute / reverse                --       --                                                 --      --
+Late charge / write-off          --       --          L          L
+Lock / unlock                    --       --         --          L         L                 --      
+Store, requisitions,             --       --                     
+adjustments                                          --         --         L                 --      
+Stock count approve              --
+Reports                          --                                                          --      --
+
+                                                                                             R       R
+
+                                     --         --                 --      --                        
+
+                                     --         R                       R                            
+
+10. Reports
+
+Code    Report              Content                                        Filters / format  Used by
+MB-R01  Minibar sales                                                                        Minibar
+                            Items, quantity, revenue, by room type and     Period · PDF /    Manager,
+                            period                                         Excel             Accounts
+                                                                                             FO Manager,
+MB-R02  Late charges and    Late charges, recovered, written off           Period            Accounts
+        recovery                                                                             Executive
+MB-R03                      By reason and attendant                        Period            Housekeeper
+        Disputes and                                                                         Cost Controller
+MB-R04  reversals           Count results, variance value                  Count date        Minibar Manager
+MB-R05                      Items and value written off                    Period            FO Manager
+MB-R06  Stock and variance  Departures checked before check-out %          Period
+                                                                                             GM, Cost
+MB-R07  Expiry write-offs   Cost of sales ÷ revenue                        Month             Controller
+
+        Departure check
+        compliance
+
+        Minibar cost %
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+Audit
+              Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+              Every create, change, status change, approval, print and export is written to the audit log with
+              user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                                     Page 26 of 27
+                                                        Minibar Module - Functional Specification
+
+Area            Requirement
+Usability
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+Availability    column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+Multi-property  screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+Integrations
+ready           99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Do all room types have a minibar? Which items are in each (layout)?
+2. Grace period before posting (proposed 30 minutes).
+3. Is alcohol stocked in minibars (licence)?
+4. Complimentary items: water bottles only, or more for VIPs / suites?
+5. Who checks the minibar: room attendants or a separate minibar attendant?
+6. Late charge recovery window and write-off limit.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                      Where it comes from           How it is covered here
+                          Presentation slide 11 (MB     MB-P01, MB-X01, MB-04, MB-P03
+Minibar consumption       module)
+posted to folio,                                        HM-P03
+replenishment and late    Presentation slide 11 (HM)    MB-X01, MB-P02, MB-06, MB-04, MB-08
+minibar charges
+                          Roommaster minibar            MB-X05 connection point
+Minibar count on the      management guide
+attendant's app
+                          Yeastar-OPERA minibar charge
+Grace period, itemised    integration
+folio lines, disputes,
+expiry, shrinkage and
+shift reconciliation
+
+Minibar charge posting
+from phones / devices to
+PMS
+
+13.1 Research sources
+
+· Roommaster - Hotel Minibar Management Software Guide -
+
+    https://www.roommaster.com/blog/hotel-minibar-management-software-guide
+
+· Wisk - Stopping minibar profit leaks -
+
+    https://www.wisk.ai/blog/what-is-the-best-way-to-stop-hotel-minibar-profit-leaks-and-manage-inventory
+
+· Yeastar - OPERA PMS minibar charge -
+
+    https://help.yeastar.com/en/p-series-appliance-edition/integrations/pms/yeastar-opera-pms-minibar-charge.html
+
+                          Page 27 of 27
+

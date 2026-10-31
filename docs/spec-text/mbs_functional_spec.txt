@@ -1,0 +1,767 @@
+HOTEL PMS / HMS
+
+Minibar Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Minibar Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   MBS (setup for MB)
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                          Minibar Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Price version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up the minibar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MBS-01 Minibar Setup Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MBS-02 Minibar Items & Prices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MBS-P01 Minibar Item Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MBS-03 Minibar Layouts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MBS-04 Posting & Late Charge Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MBS-05 Complimentary Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MBS-06 Stock Levels, Expiry & Count . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    MBS-07 Locks & Sensors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 2 of 18
+                                                                                                                                          Minibar Setup - Functional Specification
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                           Minibar Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Minibar Setup module: minibar items and prices, the layout of each room
+type's minibar, posting and grace-period rules, complimentary rules, late-charge and write-off rules,
+lock rules, stock levels and expiry warnings, and count tolerance used by the Minibar module (MB).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+                                                           Item purchase and main store stock (Purchase / Stores)
+ In scope (Minibar Setup)                                  Charge code master (FDS-08) - linked only
+ Minibar setup home
+ Minibar item master: item, picture, unit, selling price,  VIP levels, rate plans (Reservation Setup)
+ tax, cost link, shelf life, alcohol flag
+ Price versions with valid-from dates
+ Minibar layouts by room type (items and par quantity per
+ shelf)
+ Posting rules: grace period, charge code, departure
+ check, post-now rules
+ Complimentary rules by VIP level, room type, rate plan /
+ package
+ Late charge window, recovery and write-off limits
+ Lock and alcohol-free rules
+ Store minimum / maximum levels and expiry warning
+ days
+ Count tolerance and schedule
+ Sensor (smart minibar) connection settings
+
+1.3 Conventions used in this document
+
+Item             Meaning
+
+Screen code      MBS-nn main screens; MBS-nn-n sub-screens (tabs, steps, panels); MBS-Pnn pop-up windows;
+                 MBS-Xnn background (off-screen) processes; MBS-Rnn reports; MBS-Onn outputs (prints, PDFs,
+                 messages). Codes are proposed and can be renumbered.
+
+Req.             M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                 automatic (system-filled, read-only).
+
+Field types      Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                 Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                 master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                 upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date    The hotel's working date set by the night audit. All "today" checks use the business date, not
+                 the computer clock.
+
+Web app          The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                 and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role             Typical person                            Main use of the module
+                                                           Items, layouts, levels
+Minibar Manager  F&B controller / Executive
+                 Housekeeper
+
+                                 Page 4 of 18
+                                                           Minibar Setup - Functional Specification
+
+Role             Typical person              Main use of the module
+                                             Cost link, tolerance
+Cost Controller  Cost control                Charge code and tax mapping
+                                             Approves prices and complimentary rules
+Accounts         Accountant                  Sensor connection, numbering
+
+GM               General Manager
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module           What is shared
+
+Minibar (MB)     Uses all settings.
+
+Stores (ST)      Item cost and store items are linked.
+
+Front Desk Setup (FDS) Charge code and tax.
+
+Reservation Setup (RSS) Room types, VIP levels, rate plans for complimentary rules.
+
+                                             Page 5 of 18
+                                                                            Minibar Setup - Functional Specification
+
+2. Screen Inventory
+
+The Minibar Setup has 7 main screens, 0 sub-screens, 1 pop-up windows, 3 background processes and
+2 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                  Type          Purpose                                      Opened from
+MBS-01   Minibar Setup Home      Setup hub     Checklist of minibar settings.               Menu
+MBS-02   Minibar Items & Prices  Setup list    Minibar items with selling price, tax, cost  MBS-01
+                                               link and shelf life.
+MBS-P01  Minibar Item Form       Pop-up        Create or edit a minibar item.               MBS-02
+MBS-03   Minibar Layouts         Setup list    Items and par quantity in each room type's   Menu
+                                               minibar.
+MBS-04   Posting & Late Charge   Setup         When and how minibar charges post.           Menu
+         Rules                   form
+MBS-05   Complimentary Rules     Setup list    Items given free by VIP level, room type or  Menu
+                                               rate plan / package.                         Menu
+MBS-06   Stock Levels, Expiry &  Setup                                                      MBS-01
+         Count                   form          Store levels, expiry warning and count
+MBS-07   Locks & Sensors         Setup         tolerance.
+                                 form
+                                               Lock rules and smart minibar connection.
+
+2.1 Background (off-screen) processes
+
+Code     Process                 Runs when     What it does
+
+MBS-X01 Setup validation         On MBS-01     Every minibar room type has a layout; every layout
+                                               item has a price and charge code
+
+MBS-X02 Price version switch Valid-from date   Activates the new prices
+
+MBS-X03 Setup audit logger       Every change  Old and new values
+
+2.2 Outputs and reports
+
+Code     Name                    Content                                    Format / filters
+                                                                            PDF
+MBS-O01 Minibar menu card        Items and prices placed in rooms           PDF
+
+MBS-O02 Layout chart             Picture and par per layout for attendants
+
+                                               Page 6 of 18
+                                                                                                                                          Minibar Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Minibar Setup connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                         Figure 1. Minibar Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item        Screen  Sub-items
+
+Setup Home       MBS-01  Checklist
+
+Items & Prices   MBS-02  Item master and price versions
+
+Layouts          MBS-03  Layout per room type
+
+Posting Rules    MBS-04  Grace period, charge code, departure check, late charges
+
+Complimentary    MBS-05  Complimentary rules
+
+Stock & Count    MBS-06  Levels, expiry, tolerance
+
+Locks & Sensors  MBS-07  Lock rules, sensor connection
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 18
+                                                      Minibar Setup - Functional Specification
+
+4. Workflows
+
+4.1 Price version
+
+                             Figure 2. Price version
+
+Status    Meaning                                     Set by           Can move to
+Draft     Being prepared                              Minibar Manager  Pending approval
+Pending   Waiting                                     System           Approved, Draft
+approval
+Approved  Applies from date                           GM               Active
+Active    In use                                      MBS-X02          Superseded
+
+4.2 Setting up the minibar
+
+                                                                        Figure 3. Setting up the minibar
+
+1. Store items are created in Stores; minibar items are linked to them with prices, tax and charge codes
+     (MBS-02).
+
+2. Layouts are created per room type (MBS-03); the menu card is printed for rooms (MBS-O01).
+3. Posting, late-charge, complimentary, stock and lock rules are set (MBS-04 to MBS-07).
+4. Validation on MBS-01 passes; GM approves prices.
+
+Screen path: ST  MBS-02  MBS-03  MBS-04  MBS-05  MBS-06  MBS-07  MBS-01
+
+                             Page 8 of 18
+                                                                                   Minibar Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+MBS-01 Minibar Setup Home
+
+Type             Setup hub
+Purpose          Checklist of minibar settings.
+Used by          Minibar Manager, Administrator
+Opened from      Menu: Setup Home
+Leads to         MBS-02, MBS-07, MBS-X01
+
+Item                         What it shows / does
+Cards
+                             Items with price (missing price warning), layouts for every room type with a minibar,
+                             posting rules, complimentary rules, stock levels, lock rules
+
+Buttons and options (action flow)
+
+                 MBS-01 Minibar Setup Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                      Goes to
+Open card        Opens MBS-02 to MBS-07                                            MBS-02, MBS-07
+Validate         Runs MBS-X01                                                      MBS-X01
+
+Data flow of this screen
+
+Reads            Shows: Cards
+
+Writes           Nothing (view only)
+
+Sends to         MBS-02, MBS-07, MBS-X01
+
+MBS-02 Minibar Items & Prices
+
+Type             Setup list
+
+Purpose          Minibar items with selling price, tax, cost link and shelf life.
+
+Used by          Minibar Manager (edit), GM (approve prices)
+
+Opened from      Menu: Items & Prices; MBS-01
+
+Leads to         MBS-P01
+
+                                                 Page 9 of 18
+                                                                            Minibar Setup - Functional Specification
+
+Field                   Type      Req  Rules / validation                                Default / source
+                                  .
+Item name               Text      M    e.g. Mineral water 500 ml, Soft drink can,        --
+
+Picture                 Image     O    Juice, Beer can, Miniature spirits, Chips, Nuts,
+Store item              Lookup    M
+Unit                    Dropdown  M    Chocolate bar, Cookies, Instant noodles
+Selling price (incl. /  Currency  M
+excl. tax)                             Shown on phones                                   --
+Tax category
+                                       Item in Stores (for cost and stock)               --
+Charge code
+                                       Bottle, Can, Pack, Bar                            --
+Shelf life (days)
+Alcohol                                Price version                                     --
+
+Active                  Dropdown M     GST rate / HSN from the charge code; liquor       --
+                                       follows state excise rule (no GST)                MINI
+                        Lookup    M                                                      --
+                                       FDS-08 minibar charge code (food / beverage       Off
+                        Number    O    / liquor)                                         On
+
+                        Toggle    O    For expiry warning
+
+                        Toggle    M    Removed for alcohol-free rooms; liquor
+                                       licence required
+
+                                       --
+
+Buttons and options (action flow)
+
+          MBS-02 Minibar Items & Prices: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                         Goes to
+Add item                Opens MBS-P01 Minibar Item Form                                      MBS-P01
+New price version       Creates a version with valid-from date; approval required            --
+
+Sub-screens and pop-ups
+
+Code      Name                       Type    Purpose
+                                     Pop-up  Create or edit an item
+MBS-P01   Minibar Item Form
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Item name; Picture; Store item; Unit; Selling price (incl. / excl. tax); Tax category; Charge
+                   code; Shelf life (days)...
+
+Sends to           MBS-P01
+
+                                             Page 10 of 18
+                                                                      Minibar Setup - Functional Specification
+
+MBS-P01 Minibar Item Form
+
+Type             Pop-up
+Purpose          Create or edit a minibar item.
+Used by          Minibar Manager
+Part of          MBS-02 Minibar Items & Prices
+Opened from      MBS-02
+
+Field                Type            Req  Rules / validation                     Default / source
+Item fields          Form            .    As listed in MBS-02                    --
+
+                                     M                                                Goes to
+                                                                                      --
+Buttons and options (action flow)                                                     --
+
+Button / option      What happens
+
+Save                 Saves the item
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Item fields
+
+Sends to         --
+
+MBS-03 Minibar Layouts
+
+Type             Setup list
+Purpose          Items and par quantity in each room type's minibar.
+Used by          Minibar Manager
+Opened from      Menu: Layouts
+
+Field                Type            Req  Rules / validation                     Default / source
+                                     .
+Layout name          Text            M    e.g. Standard, Suite                   --
+Room types           Multi-selec     M    Room types (RSS-03) using this layout  --
+                     t
+Rooms without        Multi-selec     O    Exceptions                             --
+minibar              t
+Lines                Grid            M    Item, shelf / position, par quantity   --
+Layout picture       Image           O    Photo of a correctly stocked minibar   --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                Goes to
+                                                                                 --
+Add layout           Adds a layout                                               --
+
+Copy layout          Copies to a new layout
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Layout name; Room types; Rooms without minibar; Lines; Layout picture
+
+Sends to         --
+
+                                                 Page 11 of 18
+                                                          Minibar Setup - Functional Specification
+
+MBS-04 Posting & Late Charge Rules
+
+Type             Setup form
+Purpose          When and how minibar charges post.
+Used by          Minibar Manager, Accounts
+Opened from      Menu: Posting Rules
+
+Field                Type         Req  Rules / validation                             Default / source
+                                  .    0-240                                          30
+Grace period         Number       M    Front desk warned at check-out if not          On
+                     (minutes)         checked                                        On
+Departure check      Toggle       M    Posts immediately                              Charge
+required                               Charge, Do not charge                          2
+Post on departure    Toggle       M    After check-out                                All
+check                                  Card on file, Company billing, Payment link    200
+Damaged / opened     Radio        M    --
+item
+Late charge window   Number       M
+
+Late charge methods  (days)
+
+Write-off limit      Multi-selec M
+without approval     t
+
+                     Currency M
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                     Goes to
+                                                                                      --
+Save                 Saves rules
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Grace period; Departure check required; Post on departure check; Damaged / opened
+                 item; Late charge window; Late charge methods; Write-off limit without approval
+
+Sends to         --
+
+MBS-05 Complimentary Rules
+
+Type             Setup list
+Purpose          Items given free by VIP level, room type or rate plan / package.
+Used by          Minibar Manager (edit), GM (approve)
+Opened from      Menu: Complimentary
+
+Field                Type         Req  Rules / validation                             Default / source
+Rule                              .    --
+Applies to           Text         M    VIP levels, room types, rate plans / packages  --
+Items and quantity   Multi-selec  M    Per stay or per day                            --
+                     t
+                     Grid         M                                                   Water 2 per guest per
+                                                                                      day
+Valid from / to      Date         O    --                                             --
+
+Buttons and options (action flow)
+
+                                           Page 12 of 18
+                                                                               Minibar Setup - Functional Specification
+
+Button / option      What happens                                              Goes to
+Add rule             Adds a rule                                               --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Rule; Applies to; Items and quantity; Valid from / to
+
+Sends to         --
+
+MBS-06 Stock Levels, Expiry & Count
+
+Type             Setup form
+Purpose          Store levels, expiry warning and count tolerance.
+Used by          Minibar Manager, Cost Controller
+Opened from      Menu: Stock & Count
+
+Field                Type      Req   Rules / validation                        Default / source
+                               .
+Minimum / maximum    Grid      M     Minibar store levels                      --
+per item
+Expiry warning days  Number    M     1-60                                      7
+Count frequency      Dropdown  M     Monthly, Quarterly                        Monthly
+Variance tolerance   Number    M     --                                        2
+                     (%)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                              Goes to
+                                                                               --
+Save                 Saves settings
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Minimum / maximum per item; Expiry warning days; Count frequency; Variance tolerance
+
+Sends to         --
+
+MBS-07 Locks & Sensors
+
+Type             Setup form
+Purpose          Lock rules and smart minibar connection.
+Used by          Minibar Manager, Administrator
+Opened from      Menu: Locks & Sensors; MBS-01
+
+Field                Type      Req   Rules / validation                        Default / source
+                               .     Locks for guests without card or deposit  Off
+Auto-lock when no    Toggle                                                    Off
+deposit / credit     Toggle    O
+                                                                               Off
+Auto alcohol-free    Toggle    O     --                                        --
+when guest under 25  Text
+/ minors only                  O     --
+
+Sensor minibars                C     --
+installed
+
+Sensor vendor /
+endpoint / key
+
+                                         Page 13 of 18
+Field                Type    Req   Rules / validation          Minibar Setup - Functional Specification
+                     Toggle  .     --                                             Default / source
+Disable sensor                                                                    On
+charges after                C
+check-out
+
+Buttons and options (action flow)
+
+                 MBS-07 Locks & Sensors: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                   Goes to
+Save                 Saves settings                                                                 --
+Test connection      Calls the sensor endpoint                                                      --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Auto-lock when no deposit / credit; Auto alcohol-free when guest under 25 / minors only;
+                 Sensor minibars installed; Sensor vendor / endpoint / key; Disable sensor charges after
+                 check-out
+
+Sends to         --
+
+                                                Page 14 of 18
+                                                                       Minibar Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                           Figure 4. Minibar Setup data flow with other modules
+
+From              To               Data passed                                            When
+                  Minibar Setup    Store items and cost                                   On change
+Stores            Minibar Setup    Charge codes and tax                                   On change
+
+Front Desk        Minibar Setup    Room types, VIP levels, rate plans                     On change
+Setup
+                  Minibar          Items, prices, layouts, rules                          On save / version
+Reservation                                                                               date
+Setup
+
+Minibar Setup
+
+Event             Data written                                         Who uses it
+                  Prices                                               MB postings
+Price version
+activated         Layout                                               MB counts, refill
+
+Layout saved
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+MinibarItem / PriceVersion / Layout / CompRule / MBSettings
+
+Minibar masters.
+
+Field                      Type    Notes
+
+MinibarItem                record  name, picture, store_item_id, unit, charge_code_id, tax, shelf_life,
+                                   alcohol, active
+
+PriceVersion               record  valid_from, status, lines (item_id, price)
+
+Layout                     record  name, room_types, exceptions, lines (item_id, position, par), picture
+
+CompRule                   record  name, applies_to (json), items (item, qty, per), valid_from, valid_to
+
+MBSettings                 record  grace_min, departure_check, late_days, methods, writeoff_limit,
+                                   levels, expiry_days, count_freq, tolerance, lock rules, sensor
+
+                                   Page 15 of 18
+                                                  Minibar Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every minibar item must link to a store item and a charge code with tax before it can be placed in a layout.
+BR-02  Price changes are versions with a valid-from date and need GM approval.
+BR-03  Liquor items are allowed only when the hotel's liquor licence covers in-room sale; they follow state excise
+       tax.
+BR-04  Masters in use are deactivated, never deleted.
+
+8. Notifications and Messages
+
+Trigger                          Who is notified  Channel
+Price version awaiting approval  GM               Approvals inbox
+
+                                 Page 16 of 18
+                                                                      Minibar Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                         MB Mgr     Cost Ctrl      Accounts     GM           Admin
+Items and prices
+Layouts                                             R              R      Approve           
+Posting and late-charge rules                       R             --            R           
+Complimentary rules                                 R                           R           
+Stock levels and tolerance                          R             --                        
+Locks and sensors                                                 --      Approve           
+                                                   --             --            R           
+                                                                                R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                          Page 17 of 18
+                                                                          Minibar Setup - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Minibar items and prices; layouts per room type.
+2. Liquor licence for in-room minibar.
+3. Complimentary items for VIPs and suites.
+4. Grace period and late-charge rules.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from         How it is covered here
+                         Presentation slide 11       MB uses MBS-02 to MBS-07
+Minibar consumption,
+replenishment, late      FDS-08                      MBS-02 links
+charges
+
+Charge codes with HSN /
+GST
+
+13.1 Research sources
+
+� Roommaster - Hotel minibar inventory template -
+
+    https://www.roommaster.com/template/hotel-minibar-inventory-template
+
+                         Page 18 of 18
+

@@ -21,7 +21,9 @@ from pathlib import Path
 from urllib.parse import unquote
 
 PROJECT = Path(__file__).resolve().parent.parent
-PAGE_FOLDERS = ("common", "reservation", "setup", "front-desk", "front-desk-setup", "housekeeping-setup", "housekeeping", "laundry-setup", "laundry", "dev-tools")
+# every top-level folder that holds screens (new modules are picked up automatically)
+SKIP = {"docs", "tools", "assets", "css", "js", "PMS_Claude_Code_Build_Prompts", "node_modules", "shots"}
+PAGE_FOLDERS = tuple(sorted(d.name for d in PROJECT.iterdir() if d.is_dir() and not d.name.startswith(".") and d.name not in SKIP and any(d.rglob("index.html"))))
 EXTERNAL = ("http:", "https:", "mailto:", "tel:", "data:", "javascript:")
 
 # `data-action="..."` is not a link, so the attribute name must not be preceded by a letter or a dash.

@@ -1,0 +1,11 @@
+# MBS Part F workflow F1 – checked by: python tools/flow-check.py docs/checks/mbs-flows.txt
+F1a Items and prices: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-02-minibar-items-and-prices/ -> #mbs-p01 -> #added
+F1b Edit an item: /minibar-setup/mbs-02-minibar-items-and-prices/ -> #mbs-p01-mi-06 -> #saved-item
+F1c New price version for GM approval: /minibar-setup/mbs-02-minibar-items-and-prices/ -> #pending -> /reservation/rs-20-approvals/
+F1d Menu card: /minibar-setup/mbs-02-minibar-items-and-prices/ -> /minibar-setup/mbs-o01-minibar-menu-card/ -> #exported
+F1e Layouts and layout chart: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-03-minibar-layouts/ -> #added -> #copied-l-02 -> /minibar-setup/mbs-o02-layout-chart/
+F1f Posting rules: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-04-posting-and-late-charge-rules/ -> #saved
+F1g Complimentary rules: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-05-complimentary-rules/ -> #added -> /reservation/rs-20-approvals/
+F1h Stock and count: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-06-stock-levels-expiry-and-count/ -> #saved
+F1i Locks and sensors: /minibar-setup/mbs-01-minibar-setup-home/ -> /minibar-setup/mbs-07-locks-and-sensors/ -> #tested -> #saved
+F1j Validate: /minibar-setup/mbs-01-minibar-setup-home/ -> #validated -> /minibar-setup/mbs-02-minibar-items-and-prices/
