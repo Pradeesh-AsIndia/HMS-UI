@@ -1,0 +1,438 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Linen & Amenities Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   LN
+Module group:  Housekeeping
+Application:   Hotel PMS web application
+                                                         Screen Inventory & Flows · Linen & Amenities Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Linen & Amenities Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Linen & Amenities Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance          Main     Sub-scre  Pop-up     Off-screen                      Outputs &  Total
+                           screens  ens       windows    processes                       reports    29
+ Module
+                           11       0         5          3                               10
+ Linen & Amenities Module
+ (LN)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           LN-01
+Main screen      A full page opened from the menu or another screen. Has its own address   LN-01-1
+                 in the web app.                                                           LN-P01
+                                                                                           LN-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  LN-O01 / LN-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+LN               Linen & Amenities Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                           Page 2 of 13
+                                                                                                                     Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Linen & Amenities Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                                When
+                         Exchanges, batches, vendor challans                        On save
+Laundry  Linen &         Supplies used per room                                     On save
+Amenities                VIP amenity needs (HK-23)                                  Daily
+                         Issues into the linen room                                 On issue
+Housekeeping Mobile      Purchase requests                                          On request
+App  Linen & Amenities   Discards, variance, consumption cost                       On approval / month
+                         Uniform deductions                                         end
+Housekeeping  Linen &                                                               On save
+Amenities
+                                                               Who uses it
+Stores  Linen &                                                Stock by location
+Amenities                                                      Cost Control
+                                                               Cost Control
+Linen & Amenities 
+Purchase
+
+Linen & Amenities  Cost
+Control
+
+Linen & Amenities  HR
+& Payroll
+
+Events and the data they write
+
+Event             Data written
+
+Stock moved       Movement line
+
+Discard approved  Write-off
+
+Count approved    Adjustments
+
+                                 Page 3 of 13
+                                                          Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen              Who          What happens               Data written  Next
+1     LN-03 Pantry issue               Pantries topped to par     Movements     HM
+                          Linen
+2     HM-P06              attendant    Supplies used in rooms     Movements     LN-02
+                                       Linen exchanged / washed   Movements     LN-02
+3     LA-06 / LA-07       Attendant    Damaged linen written off  Discard       CC
+
+4     LN-05 Discard       Laundry      Physical count
+                                       Purchase request
+5     LN-06 Count         Linen                                   Variance      CC
+                          attendant /
+6     LN-07 Reorder       Exec. HK                                Requisition   PR
+
+                          Linen team
+
+                          Exec. HK
+
+                                       Page 4 of 13
+                                                                                                                     Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 3
+
+Linen & Amenities Module - screen flow
+
+11 main screens · 0 sub-screens · 5 pop-up windows · 3 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Discard request
+
+Status    Meaning                          Set by           Can move to
+Draft     Entered                          Linen attendant  Pending approval
+Pending   Waiting                          System           Approved, Rejected
+approval
+Approved  Written off                      Executive        --
+                                           Housekeeper
+Rejected  Returned to stock                Executive        --
+                                           Housekeeper
+
+                             Page 5 of 13
+Workflows                                                                          Screen Inventory & Flows · Linen & Amenities Module
+
+ Workflow           Screen path
+ Pantry top-up      LN-03  HM-P06  LN-02
+ Linen discard      LA-06 / HM-P06  LN-P04  LN-05
+ Count and reorder  LN-06  LN-07  PR-02
+
+Linen discard
+
+                    Page 6 of 13
+                                                     Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                          Writes                      Sends to
+LN-01 Linen &         Shows: Linen par level;        Nothing (view only)         LN-02, LN-03, LN-05, LN-06,
+Amenities             Linen in circulation; Amenity                              LN-07
+Dashboard             stock; Pantries below par;     Nothing (view only)
+                      Discards this month; Count                                 LN-P01, LN-P03
+LN-02 Stock by        due; Uniform requests          Nothing (view only)         --
+Location              Shows: Item; Locations;                                    --
+                      Total; Par / reorder point;    Saves: From / to location;  LN-O01
+LN-P01 Item           Stock in par sets              Items / quantity; Note      LN-P02
+Movement History      Shows: Movements               Saves: Pantry; Issue        --
+LN-P03 Stock                                         quantity; Received by       LN-P04
+Transfer              --                             Nothing (view only)         --
+LN-03 Pantry Par                                                                 LN-O02
+Issue                 --                             Saves: Issue to; Items;     PR-02
+LN-04 Amenity                                        Received by                 ST-P01
+Issues                Shows: Issue no. / date; To;   Nothing (view only)         --
+LN-P02 Amenity        Items / quantity                                           LN-P05
+Issue                 --                             Saves: Item; Quantity;
+LN-05 Linen Discard                                  Reason; Photo; Reuse;       --
+                      Shows: Discard no. / date;     Source                      --
+LN-P04 Discard Entry  Items / quantity / value;      Saves: Count date / type;
+                      Reason; Reuse; Status          Locations; Lines; Variance
+LN-06 Physical Count  --                             reason
+                                                     Nothing (view only)
+LN-07 Par Monitor &   --
+Reorder                                              Nothing (view only)
+                      Shows: Item; Par / reorder
+LN-08 Store           point / stock; Daily usage /   Nothing (view only)
+Requisitions          lead time; Suggested order
+LN-09 Amenity         Shows: Requisition no. /       Nothing (view only)
+Consumption           date / status; Items
+LN-10 Uniform Room    Shows: Item                    Saves: Employee; Action;
+                                                     Items / size / quantity;
+LN-P05 Uniform        Shows: Employee;               Deduction; Signature
+Issue / Return        Entitlement; Issued /          Nothing (view only)
+                      returned / due for
+LN-11 Linen &         replacement
+Amenities Reports     --
+
+                      Shows: Reports
+
+                      Page 7 of 13
+                                                                                                                     Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+LN-01 Linen & Amenities Dashboard
+
+Button / option  What happens                               Goes to
+Tile click       Opens LN-02, LN-03, LN-05, LN-06 or LN-07
+                                                            LN-02 Stock by Location,
+                                                            LN-03 Pantry Par Issue, LN-05
+                                                            Linen Discard, LN-06 Physical
+                                                            Count, LN-07 Par Monitor &
+                                                            Reorder
+
+LN-02 Stock by Location
+
+Button / option  What happens                               Goes to
+Item movements   Opens LN-P01 Item Movement History         LN-P01 Item Movement History
+Transfer         Opens LN-P03 Stock Transfer                LN-P03 Stock Transfer
+
+LN-P01 Item Movement History                                Goes to
+                                                            stays on screen
+Button / option  What happens
+                                                            Goes to
+Export           Excel                                      stays on screen
+
+LN-P03 Stock Transfer
+
+Button / option  What happens
+
+Save             Moves stock; prints transfer slip
+
+                               Page 8 of 13
+                                                    Screen Inventory & Flows · Linen & Amenities Module
+
+LN-03 Pantry Par Issue
+
+Button / option   What happens                                            Goes to
+Issue                                                                     LN-O01 Pantry issue slip
+                  Moves stock from linen room to pantry; prints LN-O01
+Issue all floors  issue slip                                              stays on screen
+
+                  Builds the list for every pantry
+
+LN-04 Amenity Issues
+
+Button / option   What happens                                            Goes to
+New issue         Opens LN-P02 Amenity Issue                              LN-P02 Amenity Issue
+
+LN-P02 Amenity Issue
+
+Button / option   What happens                                            Goes to
+                                                                          HK-23
+Save              Moves stock; VIP preparation marked "amenities issued"
+                  in HK-23
+
+LN-05 Linen Discard
+
+Button / option   What happens                                            Goes to
+New discard                                                               LN-P04 Discard Entry
+Approve           Opens LN-P04 Discard Entry                              stays on screen
+
+                  Approves (Executive Housekeeper); stock and value       Goes to
+                  written off; cost posted (CC)                           stays on screen
+
+LN-P04 Discard Entry
+
+Button / option   What happens
+
+Submit            Sends for approval
+
+                                      Page 9 of 13
+                                                                             Screen Inventory & Flows · Linen & Amenities Module
+
+LN-06 Physical Count
+
+Button / option    What happens                                              Goes to
+Start count        Freezes system quantities (movements after the            stays on screen
+                   snapshot are kept separately)
+Submit             Sends for approval; approved variances adjust stock       stays on screen
+Print count sheet  Prints LN-O02                                             LN-O02 Count sheet
+
+LN-07 Par Monitor & Reorder
+
+Button / option    What happens                                              Goes to
+                                                                             PR-02
+Create purchase    Creates a purchase requisition in Purchase (PR-02) for
+request            selected lines
+
+LN-08 Store Requisitions
+
+Button / option    What happens                                              Goes to
+New requisition                                                              ST-P01
+                   Opens ST-P01 Material Requisition in Stores with          stays on screen
+Receive issue      department Housekeeping
+                                                                             Goes to
+                   Receives the stores issue into the linen room             stays on screen
+
+LN-09 Amenity Consumption
+
+Button / option    What happens
+
+Export             Excel / PDF
+
+LN-10 Uniform Room
+
+Button / option    What happens                                              Goes to
+Issue / return     Opens LN-P05 Uniform Issue / Return                       LN-P05 Uniform Issue / Return
+
+                                                              Page 10 of 13
+                                                  Screen Inventory & Flows · Linen & Amenities Module
+
+LN-P05 Uniform Issue / Return
+
+Button / option  What happens                                    Goes to
+                                                                 stays on screen
+Save             Updates uniform stock and the employee record;
+                 deduction sent to HR when set                   Goes to
+                                                                 stays on screen
+LN-11 Linen & Amenities Reports
+
+Button / option  What happens
+
+Run              Shows the report
+
+                                   Page 11 of 13
+                                                          Screen Inventory & Flows · Linen & Amenities Module
+
+SECTION 6
+
+Full lists
+
+Main screens (11)
+
+Code    Screen              Purpose                                   Opened from          Leads to
+                                                                      Menu: Dashboard      LN-02, LN-03,
+LN-01   Linen & Amenities   Linen par health, amenity stock and                            LN-05, LN-06, LN-07
+        Dashboard           alerts.                                   Menu: Stock; LN-01   LN-P01, LN-P03
+                                                                                           LN-O01
+LN-02   Stock by Location   Quantity of every linen and amenity       Menu: Pantry Issue;  LN-P02
+                            item at every location.                   LN-01
+LN-03   Pantry Par Issue                                              Menu: Amenities      LN-P04
+                            Top up each floor pantry to its par from                       LN-O02
+LN-04   Amenity Issues      the linen room.                           Menu: Discard;       PR-02
+                                                                      LN-01
+LN-05   Linen Discard       Guest amenities and supplies issued to    Menu: Counts;        ST-P01
+LN-06                       attendants, pantries and VIP              LN-01                --
+LN-07   Physical Count      preparations.                             Menu: Par &          LN-P05
+                                                                      Reorder; LN-01
+LN-08   Par Monitor &       Linen taken out of use (stained, torn,                         --
+LN-09   Reorder             worn) with reason, approval and reuse.    Menu: Requisitions
+LN-10
+        Store Requisitions  Count all linen and amenities by          Menu: Consumption
+                            location and compare with the system.
+        Amenity                                                       Menu: Uniform
+        Consumption         Linen and amenity stock against par       Room
+        Uniform Room        and reorder points, with purchase
+                            requests.                                 Menu: Reports
+LN-11   Linen & Amenities
+        Reports             Requisitions from housekeeping to the
+                            main stores for supplies and amenities.
+
+                            Amenity consumption per occupied
+                            room against the standard.
+
+                            Uniform stock and issue to employees
+                            by entitlement; returns and
+                            replacements.
+
+                            All reports.
+
+Pop-up windows (5)
+
+Code    Pop-up                  Opened from             Purpose
+LN-P01  Item Movement History   LN-02                   Every movement of an item.
+                                LN-02                   Move stock between locations.
+LN-P03  Stock Transfer          LN-04                   Issue amenities to a person, pantry or VIP room.
+                                LN-05                   Record linen to discard.
+LN-P02  Amenity Issue           LN-10                   Issue, return or replace an employee's uniform.
+
+LN-P04  Discard Entry
+
+LN-P05  Uniform Issue / Return
+
+Off-screen processes (3)
+
+Code    Process                 Runs when               What it does
+                                                        Moves quantities between locations with a
+LN-X01  Stock movement          Every issue, exchange,  document reference
+        engine                  batch, challan, room
+                                use, discard, count     Calculates par sets and reorder points; alerts when
+                                                        below
+LN-X02  Par and reorder         Daily                   Counts washes per item batch; suggests retirement
+        monitor                                         at the wash limit
+
+LN-X03  Wash-life counter       Each wash batch
+        (optional, RFID)
+
+Outputs and reports (10)
+
+                                           Page 12 of 13
+                                                Screen Inventory & Flows · Linen & Amenities Module
+
+Code    Name                     Content                               Format / filters
+LN-O01  Pantry issue slip        Items issued to a pantry              Print
+LN-O02  Count sheet              Items by location for counting        Print
+LN-O03  Discard note             Items discarded, reason, approval     PDF
+LN-R01  Linen inventory and par  Stock by location and par sets        Date
+LN-R02  Linen loss and discard   Discards and losses by reason, value  Period
+LN-R03  Count variance           Variance by item and location         Count
+LN-R04  Amenity consumption      vs standard                           Period
+        per occupied room
+LN-R05  Pantry issues            By floor and item                     Period
+LN-R06  Uniform issue and        By department                         Period
+        replacement
+LN-R07  Linen and amenity cost   Cost per occupied room                Month
+
+                                 Page 13 of 13
+

@@ -1,0 +1,8 @@
+# LNS Part F workflow F1 – checked by: python tools/flow-check.py docs/checks/lns-flows.txt
+F1a Linen items: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-02-linen-items/ -> #lns-p01 -> #added
+F1b Amenities linked to stores: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-03-amenity-and-supply-items/ -> #lns-p01-ln-130 -> #saved-item
+F1c Locations: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-04-stock-locations/ -> #added
+F1d Par and pantry par: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-05-par-levels/ -> #recalc -> #saved -> /linen-and-amenities-setup/lns-o01-par-sheet/
+F1e Discards and counts: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-06-discard-reasons-and-count-settings/ -> #saved
+F1f Uniforms: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> /linen-and-amenities-setup/lns-07-uniform-types-and-entitlement/ -> #added -> #saved -> /laundry/la-09-uniform-exchange/
+F1g Validate: /linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/ -> #validated -> /linen-and-amenities-setup/lns-03-amenity-and-supply-items/

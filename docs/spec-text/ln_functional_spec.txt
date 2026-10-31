@@ -1,0 +1,1187 @@
+HOTEL PMS / HMS
+
+Linen & Amenities Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Linen & Amenities Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LN
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                       Linen & Amenities Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Discard request . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Pantry top-up . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Linen discard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.4 Count and reorder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LN-01 Linen & Amenities Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LN-02 Stock by Location . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LN-P01 Item Movement History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LN-P03 Stock Transfer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LN-03 Pantry Par Issue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    LN-04 Amenity Issues . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    LN-P02 Amenity Issue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    LN-05 Linen Discard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LN-P04 Discard Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LN-06 Physical Count . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LN-07 Par Monitor & Reorder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LN-08 Store Requisitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    LN-09 Amenity Consumption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    LN-10 Uniform Room . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    LN-P05 Uniform Issue / Return . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    LN-11 Linen & Amenities Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+                                                                                         Page 2 of 26
+                                                                                                                       Linen & Amenities Module - Functional Specification
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 26
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 26
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+
+                                                                                         Page 3 of 26
+                                                            Linen & Amenities Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Linen & Amenities module: stock of linen (bed, bath, F&B), guest amenities
+and housekeeping supplies by location; issues to floor pantries against par; discard and condemnation
+of linen; physical counts; par-level monitoring and reorder; amenity consumption against occupancy;
+housekeeping store requisitions to the main stores; and the uniform room.
+
+Items, locations, par levels and discard reasons come from Linen & Amenities Setup (LNS). Linen
+moves through the laundry (LA-06, LA-07, LA-08) and supplies used in rooms (HM-P06) update stock
+automatically.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                        Out of scope (other modules, interfaces only)
+                                                            Washing and exchange counts (Laundry - LA)
+ In scope (Linen & Amenities Module)                        Purchasing and goods receipt (Purchase / Stores)
+ Linen & amenities dashboard
+ Stock by location: linen room, floor pantries, laundry     Item master and par settings (Linen & Amenities Setup -
+ (soiled / clean), in use (rooms), vendor laundry, uniform  LNS)
+ room
+ Pantry par issue (top-up of floor pantries)
+
+ Amenity issue to attendants / pantries; VIP amenity issue
+ Linen discard / condemn with reason and reuse as rags
+ Physical counts (monthly / quarterly) with variance
+ Par-level monitor and reorder: purchase request for linen
+ and amenities
+ Housekeeping store requisition to main stores
+ Amenity consumption vs occupancy (per occupied room)
+ Uniform room: uniform issue, return, replacement per
+ employee
+ Reports
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     LN-nn main screens; LN-nn-n sub-screens (tabs, steps, panels); LN-Pnn pop-up windows;
+                LN-Xnn background (off-screen) processes; LN-Rnn reports; LN-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+                         Page 4 of 26
+                                                           Linen & Amenities Module - Functional Specification
+
+1.4 Users and roles
+
+Role                    Typical person            Main use of the module
+                                                  Issues, receipts, discards, counts, uniform issue
+Linen Room Attendant Linen / uniform room staff   Pantry requests, receives pantry top-up
+                                                  Approves discards, counts, reorders; reports
+Floor Supervisor        Housekeeping              Supplies used per room (mobile)
+                                                  Requisitions and purchase requests
+Executive Housekeeper Head of housekeeping        Variance, consumption cost
+
+Room Attendant          Housekeeping
+
+Stores / Purchase       Stores keeper / purchase
+
+Cost Controller         Cost control
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+Laundry (LA)            Linen exchange, batches and vendor challans move linen between locations.
+
+Housekeeping Mobile     HM-P06 supplies used per room reduce pantry stock.
+App (HM)
+
+Housekeeping (HK)       VIP preparations (HK-23) issue VIP amenities.
+
+Stores (ST) / Purchase  Requisitions and purchase requests; receipts into the linen room.
+(PR)
+
+HR & Payroll (HR)       Employees and uniform entitlement; deductions for lost uniforms.
+
+                                             Page 5 of 26
+                                                            Linen & Amenities Module - Functional Specification
+
+2. Screen Inventory
+
+The Linen & Amenities Module has 11 main screens, 0 sub-screens, 5 pop-up windows, 3 background
+processes and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen              Type       Purpose                                      Opened from
+LN-01                                  Linen par health, amenity stock and alerts.  Menu
+LN-02   Linen & Amenities   Dashboar
+LN-P01  Dashboard           d          Quantity of every linen and amenity item     LN-01
+LN-P03                                 at every location.                           LN-02
+LN-03   Stock by Location   List
+LN-04                                  Every movement of an item.
+LN-P02  Item Movement       Pop-up
+LN-05   History                        Move stock between locations.                LN-02
+LN-P04                      Pop-up                                                  LN-01
+LN-06   Stock Transfer      Form       Top up each floor pantry to its par from     Menu
+LN-07                                  the linen room.                              LN-04
+LN-08   Pantry Par Issue                                                            LN-01
+LN-09                                  Guest amenities and supplies issued to       LN-05
+LN-10   Amenity Issues      List       attendants, pantries and VIP preparations.   LN-01
+LN-P05                                                                              LN-01
+LN-11   Amenity Issue       Pop-up     Issue amenities to a person, pantry or VIP   Menu
+                                       room.                                        Menu
+        Linen Discard       List                                                    Menu
+                                       Linen taken out of use (stained, torn,       LN-10
+        Discard Entry       Pop-up     worn) with reason, approval and reuse.       Menu
+        Physical Count      Form
+                                       Record linen to discard.
+        Par Monitor & Reorder List
+                                       Count all linen and amenities by location
+        Store Requisitions  List       and compare with the system.
+
+        Amenity Consumption Analysis   Linen and amenity stock against par and
+                                       reorder points, with purchase requests.
+        Uniform Room        List
+                                       Requisitions from housekeeping to the
+        Uniform Issue / Return Pop-up  main stores for supplies and amenities.
+
+        Linen & Amenities   Report     Amenity consumption per occupied room
+        Reports             library    against the standard.
+
+                                       Uniform stock and issue to employees by
+                                       entitlement; returns and replacements.
+
+                                       Issue, return or replace an employee's
+                                       uniform.
+
+                                       All reports.
+
+2.1 Background (off-screen) processes
+
+Code    Process             Runs when               What it does
+LN-X01
+        Stock movement      Every issue, exchange,  Moves quantities between locations with a document
+        engine              batch, challan, room    reference
+                            use, discard, count
+
+LN-X02  Par and reorder     Daily                   Calculates par sets and reorder points; alerts when
+        monitor                                     below
+
+LN-X03  Wash-life counter   Each wash batch         Counts washes per item batch; suggests retirement at
+        (optional, RFID)                            the wash limit
+
+2.2 Outputs and reports
+
+Code    Name                Content                            Format / filters
+                                                               Print
+LN-O01  Pantry issue slip   Items issued to a pantry           Print
+                                                               PDF
+LN-O02  Count sheet         Items by location for counting
+
+LN-O03  Discard note        Items discarded, reason, approval
+
+                                             Page 6 of 26
+                                               Linen & Amenities Module - Functional Specification
+
+Code    Name                     Content                               Format / filters
+LN-R01  Linen inventory and par  Stock by location and par sets        Report: Date
+LN-R02  Linen loss and discard   Discards and losses by reason, value  Report: Period
+LN-R03  Count variance           Variance by item and location         Report: Count
+LN-R04  Amenity consumption      vs standard                           Report: Period
+        per occupied room
+LN-R05  Pantry issues            By floor and item                     Report: Period
+LN-R06  Uniform issue and        By department                         Report: Period
+        replacement
+LN-R07  Linen and amenity cost   Cost per occupied room                Report: Month
+
+                                 Page 7 of 26
+                                                                                                                       Linen & Amenities Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Linen & Amenities Module connect. The sidebar menu
+is on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                      Figure 1. Linen & Amenities Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Dashboard      LN-01   Stock health, par, alerts
+
+Stock          LN-02   Stock by location
+
+Pantry Issue   LN-03   Top-up of floor pantries
+
+Amenities      LN-04   Amenity issues; LN-P02
+
+Discard        LN-05   Discard / condemn
+
+Counts         LN-06   Physical counts
+
+Par & Reorder  LN-07   Par monitor, reorder
+
+Requisitions   LN-08   Store requisitions
+
+Consumption    LN-09   Amenity consumption vs occupancy
+
+Uniform Room   LN-10   Uniform issue and return
+
+Reports        LN-11   Report library
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 8 of 26
+                                                        Linen & Amenities Module - Functional Specification
+
+4. Workflows
+
+4.1 Discard request
+
+                             Figure 2. Discard request
+
+Status    Meaning                                       Set by           Can move to
+Draft     Entered                                       Linen attendant  Pending approval
+Pending   Waiting                                       System           Approved, Rejected
+approval
+Approved  Written off                                   Executive        --
+                                                        Housekeeper
+Rejected  Returned to stock                                              --
+                                                        Executive
+                                                        Housekeeper
+
+4.2 Pantry top-up
+
+1. Each morning the linen room builds the pantry issue list from pantry par minus current stock (LN-03).
+2. Linen is issued; the floor supervisor signs; stock moves from the linen room to the pantry.
+3. Attendants use linen and amenities in rooms (HM-P06); pantry stock reduces.
+
+Screen path: LN-03  HM-P06  LN-02
+
+4.3 Linen discard
+
+                             Figure 3. Linen discard
+                                     Page 9 of 26
+                                                                                                                       Linen & Amenities Module - Functional Specification
+
+1. Stained or torn linen found at the laundry or in rooms is set aside and recorded (LN-P04) with reason
+     and reuse.
+
+2. The Executive Housekeeper approves; stock is written off and the value goes to linen cost.
+
+Screen path: LA-06 / HM-P06  LN-P04  LN-05
+
+4.4 Count and reorder
+
+1. On the count date stock is frozen and counted by location (LN-06); variances above tolerance need a
+     reason.
+
+2. After approval stock is adjusted.
+3. LN-07 shows items below reorder point; purchase requests are created in Purchase.
+
+Screen path: LN-06  LN-07  PR-02
+
+                                                                                        Page 10 of 26
+                                                                  Linen & Amenities Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LN-01 Linen & Amenities Dashboard
+
+Type             Dashboard
+
+Purpose          Linen par health, amenity stock and alerts.
+
+Used by          Executive Housekeeper, Linen Room Attendant
+
+Opened from      Menu: Dashboard
+
+Leads to         LN-02, LN-03, LN-05, LN-06, LN-07
+
+Tiles                  What it shows / does
+                       Per category: total stock ÷ par sets (e.g. 2.7 of 3 par), red below reorder point
+ Item                  In rooms, pantries, laundry, vendor, linen room
+ Linen par level       Days of stock left at current consumption
+ Linen in circulation  Count with floors
+ Amenity stock         Pieces and value
+ Pantries below par    Next physical count date
+ Discards this month   Pending
+ Count due
+ Uniform requests
+
+Buttons and options (action flow)
+
+          LN-01 Linen & Amenities Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                               Goes to
+Tile click             Opens LN-02, LN-03, LN-05, LN-06 or LN-07
+                                                                  LN-02, LN-03,
+                                                                  LN-05, LN-06,
+                                                                  LN-07
+
+                                   Page 11 of 26
+                                                               Linen & Amenities Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Linen par level; Linen in circulation; Amenity stock; Pantries below par; Discards this
+                 month; Count due; Uniform requests
+
+Writes           Nothing (view only)
+
+Sends to         LN-02, LN-03, LN-05, LN-06, LN-07
+
+LN-02 Stock by Location
+
+Type             List
+
+Purpose          Quantity of every linen and amenity item at every location.
+
+Used by          Linen Room Attendant, Executive Housekeeper, Cost Controller
+
+Opened from      Menu: Stock; LN-01
+
+Leads to         LN-P01, LN-P03
+
+Filters                Type         Req  Rules / validation                            Default / source
+                                    .                                                  All
+ Field                 Multi-selec  O    Bed linen, Bath linen, F&B linen, Amenities,  All
+ Item category         t                 Cleaning supplies, Uniforms
+ Location              Multi-selec  O    Linen room, Pantry floor 1...n, Laundry
+                       t                 soiled, Laundry clean, In rooms, Vendor,
+                                         Uniform room, Department (F&B, Spa...)
+
+Columns                   What it shows / does
+                          Name, size, colour
+ Item                     Quantity per location
+ Item                     Total in circulation
+ Locations                From LNS
+ Total                    Total ÷ (rooms × per-room quantity)
+ Par / reorder point
+ Stock in par sets
+
+Buttons and options (action flow)
+
+                 LN-02 Stock by Location: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                  Goes to
+Item movements         Opens LN-P01 Item Movement History                                            LN-P01
+Transfer               Opens LN-P03 Stock Transfer                                                   LN-P03
+
+Sub-screens and pop-ups
+
+Code      Name                        Type          Purpose
+                                      Pop-up        Every movement of an item
+LN-P01    Item Movement History       Pop-up        Move stock between locations
+
+LN-P03    Stock Transfer
+
+                                              Page 12 of 26
+                                                                  Linen & Amenities Module - Functional Specification
+
+Data flow of this screen
+
+Reads               Shows: Item; Locations; Total; Par / reorder point; Stock in par sets
+
+Writes              Nothing (view only)
+
+Sends to            LN-P01, LN-P03
+
+LN-P01 Item Movement History
+
+Type                Pop-up
+Purpose             Every movement of an item.
+Used by             Executive Housekeeper
+Part of             LN-02 Stock by Location
+Opened from         LN-02
+
+Field                   Type        Req  Rules / validation                                Default / source
+Movements               Display     .                                                      --
+                                         Date, type (receipt, issue, exchange, batch,
+                                    A    challan, used in room, discard, count                  Goes to
+                                         adjustment), from, to, quantity, user,                 --
+                                         document
+
+Buttons and options (action flow)
+
+Button / option         What happens
+
+Export                  Excel
+
+Data flow of this screen
+
+Reads               Shows: Movements
+
+Writes              Nothing (view only)
+
+Sends to            --
+
+LN-P03 Stock Transfer
+
+Type                Pop-up
+Purpose             Move stock between locations.
+Used by             Linen Room Attendant
+Part of             LN-02 Stock by Location
+Opened from         LN-02
+
+Field                   Type        Req  Rules / validation                                Default / source
+                                    .                                                      --
+From / to location      Dropdown    M    Different locations                               --
+Items / quantity        Grid        M    Not more than available                           --
+Note                    Text        O    --
+                                                                                                Goes to
+Buttons and options (action flow)                                                               --
+
+Button / option         What happens
+
+Save                    Moves stock; prints transfer slip
+
+                                                   Page 13 of 26
+                                                                     Linen & Amenities Module - Functional Specification
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: From / to location; Items / quantity; Note
+
+Sends to          --
+
+LN-03 Pantry Par Issue
+
+Type              Form
+Purpose           Top up each floor pantry to its par from the linen room.
+Used by           Linen Room Attendant, Floor Supervisor
+Opened from       Menu: Pantry Issue; LN-01
+Leads to          LN-O01
+
+Field                 Type       Req  Rules / validation                               Default / source
+                                 .
+Pantry                Dropdown   M    Floor pantries (LNS)                             --
+Lines                 Grid       A    Item, pantry par, current quantity, quantity     Calculated
+                                      to issue (= par - current)
+Issue quantity        Number     M    Editable; cannot exceed linen room stock         Calculated
+Received by           Signature  M    Floor supervisor                                 --
+
+Buttons and options (action flow)
+
+                  LN-03 Pantry Par Issue: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                   Goes to
+Issue                 Moves stock from linen room to pantry; prints LN-O01 issue slip                LN-O01
+Issue all floors      Builds the list for every pantry                                               --
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Pantry; Issue quantity; Received by
+
+Sends to          LN-O01
+
+                                      Page 14 of 26
+                                                                    Linen & Amenities Module - Functional Specification
+
+LN-04 Amenity Issues
+
+Type              List
+Purpose           Guest amenities and supplies issued to attendants, pantries and VIP preparations.
+Used by           Linen Room Attendant, Floor Supervisor
+Opened from       Menu: Amenities
+Leads to          LN-P02
+
+Field             Type       Req       Rules / validation                         Default / source
+                             .
+Issue no. / date  Display    A         --                                         --
+To                Display    A         Attendant, pantry, VIP room                --
+Items / quantity  Display    A         --                                         --
+
+Buttons and options (action flow)
+
+                  LN-04 Amenity Issues: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option   What happens                                                                     Goes to
+New issue         Opens LN-P02 Amenity Issue                                                       LN-P02
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Issue amenities
+LN-P02    Amenity Issue
+
+Data flow of this screen
+
+Reads             Shows: Issue no. / date; To; Items / quantity
+
+Writes            Nothing (view only)
+
+Sends to          LN-P02
+
+LN-P02 Amenity Issue
+
+Type              Pop-up
+Purpose           Issue amenities to a person, pantry or VIP room.
+Used by           Linen Room Attendant
+Part of           LN-04 Amenity Issues
+Opened from       LN-04
+
+Field             Type       Req       Rules / validation                         Default / source
+Issue to                     .                                                    --
+Items             Radio +    M         Attendant, Pantry, Room (VIP preparation   --
+Received by       Lookup               from HK-23)                                --
+                  Grid       M         Amenity items with quantity; VIP standard
+                                       pre-filled for VIP rooms (HKS-09)
+                  Signature  M         --
+
+Buttons and options (action flow)
+
+                                               Page 15 of 26
+                                                                 Linen & Amenities Module - Functional Specification
+
+Button / option           What happens                                                              Goes to
+Save                      Moves stock; VIP preparation marked "amenities issued" in HK-23           HK-23
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Issue to; Items; Received by
+
+Sends to            --
+
+LN-05 Linen Discard
+
+Type                List
+
+Purpose             Linen taken out of use (stained, torn, worn) with reason, approval and reuse.
+
+Used by             Linen Room Attendant, Executive Housekeeper
+
+Opened from         Menu: Discard; LN-01
+
+Leads to            LN-P04
+
+Field                     Type     Req    Rules / validation                                    Default / source
+                                   .
+Discard no. / date        Display         --                                                    --
+Items / quantity /        Display  A      --                                                    --
+value
+Reason                    Display  A
+
+Reuse                     Display  A      Stain, Tear, Worn / thin, Colour faded, Lost, --
+Status                    Display
+                                          Wash-life reached
+
+                                   A      Rags, Donate, Destroy                                 --
+
+                                   A      Draft, Pending approval, Approved, Rejected --
+
+Buttons and options (action flow)
+
+                    LN-05 Linen Discard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                              Goes to
+New discard                                                                                         LN-P04
+Approve                   Opens LN-P04 Discard Entry                                                --
+
+                          Approves (Executive Housekeeper); stock and value written off; cost
+                          posted (CC)
+
+Sub-screens and pop-ups
+
+Code      Name                            Type           Purpose
+                                          Pop-up         Record linen to discard
+LN-P04    Discard Entry
+
+Data flow of this screen
+
+Reads               Shows: Discard no. / date; Items / quantity / value; Reason; Reuse; Status
+
+Writes              Nothing (view only)
+
+Sends to            LN-P04
+
+                                                  Page 16 of 26
+                                                            Linen & Amenities Module - Functional Specification
+
+LN-P04 Discard Entry
+
+Type               Pop-up
+Purpose            Record linen to discard.
+Used by            Linen Room Attendant
+Part of            LN-05 Linen Discard
+Opened from        LN-05
+
+Field                    Type         Req    Rules / validation                            Default / source
+                                      .
+Item                     Lookup       M      --                                            --
+Quantity                 Number       M      --                                            --
+Reason                   Dropdown     M      LNS discard reasons                           --
+Photo                    Photo        O      Sample photo                                  --
+Reuse                    Dropdown     M      Rags, Donate, Destroy                         Rags
+Source                   Dropdown     O      Laundry, Room, Vendor (damage - claim)        Laundry
+
+Buttons and options (action flow)                                                               Goes to
+                                                                                                --
+Button / option          What happens
+
+Submit                   Sends for approval
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Item; Quantity; Reason; Photo; Reuse; Source
+
+Sends to           --
+
+LN-06 Physical Count
+
+Type               Form
+
+Purpose            Count all linen and amenities by location and compare with the system.
+
+Used by            Linen Room Attendant, Executive Housekeeper, Cost Controller
+
+Opened from        Menu: Counts; LN-01
+
+Leads to           LN-O02
+
+Field                    Type         Req    Rules / validation                            Default / source
+Count date / type                     .                                                    --
+Locations                Date /       M      Monthly (amenities), Quarterly (linen),       All
+Lines                    Dropdown            Annual                                        --
+Variance reason          Multi-selec  M      --                                            --
+                         t
+                         Grid         M      Item, location, system qty, counted qty,
+                                             variance qty and value
+                         Dropdown C          Above tolerance: Loss, Theft suspected,
+                                             Unrecorded discard, Count error
+
+                                             Page 17 of 26
+                                                         Linen & Amenities Module - Functional Specification
+
+Buttons and options (action flow)
+
+                   LN-06 Physical Count: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                 Goes to
+Start count            Freezes system quantities (movements after the snapshot are kept             --
+                       separately)
+Submit                 Sends for approval; approved variances adjust stock                          --
+Print count sheet      Prints LN-O02                                                                LN-O02
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Count date / type; Locations; Lines; Variance reason
+
+Sends to           LN-O02
+
+LN-07 Par Monitor & Reorder
+
+Type               List
+Purpose            Linen and amenity stock against par and reorder points, with purchase requests.
+Used by            Executive Housekeeper
+Opened from        Menu: Par & Reorder; LN-01
+Leads to           PR-02
+
+Field                  Type     Req  Rules / validation                                  Default / source
+                                .                                                        --
+Item                   Display       --                                                  --
+                       Display  A    From LNS and LN-02                                  --
+Par / reorder point /  Display                                                           --
+stock                  Display  A
+
+Daily usage / lead              A    Average usage, supplier lead time
+time
+                                A    Par - stock (rounded to pack size)
+Suggested order
+
+Buttons and options (action flow)
+
+             LN-07 Par Monitor & Reorder: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                      Page 18 of 26
+                                                                  Linen & Amenities Module - Functional Specification
+
+Button / option           What happens                                                                  Goes to
+                          Creates a purchase requisition in Purchase (PR-02) for selected lines         PR-02
+Create purchase
+request
+
+Data flow of this screen
+
+Reads              Shows: Item; Par / reorder point / stock; Daily usage / lead time; Suggested order
+
+Writes             Nothing (view only)
+
+Sends to           PR-02
+
+LN-08 Store Requisitions
+
+Type               List
+Purpose            Requisitions from housekeeping to the main stores for supplies and amenities.
+Used by            Linen Room Attendant, Executive Housekeeper
+Opened from        Menu: Requisitions
+Leads to           ST-P01
+
+Field                     Type     Req  Rules / validation                             Default / source
+                          Display  .                                                   --
+Requisition no. /         Display  A    Draft, Submitted, Approved, Issued, Part       --
+date / status                           issued, Rejected
+Items                              A    --
+
+Buttons and options (action flow)
+
+                   LN-08 Store Requisitions: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                                  Goes to
+New requisition                                                                                         ST-P01
+                          Opens ST-P01 Material Requisition in Stores with department
+Receive issue             Housekeeping                                                                  --
+
+                          Receives the stores issue into the linen room
+
+Data flow of this screen
+
+Reads              Shows: Requisition no. / date / status; Items
+
+Writes             Nothing (view only)
+
+Sends to           ST-P01
+
+                                        Page 19 of 26
+                                                           Linen & Amenities Module - Functional Specification
+
+LN-09 Amenity Consumption
+
+Type             Analysis
+Purpose          Amenity consumption per occupied room against the standard.
+Used by          Executive Housekeeper, Cost Controller
+Opened from      Menu: Consumption
+
+Field                Type         Req  Rules / validation                          Default / source
+Period                            .    --                                          This month
+Item                 Date                                                          --
+                     range        M
+                     Display
+                                  A    Issued, occupied rooms, per occupied room,
+
+                                       standard per room, variance %
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                               Goes to
+                                                                                                --
+Export               Excel / PDF
+
+Data flow of this screen
+
+Reads            Shows: Item
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+LN-10 Uniform Room
+
+Type             List
+Purpose          Uniform stock and issue to employees by entitlement; returns and replacements.
+Used by          Linen Room Attendant
+Opened from      Menu: Uniform Room
+Leads to         LN-P05
+
+Field                Type         Req  Rules / validation                          Default / source
+                                  .
+Employee             Display      A    Name, department, designation, size         --
+                     Display      A    Sets per uniform type (LNS)                 --
+Entitlement          Display      A    --                                          --
+
+Issued / returned /
+due for replacement
+
+Buttons and options (action flow)
+
+                 LN-10 Uniform Room: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                               Goes to
+Issue / return       Opens LN-P05 Uniform Issue / Return                                        LN-P05
+
+                                       Page 20 of 26
+                                                                  Linen & Amenities Module - Functional Specification
+
+Sub-screens and pop-ups
+
+Code      Name                        Type     Purpose
+                                      Pop-up   Issue, return or replace uniforms
+LN-P05    Uniform Issue / Return
+
+Data flow of this screen
+
+Reads            Shows: Employee; Entitlement; Issued / returned / due for replacement
+
+Writes           Nothing (view only)
+
+Sends to         LN-P05
+
+LN-P05 Uniform Issue / Return
+
+Type             Pop-up
+Purpose          Issue, return or replace an employee's uniform.
+Used by          Linen Room Attendant
+Part of          LN-10 Uniform Room
+Opened from      LN-10
+
+Field                Type         Req  Rules / validation                                Default / source
+                                  .    --                                                --
+Employee             Lookup /                                                            Issue
+                     Scan         M                                                      --
+Action               Radio                                                               Off
+                                  M    Issue, Return (on exit), Replace (damaged),       --
+Items / size /       Grid
+quantity                               Lost
+Deduction
+                                  M    Within entitlement unless approved
+Signature
+                     Toggle       C    Lost uniforms deducted through payroll (HR)
+                                       when policy says
+                     Signature M
+                                       --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                        Goes to
+                                                                                         --
+Save                 Updates uniform stock and the employee record; deduction sent to
+                     HR when set
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Employee; Action; Items / size / quantity; Deduction; Signature
+
+Sends to         --
+
+LN-11 Linen & Amenities Reports
+
+Type             Report library
+Purpose          All reports.
+Used by          Executive Housekeeper, Cost Controller, GM
+Opened from      Menu: Reports
+
+Item                     What it shows / does
+Reports                  LN-R01 to LN-R07
+
+Buttons and options (action flow)
+
+                                              Page 21 of 26
+Button / option      What happens                     Linen & Amenities Module - Functional Specification
+Run                  Shows the report
+                                                                                               Goes to
+                                                                                                  --
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                       Page 22 of 26
+                                                                       Linen & Amenities Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                            Figure 4. Linen & Amenities Module data flow with other modules
+
+From              To                       Data passed                                        When
+                  Linen & Amenities        Exchanges, batches, vendor challans                On save
+Laundry           Linen & Amenities        Supplies used per room                             On save
+
+Housekeeping      Linen & Amenities        VIP amenity needs (HK-23)                          Daily
+Mobile App        Linen & Amenities        Issues into the linen room                         On issue
+                  Purchase                 Purchase requests                                  On request
+Housekeeping
+                  Cost Control             Discards, variance, consumption cost               On approval /
+Stores                                                                                        month end
+                  HR & Payroll             Uniform deductions                                 On save
+Linen &
+Amenities
+
+Linen &
+Amenities
+
+Linen &
+Amenities
+
+Event                       Data written                               Who uses it
+Stock moved                 Movement line                              Stock by location
+Discard approved            Write-off                                  Cost Control
+Count approved              Adjustments                                Cost Control
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+StockBalance / Movement / Discard / Count / UniformIssue
+
+Linen and amenity records.
+
+Field                       Type           Notes
+
+StockBalance                record         item_id, location_id, qty
+
+Movement                    record         date, type, item_id, from, to, qty, doc_ref, user
+
+Discard                     record         no, lines (item, qty, reason, reuse, photo), status, approved_by
+
+Count                       record         date, type, lines (item, location, system, counted, variance, reason),
+                                           status
+
+UniformIssue                record         employee_id, item_id, size, qty, action, deduction, signature
+
+                                           Page 23 of 26
+                                               Linen & Amenities Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Stock changes only through movements with a document; no direct edit of balances.
+BR-02  Pantry issues cannot exceed linen room stock; pantry stock cannot go below zero.
+BR-03  Discards need approval; approved discards cannot be reversed.
+BR-04  Counts freeze system stock at start; variances above tolerance need a reason and approval.
+BR-05  Reorder suggestion = par - stock at reorder point; purchase requests go through Purchase approval.
+BR-06  Uniform issue within entitlement; extra or lost uniforms need approval and follow the deduction policy.
+
+8. Notifications and Messages
+
+Trigger                         Who is notified        Channel
+Item below reorder point        Executive Housekeeper  In-app
+Discard waiting approval        Executive Housekeeper  In-app
+Count variance above tolerance  Cost Controller        In-app
+
+                                Page 24 of 26
+                                                                 Linen & Amenities Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Linen Att.  Supervisor  Exec. HK      Stores     Cost Ctrl  GM
+View stock
+Issues and transfers                                                    R                     
+Discard entry / approve                       R                         --         --         --
+Counts / approve                / --        / --        /               --         R          R
+Purchase request                / --          --        /               --       /            R
+Uniforms                          --          --                        --         --         --
+Reports                                       --                        --         --         --
+                                  R           R                         R                     
+
+10. Reports
+
+Code    Report             Content                               Filters / format      Used by
+LN-R01                     Stock by location and par sets        Date
+LN-R02  Linen inventory    Discards and losses by reason, value                        Executive
+LN-R03  and par            Variance by item and location         Period                Housekeeper
+LN-R04                     vs standard
+        Linen loss and                                           Count                 GM, Cost
+LN-R05  discard            By floor and item                     Period                Controller
+
+        Count variance                                                                 Cost Controller
+
+        Amenity                                                                        Executive
+        consumption per                                                                Housekeeper
+        occupied room
+                                                                 Period                Executive
+        Pantry issues                                            Period                Housekeeper
+                                                                 Month
+LN-R06  Uniform issue and  By department                                               HR, Executive
+LN-R07  replacement        Cost per occupied room                                      Housekeeper
+
+        Linen and amenity                                                              GM
+        cost
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+Audit
+Usability     Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+              Every create, change, status change, approval, print and export is written to the audit log with
+              user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+              Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+              column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+              screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                                       Page 25 of 26
+                                                          Linen & Amenities Module - Functional Specification
+
+Area            Requirement
+Availability
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+Multi-property  outages.
+
+Integrations    One login can see several hotels by permission; masters can be shared across properties or kept
+ready           per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Par level used today for linen (proposed 3 par: in use, in laundry, in reserve).
+2. Number of pantries and their par.
+3. Amenity list and per-room standard.
+4. Uniform entitlement per department and deduction policy for lost uniforms.
+5. Count frequency (proposed monthly amenities, quarterly linen).
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from              How it is covered here
+                         Presentation slide 11 (LN        LN-02, LN-07, LN-04, LN-08
+Linen stock against par  module)
+levels, guest amenity                                     LN-X01, LN-P01
+issues and housekeeping  SetupMyHotel housekeeping        LN-07, LN-06, LN-05, LN-X03
+store requisitions       checklist
+
+Linen room inventory     Oxmaint linen and amenity guide
+tracked by movement
+(barcode)
+
+3 par, reorder point
+formula, counts monthly
+/ quarterly, discard
+reasons, wash-count
+retirement
+
+13.1 Research sources
+
+· Oxmaint - Hotel linen and amenity inventory tracking -
+
+    https://oxmaint.com/industries/hospitality/hotel-linen-amenity-inventory-tracking-cmms-guide-2026
+
+· Lodging Magazine - How many linens are enough - https://lodgingmagazine.com/how-many-linens-are-enough/
+
+                         Page 26 of 26
+

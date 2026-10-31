@@ -74,6 +74,7 @@ export const NAV = [
     { code: "HKS-01", label: "Housekeeping Setup", icon: "broom", href: "/housekeeping-setup/hks-01-housekeeping-setup-home/" },
     { code: "LAS-01", label: "Laundry Setup", icon: "layers", href: "/laundry-setup/las-01-laundry-setup-home/" },
     { code: "MBS-01", label: "Minibar Setup", icon: "minibar", href: "/minibar-setup/mbs-01-minibar-setup-home/" },
+    { code: "LNS-01", label: "Linen Setup", icon: "bed", href: "/linen-and-amenities-setup/lns-01-linen-and-amenities-setup-home/" },
   ] },
   { id: "housekeeping", label: "Housekeeping", items: [
     { code: "HK-01", label: "Dashboard", icon: "layout-dashboard", href: "/housekeeping/hk-01-housekeeping-dashboard/" },
@@ -135,7 +136,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|LNS|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -143,6 +144,7 @@ export function navParent(code) {
   if (main.startsWith("HKS-")) return "HKS-01";
   if (main.startsWith("LAS-")) return "LAS-01";
   if (main.startsWith("MBS-")) return "MBS-01";
+  if (main.startsWith("LNS-")) return "LNS-01";
   if (main.startsWith("HK-")) return "HK-01";
   if (main.startsWith("LA-")) return "LA-01";
   if (main.startsWith("MB-")) return "MB-01";

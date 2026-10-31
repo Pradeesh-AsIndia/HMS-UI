@@ -1,0 +1,307 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Linen & Amenities Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   LNS
+Module group:  Housekeeping
+Application:   Hotel PMS web application
+                                                       Screen Inventory & Flows · Linen & Amenities Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Linen & Amenities Setup, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Linen & Amenities Setup Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance         Main            Sub-scre  Pop-up   Off-screen                  Outputs &  Total
+                          screens         ens       windows  processes                   reports    12
+ Module
+                          7               0         1        3                           1
+ Linen & Amenities Setup
+ (LNS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           LNS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   LNS-01-1
+                 in the web app.                                                           LNS-P01
+                                                                                           LNS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  LNS-O01 / LNS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+LNS              Linen & Amenities Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                          Page 2 of 9
+                                                                                                                       Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Linen & Amenities Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                                    When
+                         Store items                                                    On change
+Stores  Linen &          Rooms and room types                                           On change
+Amenities Setup          Designations                                                   On change
+                         Items, locations, par, reasons, uniforms                       On save
+Reservation Setup        Items                                                          On save
+Linen & Amenities Setup
+                                                                   Who uses it
+HR & Payroll  Linen &                                              LN-07
+Amenities Setup
+
+Linen & Amenities Setup
+ Linen & Amenities
+
+Linen & Amenities Setup
+ Laundry /
+Housekeeping Setup
+
+Events and the data they write
+
+Event             Data written
+
+Par recalculated  Par and reorder points
+
+                                          Page 3 of 9
+                                                          Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen           Who         What happens              Data written  Next
+1     LNS-02 / LNS-03  Exec. HK    Items                     Items         LNS-04
+2     LNS-04           Exec. HK    Locations                 Locations
+3     LNS-05           Exec. HK    Par                       Par           LNS-05
+4     LNS-06 / LNS-07  Exec. HK /  Reasons, count, uniforms  Settings
+                       HR                                                  LNS-06
+
+                                                                           LN-06
+                                                                           opening
+                                                                           count
+
+                                   Page 4 of 9
+                                                                                                                       Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 3
+
+Linen & Amenities Setup - screen flow
+
+7 main screens · 0 sub-screens · 1 pop-up windows · 3 off-screen processes · 1 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Item record
+
+Status    Meaning                               Set by       Can move to
+Active    In use                                             Inactive
+                                                Executive
+Inactive  Not used for new issues               Housekeeper  Active
+
+                                                Executive
+                                                Housekeeper
+
+Workflows              Screen path
+                       LNS-02  LNS-03  LNS-04  LNS-05  LNS-06  LNS-07  LN-06
+ Workflow
+
+ Setting up linen and
+ amenities
+
+                                   Page 5 of 9
+                                                               Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                      Writes                        Sends to
+                     Shows: Cards               Nothing (view only)           LNS-02, LNS-07, LNS-X01
+LNS-01 Linen &
+Amenities Setup      --                         Saves: Item; Category; Size   LNS-P01
+Home                                            / colour / material / GSM;
+                                                Unit cost; Wash life; Store   --
+LNS-02 Linen Items                              item                          LNS-P01
+                                                                              --
+LNS-P01 Item Form --                            Saves: Item fields
+
+LNS-03 Amenity &     --                         Saves: Item; Store item;
+                                                Unit / pack size; Guest
+Supply Items                                    amenity
+
+LNS-04 Stock         --                         Saves: Location; Type; Floor
+Locations
+                     Shows: Hotel par; Reorder  Saves: Hotel par multiplier; --
+LNS-05 Par Levels    point                      Per-room quantity; Lead
+                                                time (days) / pack size;
+                                                Pantry par
+
+LNS-06 Discard       --                         Saves: Discard reasons;       --
+
+Reasons & Count                                 Reuse options; Linen count
+
+Settings                                        frequency; Amenity count
+
+                                                frequency; Variance
+
+                                                tolerance (%)
+
+LNS-07 Uniform       --                         Saves: Uniform item; Sizes; --
+                                                Entitlement; Replacement
+Types & Entitlement                             period; Lost-uniform
+                                                deduction
+
+                                                Page 6 of 9
+                                                                                                                       Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+LNS-01 Linen & Amenities Setup Home
+
+Button / option     What happens                          Goes to
+Open card           Opens LNS-02 to LNS-07
+                                                          LNS-02 Linen Items, LNS-07
+Validate            Runs LNS-X01                          Uniform Types & Entitlement
+
+                                                          LNS-X01 Setup validation
+
+LNS-02 Linen Items
+
+Button / option     What happens                          Goes to
+Add item            Opens LNS-P01 Item Form               LNS-P01 Item Form
+                                                          Goes to
+LNS-P01 Item Form                                         stays on screen
+                                                          stays on screen
+Button / option     What happens
+                                                          Goes to
+Save                Saves                                 LNS-P01 Item Form
+
+Cancel              Closes
+
+LNS-03 Amenity & Supply Items
+
+Button / option     What happens
+Add item            Opens LNS-P01 Item Form
+
+LNS-04 Stock Locations
+
+                                             Page 7 of 9
+                                                 Screen Inventory & Flows · Linen & Amenities Setup
+
+Button / option    What happens                                     Goes to
+Add location       Adds a row                                       stays on screen
+
+LNS-05 Par Levels  What happens                                     Goes to
+                   Saves par settings                               stays on screen
+ Button / option   Recalculates hotel par from rooms and standards  stays on screen
+ Save
+ Recalculate                                                        Goes to
+                                                                    stays on screen
+LNS-06 Discard Reasons & Count Settings
+
+Button / option    What happens
+
+Save               Saves settings
+
+LNS-07 Uniform Types & Entitlement
+
+Button / option    What happens                                     Goes to
+Add item           Adds a row                                       stays on screen
+
+                                    Page 8 of 9
+                                                                  Screen Inventory & Flows · Linen & Amenities Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (7)
+
+Code     Screen             Purpose                               Opened from         Leads to
+                            Checklist.                            Menu: Setup Home    LNS-02, LNS-07,
+LNS-01   Linen & Amenities                                                            LNS-X01
+         Setup Home         Linen item master.                    Menu: Linen Items;  LNS-P01
+                                                                  LNS-01
+LNS-02 Linen Items                                                Menu: Amenity       LNS-P01
+                                                                  Items
+LNS-03   Amenity & Supply   Guest amenities and housekeeping      Menu: Locations     --
+LNS-04   Items              supplies linked to store items.
+LNS-05   Stock Locations                                          Menu: Par Levels    --
+LNS-06                      Places where linen and amenities are
+LNS-07   Par Levels         held.                                 Menu: Discard &     --
+
+         Discard Reasons &  How much linen the hotel and each     Count
+         Count Settings     pantry should hold.
+         Uniform Types &                                          Menu: Uniforms;     --
+         Entitlement        Discard reasons, reuse options and
+                            count settings.                       LNS-01
+
+                            Uniform items, sizes and sets per
+                            designation.
+
+Pop-up windows (1)
+
+Code     Pop-up             Opened from              Purpose
+                            LNS-02, LNS-03           Create or edit an item.
+LNS-P01  Item Form
+
+Off-screen processes (3)
+
+Code     Process            Runs when                        What it does
+                                                             Every item used in room standards exists; pantries
+LNS-X01 Setup validation    On LNS-01                        have par; amenities link to store items
+                                                             Recalculates hotel par and reorder points
+LNS-X02 Par calculator      Rooms or standards
+LNS-X03 Setup audit logger  change                           Old and new values
+
+                            Every change
+
+Outputs and reports (1)
+
+Code     Name               Content                                                Format / filters
+                                                                                   PDF
+LNS-O01 Par sheet           Par per item and pantry
+
+                                                Page 9 of 9
+
