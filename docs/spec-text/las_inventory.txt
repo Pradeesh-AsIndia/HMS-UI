@@ -1,0 +1,402 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Laundry Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   LAS
+Module group:  Housekeeping
+Application:   Hotel PMS web application
+                                                   Screen Inventory & Flows · Laundry Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Laundry Setup, with the screen flow, action flow, workflows and data flow between them.
+It is built from the Laundry Setup Functional Specification and the GM approval document, and uses the
+same codes.
+
+Count at a glance     Main      Sub-scre  Pop-up   Off-screen                            Outputs &  Total
+                      screens   ens       windows  processes                             reports    18
+ Module
+                      10        0         3        3                                     2
+ Laundry Setup (LAS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           LAS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   LAS-01-1
+                 in the web app.                                                           LAS-P01
+                                                                                           LAS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  LAS-O01 / LAS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+LAS              Laundry Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                Page 2 of 11
+                                                                                                                                       Screen Inventory & Flows · Laundry Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Laundry Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                          When
+                         Charge codes and tax                                 On change
+Front Desk Setup 
+Laundry Setup            Vendor master                                        On change
+
+Purchase  Laundry        Chemical items                                       On change
+Setup                    Linen and uniform items                              On change
+
+Stores  Laundry Setup    Services, prices, posting rules, vendors, machines,  On save / version date
+                         programmes, locations
+Linen & Amenities Setup
+ Laundry Setup
+
+Laundry Setup  Laundry
+
+Events and the data they write
+
+Event          Data written                   Who uses it
+                                              LA-03 pricing
+Price version  Active version
+activated                                     LA
+
+Setting saved  Audit line
+
+                                Page 3 of 11
+                                                                  Screen Inventory & Flows · Laundry Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen           Who         What happens                   Data written   Next
+1     LAS-02                       Services and times             Services       LAS-03
+                       Laundry                                    Price version  LAS-04
+2     LAS-03           Manager     Items and prices; approval     Posting rules  LAS-05
+                                                                  Terms          LAS-06
+3     LAS-04           Laundry     Charge codes and posting       Masters        LAS-10
+                       Manager     Liability and terms            Settings       LA go-live
+4     LAS-05
+                       Accounts    Vendors, machines,
+5     LAS-06 - LAS-09              programmes, locations
+                       Exec. HK /  Numbering, alerts, validation
+6     LAS-10 / LAS-01  GM
+
+                       Laundry
+                       Manager
+
+                       Admin
+
+                                   Page 4 of 11
+                                                                                                                                       Screen Inventory & Flows · Laundry Setup
+
+SECTION 3
+
+Laundry Setup - screen flow
+
+10 main screens · 0 sub-screens · 3 pop-up windows · 3 off-screen processes · 2 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Price list version
+
+Status      Meaning                                        Set by           Can move to
+Draft       New version being prepared                     Laundry Manager  Pending approval
+Pending     Waiting for approval                           System           Approved, Draft
+approval                                                                    (rejected)
+Approved    Will apply from valid-from date                Approver         Active
+Active      In use                                         LAS-X02          Superseded
+Superseded  Replaced by a newer version                    LAS-X02          --
+
+Workflows            Screen path
+                     LAS-02  LAS-03  LAS-04  LAS-05  LAS-06 ... LAS-10  LAS-01
+ Workflow
+ Setting up laundry  LAS-03  DA-03  LAS-X02
+ before go-live
+ Changing prices
+
+                                             Page 5 of 11
+                                                 Screen Inventory & Flows · Laundry Setup
+
+Setting up laundry before go-live
+
+                                   Page 6 of 11
+                                                          Screen Inventory & Flows · Laundry Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads            Writes                           Sends to
+                    Shows: Cards     Nothing (view only)              LAS-02, LAS-10, LAS-X01
+LAS-01 Laundry
+Setup Home          --               Saves: Service code / name;      LAS-P01
+                                     Turnaround; Cut-off time;        --
+LAS-02 Service                       Surcharge; Working days;         LAS-P02, LAS-O01
+Types                                Available for; Active            --
+                                                                      FDS-08
+LAS-P01 Service     --               Saves: Code / name;
+                                     Turnaround / cut-off;            --
+Form                                 Surcharge %; Working days        LAS-P03
+                                                                      --
+LAS-03 Items & Price --              Saves: Item; Category; Price     --
+List                                 per service; Dry-clean only;     --
+                                     Valid from; Image                --
+LAS-P02 Item Form --                                                  LA-O01
+                                     Saves: Item name;
+LAS-04 Posting &    Shows: GST rate  Category; Prices; Dry-clean
+Tax                                  only; Sort order
+
+LAS-05 Liability &  --               Saves: Charge code
+                                     (laundry); Charge code (dry
+Laundry List Terms                   cleaning); Post when;
+                                     Itemised posting; Late
+LAS-06 Laundry      --               charge window; Staff
+                                     laundry charged
+Vendors & Rate
+                                     Saves: Liability limit; Claims
+Cards                                accepted within; Count rule;
+                                     Not responsible for; Terms
+LAS-P03 Vendor Rate --               text
+Card
+                                     Saves: Vendor; Services;
+LAS-07 Machines     --               Turnaround (days); Rate
+                                     card; Shortage charge rule;
+LAS-08 Wash         --               Active
+
+Programmes &                         Saves: Vendor; Item / rate /
+                                     unit; Valid from
+Dosage
+                                     Saves: Machine; Type;
+LAS-09 Linen        --               Capacity (kg); Asset no.;
+                                     Active
+Exchange Locations
+                                     Saves: Programme;
+LAS-10 Numbering, --                 Temperature / time;
+Prints & Alerts                      Chemicals; Suitable items
+
+                                     Saves: Location;
+                                     Department / cost centre;
+                                     Exchange days / times;
+                                     Active
+
+                                     Saves: Order number
+                                     format; Challan number
+                                     format; Tag printer; Bill
+                                     layout; Alert: express due
+                                     in; Alert: guest departing
+                                     with laundry; Alert: challan
+                                     overdue after
+
+                                     Page 7 of 11
+                                                                                                                                       Screen Inventory & Flows · Laundry Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+LAS-01 Laundry Setup Home
+
+Button / option  What happens                                              Goes to
+Open card        Opens LAS-02 to LAS-10
+                                                                           LAS-02 Service Types, LAS-10
+Validate         Runs LAS-X01 Setup validation                             Numbering, Prints & Alerts
+
+                                                                           LAS-X01 Setup validation
+
+LAS-02 Service Types
+
+Button / option  What happens                                              Goes to
+Add service      Opens LAS-P01 Service Form                                LAS-P01 Service Form
+
+LAS-P01 Service Form                                                       Goes to
+                                                                           stays on screen
+Button / option  What happens                                              stays on screen
+
+Save             Saves the service
+
+Cancel           Closes without saving
+
+LAS-03 Items & Price List
+
+Button / option  What happens                                              Goes to
+Add item         Opens LAS-P02 Item Form                                   LAS-P02 Item Form
+
+                                                             Page 8 of 11
+                                                         Screen Inventory & Flows · Laundry Setup
+
+Button / option     What happens                                              Goes to
+New price version                                                             stays on screen
+                    Copies the current list to a new version with a future
+Print laundry list  valid-from date; approval required                        LAS-O01 Guest laundry list
+                                                                              (room form)
+                    Prints LAS-O01 guest laundry list (form placed in rooms)
+                                                                              Goes to
+LAS-P02 Item Form                                                             stays on screen
+                                                                              stays on screen
+Button / option     What happens
+
+Save                Saves the item
+
+Cancel              Closes without saving
+
+LAS-04 Posting & Tax
+
+Button / option     What happens                                              Goes to
+Save                Saves posting rules                                       stays on screen
+Open charge codes   Opens FDS-08 Charge Codes                                 FDS-08
+
+LAS-05 Liability & Laundry List Terms                                         Goes to
+                                                                              stays on screen
+Button / option     What happens
+
+Save                Saves; change needs approval
+
+LAS-06 Laundry Vendors & Rate Cards
+
+Button / option     What happens                                              Goes to
+Add vendor          Opens LAS-P03 Vendor Rate Card                            LAS-P03 Vendor Rate Card
+
+LAS-P03 Vendor Rate Card                                                      Goes to
+                                                                              stays on screen
+Button / option     What happens                                              stays on screen
+
+Save                Saves the rate card                                       Goes to
+                                                                              stays on screen
+Cancel              Closes without saving
+                                                                              Goes to
+LAS-07 Machines     What happens                                              stays on screen
+                    Adds a row
+ Button / option                                                              Goes to
+ Add machine                                                                  stays on screen
+
+LAS-08 Wash Programmes & Dosage
+
+Button / option     What happens
+
+Add programme       Adds a row
+
+LAS-09 Linen Exchange Locations
+
+Button / option     What happens
+
+Add location        Adds a row
+
+                                           Page 9 of 11
+                                                  Screen Inventory & Flows · Laundry Setup
+
+LAS-10 Numbering, Prints & Alerts
+
+Button / option  What happens                     Goes to
+Save             Saves settings                   stays on screen
+Preview bill     Shows LA-O01 with sample data    LA-O01
+
+                                   Page 10 of 11
+                                                                     Screen Inventory & Flows · Laundry Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (10)
+
+Code     Screen               Purpose                                Opened from         Leads to
+                                                                     Menu: Setup Home    LAS-02, LAS-10,
+LAS-01   Laundry Setup        Checklist of laundry settings with                         LAS-X01
+         Home                 status and links.                      Menu: Services;     LAS-P01
+                                                                     LAS-01
+LAS-02 Service Types          Laundry services, turnaround and       Menu: Items &       LAS-P02, LAS-O01
+                              surcharges.                            Prices
+LAS-03 Items & Price List                                            Menu: Posting &     FDS-08
+                              Guest laundry items and prices for     Tax
+LAS-04 Posting & Tax          each service, with validity dates.     Menu: Liability     --
+
+                              How laundry charges post to folios.
+
+LAS-05   Liability & Laundry  Damage and loss rules and the terms    Menu: Vendors       LAS-P03
+LAS-06   List Terms           printed on the laundry list.
+LAS-07                        Outside laundries and their rates.     Menu: Machines & --
+         Laundry Vendors &                                           Programmes
+         Rate Cards           Laundry machines and capacities.
+
+         Machines
+
+LAS-08   Wash Programmes      Wash programmes and chemical           Menu: Machines & --
+LAS-09   & Dosage             dosage per kg.                         Programmes
+LAS-10
+         Linen Exchange       Departments and locations that         Menu: Locations     --
+         Locations            exchange linen with the laundry.
+                                                                     Menu: Numbering &   LA-O01
+         Numbering, Prints    Number series, tag and print layouts,  Alerts; LAS-01
+         & Alerts             alert thresholds.
+
+Pop-up windows (3)
+
+Code     Pop-up               Opened from             Purpose
+                              LAS-02                  Create or edit a laundry service.
+LAS-P01  Service Form         LAS-03                  Create or edit a laundry item.
+                              LAS-06                  Enter a vendor's rates.
+LAS-P02  Item Form
+
+LAS-P03  Vendor Rate Card
+
+Off-screen processes (3)
+
+Code     Process              Runs when               What it does
+                                                      Checks services, prices for every active item, charge
+LAS-X01 Setup validation      Validate on LAS-01      codes linked, liability text
+                                                      Activates the new price list version
+LAS-X02 Price version switch  Midnight of valid-from
+LAS-X03 Setup audit logger    date                    Old and new values, user, time
+
+                              Every change
+
+Outputs and reports (2)
+
+Code     Name                 Content                                                 Format / filters
+                                                                                      Print / PDF
+LAS-O01  Guest laundry list   Items, prices, services, terms
+         (room form)                                                                  PDF
+
+LAS-O02 Price list            All prices by service
+
+                                         Page 11 of 11
+

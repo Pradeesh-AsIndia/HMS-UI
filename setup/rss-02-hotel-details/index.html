@@ -1,0 +1,2282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hotel Details · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/setup.css">
+    <link rel="stylesheet" href="rss-02-hotel-details.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="RSS-02" data-code="RSS-02" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup" open>
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item is-active" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="RSS-02" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code, filters and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/setup/rss-01-setup-home-checklist/">Reservation Setup</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Hotel Details</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Hotel Details</h1>
+              </div>
+              <span class="code-chip" title="Screen code">RSS-02</span>
+              <div class="page-header__actions">
+                <a class="btn" href="/setup/rss-01-setup-home-checklist/" data-leads-to="RSS-01">Back to Setup Home</a>
+                <button class="btn btn--primary" type="submit" form="rss02-form">Save changes</button>
+              </div>
+            </div>
+          </header>
+          <form id="rss02-form" class="stack" action="#" novalidate>
+            <div class="stabs">
+              <input type="radio" name="h2" id="h2-1" checked aria-label="Identity"><input type="radio" name="h2" id="h2-2" aria-label="Location"><input type="radio" name="h2" id="h2-3" aria-label="Operations"><input type="radio" name="h2" id="h2-4" aria-label="Spaces"><input type="radio" name="h2" id="h2-5" aria-label="People"><input type="radio" name="h2" id="h2-6" aria-label="Finance"><input type="radio" name="h2" id="h2-7" aria-label="Guests"><input type="radio" name="h2" id="h2-8" aria-label="Systems"><input type="radio" name="h2" id="h2-9" aria-label="Review">
+              <div class="stabs__list" role="tablist">
+                <label for="h2-1">Identity</label>
+                <label for="h2-2">Location</label>
+                <label for="h2-3">Operations</label>
+                <label for="h2-4">Spaces</label>
+                <label for="h2-5">People</label>
+                <label for="h2-6">Finance</label>
+                <label for="h2-7">Guests</label>
+                <label for="h2-8">Systems</label>
+                <label for="h2-9">Review</label>
+              </div>
+              <div class="stabs__panels">
+                <section class="stabs__panel" data-code="RSS-02-T1" aria-label="Identity">
+                  <section class="card" data-code="RSS-02-50">
+                    <h2 class="s-card-title">Hotel identity</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f1">Hotel name <span class="field__req">*</span></label>
+                        <input class="field__input" id="f1" type="text" value="The Aviv Kochi" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f2">Short name <span class="field__req">*</span></label>
+                        <input class="field__input" id="f2" type="text" value="The Aviv Kochi" required>
+                        <span class="field__hint">Shown in the top bar and on SMS</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f3">Property code</label>
+                        <input class="field__input" id="f3" type="text" value="">
+                        <span class="field__hint">Internal code, e.g. FKC. Not yet confirmed by the hotel</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f4">Property type</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f4">
+                            <option selected>Hotel</option>
+                            <option>Resort</option>
+                            <option>Serviced apartments</option>
+                            <option>Boutique hotel</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f5">Legal entity name</label>
+                        <input class="field__input" id="f5" type="text" value=""><span class="field__hint">As on the GST certificate</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f6">Owning group</label>
+                        <input class="field__input" id="f6" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f7">Brand</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f7">
+                            <option selected>Aviv Hotels</option>
+                            <option>Other</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f8">Other brand name</label>
+                        <input class="field__input" id="f8" type="text" value=""><span class="field__hint">Only if Brand is Other</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f9">Brand code</label>
+                        <input class="field__input" id="f9" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f10">Operating model</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f10">
+                            <option selected>Select…</option>
+                            <option>Owned and operated</option>
+                            <option>Franchise</option>
+                            <option>Management contract</option>
+                            <option>Lease</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f11">Service positioning</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f11">
+                            <option selected>Select…</option>
+                            <option>Luxury</option>
+                            <option>Upper upscale</option>
+                            <option>Upscale</option>
+                            <option>Select service</option>
+                            <option>Economy</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f12">Total rooms</label>
+                        <input class="field__input num" id="f12" type="number" value="92" readonly><span class="field__hint">Counted from Rooms (RSS-04)</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f13">Official classification</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f13">
+                            <option selected>Not classified</option>
+                            <option>3 star</option>
+                            <option>4 star</option>
+                            <option>5 star</option>
+                            <option>5 star deluxe</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f14">Classification authority</label>
+                        <input class="field__input" id="f14" type="text" value=""><span class="field__hint">e.g. Ministry of Tourism</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f15">Classification evidence reference</label>
+                        <input class="field__input" id="f15" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f16">Classification expiry</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f16" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v"><span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span></span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f16-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f16-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                                <option value="2031">2031</option>
+                                <option value="2032" class="lp">2032</option>
+                                <option value="2033">2033</option>
+                                <option value="2034">2034</option>
+                                <option value="2035">2035</option>
+                                <option value="2036" class="lp">2036</option>
+                                <option value="2037">2037</option>
+                                <option value="2038">2038</option>
+                                <option value="2039">2039</option>
+                                <option value="2040" class="lp">2040</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f16" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f16" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f17">Website</label>
+                        <input class="field__input" id="f17" type="url" value="https://avivkochi.example">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f18">Guest-facing description</label>
+                      <textarea class="field__input field__input--area" id="f18"></textarea>
+                      <span class="field__hint">Shown on confirmations and the booking engine</span>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-68">
+                    <h2 class="s-card-title">Owner and operator</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f19">Owner name <span class="field__req">*</span></label>
+                        <input class="field__input" id="f19" type="text" value="" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f20">Owning company / entity</label>
+                        <input class="field__input" id="f20" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f21">Designation</label>
+                        <input class="field__input" id="f21" type="text" value="Managing Director">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f22">Owner mobile</label>
+                        <input class="field__input num" id="f22" type="tel" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f23">Owner email</label>
+                        <input class="field__input" id="f23" type="email" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f24">Owner PAN</label>
+                        <input class="field__input" id="f24" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f25">Property owner entity</label>
+                        <input class="field__input" id="f25" type="text" value=""><span class="field__hint">Entity that owns the building</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f26">Operator entity</label>
+                        <input class="field__input" id="f26" type="text" value=""><span class="field__hint">Entity that runs the hotel</span>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-73">
+                    <h2 class="s-card-title">Loyalty &amp; distribution</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f27">Central system property code</label>
+                        <input class="field__input" id="f27" type="text" value="">
+                        <span class="field__hint">Needed for the Aviv connection. Not yet confirmed by the hotel</span>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">Aviv Club bookings</span>
+                        <label class="sw"><input type="checkbox" role="switch" checked><span class="sw__track"></span>Accept Aviv Club members</label>
+                      </div>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T2" aria-label="Location">
+                  <section class="card" data-code="RSS-02-51">
+                    <h2 class="s-card-title">Address and location</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f28">Street address <span class="field__req">*</span></label>
+                        <input class="field__input" id="f28" type="text" value="Bristow Road, Willingdon Island" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f29">City <span class="field__req">*</span></label>
+                        <input class="field__input" id="f29" type="text" value="Kochi" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f30">District</label>
+                        <input class="field__input" id="f30" type="text" value="Ernakulam">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f31">State <span class="field__req">*</span></label>
+                        <input class="field__input" id="f31" type="text" value="Kerala" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f32">Postal code <span class="field__req">*</span></label>
+                        <input class="field__input" id="f32" type="text" value="682003" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f33">Country</label>
+                        <input class="field__input" id="f33" type="text" value="India">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f34">Latitude</label>
+                        <input class="field__input num" id="f34" type="number" value="9.9672">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f35">Longitude</label>
+                        <input class="field__input num" id="f35" type="number" value="76.2685">
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-74">
+                    <h2 class="s-card-title">Getting here</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f36">Nearest airport</label>
+                        <input class="field__input" id="f36" type="text" value="Cochin International Airport">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f37">Airport IATA code</label>
+                        <input class="field__input" id="f37" type="text" value="COK">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f38">Airport distance</label>
+                        <input class="field__input" id="f38" type="text" value=""><span class="field__hint">in km</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f39">Transfer time</label>
+                        <input class="field__input" id="f39" type="text" value=""><span class="field__hint">by road, in minutes</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f40">Rail / metro station</label>
+                        <input class="field__input" id="f40" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f41">Airport transfer</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f41">
+                            <option selected>Available</option>
+                            <option>On request</option>
+                            <option>Not available</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                        <span class="field__hint">One way ₹1,940, see Add-ons</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f42">Arrival directions</label>
+                      <textarea class="field__input field__input--area" id="f42"></textarea>
+                      <span class="field__hint">Shown on the confirmation and voucher</span>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T3" aria-label="Operations">
+                  <section class="card" data-code="RSS-02-72">
+                    <h2 class="s-card-title">Operations</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f43">Check-in time</label>
+                        <input class="field__input num" id="f43" type="time" value="15:00">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f44">Check-out time</label>
+                        <input class="field__input num" id="f44" type="time" value="12:00">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f45">Night audit time</label>
+                        <input class="field__input num" id="f45" type="time" value="02:00">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f46">Time zone</label>
+                        <input class="field__input" id="f46" type="text" value="Asia/Kolkata">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f47">Base currency</label>
+                        <input class="field__input" id="f47" type="text" value="INR – Indian rupee (₹)" readonly>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f48">Initial business date</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f48" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v">
+                              <span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span>
+                            </span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f48-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f48-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f48" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="22" checked>22</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f48" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                        <span class="field__hint">The date the system starts from</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f49">Business-day rollover</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f49">
+                            <option selected>After night audit</option>
+                            <option>At midnight</option>
+                            <option>Manual</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f50">Early check-in handling</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f50">
+                            <option selected>Subject to availability</option>
+                            <option>Charged as extra night</option>
+                            <option>Not offered</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f51">Late check-out handling</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f51">
+                            <option selected>Subject to availability</option>
+                            <option>Half-day charge</option>
+                            <option>Full-day charge</option>
+                            <option>Not offered</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f52">Primary language</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f52">
+                            <option selected>English</option>
+                            <option>Hindi</option>
+                            <option>Malayalam</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f53">Additional languages</label>
+                        <input class="field__input" id="f53" type="text" value="Hindi, Malayalam">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f54">Front desk coverage</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f54">
+                            <option selected>24 hours</option>
+                            <option>Limited hours</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-75">
+                    <h2 class="s-card-title">Property lifecycle</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f55">Property lifecycle</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f55">
+                            <option>Pre-opening</option>
+                            <option selected>Operating</option>
+                            <option>Under renovation</option>
+                            <option>Temporarily closed</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f56">Opening date</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f56" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v"><span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span></span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f56-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f56-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f56" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f56" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f57">Renovation date</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f57" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v"><span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span></span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f57-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f57-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f57" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f57" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f58">Operating notes</label>
+                      <textarea class="field__input field__input--area" id="f58"></textarea>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T4" aria-label="Spaces">
+                  <section class="card" data-code="RSS-02-76">
+                    <h2 class="s-card-title">Inventory and spaces</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f59">Declared physical keys</label>
+                        <input class="field__input num" id="f59" type="number" value="92"><span class="field__hint">Must match the room count</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f60">Buildings</label>
+                        <input class="field__input num" id="f60" type="number" value="1">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f61">Guest floors</label>
+                        <input class="field__input num" id="f61" type="number" value="5">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f62">Accessible rooms</label>
+                        <input class="field__input num" id="f62" type="number" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f63">Connecting pairs</label>
+                        <input class="field__input num" id="f63" type="number" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f64">Elevators</label>
+                        <input class="field__input num" id="f64" type="number" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f65">Meeting rooms</label>
+                        <input class="field__input num" id="f65" type="number" value="2"><span class="field__hint">Periyar, Meenachil</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f66">Largest event capacity</label>
+                        <input class="field__input num" id="f66" type="number" value=""><span class="field__hint">guests</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f67">Reconciliation note</label>
+                      <textarea class="field__input field__input--area" id="f67"></textarea>
+                      <span class="field__hint">Explain any difference between declared keys and the room list</span>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-77">
+                    <h2 class="s-card-title">Facilities register</h2>
+                    <div class="pgw">
+                      <div class="s-scroll">
+                        <table class="srt dt__table dt--hug" style="--srt-cols:auto auto auto auto auto">
+                          <caption class="sr-only">Facilities</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col"><input class="srt-i srt-a0" type="radio" name="strss020" id="strss020-0a" aria-label="Sort by Name, lowest or A first"><input class="srt-i srt-d0" type="radio" name="strss020" id="strss020-0d" aria-label="Sort by Name, highest or Z first"><label class="srt-l srt-l--a" for="strss020-0a">Name</label><label class="srt-l srt-l--d" for="strss020-0d" aria-hidden="true">Name</label></th>
+                              <th scope="col"><input class="srt-i srt-a1" type="radio" name="strss020" id="strss020-1a" aria-label="Sort by Category, lowest or A first"><input class="srt-i srt-d1" type="radio" name="strss020" id="strss020-1d" aria-label="Sort by Category, highest or Z first"><label class="srt-l srt-l--a" for="strss020-1a">Category</label><label class="srt-l srt-l--d" for="strss020-1d" aria-hidden="true">Category</label></th>
+                              <th scope="col">Location</th>
+                              <th scope="col"><input class="srt-i srt-a3" type="radio" name="strss020" id="strss020-3a" aria-label="Sort by Hours, lowest or A first"><input class="srt-i srt-d3" type="radio" name="strss020" id="strss020-3d" aria-label="Sort by Hours, highest or Z first"><label class="srt-l srt-l--a" for="strss020-3a">Hours</label><label class="srt-l srt-l--d" for="strss020-3d" aria-hidden="true">Hours</label></th>
+                              <th scope="col">Owner</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:6;--k1:1;--k3:2">
+                              <td class="dt__td">Travancore Restaurant</td>
+                              <td class="dt__td nw">Food and drink</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:5;--k1:1;--k3:1">
+                              <td class="dt__td nw">Seafood Grill</td>
+                              <td class="dt__td nw">Food and drink</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Oct to Mar</td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:2;--k1:1;--k3:2">
+                              <td class="dt__td nw">Cochin Trade Bar</td>
+                              <td class="dt__td nw">Food and drink</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:1;--k1:3;--k3:2">
+                              <td class="dt__td nw">Ayurvedic Centre</td>
+                              <td class="dt__td nw">Wellness</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:4;--k1:2;--k3:2">
+                              <td class="dt__td nw">Periyar hall</td>
+                              <td class="dt__td nw">Meeting space</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:3;--k1:2;--k3:2">
+                              <td class="dt__td nw">Meenachil hall</td>
+                              <td class="dt__td nw">Meeting space</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <nav class="pg pg--off" aria-label="Table pages" title="All rows fit on one page – paging switches on when the list has more than 10 rows">
+                        <label class="pg-rpp">
+                          <span>Rows per page</span>
+                          <select class="pg-rpp__c" disabled>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="25">25</option>
+                            <option value="30">30</option>
+                          </select>
+                          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </label>
+                        <div class="pg-set pg-set--10">
+                          <input class="pg-in" type="radio" name="pg1r10" id="pg1r10p1" checked>
+                          <label class="pg-n" for="pg1r10p1" aria-label="Page 1">1</label>
+                          <span class="pg-info">
+                            <span>Showing <b>1–6</b> of 6</span>
+                          </span>
+                          <span class="pg-prev">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span>
+                          </span>
+                          <span class="pg-next">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span>
+                          </span>
+                        </div>
+                        <div class="pg-set pg-set--15">
+                          <input class="pg-in" type="radio" name="pg1r15" id="pg1r15p1" checked>
+                          <label class="pg-n" for="pg1r15p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–6</b> of 6</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--20">
+                          <input class="pg-in" type="radio" name="pg1r20" id="pg1r20p1" checked>
+                          <label class="pg-n" for="pg1r20p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–6</b> of 6</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--25">
+                          <input class="pg-in" type="radio" name="pg1r25" id="pg1r25p1" checked>
+                          <label class="pg-n" for="pg1r25p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–6</b> of 6</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--30">
+                          <input class="pg-in" type="radio" name="pg1r30" id="pg1r30p1" checked>
+                          <label class="pg-n" for="pg1r30p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–6</b> of 6</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                      </nav>
+                    </div>
+                    <div class="s-actions s-actions--start">
+                      <button class="btn" type="button">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>Add facility</button>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T5" aria-label="People">
+                  <section class="card" data-code="RSS-02-43">
+                    <h2 class="s-card-title">Reservation contact</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f68">Reservations phone <span class="field__req">*</span></label>
+                        <input class="field__input num" id="f68" type="tel" value="+91 484 000 0000" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f69">Reservations email <span class="field__req">*</span></label>
+                        <input class="field__input" id="f69" type="email" value="reservations@avivkochi.example" required>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-78">
+                    <h2 class="s-card-title">Contact directory</h2>
+                    <div class="pgw">
+                      <div class="s-scroll">
+                        <table class="srt dt__table dt--hug" style="--srt-cols:auto auto auto auto auto auto">
+                          <caption class="sr-only">Contact directory</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col"><input class="srt-i srt-a0" type="radio" name="strss021" id="strss021-0a" aria-label="Sort by Role, lowest or A first"><input class="srt-i srt-d0" type="radio" name="strss021" id="strss021-0d" aria-label="Sort by Role, highest or Z first"><label class="srt-l srt-l--a" for="strss021-0a">Role</label><label class="srt-l srt-l--d" for="strss021-0d" aria-hidden="true">Role</label></th>
+                              <th scope="col"><input class="srt-i srt-a1" type="radio" name="strss021" id="strss021-1a" aria-label="Sort by Name, lowest or A first"><input class="srt-i srt-d1" type="radio" name="strss021" id="strss021-1d" aria-label="Sort by Name, highest or Z first"><label class="srt-l srt-l--a" for="strss021-1a">Name</label><label class="srt-l srt-l--d" for="strss021-1d" aria-hidden="true">Name</label></th>
+                              <th scope="col">Email</th>
+                              <th scope="col">Phone</th>
+                              <th scope="col"><input class="srt-i srt-a4" type="radio" name="strss021" id="strss021-4a" aria-label="Sort by Coverage, lowest or A first"><input class="srt-i srt-d4" type="radio" name="strss021" id="strss021-4d" aria-label="Sort by Coverage, highest or Z first"><label class="srt-l srt-l--a" for="strss021-4a">Coverage</label><label class="srt-l srt-l--d" for="strss021-4d" aria-hidden="true">Coverage</label></th>
+                              <th scope="col"><input class="srt-i srt-a5" type="radio" name="strss021" id="strss021-5a" aria-label="Sort by Escalation, lowest or A first"><input class="srt-i srt-d5" type="radio" name="strss021" id="strss021-5d" aria-label="Sort by Escalation, highest or Z first"><label class="srt-l srt-l--a" for="strss021-5a">Escalation</label><label class="srt-l srt-l--d" for="strss021-5d" aria-hidden="true">Escalation</label></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:2;--k1:4;--k4:1;--k5:3">
+                              <td class="dt__td nw">General Manager</td>
+                              <td class="dt__td nw">Vikram Nair</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Daily</td>
+                              <td class="dt__td nw">Level 3</td>
+                            </tr>
+                            <tr style="--k0:1;--k1:3;--k4:1;--k5:2">
+                              <td class="dt__td nw">Front Office Manager</td>
+                              <td class="dt__td nw">Meera Pillai</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Daily</td>
+                              <td class="dt__td nw">Level 2</td>
+                            </tr>
+                            <tr style="--k0:3;--k1:1;--k4:1;--k5:1">
+                              <td class="dt__td nw">Reservation Manager</td>
+                              <td class="dt__td nw">Anita Menon</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Daily</td>
+                              <td class="dt__td nw">Level 1</td>
+                            </tr>
+                            <tr style="--k0:4;--k1:2;--k4:2;--k5:2">
+                              <td class="dt__td nw">Revenue Manager</td>
+                              <td class="dt__td nw">Arjun Das</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Weekdays</td>
+                              <td class="dt__td nw">Level 2</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <nav class="pg pg--off" aria-label="Table pages" title="All rows fit on one page – paging switches on when the list has more than 10 rows">
+                        <label class="pg-rpp">
+                          <span>Rows per page</span>
+                          <select class="pg-rpp__c" disabled>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="25">25</option>
+                            <option value="30">30</option>
+                          </select>
+                          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </label>
+                        <div class="pg-set pg-set--10">
+                          <input class="pg-in" type="radio" name="pg2r10" id="pg2r10p1" checked>
+                          <label class="pg-n" for="pg2r10p1" aria-label="Page 1">1</label>
+                          <span class="pg-info">
+                            <span>Showing <b>1–4</b> of 4</span>
+                          </span>
+                          <span class="pg-prev">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span>
+                          </span>
+                          <span class="pg-next">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span>
+                          </span>
+                        </div>
+                        <div class="pg-set pg-set--15">
+                          <input class="pg-in" type="radio" name="pg2r15" id="pg2r15p1" checked>
+                          <label class="pg-n" for="pg2r15p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--20">
+                          <input class="pg-in" type="radio" name="pg2r20" id="pg2r20p1" checked>
+                          <label class="pg-n" for="pg2r20p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--25">
+                          <input class="pg-in" type="radio" name="pg2r25" id="pg2r25p1" checked>
+                          <label class="pg-n" for="pg2r25p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--30">
+                          <input class="pg-in" type="radio" name="pg2r30" id="pg2r30p1" checked>
+                          <label class="pg-n" for="pg2r30p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                      </nav>
+                    </div>
+                    <div class="s-actions s-actions--start">
+                      <button class="btn" type="button">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>Add contact</button>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T6" aria-label="Finance">
+                  <section class="card" data-code="RSS-02-26">
+                    <h2 class="s-card-title">Tax identity</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f70">GSTIN <span class="field__req">*</span></label>
+                        <input class="field__input" id="f70" type="text" value="32AACCE1226H1Z9" required>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f71">PAN</label>
+                        <input class="field__input" id="f71" type="text" value="AACCE1226H">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f72">GST state code</label>
+                        <input class="field__input" id="f72" type="text" value="32">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f73">Tax registration status</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f73">
+                            <option selected>Registered</option>
+                            <option>Composition</option>
+                            <option>Unregistered</option>
+                            <option>Applied for</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f74">Company registration number</label>
+                        <input class="field__input" id="f74" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f75">Tax jurisdiction</label>
+                        <input class="field__input" id="f75" type="text" value="Kerala">
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-79">
+                    <h2 class="s-card-title">Invoicing</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f76">Invoice legal name</label>
+                        <input class="field__input" id="f76" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f77">Financial year begins</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f77">
+                            <option selected>1 April</option>
+                            <option>1 January</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f78">Invoice prefix</label>
+                        <input class="field__input" id="f78" type="text" value="FK"><span class="field__hint">Printed before the invoice number</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f79">Finance policy reference</label>
+                        <input class="field__input" id="f79" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="x1">E-invoice (IRN) applicable</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="x1">
+                            <option selected>Applies to bills for GST-registered companies</option>
+                            <option>Not applicable yet</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                        <span class="field__hint">Bills to registered companies carry an invoice reference number</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="x2">Tax rounding</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="x2">
+                            <option selected>Per night, nearest paisa</option>
+                            <option>Per invoice, nearest paisa</option>
+                            <option>Per night, nearest rupee</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                        <span class="field__hint">Finance approves the rule</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="x3">Tax rate changes use the date of</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="x3">
+                            <option selected>The stay night</option>
+                            <option>The invoice</option>
+                            <option>The payment</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                        <span class="field__hint">Finance must approve; a booking date alone never decides the tax</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="x4">Initial authorised administrator</label>
+                        <input class="field__input" id="x4" type="text" value=""><span class="field__hint">The first person who can switch features on</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="x5">Who approves changes to this page</label>
+                        <input class="field__input" id="x5" type="text" value="">
+                        <span class="field__hint">Name or role; every change records who, when, old and new value and the reason</span>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f80">Billing address</label>
+                      <textarea class="field__input field__input--area" id="f80">Bristow Road, Willingdon Island, Kochi 682 003, Kerala</textarea>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-80">
+                    <h2 class="s-card-title">Registration register</h2>
+                    <div class="pgw">
+                      <div class="s-scroll">
+                        <table class="srt dt__table dt--hug" style="--srt-cols:auto auto auto auto auto auto">
+                          <caption class="sr-only">Registrations</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col"><input class="srt-i srt-a0" type="radio" name="strss022" id="strss022-0a" aria-label="Sort by Type, lowest or A first"><input class="srt-i srt-d0" type="radio" name="strss022" id="strss022-0d" aria-label="Sort by Type, highest or Z first"><label class="srt-l srt-l--a" for="strss022-0a">Type</label><label class="srt-l srt-l--d" for="strss022-0d" aria-hidden="true">Type</label></th>
+                              <th scope="col"><input class="srt-i srt-a1" type="radio" name="strss022" id="strss022-1a" aria-label="Sort by Reference, lowest or A first"><input class="srt-i srt-d1" type="radio" name="strss022" id="strss022-1d" aria-label="Sort by Reference, highest or Z first"><label class="srt-l srt-l--a" for="strss022-1a">Reference</label><label class="srt-l srt-l--d" for="strss022-1d" aria-hidden="true">Reference</label></th>
+                              <th scope="col"><input class="srt-i srt-a2" type="radio" name="strss022" id="strss022-2a" aria-label="Sort by Authority, lowest or A first"><input class="srt-i srt-d2" type="radio" name="strss022" id="strss022-2d" aria-label="Sort by Authority, highest or Z first"><label class="srt-l srt-l--a" for="strss022-2a">Authority</label><label class="srt-l srt-l--d" for="strss022-2d" aria-hidden="true">Authority</label></th>
+                              <th scope="col">Expiry</th>
+                              <th scope="col"><input class="srt-i srt-a4" type="radio" name="strss022" id="strss022-4a" aria-label="Sort by Owner, lowest or A first"><input class="srt-i srt-d4" type="radio" name="strss022" id="strss022-4d" aria-label="Sort by Owner, highest or Z first"><label class="srt-l srt-l--a" for="strss022-4a">Owner</label><label class="srt-l srt-l--d" for="strss022-4d" aria-hidden="true">Owner</label></th>
+                              <th scope="col"><input class="srt-i srt-a5" type="radio" name="strss022" id="strss022-5a" aria-label="Sort by Status, lowest or A first"><input class="srt-i srt-d5" type="radio" name="strss022" id="strss022-5d" aria-label="Sort by Status, highest or Z first"><label class="srt-l srt-l--a" for="strss022-5a">Status</label><label class="srt-l srt-l--d" for="strss022-5d" aria-hidden="true">Status</label></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:3;--k1:1;--k2:1;--k4:1;--k5:2">
+                              <td class="dt__td nw">GST certificate</td>
+                              <td class="dt__td nw">32AACCE1226H1Z9</td>
+                              <td class="dt__td nw">GST Department</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Finance</td>
+                              <td class="dt__td">
+                                <span class="pill pill--ready">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Valid</span>
+                              </td>
+                            </tr>
+                            <tr style="--k0:1;--k1:2;--k2:2;--k4:2;--k5:1">
+                              <td class="dt__td nw">Fire safety</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>To add</span>
+                              </td>
+                            </tr>
+                            <tr style="--k0:2;--k1:2;--k2:2;--k4:2;--k5:1">
+                              <td class="dt__td nw">FSSAI licence</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>To add</span>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <nav class="pg pg--off" aria-label="Table pages" title="All rows fit on one page – paging switches on when the list has more than 10 rows">
+                        <label class="pg-rpp">
+                          <span>Rows per page</span>
+                          <select class="pg-rpp__c" disabled>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="25">25</option>
+                            <option value="30">30</option>
+                          </select>
+                          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </label>
+                        <div class="pg-set pg-set--10">
+                          <input class="pg-in" type="radio" name="pg3r10" id="pg3r10p1" checked>
+                          <label class="pg-n" for="pg3r10p1" aria-label="Page 1">1</label>
+                          <span class="pg-info">
+                            <span>Showing <b>1–3</b> of 3</span>
+                          </span>
+                          <span class="pg-prev">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span>
+                          </span>
+                          <span class="pg-next">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span>
+                          </span>
+                        </div>
+                        <div class="pg-set pg-set--15">
+                          <input class="pg-in" type="radio" name="pg3r15" id="pg3r15p1" checked>
+                          <label class="pg-n" for="pg3r15p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–3</b> of 3</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--20">
+                          <input class="pg-in" type="radio" name="pg3r20" id="pg3r20p1" checked>
+                          <label class="pg-n" for="pg3r20p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–3</b> of 3</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--25">
+                          <input class="pg-in" type="radio" name="pg3r25" id="pg3r25p1" checked>
+                          <label class="pg-n" for="pg3r25p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–3</b> of 3</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--30">
+                          <input class="pg-in" type="radio" name="pg3r30" id="pg3r30p1" checked>
+                          <label class="pg-n" for="pg3r30p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–3</b> of 3</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                      </nav>
+                    </div>
+                    <div class="s-actions s-actions--start">
+                      <button class="btn" type="button">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>Add registration</button>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T7" aria-label="Guests">
+                  <section class="card" data-code="RSS-02-81">
+                    <h2 class="s-card-title">Guest experience</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f81">Minimum check-in age</label>
+                        <input class="field__input num" id="f81" type="number" value="18">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f82">Smoking policy</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f82">
+                            <option>Non-smoking property</option>
+                            <option selected>Designated areas only</option>
+                            <option>Smoking rooms available</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f83">Pet policy</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f83">
+                            <option selected>Not allowed</option>
+                            <option>Allowed</option>
+                            <option>Allowed on request</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f84">Pet conditions</label>
+                        <input class="field__input" id="f84" type="text" value=""><span class="field__hint">Only if pets are allowed</span>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f85">Service animal policy</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f85">
+                            <option selected>Welcome</option>
+                            <option>On request</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f86">Parking and EV details</label>
+                        <input class="field__input" id="f86" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f87">Guest internet</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f87">
+                            <option selected>Free Wi-Fi</option>
+                            <option>Paid Wi-Fi</option>
+                            <option>Not available</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f88">Children / extra bed policy reference</label>
+                        <input class="field__input" id="f88" type="text" value="">
+                        <span class="field__hint">Children up to 11 free with existing beds (max 2); extra bed ₹1,500 a night</span>
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-82">
+                    <h2 class="s-card-title">Accessibility</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f89">Accessibility contact</label>
+                        <input class="field__input" id="f89" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f90">Assessment owner</label>
+                        <input class="field__input" id="f90" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f91">Assessment date</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f91" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v"><span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span></span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f91-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f91-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f91" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f91" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f92">Evidence reference</label>
+                        <input class="field__input" id="f92" type="text" value="">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f93">Accessibility statement</label>
+                      <textarea class="field__input field__input--area" id="f93"></textarea>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">Accessibility checklist</span>
+                      <div class="row">
+                        <div class="row">
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Step-free entrance</label>
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Accessible lift</label>
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Accessible rooms</label>
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Accessible bathroom</label>
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Accessible parking</label>
+                          <label class="check"><input class="check__input" type="checkbox"><span class="check__box"></span>Visual alarms</label>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T8" aria-label="Systems">
+                  <section class="card" data-code="RSS-02-83">
+                    <h2 class="s-card-title">Brand standards</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f94">Brand review state</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f94">
+                            <option selected>Not started</option>
+                            <option>In review</option>
+                            <option>Approved</option>
+                            <option>Changes requested</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f95">Brand standard reference</label>
+                        <input class="field__input" id="f95" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f96">Brand evidence</label>
+                        <input class="field__input" id="f96" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f97">Brand contact</label>
+                        <input class="field__input" id="f97" type="text" value="">
+                      </div>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-84">
+                    <h2 class="s-card-title">Privacy and security</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f98">Privacy contact</label>
+                        <input class="field__input" id="f98" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f99">Privacy notice URL</label>
+                        <input class="field__input" id="f99" type="url" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f100">Retention policy reference</label>
+                        <input class="field__input" id="f100" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f101">Security contact</label>
+                        <input class="field__input" id="f101" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f102">Incident plan reference</label>
+                        <input class="field__input" id="f102" type="text" value="">
+                      </div>
+                      <div class="field">
+                        <label class="field__label" for="f103">Go-live date</label>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f field__input" id="f103" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v"><span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span></span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="f103-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="f103-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="f103" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="f103" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f104">Integration notes</label>
+                      <textarea class="field__input field__input--area" id="f104"></textarea>
+                    </div>
+                  </section>
+                  <section class="card" data-code="RSS-02-85">
+                    <h2 class="s-card-title">Systems register</h2>
+                    <div class="pgw">
+                      <div class="s-scroll">
+                        <table class="srt dt__table dt--hug" style="--srt-cols:auto auto auto auto auto auto">
+                          <caption class="sr-only">Systems</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col"><input class="srt-i srt-a0" type="radio" name="strss023" id="strss023-0a" aria-label="Sort by System, lowest or A first"><input class="srt-i srt-d0" type="radio" name="strss023" id="strss023-0d" aria-label="Sort by System, highest or Z first"><label class="srt-l srt-l--a" for="strss023-0a">System</label><label class="srt-l srt-l--d" for="strss023-0d" aria-hidden="true">System</label></th>
+                              <th scope="col"><input class="srt-i srt-a1" type="radio" name="strss023" id="strss023-1a" aria-label="Sort by Provider, lowest or A first"><input class="srt-i srt-d1" type="radio" name="strss023" id="strss023-1d" aria-label="Sort by Provider, highest or Z first"><label class="srt-l srt-l--a" for="strss023-1a">Provider</label><label class="srt-l srt-l--d" for="strss023-1d" aria-hidden="true">Provider</label></th>
+                              <th scope="col">External ID</th>
+                              <th scope="col"><input class="srt-i srt-a3" type="radio" name="strss023" id="strss023-3a" aria-label="Sort by Owner, lowest or A first"><input class="srt-i srt-d3" type="radio" name="strss023" id="strss023-3d" aria-label="Sort by Owner, highest or Z first"><label class="srt-l srt-l--a" for="strss023-3a">Owner</label><label class="srt-l srt-l--d" for="strss023-3d" aria-hidden="true">Owner</label></th>
+                              <th scope="col">State</th>
+                              <th scope="col">Evidence</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:1;--k1:1;--k3:3">
+                              <td class="dt__td">Central reservation system (CRS)</td>
+                              <td class="dt__td nw">Aviv</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Revenue Manager</td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Simulated</span>
+                              </td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:2;--k1:2;--k3:3">
+                              <td class="dt__td nw">Channel manager</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Revenue Manager</td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Simulated</span>
+                              </td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:3;--k1:2;--k3:1">
+                              <td class="dt__td nw">Payment gateway</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Accounts</td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Simulated</span>
+                              </td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                            <tr style="--k0:4;--k1:2;--k3:2">
+                              <td class="dt__td">WhatsApp / SMS / email</td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw"></td>
+                              <td class="dt__td nw">Front Office Manager</td>
+                              <td class="dt__td">
+                                <span class="pill pill--tentative">
+                                  <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Simulated</span>
+                              </td>
+                              <td class="dt__td nw"></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <nav class="pg pg--off" aria-label="Table pages" title="All rows fit on one page – paging switches on when the list has more than 10 rows">
+                        <label class="pg-rpp">
+                          <span>Rows per page</span>
+                          <select class="pg-rpp__c" disabled>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="25">25</option>
+                            <option value="30">30</option>
+                          </select>
+                          <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </label>
+                        <div class="pg-set pg-set--10">
+                          <input class="pg-in" type="radio" name="pg4r10" id="pg4r10p1" checked>
+                          <label class="pg-n" for="pg4r10p1" aria-label="Page 1">1</label>
+                          <span class="pg-info">
+                            <span>Showing <b>1–4</b> of 4</span>
+                          </span>
+                          <span class="pg-prev">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span>
+                          </span>
+                          <span class="pg-next">
+                            <span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span>
+                          </span>
+                        </div>
+                        <div class="pg-set pg-set--15">
+                          <input class="pg-in" type="radio" name="pg4r15" id="pg4r15p1" checked>
+                          <label class="pg-n" for="pg4r15p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--20">
+                          <input class="pg-in" type="radio" name="pg4r20" id="pg4r20p1" checked>
+                          <label class="pg-n" for="pg4r20p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--25">
+                          <input class="pg-in" type="radio" name="pg4r25" id="pg4r25p1" checked>
+                          <label class="pg-n" for="pg4r25p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                        <div class="pg-set pg-set--30">
+                          <input class="pg-in" type="radio" name="pg4r30" id="pg4r30p1" checked>
+                          <label class="pg-n" for="pg4r30p1" aria-label="Page 1">1</label>
+                          <span class="pg-info"><span>Showing <b>1–4</b> of 4</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                            </span></span><span class="pg-next"><span class="pg-arr is-off">
+                              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                            </span></span>
+                        </div>
+                      </nav>
+                    </div>
+                    <div class="s-actions s-actions--start">
+                      <button class="btn" type="button">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>Add system</button>
+                    </div>
+                  </section>
+                </section>
+                <section class="stabs__panel" data-code="RSS-02-T9" aria-label="Review">
+                  <section class="card" data-code="RSS-02-86">
+                    <h2 class="s-card-title">Review and handover</h2>
+                    <div class="s-grid3">
+                      <div class="field">
+                        <label class="field__label" for="f105">Review owner</label>
+                        <div class="field__wrap">
+                          <select class="field__input field__input--select" id="f105">
+                            <option>Vikram Nair</option>
+                            <option>Meera Pillai</option>
+                            <option>Anita Menon</option>
+                          </select>
+                          <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="field__label" for="f106">Handover notes</label>
+                      <textarea class="field__input field__input--area" id="f106"></textarea>
+                    </div>
+                    <label class="sw">
+                      <input type="checkbox" role="switch" checked>
+                      <span class="sw__track">
+                      </span>I have reviewed these details and they are correct</label>
+                  </section>
+                </section>
+              </div>
+            </div>
+            <div class="s-actions s-actions--sticky">
+              <a class="btn" href="/setup/rss-01-setup-home-checklist/" data-leads-to="RSS-01">Cancel</a>
+              <button class="btn btn--primary" type="submit">Save changes</button>
+            </div>
+          </form>
+          <!-- Help box: purpose of the screen, where it is opened from, where it leads to -->
+          <details class="helpbox">
+            <summary>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg> Help for this screen <span class="code-chip">RSS-02</span>
+            </summary>
+            <dl class="helpbox__body">
+              <dt>What it is for</dt>
+              <dd>Name, address, GSTIN 32AACCE1226H1Z9, contacts, Aviv Club, financial year, audit time</dd>
+              <dt>Opened from</dt>
+              <dd><a href="/setup/rss-01-setup-home-checklist/">RSS-01</a></dd>
+              <dt>Leads to</dt>
+              <dd><a href="/setup/rss-01-setup-home-checklist/">RSS-01</a></dd>
+              <dt>Note</dt>
+              <dd>Static screen (HTML and CSS only): it shows the layout, fields and sample data. Saving and live data come when the backend is connected.</dd>
+            </dl>
+          </details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

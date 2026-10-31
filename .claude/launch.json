@@ -1,0 +1,43 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "aviv-static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5501",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5501,
+      "autoPort": false
+    },
+    {
+      "name": "aviv-static-2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5510",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5510
+    },
+    {
+      "name": "aviv-static-3",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5523",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 5523,
+      "autoPort": false
+    }
+  ]
+}

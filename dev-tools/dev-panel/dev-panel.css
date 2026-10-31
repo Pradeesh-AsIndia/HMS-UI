@@ -1,0 +1,30 @@
+/* Developer panel */
+.dev__meta,
+.dev__counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.dev__issues,
+.dev__list {
+  display: grid;
+  gap: 6px;
+}
+
+.dev__details {
+  margin-top: 8px;
+}
+
+.dev__log {
+  max-height: 260px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--em-950);
+  color: #cfe6dc;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+}

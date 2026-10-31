@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task Sheets · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="hk-05-task-sheets.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="HK-05" data-code="HK-05" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping" open>
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="HK-05" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/housekeeping/hk-01-housekeeping-dashboard/">Housekeeping</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Task Sheets</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Task Sheets</h1>
+              </div>
+              <span class="code-chip" title="Screen code">HK-05</span>
+              <div class="page-header__filters"><div class="hctl">
+                  <label class="hfilter__btn" for="ts-f" title="Show or hide the filters"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#filter"/></svg><span>Filter</span><i class="hfilter__dot" aria-hidden="true"></i><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label>
+                  <input class="hfilter__tg" type="checkbox" id="ts-f" aria-label="Show filters">
+                  <form class="hfilter" method="get" action="/housekeeping/hk-05-task-sheets/" role="search" aria-label="Filters">
+                    <span class="hfilter__hic" title="Filters"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#filter"/></svg></span>
+                    <div class="hfilter__grid">
+                      <label class="hf-f"><span class="hf-f__l">Date</span><input class="hf-f__c" type="date" name="date" value="2026-10-22" max="2026-10-22" required></label>
+                      <label class="hf-f"><span class="hf-f__l">Shift</span><select class="hf-f__c" name="shift"><option>Morning (current)</option><option>Evening</option><option>Night</option><option>All shifts</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Section</span><select class="hf-f__c" name="section"><option>My sections (all 7)</option><option>S1 · Floor 1 east</option><option>S2 · Floors 1–2 link</option><option>S3 · Floor 2 west</option><option>S4 · Floor 3 east</option><option>S5 · Floors 3–4 link</option><option>S6 · Floor 4 west</option><option>S7 · Floor 5</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Status</span><select class="hf-f__c" name="status"><option>All statuses</option><option>Draft</option><option>Published</option><option>In progress</option><option>Completed</option><option>Closed</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label>
+                    </div>
+                    <div class="hfilter__acts"><button class="hfilter__clear" type="reset"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg><span>Clear</span></button><button class="hfilter__done" type="submit"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>Apply</button></div>
+                  </form>
+                </div></div>
+              <div class="page-header__actions"><a class="btn" href="/housekeeping/hk-o01-attendant-task-sheet/" data-leads-to="HK-O01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Print</a>
+                <a class="btn" href="#hk05-close"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Close all sheets</a>
+                <a class="btn btn--primary" href="/housekeeping/hk-04-room-allocation/" data-leads-to="HK-04"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>New allocation</a></div>
+            </div>
+          </header>
+          <div class="tsw" data-code="HK-05-list">
+            <input class="hv__r" type="radio" name="tv" id="tv-all" checked aria-label="Show: Today"><input class="hv__r" type="radio" name="tv" id="tv-draft" aria-label="Show: Draft"><input class="hv__r" type="radio" name="tv" id="tv-published" aria-label="Show: Published"><input class="hv__r" type="radio" name="tv" id="tv-inprogress" aria-label="Show: In progress"><input class="hv__r" type="radio" name="tv" id="tv-completed" aria-label="Show: Completed"><input class="hv__r" type="radio" name="tv" id="tv-closed" aria-label="Show: Closed · 21 Oct">
+            <section class="ts-kpi" aria-label="Today in numbers">
+              <div><span>Sheets today</span><b class="num">11</b><small>10 morning · 1 evening draft</small></div>
+              <div><span>Rooms</span><b class="num">45<small>/ 78</small></b><small>6 being cleaned · 4 waiting inspection · 7 turndowns tonight</small></div>
+              <div><span>Credits (morning)</span><b class="num">29.2<small>/ 54.4</small></b><span class="ts-kpi__bar"><i style="width:54%"></i></span></div>
+              <div><span>Inspected</span><b class="num">41</b><small>0 failed today</small></div>
+              <div><span>Published</span><b class="num">07:05</b><small>by Sunita Rao · 10 phones</small></div>
+            </section>
+            <div class="hv" role="radiogroup" aria-label="Sheet status"><label class="hv__v" for="tv-all"><span>Today</span><b class="num">11</b></label><label class="hv__v" for="tv-draft"><span>Draft</span><b class="num">1</b></label><label class="hv__v" for="tv-published"><span>Published</span><b class="num">0</b></label><label class="hv__v" for="tv-inprogress"><span>In progress</span><b class="num">9</b></label><label class="hv__v" for="tv-completed"><span>Completed</span><b class="num">1</b></label><label class="hv__v" for="tv-closed"><span>Closed · 21 Oct</span><b class="num">10</b></label></div>
+            <div class="pgw"><div class="s-scroll">
+              <table class="dt__table ts-table">
+                <caption class="sr-only">Task sheets</caption>
+                <thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Sheet no.</th><th scope="col">Attendant</th><th scope="col">Rooms</th><th scope="col">Credits done / planned</th><th scope="col">Started / last action</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody>
+                  <tr class="ts-grp ts-grp--today"><th colspan="8" scope="rowgroup">Thu 22 Oct 2026 · today</th></tr>
+                  <tr class="tsr is-inprogress" id="row-TS-20261022-01">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-01" aria-label="Select TS-20261022-01"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-01" data-leads-to="HK-06"><strong>TS-20261022-01</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">AP</span><span><b>Anitha P</b><span class="fd-sub">S1 · Phone 08</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 5 inspected, 5 done, 1 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:5" title="Inspected 5"></i><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 5 done · 5 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>3.0</b> / 4.0<span class="tsr__cbar"><i style="width:75%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">started 111 09:31</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-01" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-01" data-leads-to="HK-O01" aria-label="Print TS-20261022-01"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-02">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-02" aria-label="Select TS-20261022-02"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-02" data-leads-to="HK-06"><strong>TS-20261022-02</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RK</span><span><b>Remya K</b><span class="fd-sub">S1 · Phone 09</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="5 rooms: 4 inspected, 4 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:4" title="Inspected 4"></i><i class="tsp-seg tsp-seg--ns" style="flex:1" title="Not started 1"></i></span>
+                        <span class="fd-sub num">5 assigned · 4 started · 4 done · 4 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>2.4</b> / 3.0<span class="tsr__cbar"><i style="width:80%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">finished 105 08:30</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-02" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-02" data-leads-to="HK-O01" aria-label="Print TS-20261022-02"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-03">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-03" aria-label="Select TS-20261022-03"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-03" data-leads-to="HK-06"><strong>TS-20261022-03</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">DM</span><span><b>Divya M</b><span class="fd-sub">S2 · Phone 10</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="9 rooms: 6 inspected, 6 done, 1 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i><i class="tsp-seg tsp-seg--ns" style="flex:2" title="Not started 2"></i></span>
+                        <span class="fd-sub num">9 assigned · 7 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>3.6</b> / 7.1<span class="tsr__cbar"><i style="width:51%"></i></span></td>
+                      <td class="dt__td nw">07:05<span class="fd-sub">started 118 09:28</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-03" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-03" data-leads-to="HK-O01" aria-label="Print TS-20261022-03"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-04">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-04" aria-label="Select TS-20261022-04"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-04" data-leads-to="HK-06"><strong>TS-20261022-04</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">MV</span><span><b>Mariamma Varghese</b><span class="fd-sub">S3 · Phone 06</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="12 rooms: 7 inspected, 9 done, 1 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:7" title="Inspected 7"></i><i class="tsp-seg tsp-seg--dn" style="flex:2" title="Done, not inspected 2"></i><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i><i class="tsp-seg tsp-seg--ns" style="flex:2" title="Not started 2"></i></span>
+                        <span class="fd-sub num">12 assigned · 10 started · 9 done · 7 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>6.2</b> / 9.3<span class="tsr__cbar"><i style="width:67%"></i></span></td>
+                      <td class="dt__td nw">07:06<span class="fd-sub">started 209 09:20</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-04" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-04" data-leads-to="HK-O01" aria-label="Print TS-20261022-04"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-05">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-05" aria-label="Select TS-20261022-05"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-05" data-leads-to="HK-06"><strong>TS-20261022-05</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">SJ</span><span><b>Shiny Joseph</b><span class="fd-sub">S4 · Phone 11</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="4 rooms: 1 inspected, 1 done, 1 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:1" title="Inspected 1"></i><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i><i class="tsp-seg tsp-seg--ns" style="flex:2" title="Not started 2"></i></span>
+                        <span class="fd-sub num">4 assigned · 2 started · 1 done · 1 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>0.6</b> / 3.2<span class="tsr__cbar"><i style="width:19%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">started 308 08:50</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-05" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-05" data-leads-to="HK-O01" aria-label="Print TS-20261022-05"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-completed" id="row-TS-20261022-06">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-06" aria-label="Select TS-20261022-06"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-06" data-leads-to="HK-06"><strong>TS-20261022-06</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">JM</span><span><b>Jincy Mathew</b><span class="fd-sub">S4 · –</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="4 rooms: 4 inspected, 4 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:4" title="Inspected 4"></i></span>
+                        <span class="fd-sub num">4 assigned · 4 started · 4 done · 4 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>2.4</b> / 2.4<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">07:07<span class="fd-sub">finished 313 08:31</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Completed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-06" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-06" data-leads-to="HK-O01" aria-label="Print TS-20261022-06"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-07">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-07" aria-label="Select TS-20261022-07"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-07" data-leads-to="HK-06"><strong>TS-20261022-07</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RS</span><span><b>Rekha S</b><span class="fd-sub">S5 · Phone 12</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="12 rooms: 5 inspected, 7 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:5" title="Inspected 5"></i><i class="tsp-seg tsp-seg--dn" style="flex:2" title="Done, not inspected 2"></i><i class="tsp-seg tsp-seg--ns" style="flex:5" title="Not started 5"></i></span>
+                        <span class="fd-sub num">12 assigned · 7 started · 7 done · 5 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>5.0</b> / 10.1<span class="tsr__cbar"><i style="width:50%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">finished 405 09:30</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-07" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-07" data-leads-to="HK-O01" aria-label="Print TS-20261022-07"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-08">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-08" aria-label="Select TS-20261022-08"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-08" data-leads-to="HK-06"><strong>TS-20261022-08</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">LG</span><span><b>Lissy George</b><span class="fd-sub">S6 · Phone 13</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="8 rooms: 3 inspected, 3 done, 1 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:3" title="Inspected 3"></i><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i><i class="tsp-seg tsp-seg--ns" style="flex:4" title="Not started 4"></i></span>
+                        <span class="fd-sub num">8 assigned · 4 started · 3 done · 3 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>1.8</b> / 6.9<span class="tsr__cbar"><i style="width:26%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">started 418 09:33</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-08" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-08" data-leads-to="HK-O01" aria-label="Print TS-20261022-08"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-09">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-09" aria-label="Select TS-20261022-09"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-09" data-leads-to="HK-06"><strong>TS-20261022-09</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">SK</span><span><b>Saritha K</b><span class="fd-sub">S7 · Phone 07</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="10 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i><i class="tsp-seg tsp-seg--ns" style="flex:4" title="Not started 4"></i></span>
+                        <span class="fd-sub num">10 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.2</b> / 7.4<span class="tsr__cbar"><i style="width:57%"></i></span></td>
+                      <td class="dt__td nw">07:00<span class="fd-sub">finished 508 08:26</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-09" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-09" data-leads-to="HK-O01" aria-label="Print TS-20261022-09"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-inprogress" id="row-TS-20261022-10">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-10" aria-label="Select TS-20261022-10"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-10" data-leads-to="HK-06"><strong>TS-20261022-10</strong></a><span class="fd-sub">22 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RV</span><span><b>Rani V</b><span class="fd-sub">S6 · –</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="1 rooms: 0 inspected, 0 done, 1 in progress"><i class="tsp-seg tsp-seg--ip" style="flex:1" title="In progress 1"></i></span>
+                        <span class="fd-sub num">1 assigned · 1 started · 0 done · 0 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>0.0</b> / 1.0<span class="tsr__cbar"><i style="width:0%"></i></span></td>
+                      <td class="dt__td nw">09:24<span class="fd-sub">started 502 09:24</span></td>
+                      <td class="dt__td nw"><span class="pill pill--dirty"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>In progress</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-10" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#TS-20261022-10" data-leads-to="HK-O01" aria-label="Print TS-20261022-10"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-draft" id="row-TS-20261022-11">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261022-11" aria-label="Select TS-20261022-11"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-11" data-leads-to="HK-06"><strong>TS-20261022-11</strong></a><span class="fd-sub">22 Oct · Evening</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">LD</span><span><b>Leena D</b><span class="fd-sub">Turndown · F1, F5 · Phone 14</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="7 rooms: 0 inspected, 0 done, 0 in progress"><i class="tsp-seg tsp-seg--ns" style="flex:7" title="Not started 7"></i></span>
+                        <span class="fd-sub num">7 assigned · 0 started · 0 done · 0 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>0.0</b> / 2.1<span class="tsr__cbar"><i style="width:0%"></i></span></td>
+                      <td class="dt__td nw">–<span class="fd-sub">Saved as draft 09:30 by Sunita Rao</span></td>
+                      <td class="dt__td nw"><span class="pill pill--tentative"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Draft</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261022-11" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261022-11"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr>
+                  <tr class="ts-grp ts-grp--yday"><th colspan="8" scope="rowgroup">Wed 21 Oct 2026 · closed at 15:20</th></tr>
+                  <tr class="tsr is-closed" id="row-TS-20261021-01">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-01" aria-label="Select TS-20261021-01"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-01" data-leads-to="HK-06"><strong>TS-20261021-01</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">AP</span><span><b>Anitha P</b><span class="fd-sub">S1 · Phone 08</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.4</b> / 4.4<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:05<span class="fd-sub">closed 15:20 by Beena Thomas</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-01" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-01"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-02">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-02" aria-label="Select TS-20261021-02"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-02" data-leads-to="HK-06"><strong>TS-20261021-02</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RK</span><span><b>Remya K</b><span class="fd-sub">S1 · Phone 09</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.0</b> / 4.0<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:08<span class="fd-sub">closed 15:20 by Beena Thomas</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-02" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-02"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-03">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-03" aria-label="Select TS-20261021-03"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-03" data-leads-to="HK-06"><strong>TS-20261021-03</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">DM</span><span><b>Divya M</b><span class="fd-sub">S2 · Phone 10</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.4</b> / 4.4<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:11<span class="fd-sub">closed 15:20 by Beena Thomas</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-03" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-03"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-04">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-04" aria-label="Select TS-20261021-04"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-04" data-leads-to="HK-06"><strong>TS-20261021-04</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">MV</span><span><b>Mariamma Varghese</b><span class="fd-sub">S3 · Phone 06</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.4</b> / 4.4<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:14<span class="fd-sub">closed 15:20 by Beena Thomas</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-04" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-04"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-05">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-05" aria-label="Select TS-20261021-05"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-05" data-leads-to="HK-06"><strong>TS-20261021-05</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">SJ</span><span><b>Shiny Joseph</b><span class="fd-sub">S4 · Phone 11</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.0</b> / 4.0<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:17<span class="fd-sub">closed 15:20 by Joseph Paul</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-05" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-05"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-06">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-06" aria-label="Select TS-20261021-06"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-06" data-leads-to="HK-06"><strong>TS-20261021-06</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">JM</span><span><b>Jincy Mathew</b><span class="fd-sub">S4 · –</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.4</b> / 4.4<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:20<span class="fd-sub">closed 15:20 by Joseph Paul</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-06" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-06"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-07">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-07" aria-label="Select TS-20261021-07"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-07" data-leads-to="HK-06"><strong>TS-20261021-07</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RS</span><span><b>Rekha S</b><span class="fd-sub">S5 · Phone 12</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="7 rooms: 4 inspected, 4 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:4" title="Inspected 4"></i><i class="tsp-seg tsp-seg--dn" style="flex:-1" title="Done, not inspected -1"></i><i class="tsp-seg tsp-seg--fl" style="flex:1" title="Failed 1"></i><i class="tsp-seg tsp-seg--ns" style="flex:3" title="Not started 3"></i></span>
+                        <span class="fd-sub num">7 assigned · 5 started · 4 done · 4 inspected · 1 failed</span></td>
+                      <td class="dt__td nw num"><b>2.8</b> / 4.0<span class="tsr__cbar"><i style="width:70%"></i></span></td>
+                      <td class="dt__td nw">08:23<span class="fd-sub">closed 15:20 by Joseph Paul</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-07" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-07"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-08">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-08" aria-label="Select TS-20261021-08"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-08" data-leads-to="HK-06"><strong>TS-20261021-08</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">LG</span><span><b>Lissy George</b><span class="fd-sub">S6 · Phone 13</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="6 rooms: 6 inspected, 6 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:6" title="Inspected 6"></i></span>
+                        <span class="fd-sub num">6 assigned · 6 started · 6 done · 6 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>4.0</b> / 4.0<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:26<span class="fd-sub">closed 15:20 by Joseph Paul</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-08" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-08"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-09">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-09" aria-label="Select TS-20261021-09"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-09" data-leads-to="HK-06"><strong>TS-20261021-09</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">SK</span><span><b>Saritha K</b><span class="fd-sub">S7 · Phone 07</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="4 rooms: 4 inspected, 4 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:4" title="Inspected 4"></i></span>
+                        <span class="fd-sub num">4 assigned · 4 started · 4 done · 4 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>2.8</b> / 2.8<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:29<span class="fd-sub">closed 15:20 by Latha Nair</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-09" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-09"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr><tr class="tsr is-closed" id="row-TS-20261021-10">
+                      <td class="dt__td"><input class="rt__sel" type="checkbox" name="sheet" value="TS-20261021-10" aria-label="Select TS-20261021-10"></td>
+                      <td class="dt__td nw"><a class="fd-link" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-10" data-leads-to="HK-06"><strong>TS-20261021-10</strong></a><span class="fd-sub">21 Oct · Morning</span></td>
+                      <td class="dt__td nw"><span class="tsr__who"><span class="tsr__av">RV</span><span><b>Rani V</b><span class="fd-sub">S6 · –</span></span></span></td>
+                      <td class="dt__td"><span class="tsp-bar" role="img" aria-label="3 rooms: 3 inspected, 3 done, 0 in progress"><i class="tsp-seg tsp-seg--ok" style="flex:3" title="Inspected 3"></i></span>
+                        <span class="fd-sub num">3 assigned · 3 started · 3 done · 3 inspected · 0 failed</span></td>
+                      <td class="dt__td nw num"><b>2.6</b> / 2.6<span class="tsr__cbar"><i style="width:100%"></i></span></td>
+                      <td class="dt__td nw">08:32<span class="fd-sub">closed 15:20 by Joseph Paul</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>Closed</span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm" href="/housekeeping/hk-06-task-sheet-detail/#TS-20261021-10" data-leads-to="HK-06">Open</a> <a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/#" data-leads-to="HK-O01" aria-label="Print TS-20261021-10"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg></a></td>
+                    </tr>
+                </tbody>
+              </table>
+            </div></div>
+            <div class="hb-bulk ts-bulk" role="region" aria-label="Selected sheets"><span class="hb-bulk__n">Selected sheets</span><a class="btn btn--sm" href="/housekeeping/hk-o01-attendant-task-sheet/" data-leads-to="HK-O01"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Print selected</a></div>
+          </div>
+          <div class="modal modal--sm" id="hk05-close" role="dialog" aria-modal="true" aria-labelledby="hk05-close-t"><a class="modal__backdrop" href="#main" aria-label="Close" tabindex="-1"></a><form class="modal__box" action="/housekeeping/hk-05-task-sheets/#closed" method="get"><div class="modal__head"><div><h2 class="modal__title" id="hk05-close-t">Close completed sheets?</h2><p class="modal__desc">Closing locks the sheet – times and credits go to productivity (HK-20). Sheets with a room still in progress stay open.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><ul class="ts-cl"><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><b>1 sheet will be closed:</b> TS-20261022-06 Jincy Mathew</li><li><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg><b>10 stay open</b> – rooms in progress or not started (6 rooms being cleaned now), or still a draft.</li></ul></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Close 1 sheet</button></div></form></div>
+          <div class="fd-toast" id="published" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg><div class="fd-toast__text">10 task sheets published<small>Sent to the attendants’ phones at 07:05 · message “Fire drill at 11:00” shown on every sheet · plan saved in Room Allocation (HK-04).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          <div class="fd-toast" id="closed" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg><div class="fd-toast__text">1 sheet closed<small>TS-20261022-06 Jincy Mathew – 4 rooms, 2.4 credits, average 17 min. Sent to productivity (HK-20). The row is highlighted.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

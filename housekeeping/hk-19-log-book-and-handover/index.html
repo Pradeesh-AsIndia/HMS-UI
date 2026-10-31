@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log Book &amp; Handover · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="hk-19-log-book-and-handover.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="HK-19" data-code="HK-19" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping" open>
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item is-active" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" aria-current="page" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="HK-19" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/housekeeping/hk-01-housekeeping-dashboard/">Housekeeping</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Log Book & Handover</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Log Book & Handover</h1>
+              </div>
+              <span class="code-chip" title="Screen code">HK-19</span>
+              <div class="page-header__actions"><a class="btn" href="#printed"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Print handover</a>
+                <a class="btn" href="/housekeeping/hk-22-key-control/" data-leads-to="HK-22"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>Key control</a>
+                <a class="btn btn--primary" href="#hk-p16" data-leads-to="HK-P16"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>New entry</a></div>
+            </div>
+          </header>
+          <div class="lgw" data-code="HK-19-list">
+            <div class="hb-mks" aria-hidden="true"><i class="pm" id="ack-LG-0422-01"></i><i class="pm" id="closed-LG-0422-01"></i><i class="pm" id="ack-LG-0422-02"></i><i class="pm" id="closed-LG-0422-02"></i><i class="pm" id="ack-LG-0422-03"></i><i class="pm" id="closed-LG-0422-03"></i><i class="pm" id="ack-LG-0422-04"></i><i class="pm" id="closed-LG-0422-04"></i><i class="pm" id="ack-LG-0422-05"></i><i class="pm" id="closed-LG-0422-05"></i><i class="pm" id="ack-LG-0422-06"></i><i class="pm" id="closed-LG-0422-06"></i><i class="pm" id="ack-LG-0421-07"></i><i class="pm" id="closed-LG-0421-07"></i><i class="pm" id="ack-LG-0421-08"></i><i class="pm" id="closed-LG-0421-08"></i><i class="pm" id="ack-LG-0421-09"></i><i class="pm" id="closed-LG-0421-09"></i><i class="pm" id="ack-LG-0418-10"></i><i class="pm" id="closed-LG-0418-10"></i><i class="pm" id="printed"></i></div>
+            <input class="hv__r" type="radio" name="lv" id="lv-t" checked aria-label="Show: Today"><input class="hv__r" type="radio" name="lv" id="lv-pin" aria-label="Show: Pinned"><input class="hv__r" type="radio" name="lv" id="lv-open" aria-label="Show: Open follow-ups"><input class="hv__r" type="radio" name="lv" id="lv-all" aria-label="Show: All · 18–22 Oct">
+            <section class="hkh" aria-label="Handover">
+              <div><span class="hkh__kick">Shift handover · morning shift · Thu 22 Oct 2026</span>
+                <p class="hkh__lead"><b>3 pinned entries</b> must be acknowledged at shift start – fire drill at 11:00, room 214 out of order and cover for Lissy George tomorrow. <b>4 follow-ups</b> are still open.</p></div>
+              <ul class="hkh__k"><li><b>6</b>today</li><li><b>3</b>pinned</li><li><b>4</b>open follow-ups</li></ul>
+            </section>
+            <div class="hv" role="radiogroup" aria-label="Show"><label class="hv__v" for="lv-t"><span>Today</span><b class="num">6</b></label><label class="hv__v" for="lv-pin"><span>Pinned</span><b class="num">3</b></label><label class="hv__v" for="lv-open"><span>Open follow-ups</span><b class="num">4</b></label><label class="hv__v" for="lv-all"><span>All · 18–22 Oct</span><b class="num">10</b></label></div>
+            <ol class="lg-list"><li class="lg lg--ins is-pin is-t" id="LG-0422-01">
+                <span class="lg__ic" title="Instruction"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Instruction</b> · 22 Oct 07:10 · Morning shift · Sunita Rao · Lobby · <span class="lg-pin"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#flag"/></svg>Pinned on the dashboard</span></span>
+                  <p class="lg__txt">Fire drill at 11:00 – all attendants gather at the lobby. Leave trolleys outside the rooms, doors closed.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Beena Thomas, Joseph Paul<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span><span class="fd-muted">No follow-up</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm btn--primary" href="#ack-LG-0422-01">Acknowledge</a></div>
+              </li><li class="lg lg--ins is-t" id="LG-0422-02">
+                <span class="lg__ic" title="Instruction"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Instruction</b> · 22 Oct 09:15 · Morning shift · Joseph Paul · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-308" data-leads-to="HK-03">Room 308</a></span>
+                  <p class="lg__txt">Heavy room after a family stay – extra 20 minutes agreed for Shiny Joseph.</p>
+                  <span class="lg__att"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#paperclip"/></svg>photo-308.jpg</span>
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span><span class="fd-muted">No follow-up</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0422-02">Acknowledge</a></div>
+              </li><li class="lg lg--mt is-t" id="LG-0422-03">
+                <span class="lg__ic" title="Maintenance"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Maintenance</b> · 22 Oct 08:20 · Morning shift · Beena Thomas · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-409" data-leads-to="HK-03">Room 409</a></span>
+                  <p class="lg__txt">Bathroom tap dripping – WO-2214 raised; plumber expected before 12:00.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span>Joseph Paul<span class="fd-sub">due 22 Oct 12:00</span><span class="lg-st lg-st--open"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0422-03">Acknowledge</a> <a class="btn btn--sm" href="#fu-LG-0422-03">Close follow-up</a></div>
+              </li><li class="lg lg--gf is-t" id="LG-0422-04">
+                <span class="lg__ic" title="Guest feedback"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smile"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Guest feedback</b> · 22 Oct 09:05 · Morning shift · Sunita Rao · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-504" data-leads-to="HK-03">Room 504</a></span>
+                  <p class="lg__txt">Ms Dubois (VIP 1) praised Saritha K for the hypo-allergenic pillow set-up – shared with the team.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Beena Thomas, Joseph Paul, Latha Nair<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span><span class="fd-muted">No follow-up</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0422-04">Acknowledge</a></div>
+              </li><li class="lg lg--inc is-t" id="LG-0422-05">
+                <span class="lg__ic" title="Incident"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Incident</b> · 22 Oct 09:30 · Morning shift · Saritha K · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-506" data-leads-to="HK-03">Room 506</a></span>
+                  <p class="lg__txt">Room double-locked from inside after service – guest confirmed by phone, all fine.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Latha Nair<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span><span class="fd-muted">No follow-up</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0422-05">Acknowledge</a></div>
+              </li><li class="lg lg--st is-pin is-t" id="LG-0422-06">
+                <span class="lg__ic" title="Staff"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Staff</b> · 22 Oct 09:20 · Morning shift · Reshma Nair · <span class="lg-pin"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#flag"/></svg>Pinned on the dashboard</span></span>
+                  <p class="lg__txt">Lissy George on leave tomorrow (Fri 23) – S6 needs cover; temporary staff requested from Kochi Facility Services.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: nobody yet<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span>Sunita Rao<span class="fd-sub">due 22 Oct 15:00</span><span class="lg-st lg-st--open"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm btn--primary" href="#ack-LG-0422-06">Acknowledge</a> <a class="btn btn--sm" href="#fu-LG-0422-06">Close follow-up</a></div>
+              </li><li class="lg lg--mt is-pin is-e" id="LG-0421-07">
+                <span class="lg__ic" title="Maintenance"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Maintenance</b> · 21 Oct 11:10 · Morning shift · Engineering · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-214" data-leads-to="HK-03">Room 214</a> · <span class="lg-pin"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#flag"/></svg>Pinned on the dashboard</span></span>
+                  <p class="lg__txt">Room 214 out of order until 26 Oct (AC compressor) – do not enter.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao, Beena Thomas, Joseph Paul, Latha Nair<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span>Joseph Paul<span class="fd-sub">due 26 Oct 12:00</span><span class="lg-st lg-st--open"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm btn--primary" href="#ack-LG-0421-07">Acknowledge</a> <a class="btn btn--sm" href="#fu-LG-0421-07">Close follow-up</a></div>
+              </li><li class="lg lg--ins is-e" id="LG-0421-08">
+                <span class="lg__ic" title="Instruction"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Instruction</b> · 21 Oct 22:40 · Evening shift · Latha Nair · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-517" data-leads-to="HK-03">Room 517</a></span>
+                  <p class="lg__txt">VIP 3 Mr Menon departs tomorrow 12:00 – arriving Premium Suite guest (Namboothiri) needs fresh flowers and the GM note.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span>Sunita Rao<span class="fd-sub">due 22 Oct 13:00</span><span class="lg-st lg-st--open"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0421-08">Acknowledge</a> <a class="btn btn--sm" href="#fu-LG-0421-08">Close follow-up</a></div>
+              </li><li class="lg lg--gf is-e" id="LG-0421-09">
+                <span class="lg__ic" title="Guest feedback"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smile"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Guest feedback</b> · 21 Oct 21:15 · Evening shift · Latha Nair · <a class="fd-link" href="/housekeeping/hk-03-room-detail/#room-516" data-leads-to="HK-03">Room 516</a></span>
+                  <p class="lg__txt">Turndown refused – guest asleep; breakfast card left at the door.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao, Beena Thomas<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span><span class="fd-muted">No follow-up</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0421-09">Acknowledge</a></div>
+              </li><li class="lg lg--key is-e" id="LG-0418-10">
+                <span class="lg__ic" title="Lost key"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span>
+                <div class="lg__main">
+                  <span class="lg__meta"><b>Lost key</b> · 18 Oct 16:45 · Morning shift · Joseph Paul · Floor 4</span>
+                  <p class="lg__txt">Floor master key FM-F4 lost during the afternoon round – security informed, re-keying request WO-2196 to Engineering.</p>
+                  
+                  <span class="lg__rb"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Read by: Sunita Rao, Beena Thomas, Latha Nair<span class="lg-me">, Anita Menon (now)</span></span>
+                </div>
+                <div class="lg__fu"><span class="lg__k">Follow-up</span>Sunita Rao<span class="fd-sub">due 21 Oct 18:00</span><span class="lg-st lg-st--done"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Done</span><span class="lg-now"></span></div>
+                <div class="lg__a"><a class="btn btn--sm" href="#ack-LG-0418-10">Acknowledge</a></div>
+              </li></ol>
+          </div>
+          <div class="modal modal--lg" id="hk-p16" data-code="HK-P16" role="dialog" aria-modal="true" aria-labelledby="hk-p16-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/housekeeping/hk-01-housekeeping-dashboard/#logged" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="hk-p16-t">Log entry</h2><p class="modal__desc">Write a log or handover entry. Pinned entries show on the Housekeeping Dashboard until unpinned and must be acknowledged at shift start.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field"><label class="field__label" for="p16-cat">Category <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p16-cat" name="category" required><option value="Instruction" selected>Instruction</option><option value="Incident">Incident</option><option value="Guest feedback">Guest feedback</option><option value="Maintenance">Maintenance</option><option value="Staff">Staff</option><option value="Lost key">Lost key</option><option value="Other">Other</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Log categories (HKS-11)</span></div><div class="field"><label class="field__label" for="p16-ra">Room / area</label><input class="field__input" id="p16-ra" name="room" list="p16-ras" maxlength="40" placeholder="Room number or area"><datalist id="p16-ras"><option value="101"><option value="102"><option value="103"><option value="104"><option value="105"><option value="106"><option value="107"><option value="108"><option value="109"><option value="110"><option value="111"><option value="112"><option value="113"><option value="114"><option value="115"><option value="116"><option value="117"><option value="118"><option value="119"><option value="201"><option value="202"><option value="203"><option value="204"><option value="205"><option value="206"><option value="207"><option value="208"><option value="209"><option value="210"><option value="211"><option value="212"><option value="213"><option value="214"><option value="215"><option value="216"><option value="217"><option value="218"><option value="219"><option value="301"><option value="302"><option value="303"><option value="304"><option value="305"><option value="306"><option value="307"><option value="308"><option value="309"><option value="310"><option value="311"><option value="312"><option value="313"><option value="314"><option value="315"><option value="316"><option value="317"><option value="318"><option value="319"><option value="401"><option value="402"><option value="403"><option value="404"><option value="405"><option value="406"><option value="407"><option value="408"><option value="409"><option value="410"><option value="411"><option value="412"><option value="413"><option value="414"><option value="415"><option value="416"><option value="417"><option value="418"><option value="501"><option value="502"><option value="503"><option value="504"><option value="505"><option value="506"><option value="507"><option value="508"><option value="509"><option value="510"><option value="511"><option value="512"><option value="513"><option value="514"><option value="515"><option value="516"><option value="517"><option value="Lobby"><option value="Corridors"><option value="Public washrooms"><option value="Pool deck"><option value="Linen room"></datalist></div><div class="field field--wide"><label class="field__label" for="p16-txt">Entry <span class="field__req" title="Required">*</span></label><textarea class="field__input" id="p16-txt" name="entry" rows="3" maxlength="2000" required></textarea><span class="field__hint">Up to 2,000 characters</span></div><div class="field"><label class="field__label" for="p16-at">Attachment</label><input class="field__input" id="p16-at" type="file" name="files" multiple accept="image/*,.pdf"><span class="field__hint">Up to 5 files</span></div><div class="field"><label class="check"><input class="check__input" type="checkbox" name="pin" value="1"><span class="check__box"></span>Pin to dashboard (HK-01)</label></div><div class="field"><label class="field__label" for="p16-fo">Follow-up owner</label><div class="field__wrap"><select class="field__input field__input--select" id="p16-fo" name="owner"><option value="">No follow-up</option><option>Sunita Rao</option><option>Reshma Nair</option><option>Beena Thomas</option><option>Joseph Paul</option><option>Latha Nair</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field"><label class="field__label" for="p16-due">Follow-up due</label><input class="field__input" id="p16-due" name="due" type="datetime-local" value="" min="2026-10-22T09:42"></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit" data-leads-to="HK-01">Save</button></div></form></div><div class="modal modal--sm" id="lg-fu" data-code="HK-19-followup" role="dialog" aria-modal="true" aria-labelledby="lg-fu-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/housekeeping/hk-19-log-book-and-handover/" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="lg-fu-t">Close follow-up</h2><p class="modal__desc">Mark the follow-up done with a short note. The entry stays in the log.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="pm-wrap field--wide"><i class="pm" id="fu-LG-0422-03"></i><i class="pm" id="fu-LG-0422-06"></i><i class="pm" id="fu-LG-0421-07"></i><i class="pm" id="fu-LG-0421-08"></i></div><div class="field field--wide"><div class="pr pr--LG-0422-03"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg></span><span class="pr__t"><b>LG-0422-03 · Maintenance</b><small>Bathroom tap dripping – WO-2214 raised; plumber expected before 12:00.… · owner Joseph Paul</small></span></div><div class="pr pr--LG-0422-06"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg></span><span class="pr__t"><b>LG-0422-06 · Staff</b><small>Lissy George on leave tomorrow (Fri 23) – S6 needs cover; temporary staff requested from K… · owner Sunita Rao</small></span></div><div class="pr pr--LG-0421-07"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg></span><span class="pr__t"><b>LG-0421-07 · Maintenance</b><small>Room 214 out of order until 26 Oct (AC compressor) – do not enter.… · owner Joseph Paul</small></span></div><div class="pr pr--LG-0421-08"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg></span><span class="pr__t"><b>LG-0421-08 · Instruction</b><small>VIP 3 Mr Menon departs tomorrow 12:00 – arriving Premium Suite guest (Namboothiri) needs f… · owner Sunita Rao</small></span></div></div><div class="field field--wide"><label class="field__label" for="fu-n">Note <span class="field__req" title="Required">*</span></label><textarea class="field__input" id="fu-n" name="note" rows="3" maxlength="250" required></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary pb pb--LG-0422-03" type="submit" formaction="/housekeeping/hk-19-log-book-and-handover/#closed-LG-0422-03">Close follow-up</button><button class="btn btn--primary pb pb--LG-0422-06" type="submit" formaction="/housekeeping/hk-19-log-book-and-handover/#closed-LG-0422-06">Close follow-up</button><button class="btn btn--primary pb pb--LG-0421-07" type="submit" formaction="/housekeeping/hk-19-log-book-and-handover/#closed-LG-0421-07">Close follow-up</button><button class="btn btn--primary pb pb--LG-0421-08" type="submit" formaction="/housekeeping/hk-19-log-book-and-handover/#closed-LG-0421-08">Close follow-up</button></div></form></div>
+          <div class="fd-toast" id="t-ack" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg><div class="fd-toast__text">Entry acknowledged<small>Your name is added to Read by. Pinned entries need every supervisor’s acknowledgement at shift start.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          <div class="fd-toast" id="t-closed" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><div class="fd-toast__text">Follow-up closed<small>Marked done with your note – the entry stays in the log.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          <div class="fd-toast" id="t-printed" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg><div class="fd-toast__text">Shift handover sent to the printer<small>A4 · today’s entries, pinned entries and open follow-ups · written to the audit log (HK-X09).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          <details class="hk-sys" data-code="HK-X09"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#cog"/></svg>System – what runs automatically on this screen</summary><ul><li data-code="HK-X09"><b>HK-X09 · Audit logger</b> – Every entry, acknowledgement and closed follow-up is written to the audit log with the user, time and device.</li></ul></details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

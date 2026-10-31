@@ -1,0 +1,3730 @@
+HOTEL PMS / HMS
+
+Housekeeping Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Housekeeping Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   HK
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                             Housekeeping Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    4.1 Room housekeeping status lifecycle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    4.2 Task status lifecycle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    4.3 Out of order / out of service record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    4.4 Start of day: plan and publish task sheets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    4.5 Departure room: from check-out to ready room . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    4.6 Stayover room service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    4.7 Room inspection and release . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    4.8 Room discrepancy with the front desk . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    4.9 Out of order and out of service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    4.10 Queue rooms and rush cleaning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    4.11 Housekeeping request delivery . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    4.12 Turndown service (evening) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    4.13 Public area cleaning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    4.14 Deep cleaning rotation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    4.15 Shift handover and end of day . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    HK-01 Housekeeping Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    HK-02 Room Status Board . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    HK-P01 Change Room Status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    HK-P02 Bulk Status Change . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+    HK-P03 Room Condition / Hold . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+    HK-P18 Reassign Attendant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    HK-03 Room Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    HK-04 Room Allocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+
+                                                                                         Page 2 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+    HK-P04 Auto-allocate Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+    HK-P05 Move Rooms Between Attendants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+    HK-P06 Publish Task Sheets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+    HK-05 Task Sheets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+    HK-06 Task Sheet Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+    HK-07 Duty Roster . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+    HK-08 Inspection Queue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+    HK-09 Room Inspection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+    HK-P07 Fail Inspection - Rework . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+    HK-P08 Raise Work Order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+    HK-10 Room Discrepancies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+    HK-P09 Resolve Discrepancy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+    HK-11 Out of Order / Out of Service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+    HK-P10 OOO / OOS Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+    HK-P11 Return to Service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+    HK-12 Guest Service Status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+    HK-P12 Service Status Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+    HK-13 Turndown Service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+    HK-14 Queue Rooms & Priority . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+    HK-15 Public Area Cleaning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+    HK-P13 PA Task Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+    HK-16 Deep Cleaning & Projects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+    HK-P14 Deep Clean Plan . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+    HK-17 Housekeeping Requests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+    HK-P15 Request Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+    HK-18 Occupancy & Staffing Forecast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+    HK-19 Log Book & Handover . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+    HK-P16 Log Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+    HK-20 Attendant Productivity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+    HK-21 Housekeeping Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+    HK-22 Key Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+    HK-P17 Key Issue / Return . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+    HK-23 VIP & Special Preparations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+
+                                                                                         Page 3 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 69
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 69
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+
+                                                                                         Page 4 of 70
+                                                                   Housekeeping Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Housekeeping module of the Hotel PMS / HMS web application. It is used
+by the executive housekeeper and floor supervisors on a computer or tablet to run room status, the
+daily allocation of rooms to attendants, inspection and release of rooms, discrepancies with the front
+desk, out-of-order and out-of-service rooms, guest service status (do not disturb, make-up room,
+turndown), public areas, deep cleaning, housekeeping requests, the log book and productivity. Room
+attendants do their part on the Housekeeping Mobile App (HM), which is specified separately and
+shares the same data.
+
+It lists every screen, sub-screen and pop-up, the fields on each form, the information each screen
+shows, every button and where it leads, and the workflows, screen flow and data flow behind them.
+Settings used here (sections, credits, checklists, cleaning times, linen-change rules) come from the
+Housekeeping Setup module (HKS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (Housekeeping Module)                            Out of scope (other modules, interfaces only)
+
+Housekeeping dashboard for the executive housekeeper      Room attendant phone screens (Housekeeping Mobile
+and supervisors                                           App - HM module)
+
+Room status board (tile, list and floor views) with live  Guest laundry and house linen washing (Laundry - LA)
+updates
+
+Room detail and room history                              Minibar count and posting (Minibar - MB)
+
+Daily room allocation and task sheet generation (manual   Linen stock, par levels and amenity stock (Linen &
+and automatic by credits)                                 Amenities - LN)
+
+Task sheets per attendant, print and mobile               Found items register, claims and disposal (Lost & Found -
+                                                          LF)
+
+Housekeeping duty roster for the day (who works which     Repair work orders and preventive maintenance
+section and shift)                                        (Engineering & Maintenance - MT); housekeeping only
+                                                          raises them
+
+Inspection queue, room inspection with checklist, score   Staff master, attendance and payroll (HR & Payroll - HR);
+and photos; release to front desk                         housekeeping reads who is on duty
+
+Room discrepancies (sleep, skip, person count) with front Check-in, room assignment and room moves (Front Desk
+
+desk                                                      - FD); housekeeping status is read there
+
+Out-of-order and out-of-service rooms                     Purchasing of cleaning supplies (Purchase - PR; Stores -
+                                                          ST)
+
+Guest service status: do not disturb, make-up room,       Settings and masters (Housekeeping Setup - HKS)
+refused service, green choice
+
+Turndown service sheet
+
+Queue rooms and priority cleaning for waiting arrivals
+
+Public area cleaning schedule and checklists
+
+Deep cleaning and room projects (rotation)
+
+Housekeeping requests from guests (items and services
+delivered by housekeeping)
+
+VIP and special preparations (amenities, preferences)
+
+Floor master key issue and return
+
+Housekeeping log book and shift handover
+
+Attendant productivity and housekeeping reports
+
+                                                     Page 5 of 70
+                                                                 Housekeeping Module - Functional Specification
+
+1.3 Conventions used in this document
+
+Item              Meaning
+
+Screen code       HK-nn main screens; HK-nn-n sub-screens (tabs, steps, panels); HK-Pnn pop-up windows;
+                  HK-Xnn background (off-screen) processes; HK-Rnn reports; HK-Onn outputs (prints, PDFs,
+                  messages). Codes are proposed and can be renumbered.
+
+Req.              M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                  automatic (system-filled, read-only).
+
+Field types       Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                  master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                  upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date     The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+Web app           The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                    Typical person             Main use of the module
+
+Room Attendant          Room attendant /           Works on the mobile app (HM); can view own task sheet on
+                        housekeeping associate     the web
+
+Floor Supervisor        Floor or shift supervisor  Allocation changes, inspection and release, discrepancies,
+                                                   DND follow-up, requests, PA checks, log book
+Executive Housekeeper   Head of housekeeping /
+Assistant Housekeeper   HK manager                 Everything in the module; generates task sheets, approves
+Public Area Attendant                              OOO/OOS, deep cleaning plan, reports, productivity
+Front Desk Agent        Deputy / night
+                        housekeeping supervisor    Same as supervisor plus task sheet generation; night
+                                                   turndown
+                        PA attendant
+                                                   Works on mobile; PA checklist
+                        Receptionist
+                                                   Views status board, raises queue priority, resolves
+Front Office Manager Head of front office          discrepancies with HK, changes status with permission
+
+Chief Engineer /        Engineering                Discrepancy sign-off, OOO view, queue priority
+Technician
+                                                   Receives work orders from inspections and OOO, returns
+General Manager         GM                         rooms to service
+
+ System Administrator IT or vendor admin           Dashboard, reports, approval of long OOO
+The full permission matrix is in section 9.
+                                                   Settings in HKS, users
+
+1.5 Related modules
+
+Module                  What is shared
+
+Reservation (RS)        Expected arrivals, departures, VIP flags, preferences and room assignments shown on
+                        the board and task sheets.
+
+Front Desk (FD)         Check-in, check-out and room moves change occupancy; FD-06 Room Board and
+                        FD-32 House Status read housekeeping status; FD-02 queue; FD-11 requests routed
+                        to housekeeping.
+
+Housekeeping Setup      Sections, credits, task types, checklists, cleaning times, linen-change cycle, PA areas,
+(HKS)                   deep cleaning rotation, inspection rules.
+
+Front Desk Setup (FDS)  Room status codes and colours (FDS-02), floors and blocks (FDS-03), request types
+                        and SLA (FDS-17), reason codes (FDS-19).
+
+Housekeeping Mobile     Attendant and supervisor phone screens using the same tasks, inspections and
+App (HM)                statuses.
+
+                                                   Page 6 of 70
+                                       Housekeeping Module - Functional Specification
+
+Module                   What is shared
+                         Started from the room or the task (minibar count, laundry pickup, linen and amenity
+Minibar (MB), Laundry    issue, found item).
+(LA), Linen & Amenities
+(LN), Lost & Found (LF)  Work orders raised from inspection, rooms and OOO; OOO return to service after the
+                         work order is closed.
+Engineering &            Staff list, shifts and attendance used for the duty roster and productivity.
+Maintenance (MT)
+
+HR & Payroll (HR)
+
+                         Page 7 of 70
+                                                       Housekeeping Module - Functional Specification
+
+2. Screen Inventory
+
+The Housekeeping Module has 23 main screens, 9 sub-screens, 18 pop-up windows, 10 background
+processes and 20 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                Type      Purpose                                       Opened from
+HK-01                                                                                  Menu
+         Housekeeping          Dashboar  Today's housekeeping position at a glance:
+HK-02    Dashboard             d         rooms by status, rooms to clean and           HK-01, HK-03
+                                         inspect, arrivals waiting, staff on duty and
+HK-02-1  Room Status Board     Board     alerts.                                       HK-02
+HK-02-2                                                                                HK-02
+HK-02-3  Tile view             Tab       Live status of every room with occupancy,     HK-02
+                                         cleaning status, guest service flags and
+HK-P01   List view             Tab       who is cleaning it; change status for one or  HK-02, HK-03
+HK-P02                                   many rooms.                                   HK-02
+         Floor plan view       Tab
+HK-P03                                   Rooms as coloured tiles grouped by floor      HK-02
+         Change Room Status Pop-up
+HK-P18                                   Sortable table with all columns, bulk select  HK-02, HK-06,
+HK-03    Bulk Status Change    Pop-up                                                  HK-13
+                                         Room tiles placed on the floor layout         HK-02, HK-10,
+HK-03-1  Room Condition / Hold Pop-up    image (optional, when a plan is uploaded      HK-12, HK-17
+HK-03-2                                  in HKS)                                       HK-03
+HK-03-3  Reassign Attendant    Pop-up                                                  HK-03
+HK-03-4  Room Detail           View      Change the housekeeping status of one         HK-03
+HK-03-5                                  room.                                         HK-03
+HK-03-6  Overview tab          Tab                                                     HK-03
+HK-04    Status history tab    Tab       Change many rooms to one status (for          HK-03
+                               Tab       example all vacant rooms on a floor to        HK-01, HK-05,
+HK-P04   Cleaning history tab  Tab       Dirty after a power cut).                     HK-07, HK-16
+HK-P05                         Tab
+HK-P06   Maintenance tab       Tab       Tell the front desk about a temporary         HK-04
+                               Planner   condition of a room or hold a ready room      HK-04
+         Notes & instructions            so it is not assigned (show room, VIP         HK-04
+         tab                             pre-block, smell after painting).
+         Linked records tab
+                                         Move one or more rooms to another
+         Room Allocation                 attendant during the day.
+
+         Auto-allocate Rules   Pop-up    Everything about one room: current
+                                         status, guest, today's task, notes, and its
+         Move Rooms Between    Pop-up    full history.
+         Attendants            Pop-up
+                                         Header details and today's task
+         Publish Task Sheets
+                                         Every status change: from, to, who, when,
+                                         device, reason
+
+                                         Tasks by date with attendant, times,
+                                         credits, inspection score
+
+                                         Work orders and OOO / OOS periods for
+                                         the room (from MT)
+
+                                         Room conditions, standing instructions, log
+                                         entries
+
+                                         Minibar postings, laundry orders, found
+                                         items, requests for this room
+
+                                         Plan the day: generate task sheets
+                                         automatically by credits and sections,
+                                         adjust by drag and drop, then publish to
+                                         the attendants' phones and print.
+
+                                         Adjust the rules used by the automatic
+                                         allocation for today only.
+
+                                         Move several rooms from one attendant to
+                                         another in one step.
+
+                                         Confirm the plan before it goes to the
+                                         attendants.
+
+                                         Page 8 of 70
+                                                       Housekeeping Module - Functional Specification
+
+Code    Screen                 Type      Purpose                                        Opened from
+HK-05   Task Sheets            List                                                     HK-04, HK-06,
+HK-06   Task Sheet Detail                All task sheets of the day with progress, so   HK-20
+HK-07                          View /    supervisors can follow every attendant.        HK-01, HK-05
+        Duty Roster            Form
+HK-08                                    One attendant's rooms for the shift in         HK-04, HK-18
+HK-09                          Planner   order, with live progress; supervisors can
+                                         add, remove, re-order or reassign rooms.       Menu
+HK-P07  Inspection Queue       List                                                     HK-01, HK-03,
+HK-P08  Room Inspection                  Who works in housekeeping today and            HK-06, HK-08,
+HK-10                          Form      tomorrow, by shift and section; marks          HK-14, HK-23
+                               (Mobile)  absentees so allocation uses only staff on     HK-09
+HK-P09                                   duty.                                          HK-02, HK-03,
+HK-11   Fail Inspection -      Pop-up                                                   HK-09, HK-15
+        Rework                 Pop-up    Rooms cleaned and waiting for a                HK-01
+HK-P10                                   supervisor's inspection, with arrivals first.
+HK-P11  Raise Work Order                                                                HK-10
+HK-12                                    Check a cleaned room against the               HK-01
+        Room Discrepancies List          checklist, score it, take photos, and either
+HK-P12                                   release it to the front desk or send it back   HK-02, HK-03,
+HK-13   Resolve Discrepancy    Pop-up    for rework.                                    HK-09, HK-11,
+HK-14                          List                                                     HK-16
+HK-15   Out of Order / Out of            Send a room back to the same (or another)      HK-11
+HK-P13  Service                          attendant with the items to fix.               HK-01
+HK-16
+        OOO / OOS Entry        Pop-up    Report a repair need to Engineering from       HK-12
+                                         housekeeping (inspection, room detail,         Menu
+        Return to Service      Pop-up    board).
+                                                                                        HK-01
+        Guest Service Status List        Compare the housekeeping check with the
+                                         front desk status and resolve differences:     Menu
+        Service Status Entry   Pop-up    sleeper, skipper, and person count
+        Turndown Service       List      differences.                                   HK-15
+                                                                                        Menu
+        Queue Rooms &          List      Record how a discrepancy was settled.
+
+        Priority                         Rooms taken out of use for repair (out of
+                                         order, removed from inventory) or briefly
+        Public Area Cleaning Board       unavailable (out of service, still in
+                                         inventory).
+        PA Task Entry          Pop-up
+                               Planner   Take a room out of order or out of service
+        Deep Cleaning &                  for a period.
+        Projects
+                                         Bring a room back into use after the work
+                                         is finished.
+
+                                         Rooms with do not disturb, make-up room
+                                         requests, refused service, green choice
+                                         (no service), and the follow-up of rooms
+                                         not serviced.
+
+                                         Set or change a guest service status on a
+                                         room.
+
+                                         Evening turndown list: rooms eligible (VIP,
+                                         suites, guest request, rate plan) with
+                                         status and who did them.
+
+                                         Arrivals waiting for a room and rooms
+                                         marked for priority cleaning; the shared
+                                         view with the front desk queue.
+
+                                         Schedule and check cleaning of lobby,
+                                         restaurants, corridors, washrooms, lifts,
+                                         gym, pool deck and back-of-house areas.
+
+                                         Add a one-off public area task (spillage,
+                                         event clean-up, VIP walk-through).
+
+                                         Plan periodic deep cleaning of rooms
+                                         (mattress turning, carpet shampoo, curtain
+                                         wash, chandelier, grout) and room
+                                         projects, and track completion.
+
+                                         Page 9 of 70
+                                                             Housekeeping Module - Functional Specification
+
+Code    Screen                  Type          Purpose                                        Opened from
+HK-P14  Deep Clean Plan         Pop-up                                                       HK-16
+HK-17                                         Choose dates and staff for deep-clean          HK-01
+        Housekeeping            List          jobs.
+HK-P15  Requests                                                                             HK-17
+HK-18                                         Guest requests delivered by housekeeping       Menu
+        Request Assignment Pop-up             (extra towels, pillows, baby cot, iron,
+HK-19                                         toiletries, room freshening) with the time     HK-01
+HK-P16  Occupancy & Staffing    Report /      limit and who delivered.                       HK-03, HK-19
+HK-20   Forecast                Planner                                                      HK-21
+HK-21                                         Assign a housekeeping request to a             HK-01
+HK-22   Log Book & Handover List              person.                                        Menu
+HK-P17                                                                                       HK-22
+HK-23   Log Entry               Pop-up        Forecast of departures, stayovers and          HK-01
+        Attendant Productivity  Analysis      arrivals for the next 14 days and the
+                                              attendants needed per day, for roster
+        Housekeeping Reports    Report        planning.
+        Key Control             library
+                                              Shift log of events and instructions,
+                                List          handed over between shifts and read by
+                                              the next supervisor.
+        Key Issue / Return      Pop-up
+                                List          Write a log or handover entry.
+        VIP & Special
+        Preparations                          Productivity and quality of each attendant:
+                                              rooms and credits per shift, minutes per
+                                              room, inspection scores and rework.
+
+                                              All housekeeping reports with filters, print,
+                                              export and scheduled email.
+
+                                              Issue and return of floor master keys and
+                                              section keys to attendants and
+                                              supervisors, with lost-key handling.
+
+                                              Record a key issued to or returned by a
+                                              person.
+
+                                              Arrivals and in-house guests that need
+                                              special room preparation: VIP amenities,
+                                              preferences, celebrations, extra bed, baby
+                                              cot, accessibility items.
+
+2.1 Background (off-screen) processes
+
+Code    Process                 Runs when                  What it does
+HK-X01  Room status sync
+                                Every status change        Keeps one room status for all modules; pushes it to
+                                (HK, HM, FD)               HK-02, FD-06, FD-32 and the mobile app within 5
+                                                           seconds
+
+HK-X02  Night audit status      Night audit (FD-21)        Sets occupied rooms to Occupied Dirty and keeps
+        update                                             vacant clean rooms as set in HKS-02; marks no-show
+                                                           assigned rooms; starts the new day's list
+
+HK-X03  Credit calculator &     Auto-allocate in HK-04     Decides each room's task type (departure, stayover,
+        allocation engine                                  touch-up, deep clean, linen change), credits and order;
+                                                           balances attendants by the rules
+
+HK-X04  Discrepancy detector    After the housekeeping     Compares HK occupancy and persons with FD; creates
+                                occupancy check and        Sleep, Skip and Person count records
+                                on demand
+
+HK-X05  Room-ready notifier     Room becomes               Alerts the front desk (FD-X18 queue notifier), optional
+                                Inspected / Clean with a   guest SMS / WhatsApp, and the attendant for rush
+                                waiting arrival; rush set
+
+HK-X06  OOO / OOS scheduler Start and end time of          Starts and ends OOO / OOS automatically; changes
+                                            each record    inventory and sends availability to channels for OOO
+
+HK-X07  Linen-change cycle Night audit                     Marks rooms whose linen change is due today (every N
+                                                           nights, from HKS-05) and green-choice skips
+
+HK-X08  Housekeeping            Every minute               Escalates requests, inspection waiting, rooms over
+        escalation timer                                   standard time and VIP rooms not ready before ETA
+
+                                              Page 10 of 70
+                                                                   Housekeeping Module - Functional Specification
+
+Code    Process                 Runs when            What it does
+HK-X09
+HK-X10  Audit logger            Every change         Writes who, what, when, device, old and new values
+
+        DND welfare check       DND longer than the  Alerts the duty manager and security to do a welfare
+        timer                   limit                check; logs the result
+
+2.2 Outputs and reports
+
+Code    Name                    Content                                           Format / filters
+HK-O01  Attendant task sheet                                                      Print (A4), mobile
+                                Rooms in order with task, credits, guest info,
+                                linen change, supply counts, signature lines      Print, mobile
+                                                                                  Print, PDF
+HK-O02  Turndown sheet          Evening rooms with amenity and status
+                                                                                  Email to FO, PDF
+HK-O03  Room status sheet       All rooms with status for outages and the
+                                morning check                                     Print / PDF
+                                                                                  PDF, email
+HK-O04  Discrepancy report      Sleep, skip and person-count differences of the   Print, mobile
+                                day                                               Report: Date, floor, section,
+                                                                                  status · PDF / Excel
+HK-O05  Out of order notice     Room, period, reason, work order                  Report: Period, attendant,
+                                                                                  section
+HK-O06  Inspection report       Checklist result with photos and score            Report: Period, section
+
+HK-O07  Public area checklist   Area tasks with time slots and sign-off           Report: Period, type
+                                                                                  Report: Period, reason, room
+HK-R01  Room status report      Every room with HK and FO status, attendant,
+                                times, flags                                      Report: Period
+
+HK-R02  Attendant productivity  Rooms, credits, minutes per room, inspection      Report: Period, type
+                                score, rework
+                                                                                  Report: Period, area
+HK-R03  Inspection scores &     Scores by attendant, room type and item; most     Report: Period
+        failures                failed items
+                                                                                  Report: Next 14 / 30 days
+HK-R04  Discrepancy history     Sleep / skip / person count with resolution
+                                                                                  Report: Period
+HK-R05  OOO / OOS history       Periods, reasons, lost room-nights, cost link to
+                                work orders                                       Report: Period, key
+                                                                                  Report: Room, period
+HK-R06  Cleaning time analysis  Minutes by task type and room type vs
+                                standard
+
+HK-R07  Housekeeping requests   Requests by type, delivered in time %,
+        SLA                     escalations
+
+HK-R08  Public area compliance Tasks due vs done vs late by area
+
+HK-R09  Deep cleaning due /     Jobs due, overdue, done
+        overdue
+
+HK-R10  Staffing forecast       HK-18 data: credits and attendants needed vs
+                                rostered
+
+HK-R11  DND and refused         Rooms not serviced, durations, welfare checks
+        service
+
+HK-R12  Key control log         Key issues and returns, lost keys
+
+HK-R13  Room history            Status changes, cleanings, inspections,
+                                maintenance per room
+
+                                Page 11 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Housekeeping Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                       Figure 1. Housekeeping Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Dashboard      HK-01   Today at a glance, alerts
+
+Room Status    HK-02   Tile / list / floor views; HK-03 room detail
+
+Allocation     HK-04   Generate and publish task sheets; HK-05 task sheets; HK-07 duty roster
+
+Inspection     HK-08   Inspection queue; HK-09 inspection
+
+Discrepancies  HK-10   Sleep / skip / person count
+
+Out of Order   HK-11   OOO and OOS rooms
+
+Guest Service  HK-12   DND, make-up room, refused service; HK-13 turndown; HK-14 queue
+                       rooms; HK-23 VIP preparations
+
+Public Areas   HK-15   PA schedule and checklists
+
+Deep Cleaning  HK-16   Rotation and projects
+
+Requests       HK-17   Housekeeping requests
+
+Planning       HK-18   Occupancy and staffing forecast
+
+Log Book       HK-19   Log and handover; HK-22 key control
+
+Reports        HK-21   Report library; HK-20 productivity
+
+Settings       HKS-01  Opens Housekeeping Setup (admin and executive housekeeper)
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+
+                             Page 12 of 70
+                                                                                                                            Housekeeping Module - Functional Specification
+
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+· Live status chip on every room shown anywhere: colour + code with tooltip text.
+· Housekeeping status legend on every board: VC Vacant Clean, VD Vacant Dirty, VI Vacant Inspected,
+
+   OC Occupied Clean, OD Occupied Dirty, OI Occupied Inspected (optional), PU Pickup / touch-up, OOO
+   Out of Order, OOS Out of Service; overlay icons for Arrival, Due out, Departed, DND, Make-up room,
+   VIP, Queue, Turndown, Rush.
+· Section and floor filter remembered per user (a supervisor sees own sections by default).
+
+                                                                                        Page 13 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+4. Workflows
+
+4.1 Room housekeeping status lifecycle
+
+Front desk occupancy (Vacant / Occupied / Due out / Arrival) is kept by the Front Desk; the cleaning
+status below is kept by housekeeping. The two together make the room status shown everywhere (for
+example OD = Occupied Dirty). Only Vacant Inspected rooms (or Vacant Clean when inspection is
+switched off in HKS-02) can be assigned at check-in.
+
+                Figure 2. Room housekeeping status lifecycle
+
+Status          Meaning                                           Set by              Can move to
+Vacant Dirty                                                                          Under cleaning,
+(VD)            Room is empty and needs cleaning (after           Check-out, night    OOO, OOS
+Under cleaning  check-out, night audit, or no-show)               audit, supervisor   Vacant Clean, Vacant
+                                                                                      Dirty (paused)
+Vacant Clean    Attendant started the task on the mobile app      Attendant (HM)      Vacant Inspected,
+(VC)                                                                                  Vacant Dirty (failed)
+Vacant          Cleaned by the attendant, not yet inspected       Attendant           Occupied, Vacant
+Inspected (VI)                                                                        Dirty
+Occupied Dirty  Inspected and released; ready to sell and assign  Supervisor (HK-09)  Occupied Clean
+(OD)
+Occupied Clean  Guest in room; service due                        Check-in, night     Occupied Dirty (next
+(OC)            Guest in room; serviced today                     audit               day), Vacant Dirty
+                                                                                      (check-out)
+Out of Order                                                      Attendant           Vacant Dirty / Clean /
+(OOO)                                                                                 Inspected (return)
+                Removed from inventory for repair                 Executive
+Out of Service  Still in inventory but not assigned               Housekeeper /       Vacant Dirty / Clean /
+(OOS)                                                             Engineering         Inspected (return)
+
+                                                                  Supervisor
+
+                                               Page 14 of 70
+                                                                           Housekeeping Module - Functional Specification
+
+4.2 Task status lifecycle
+
+                                          Figure 3. Task status lifecycle
+
+Status           Meaning                                                   Set by           Can move to
+Not started      Room is on the attendant's list                           Publish (HK-04)  In progress, Paused,
+                                                                                            Refused service,
+In progress      Attendant tapped Start                                    Attendant        Skipped
+Paused           DND, guest in room or service later                       Attendant        Done, Paused
+                                                                                            In progress, Refused
+Done             Attendant tapped Finish                                   Attendant        service
+                                                                                            Inspected - passed,
+Failed - rework  Inspection failed; back to the attendant                  Supervisor       Failed - rework
+                 Released                                                  Supervisor       In progress
+Inspected -                                                                                 --
+passed           Guest declined service today                              Attendant /
+                                                                           supervisor       --
+Refused service                                                            Supervisor
+                                                                                            --
+Skipped          Removed by supervisor (green choice, OOO,
+                 moved)
+
+4.3 Out of order / out of service record
+
+                 Figure 4. Out of order / out of service record
+                                        Page 15 of 70
+                                                Housekeeping Module - Functional Specification
+
+Status     Meaning                              Set by             Can move to
+Scheduled  Saved with a future start                               Active, Cancelled
+                                                Supervisor /
+Active     Period started; room unavailable     Engineering        Returned
+Returned   Room back in use                                        --
+Cancelled  Cancelled before start               HK-X06             --
+
+                                                Return to service
+
+                                                Executive
+                                                Housekeeper
+
+4.4 Start of day: plan and publish task sheets
+
+                                                          Figure 5. Start of day: plan and publish task sheets
+
+1. At the start of the morning shift the Executive Housekeeper opens HK-01; the night audit has already
+     set occupied rooms to Occupied Dirty (HK-X02) and marked linen changes due (HK-X07).
+
+2. Staff on duty are checked in HK-07 Duty Roster; absentees are marked.
+3. In HK-04 Room Allocation the Executive Housekeeper runs Auto-allocate; HK-X03 decides each room's
+
+     task type and credits and balances attendants by section.
+4. The plan is reviewed: departures with arrivals today and VIP rooms come first; credits above the
+
+     maximum are moved by drag and drop or HK-P05.
+5. Publish (HK-P06) sends each attendant's list to the mobile app (HM) and, if chosen, prints HK-O01.
+6. Supervisors follow progress on HK-05 and HK-01 during the shift.
+
+Screen path: HK-01  HK-07  HK-04  HK-P04 / HK-P05  HK-P06  HK-05  HK-06
+
+4.5 Departure room: from check-out to ready room
+
+                                                     Figure 6. Departure room: from check-out to ready room
+
+1. The guest checks out at the front desk (FD-15); the room becomes Vacant Dirty and moves to the top
+     of the attendant's list when an arrival is waiting.
+
+2. The attendant opens the room on the phone, taps Start (Under cleaning), counts the minibar and
+     records laundry or found items if any.
+
+3. The attendant cleans using the task checklist, records linen and amenities used, and taps Finish
+     (Vacant Clean).
+
+4. The room appears in HK-08 Inspection Queue; arrivals and VIPs first.
+
+                                                                                        Page 16 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+5. The supervisor inspects in HK-09: if passed, Release room makes it Vacant Inspected and the front
+     desk is alerted when a guest is queued (HK-X05).
+
+6. If failed, HK-P07 sends it back to the attendant with photos; after rework it returns to the queue.
+7. If a repair is needed, HK-P08 raises a work order; if the room cannot be sold, HK-P10 sets it out of
+
+     order.
+
+Screen path: FD-15  HK-02  HM  HK-08  HK-09  HK-P07 / HK-P08  HK-14
+
+4.6 Stayover room service
+
+                                                                        Figure 7. Stayover room service
+
+1. Occupied rooms appear on task sheets as Stayover; linen change is shown when due (every N nights
+     from HKS-05) or on guest request.
+
+2. The attendant knocks; if DND is shown or the guest is in the room, the task is Paused and the time is
+     recorded; the attendant tries again later.
+
+3. If the guest refuses service, the attendant records Refused service and the reason; the supervisor is
+     informed.
+
+4. When the guest chose green choice (no service), the task is skipped and the reward posts
+     automatically (setting).
+
+5. After service the room becomes Occupied Clean; spot inspections follow HKS-08 rules.
+
+Screen path: HK-06  HM  HK-12  HK-P12  HK-X10
+
+4.7 Room inspection and release
+
+1. A room cleaned by an attendant appears in HK-08 with its inspection rule (full, spot check or not
+     required).
+
+2. The supervisor opens HK-09; the checklist for the room type and task type loads from HKS-08.
+3. Each item is marked Pass, Fail or N.A.; critical failures need a photo.
+4. The score is calculated; the room passes when the score reaches the pass mark and no critical item
+
+     failed.
+5. Passed rooms are released (Vacant Inspected); the front desk sees them as ready.
+6. Failed rooms go back for rework; repeated failures show on the attendant's productivity (HK-20).
+
+Screen path: HK-08  HK-09  HK-P07  HK-P08  HK-R03
+
+                                                                                        Page 17 of 70
+                                          Housekeeping Module - Functional Specification
+
+4.8 Room discrepancy with the front desk
+
+                                                            Figure 8. Room discrepancy with the front desk
+
+1. Twice a day (setting) attendants record what they find in each room on the phone: occupied, vacant,
+     luggage only, persons seen.
+
+2. HK-X04 compares this with the front desk status and creates discrepancies: Sleep (FO occupied, HK
+     vacant), Skip (FO vacant or departed, HK occupied), Person count.
+
+3. The front desk and housekeeping check the room again and record the outcome in HK-P09.
+4. A skip (guest left without paying) alerts the Front Office Manager to follow the unpaid balance; a
+
+     sleeper is checked against the reservation.
+5. The discrepancy report (HK-O04) is emailed to the front office at the end of each check.
+
+Screen path: HM  HK-X04  HK-10  HK-P09  HK-O04
+
+4.9 Out of order and out of service
+
+                                                                  Figure 9. Out of order and out of service
+
+1. A supervisor or engineer opens HK-P10 from the board, room detail, inspection or work order.
+2. For out of order, rooms with assigned reservations in the period must be moved first (FD-09 / RS-09);
+
+     the system warns if the room type becomes oversold.
+3. OOO longer than the limit goes to the approvals inbox (DA-03).
+4. At the start time HK-X06 removes the room from inventory and channels (OOO) or blocks assignment
+
+     (OOS).
+5. Engineering works the linked work order; when it is completed the room is returned through HK-P11
+
+     with the return status (normally Dirty for cleaning before sale).
+
+Screen path: HK-02 / HK-09  HK-P10  DA-03  HK-X06  MT-03  HK-P11
+
+                                                                                        Page 18 of 70
+                                    Housekeeping Module - Functional Specification
+
+4.10 Queue rooms and rush cleaning
+
+                                                                Figure 10. Queue rooms and rush cleaning
+
+1. A guest arrives before the room is ready; the front desk adds the guest to the queue (FD-P39).
+2. The queue shows on HK-14 and HK-01 with the waiting time; the supervisor sets Rush on the assigned
+
+     room or the room of the type that will be ready first.
+3. The attendant gets a phone alert and moves the room to the top.
+4. After cleaning, the supervisor inspects immediately; on release HK-X05 alerts the front desk and, if
+
+     set, sends the guest a room-ready message.
+
+Screen path: FD-P39  HK-14  HM  HK-09  HK-X05  FD-03
+
+4.11 Housekeeping request delivery
+
+1. A guest asks for an item or service; the front desk records it in FD-P20 with department
+     Housekeeping, or a supervisor creates it on HK-17.
+
+2. The request appears on HK-17 with the time limit from FDS-17; the supervisor assigns it (HK-P15) or
+     the section attendant picks it on the phone.
+
+3. The person delivers and marks it delivered; chargeable items post to the folio automatically.
+4. If not delivered in time, FD-X06 escalates to the supervisor, then the Executive Housekeeper, then the
+
+     duty manager.
+
+Screen path: FD-P20  HK-17  HK-P15  HM  FD-X06
+
+4.12 Turndown service (evening)
+
+1. At 17:00 (setting) the evening supervisor generates the turndown list from eligibility rules (VIP levels,
+     suites, rate plans, requests).
+
+2. Rooms are assigned to turndown attendants; the sheet goes to the phones or is printed (HK-O02).
+3. Each room is marked Done, Refused or DND; the amenity placed is recorded.
+
+Screen path: HK-13  HK-P18  HM  HK-O02
+
+4.13 Public area cleaning
+
+1. The PA schedule in HKS-07 creates the day's tasks for each area and time slot.
+2. PA attendants see their tasks on the phone and mark them done with a photo for washrooms and
+
+     lobby (setting).
+3. Late or missed tasks turn amber / red on HK-15 and alert the supervisor; extra tasks (spills, events)
+
+     are added with HK-P13.
+
+Screen path: HKS-07  HK-15  HK-P13  HM  HK-R08
+
+4.14 Deep cleaning rotation
+
+1. Every room has deep-clean jobs with a frequency in HKS-06; HK-16 shows jobs due and overdue.
+2. The Executive Housekeeper plans jobs on low-occupancy dates (HK-P14); rooms needing it are set out
+
+     of service for the job hours.
+3. On the planned date the jobs appear in HK-04 allocation; when done the next due date recalculates.
+
+Screen path: HKS-06  HK-16  HK-P14  HK-04  HK-P10
+
+                                                                                        Page 19 of 70
+                                                                                                                             Housekeeping Module - Functional Specification
+
+4.15 Shift handover and end of day
+
+1. During the shift supervisors write log entries (HK-P16); pinned entries show on the dashboard.
+2. Keys issued at the start of the shift are returned and recorded (HK-P17); a key not returned blocks
+
+     closing the shift.
+3. At the end of the shift task sheets are closed (HK-05); rooms not done are handed to the next shift.
+4. The incoming supervisor acknowledges the handover entries.
+
+Screen path: HK-19  HK-P16  HK-22  HK-P17  HK-05
+
+                                                                                        Page 20 of 70
+                                                           Housekeeping Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+HK-01 Housekeeping Dashboard
+
+Type           Dashboard
+
+Purpose        Today's housekeeping position at a glance: rooms by status, rooms to clean and inspect, arrivals
+               waiting, staff on duty and alerts.
+
+Used by        Executive Housekeeper, Floor Supervisor, Assistant Housekeeper, GM (view)
+
+Opened from    Menu: Dashboard
+
+Leads to       HK-02, HK-06, HK-09, HK-14, HK-10, HK-11, HK-12, HK-17, HK-23, HK-04, HK-19, HK-21
+
+Layout         Top row of status tiles (click filters the board), middle row of progress bars by section and
+               attendant, right column of alerts and the work queue; auto-refresh every 30 seconds.
+
+Status tiles (click opens HK-02 filtered)
+
+Item                    What it shows / does
+
+Vacant Dirty            Count of vacant rooms not yet cleaned; red when above the setting threshold after
+                        12:00
+
+Vacant Clean / Inspected Rooms ready to sell; split Clean (not inspected) and Inspected
+
+Occupied Dirty / Clean  Stayover rooms to service and already serviced
+
+Departures              Expected departures, departed (checked out) and still in room
+
+Arrivals                Expected arrivals today; arrivals with a ready room; arrivals without a ready room
+
+Queue rooms             Guests waiting for a room (from FD-02 queue) with waiting time
+
+Out of Order / Out of   Counts with rooms returning today
+Service
+
+DND / Refused service   Rooms not serviced because of DND or refusal; follow-up due
+
+Progress and staff      What it shows / does
+
+ Item                   Bar per section: rooms done / total, inspected / done, estimated finish time
+ Section progress
+ Attendant progress     Each attendant: rooms done / assigned, credits, current room, minutes on current
+                        room, late flag
+ Staff on duty
+                        Attendants, supervisors, PA attendants by shift from the duty roster (HK-07);
+ Inspection waiting     absentees
+
+                        Rooms cleaned and waiting for inspection, oldest first
+
+Alerts and work queue
+
+Item                    What it shows / does
+
+Alerts                  VIP arrival room not inspected 2 hours before ETA; room cleaned longer than the
+                        standard time; DND after the follow-up time; discrepancy found; OOO ending today;
+                        request overdue; queue guest waiting longer than 15 minutes
+
+Requests                Open housekeeping requests by due time (HK-17)
+
+Today's notes           Pinned log book entries and handover notes (HK-19)
+
+                                Page 21 of 70
+                                                                  Housekeeping Module - Functional Specification
+
+Filters                Type         Req  Rules / validation                            Default / source
+                                    .    Today (business date); past dates read-only   Business date
+ Field                 Date         A    Sections from HKS-03                          User's sections
+                       Multi-selec  O    Morning, Evening, Night                       Current shift
+ Business date         t
+ Section               Dropdown     O
+
+ Shift
+
+Buttons and options (action flow)
+
+                HK-01 Housekeeping Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                    Goes to
+Click any status tile  Opens HK-02 Room Status Board filtered by that status           HK-02
+Click an attendant     Opens HK-06 Task Sheet Detail for that attendant                HK-06
+Inspection waiting >   Opens HK-09 Room Inspection for the room                        HK-09
+Inspect
+Queue room >           Opens HK-14 Queue Rooms & Priority with the room selected       HK-14
+Prioritise
+Alert > Open           Opens the screen behind the alert (HK-09, HK-10, HK-11, HK-12,  HK-09, HK-10,
+                       HK-17, HK-23)                                                   HK-11, HK-12,
+                                                                                       HK-17, HK-23
+Generate task          Opens HK-04 Room Allocation (shown until today's sheets are     HK-04
+sheets                 published)
+View requests          Opens HK-17 Housekeeping Requests                               HK-17
+Open log book          Opens HK-19 Log Book & Handover                                 HK-19
+Reports                Opens HK-21 Housekeeping Reports                                HK-21
+
+Data flow of this screen
+
+Reads           Room status, occupancy from FD, arrivals and departures from RS / FD, task sheets, inspections,
+                requests, roster, OOO
+
+Writes          Nothing (view only); user filters
+
+Sends to        HK-02, HK-04, HK-06, HK-09, HK-14, HK-17, HK-19
+
+                                                   Page 22 of 70
+                                                       Housekeeping Module - Functional Specification
+
+HK-02 Room Status Board
+
+Type           Board
+
+Purpose        Live status of every room with occupancy, cleaning status, guest service flags and who is
+               cleaning it; change status for one or many rooms.
+
+Used by        Executive Housekeeper, Floor Supervisor, Front Desk Agent (view; change with permission),
+               Engineering (view)
+
+Opened from    Menu: Room Status; HK-01, HK-03
+
+Leads to       HK-02-1, HK-02-2, HK-02-3, HK-03, HK-P01, HK-P02, HK-P18, HK-X05, HK-P03, HK-P10, HK-P08,
+               HK-O03
+
+Layout         Filter bar on top; three views switchable by tabs (tiles grouped by floor, list, floor plan); selection
+               checkboxes with a bulk action bar; room tile shows number, type, status colour and icons.
+
+Filters               Type         Req  Rules / validation                              Default / source
+                                   .                                                    All
+ Field                Multi-selec  O    Floors and blocks from FDS-03                   User's sections
+ Floor / block        t                                                                 All
+ Section                           O    Sections from HKS-03                            All
+ Room type            Multi-selec                                                       All
+ Housekeeping status  t            O    Room types from RSS-03                          --
+ Occupancy
+ Service flags        Multi-selec  O    VC, VD, VI, OC, OD, OI, PU, OOO, OOS            --
+                      t                                                                 --
+ Attendant                         O    Vacant, Occupied, Arrival, Due out,
+ Room number          Multi-selec       Departed, Day use
+                      t            O    DND, Make-up room, Refused service,
+                                        Turndown required, Green choice, Rush,
+                      Multi-selec       Queue, VIP
+                      t                 Attendants on duty today
+                                        Jump to a room
+                      Multi-selec
+                      t
+
+                      Lookup       O
+
+                      Text         O
+
+Room tile / list columns
+
+Item                        What it shows / does
+
+Room no. and type           Room number, room type code, features icons (connecting, accessible, smoking)
+
+Housekeeping status         Colour and code; time of last change and who changed it
+
+Front office status         Vacant / Occupied / Due out / Arrival / Departed (from FD)
+
+Guest                       Guest name (role permission), pax, VIP level, nights, departure date
+
+Service flags               DND, make-up room, turndown, refused, green choice, rush, queue
+
+Task                        Attendant, task type (Departure clean, Stayover, Touch-up, Deep clean), started /
+                            finished times, credits
+
+Linen change                Due today / not due (from the linen-change cycle)
+
+Notes                       Room condition (e.g. twin beds made as king), room instructions, open work order
+                            icon
+
+                                        Page 23 of 70
+                                                    Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+         HK-02 Room Status Board: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                           Goes to
+Tile / List / Floor tabs  Switches between HK-02-1, HK-02-2 and HK-02-3                          HK-02-1, HK-02-2,
+                                                                                                 HK-02-3
+Click room                Opens HK-03 Room Detail                                                HK-03
+Change status             Opens HK-P01 Change Room Status                                        HK-P01
+(right-click or
+button)                   Opens HK-P02 Bulk Status Change                                        HK-P02
+Select rooms > Bulk
+status                    Opens HK-P18 Reassign Attendant                                        HK-P18
+Select rooms >
+Assign attendant          Sets the Rush flag; room moves to the top of the attendant's list and  HK-X05
+Mark rush                 the mobile app alerts (HK-X05)
+                          Opens HK-P03 Room Condition / Hold                                     HK-P03
+Room condition /
+hold                      Opens HK-P10 OOO / OOS Entry                                           HK-P10
+Set out of order /
+service                   Opens HK-P08 Raise Work Order                                          HK-P08
+Raise work order          Prints HK-O03 Room status sheet for the filter                         HK-O03
+Print status sheet        Excel / PDF of the list view                                           --
+Export
+
+Sub-screens and pop-ups
+
+Code     Name                Type    Purpose
+                             Tab     Rooms as coloured tiles grouped by floor
+HK-02-1  Tile view           Tab     Sortable table with all columns, bulk select
+                             Tab     Room tiles placed on the floor layout image (optional, when
+HK-02-2  List view                   a plan is uploaded in HKS)
+                             Pop-up  Change status of one room with reason
+HK-02-3  Floor plan view     Pop-up  Change status of several rooms at once
+
+HK-P01   Change Room Status
+HK-P02   Bulk Status Change
+
+                                     Page 24 of 70
+                                                                Housekeeping Module - Functional Specification
+
+Code      Name                    Type        Purpose
+HK-P03    Room Condition / Hold   Pop-up      Record a temporary room condition or hold a ready room
+HK-P18    Reassign Attendant      Pop-up      Move rooms to another attendant
+
+Data flow of this screen
+
+Reads              Rooms (RSS-04), status, occupancy and guests (FD), tasks, flags, work orders (MT)
+
+Writes             Status changes with log, rush flag, room conditions, holds
+
+Sends to           Front Desk FD-06 / FD-32 (live status), HM app, channel availability for OOO
+
+HK-P01 Change Room Status
+
+Type               Pop-up
+
+Purpose            Change the housekeeping status of one room.
+
+Used by            Floor Supervisor, Executive Housekeeper, Front Desk Agent (permission)
+
+Part of            HK-02 Room Status Board
+
+Opened from        HK-02, HK-03
+
+Layout             Small window: current status on top, new status as large buttons, reason and note below.
+
+Field                  Type       Req       Rules / validation                              Default / source
+Room                   Display    .                                                         Selected room
+New status             Radio      A         Room number, type, current status,              --
+Reason                 Dropdown             occupancy                                       --
+                                  M
+Note                   Text area            Allowed next statuses only (rule BR-03);        --
+Notify front desk      Checkbox   C         Inspected only for users with inspection right  On
+
+                                  O         Required when moving backwards (e.g.
+                                  O         Clean to Dirty) or when the user is not
+                                            housekeeping; reason codes from FDS-19
+
+                                            Up to 250 characters
+
+                                            Sends a room-ready alert when the new
+                                            status is Inspected / Clean and an arrival is
+                                            waiting
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                              Goes to
+                                                                                                 HK-02, HK-X01,
+Save                   Updates the status, writes the status log, refreshes HK-02 and FD         HK-X05
+                       boards (HK-X01); if an arrival is queued sends HK-X05
+                                                                                                 --
+Cancel                 Closes without change
+
+Data flow of this screen
+
+Reads              Shows: Room
+
+Writes             Room status, status log
+
+Sends to           --
+
+                                              Page 25 of 70
+                                                              Housekeeping Module - Functional Specification
+
+HK-P02 Bulk Status Change
+
+Type             Pop-up
+Purpose          Change many rooms to one status (for example all vacant rooms on a floor to Dirty after a power
+                 cut).
+Used by          Executive Housekeeper, Floor Supervisor
+Part of          HK-02 Room Status Board
+Opened from      HK-02
+
+Field                Type       Req       Rules / validation                            Default / source
+                                .
+Rooms selected       Display    A         Count and room numbers; rooms that cannot     From selection
+                                          take the new status are listed separately
+New status           Radio      M         Clean, Dirty, Inspected, Pickup               --
+Reason               Dropdown   M         Reason codes                                  --
+Note                 Text area  O         --                                            --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                         Goes to
+                                                                                          --
+Apply                Applies to eligible rooms; skipped rooms are shown with the reason;
+                     writes one log line per room                                         --
+
+Cancel               Closes without change
+
+Data flow of this screen
+
+Reads            Shows: Rooms selected
+
+Writes           Room status, status log
+
+Sends to         --
+
+HK-P03 Room Condition / Hold
+
+Type             Pop-up
+
+Purpose          Tell the front desk about a temporary condition of a room or hold a ready room so it is not
+                 assigned (show room, VIP pre-block, smell after painting).
+
+Used by          Floor Supervisor, Executive Housekeeper
+
+Part of          HK-02 Room Status Board
+
+Opened from      HK-02
+
+Field                Type       Req       Rules / validation                            Default / source
+Room                 Display    .
+Type                 Radio      A         --                                            Selected room
+Condition code       Dropdown   M                                                       Condition
+                                          Condition (room still assignable, message     --
+From / to            Date-time  M         shown), Hold (room hidden from assignment)
+Note for front desk  Text area                                                          Now / end of day
+                                M         Twin made as king, Extra bed in room, Baby    --
+                                          cot in room, Show room, Smell / paint, Under
+                                O         inspection, Other
+
+                                          To after from; hold maximum from setting
+                                          (default 24 h)
+
+                                          Shown on FD-06 Room Board and at room
+                                          assignment
+
+Buttons and options (action flow)
+
+                                            Page 26 of 70
+                                                                 Housekeeping Module - Functional Specification
+
+Button / option        What happens                                                            Goes to
+Save                   Saves the condition; shows an icon on HK-02 and FD-06; holds are        HK-02, FD-06
+                       released automatically at the end time
+Remove                 Ends the condition now                                                  --
+Cancel                 Closes without change                                                   --
+
+Data flow of this screen
+
+Reads            Shows: Room
+
+Writes           Room condition / hold record
+
+Sends to         FD-06 Room Board, FD-03 room assignment
+
+HK-P18 Reassign Attendant
+
+Type             Pop-up
+Purpose          Move one or more rooms to another attendant during the day.
+Used by          Floor Supervisor, Executive Housekeeper
+Part of          HK-02 Room Status Board
+Opened from      HK-02, HK-06, HK-13
+
+Field                  Type      Req         Rules / validation                          Default / source
+Rooms                  Display   .
+New attendant          Lookup    A           Rooms selected with current attendant and --
+Reason                 Dropdown              status
+                                 M
+                                             Attendants on duty; shows current credits   --
+                                 O
+                                             and rooms left
+
+                                             Attendant absent, Workload balance, Priority, --
+                                             Language, Other
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               --
+Move                   Updates both task sheets, recalculates credits, notifies both
+                       attendants on the mobile app                                            --
+
+Cancel                 Closes without change
+
+Data flow of this screen
+
+Reads            Shows: Rooms
+
+Writes           Task sheet lines, task log
+
+Sends to         HM app of both attendants
+
+HK-03 Room Detail
+
+Type             View
+
+Purpose          Everything about one room: current status, guest, today's task, notes, and its full history.
+
+Used by          Executive Housekeeper, Floor Supervisor, Front Desk Agent (view), Engineering (view)
+
+Opened from      HK-02, HK-10, HK-12, HK-17
+
+Leads to         HK-P01, HK-09, HK-P10, HK-P08, MB-P01, LA-P01, LF-P01, HK-P16, HK-02, HK-03-1, HK-03-2,
+                 HK-03-3, HK-03-4, HK-03-5, HK-03-6
+
+Layout           Header with room number, type, floor, features and status chip; tabs below.
+
+                                               Page 27 of 70
+                                                    Housekeeping Module - Functional Specification
+
+Header                       What it shows / does
+                             Room number, room type, floor, block, section, bed type, features, connecting room
+ Item                        Housekeeping status, front office status, last changed by and time
+ Room                        Current guest (permission), arrival / departure, pax, VIP, preferences, room
+ Current status              instructions from reservation
+ Guest                       Task type, attendant, credits, start / finish times, inspection result
+                             DND, make-up room, turndown, rush, green choice, queue, room condition / hold
+ Today's task
+ Flags
+
+Buttons and options (action flow)
+
+                    HK-03 Room Detail: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                                  Goes to
+Change status       Opens HK-P01 Change Room Status                                               HK-P01
+Inspect             Opens HK-09 Room Inspection (when the room is cleaned)                        HK-09
+Set out of order /  Opens HK-P10 OOO / OOS Entry                                                  HK-P10
+service
+Raise work order    Opens HK-P08 Raise Work Order                                                 HK-P08
+Minibar count       Opens MB-P01 Minibar Count Entry in the Minibar module                        MB-P01
+Laundry pickup      Opens LA-P01 Laundry Pickup in the Laundry module                             LA-P01
+Record found item   Opens LF-P01 Found Item Entry in the Lost & Found module                      LF-P01
+Add note            Opens HK-P16 Log Entry linked to the room                                     HK-P16
+Back                Returns to HK-02                                                              HK-02
+
+Sub-screens and pop-ups
+
+Code     Name                  Type  Purpose
+                               Tab   Header details and today's task
+HK-03-1  Overview tab          Tab   Every status change: from, to, who, when, device, reason
+                               Tab   Tasks by date with attendant, times, credits, inspection
+HK-03-2  Status history tab          score
+                               Tab   Work orders and OOO / OOS periods for the room (from MT)
+HK-03-3  Cleaning history tab
+
+HK-03-4  Maintenance tab
+
+                                     Page 28 of 70
+                                                                   Housekeeping Module - Functional Specification
+
+Code       Name                         Type            Purpose
+HK-03-5    Notes & instructions tab     Tab
+HK-03-6    Linked records tab           Tab             Room conditions, standing instructions, log entries
+
+                                                        Minibar postings, laundry orders, found items, requests for
+                                                        this room
+
+Data flow of this screen
+
+Reads                Room master, status log, tasks, inspections, work orders (MT), minibar (MB), laundry (LA), found
+                     items (LF), requests
+
+Writes               Nothing directly; through pop-ups
+
+Sends to             HK-P01, HK-09, HK-P10, HK-P08, MB-P01, LA-P01, LF-P01, HK-P16, HK-02, HK-03-1, HK-03-2,
+                     HK-03-3, HK-03-4, HK-03-5, HK-03-6
+
+HK-04 Room Allocation
+
+Type                 Planner
+
+Purpose              Plan the day: generate task sheets automatically by credits and sections, adjust by drag and
+                     drop, then publish to the attendants' phones and print.
+
+Used by              Executive Housekeeper, Assistant Housekeeper, Floor Supervisor (own sections)
+
+Opened from          Menu: Allocation; HK-01, HK-05, HK-07, HK-16
+
+Leads to             HK-X03, HK-P04, HK-P05, HK-P06, HK-05, HK-O01, HK-07
+
+Layout               Left: unassigned rooms grouped by section with task type and credits. Centre: one column per
+                     attendant on duty with rooms and total credits (bar turns amber above 90% and red above
+                     100% of the maximum). Right: summary and settings used.
+
+Planning settings    Type            Req  Rules / validation                             Default / source
+                                     .
+ Field                                    Today; tomorrow allowed for advance            Business date
+                                     A    planning
+Business date        Date                                                                Morning
+                                          Morning, Evening, Night                        Roster
+Shift                Dropdown M
+Attendants on duty                        From HK-07 duty roster; absent staff           From HKS-10
+                     Multi-selec M        excluded
+Allocation method    t                                                                   Departures,
+                                          By section (keep attendants on their floors),  Stayovers, Vacant
+                     Radio           M    By credits (balance workload), Mixed           dirty
+                                                                                         Setting
+Include rooms        Checkbox M           Departures, Stayovers, Vacant dirty, Arrivals
+                     list                 pre-check, Pickup / touch-up, Deep clean       Setting
+                                          due, Turndown (evening)
+Maximum credits per Number           A
+                                          From HKS-10; editable for today with
+attendant                                 permission
+
+Floor travel credit  Number          A    Extra credits per extra floor in one sheet
+                                          (HKS-10)
+
+Room cards (unassigned and assigned)
+
+Item                          What it shows / does
+
+Room / type                   Room number and type
+
+Task type                     Departure clean, Stayover, Touch-up, Arrival check, Deep clean, Turndown; decided
+                              by HK-X03 from occupancy and schedules
+
+Credits / minutes             Credits from HKS-05 by room type and task type; standard minutes
+
+Flags                         VIP, arrival today (with ETA), early check-in, rush, DND, linen change due, green
+                              choice (no service), extra bed, baby cot
+
+                                              Page 29 of 70
+                                                         Housekeeping Module - Functional Specification
+
+Summary             What it shows / does
+                    Rooms, credits, attendants, average credits per attendant, rooms not assigned
+ Item               Rooms with DND now, rooms out of order, rooms already cleaned
+ Totals
+ Exceptions
+
+Buttons and options (action flow)
+
+                   HK-04 Room Allocation: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                                     Goes to
+Auto-allocate       Runs HK-X03 Credit calculator & allocation engine with the chosen                HK-X03
+                    method; result shown on the board for review
+Allocation rules    Opens HK-P04 Auto-allocate Rules                                                 HK-P04
+Drag a room card    Moves the room to another attendant or back to unassigned; credits               --
+                    recalculate live
+Move several rooms  Opens HK-P05 Move Rooms Between Attendants                                       HK-P05
+Publish             Opens HK-P06 Publish Task Sheets; after confirming, sheets go to the             HK-P06, HK-05
+                    mobile app and HK-05
+Print all           Prints HK-O01 task sheets for all attendants                                     HK-O01
+Duty roster         Opens HK-07 Duty Roster to add or remove staff for today                         HK-07
+Save draft          Saves the plan without publishing                                                --
+
+Sub-screens and pop-ups
+
+Code         Name                 Type    Purpose
+                                  Pop-up  Rules used today by the allocation engine
+HK-P04       Auto-allocate Rules  Pop-up  Move a selection of rooms in one step
+
+HK-P05       Move Rooms Between   Pop-up  Confirm and publish sheets
+             Attendants
+
+HK-P06       Publish Task Sheets
+
+                                          Page 30 of 70
+                                                                          Housekeeping Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Rooms, status, occupancy, arrivals / departures, credits and rules (HKS), roster (HK-07),
+                 deep-clean schedule (HK-16), linen cycle
+
+Writes           Task sheet (draft / published), task lines with credits
+
+Sends to         HK-05, HM app (attendant task lists), HK-01
+
+HK-P04 Auto-allocate Rules
+
+Type             Pop-up
+
+Purpose          Adjust the rules used by the automatic allocation for today only.
+
+Used by          Executive Housekeeper
+
+Part of          HK-04 Room Allocation
+
+Opened from      HK-04
+
+Field                Type    Req        Rules / validation                           Default / source
+                             .
+Keep sections        Toggle  O          Attendants stay in their home sections       On
+Balance credits      Toggle  O          Even out credits across attendants           On
+Departures first     Toggle  O          Departure rooms with arrivals today are put  On
+                                        first in each list
+VIP rooms to senior  Toggle  O          Uses the skill level from HKS-04             On
+attendants
+Language match       Toggle  O          Match guest language to attendant language Off
+                                        (when recorded)
+Maximum floors per
+attendant            Number  O          1 to 5                                       2
+Apply as default
+                     Checkbox O         Saves these rules to HKS-10 (needs settings Off
+                                        permission)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                        Goes to
+                                                                                         HK-X03
+Apply                Re-runs HK-X03 with these rules                                     --
+
+Cancel               Closes without change
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Keep sections; Balance credits; Departures first; VIP rooms to senior attendants;
+                 Language match; Maximum floors per attendant; Apply as default
+
+Sends to         --
+
+HK-P05 Move Rooms Between Attendants
+
+Type             Pop-up
+Purpose          Move several rooms from one attendant to another in one step.
+Used by          Executive Housekeeper, Floor Supervisor
+Part of          HK-04 Room Allocation
+Opened from      HK-04
+
+Field                Type    Req        Rules / validation                           Default / source
+From attendant       Lookup  .          Attendants with rooms                        --
+
+                             M
+
+                                            Page 31 of 70
+                                                                     Housekeeping Module - Functional Specification
+
+Field                Type         Req  Rules / validation                           Default / source
+Rooms                             .    Rooms of the from-attendant not yet started  --
+To attendant         Multi-selec  M    Shows credits after the move                 --
+                     t
+                     Lookup       M
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                          Goes to
+                                                                                           --
+Move                 Updates both columns and credits                                      --
+
+Cancel               Closes without change
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: From attendant; Rooms; To attendant
+
+Sends to         --
+
+HK-P06 Publish Task Sheets
+
+Type             Pop-up
+Purpose          Confirm the plan before it goes to the attendants.
+Used by          Executive Housekeeper, Assistant Housekeeper
+Part of          HK-04 Room Allocation
+Opened from      HK-04
+
+Field                Type         Req  Rules / validation                           Default / source
+Summary              Display      .                                                 --
+                                  A    Attendants, rooms, credits, unassigned
+Send to mobile       Checkbox          rooms (warning if any), attendants above     On
+Print                Checkbox     O    maximum (warning)                            Off
+Message to all       Text area    O    Publishes to each attendant's HM app         --
+                                  O    Prints HK-O01 for each attendant
+                                       Shown at the top of every task sheet (e.g.
+                                       "Fire drill 11:00")
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                          Goes to
+                                                                                           HK-05
+Publish              Publishes sheets, status Published, notifies attendants, opens HK-05  HK-04
+
+Back                 Returns to HK-04
+
+Data flow of this screen
+
+Reads            Shows: Summary
+
+Writes           Task sheet status Published, publish log
+
+Sends to         HM app, HK-05
+
+                                            Page 32 of 70
+                                                           Housekeeping Module - Functional Specification
+
+HK-05 Task Sheets
+
+Type              List
+
+Purpose           All task sheets of the day with progress, so supervisors can follow every attendant.
+
+Used by           Executive Housekeeper, Floor Supervisor
+
+Opened from       Menu: Allocation; HK-04, HK-06, HK-20
+
+Leads to          HK-06, HK-04, HK-O01
+
+Filters                 Type         Req  Rules / validation                         Default / source
+                                     .
+ Field                  Date         M    Business date or past dates                Business date
+                        Dropdown     O    --                                         Current
+ Date                   Multi-selec  O    --                                         User's sections
+ Shift                  t
+ Section                Multi-selec  O    Draft, Published, In progress, Completed,  All
+                        t                 Closed
+ Status
+
+Columns                 What it shows / does
+                        Auto number TS-YYYYMMDD-nn
+ Item                   Name, section, shift, phone
+ Sheet no.              Assigned / started / done / inspected / failed
+ Attendant              Planned and done
+ Rooms                  First start time; last action with room and time
+ Credits                Draft, Published, In progress, Completed, Closed
+ Started / last action
+ Status
+
+Buttons and options (action flow)
+
+Button / option   HK-05 Task Sheets: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Open sheet                                                                                      HK-06
+New allocation          What happens                                                            HK-04
+Print                   Opens HK-06 Task Sheet Detail                                           HK-O01
+Close all sheets        Opens HK-04 Room Allocation                                             --
+                        Prints HK-O01 for selected sheets
+                        Closes completed sheets at the end of shift (only when no room is
+                        still in progress)
+
+                                          Page 33 of 70
+                                           Housekeeping Module - Functional Specification
+
+Data flow of this screen
+
+Reads        Shows: Sheet no.; Attendant; Rooms; Credits; Started / last action; Status
+
+Writes       Nothing (view only)
+
+Sends to     HK-06, HK-04, HK-O01
+
+HK-06 Task Sheet Detail
+
+Type         View / Form
+
+Purpose      One attendant's rooms for the shift in order, with live progress; supervisors can add, remove,
+             re-order or reassign rooms.
+
+Used by      Floor Supervisor, Executive Housekeeper; Room Attendant (own sheet, view)
+
+Opened from  HK-01, HK-05
+
+Leads to     HK-P18, HK-09, HK-O01, HK-05
+
+Layout       Header with attendant and totals; ordered list of rooms (drag to re-order); right panel with the
+             selected room.
+
+Header               What it shows / does
+                     Name, photo, section, shift, phone, language
+ Item                Rooms, credits planned / done, time on duty, average minutes per room
+ Attendant           Message from HK-P06 / supervisor
+ Totals
+ Message
+
+Room lines           What it shows / does
+                     Sequence number (drag to change)
+ Item
+ Order               Room, room type, task type, credits, standard minutes
+ Room / type / task
+ Guest info          Arrival ETA for departures with arrivals; departure for stayovers; VIP; preferences;
+                     linen change due; extra bed / cot
+ Status
+                     Not started, In progress, Paused (DND / guest in room), Done, Inspected - passed,
+ Times               Failed - rework, Refused service, Skipped
+ Supplies used
+ Remarks             Started, finished, minutes taken (red when above standard)
+
+                     Linen and amenity counts entered on the mobile app
+
+                     Attendant remarks, issues reported (work orders), found items, minibar and laundry
+                     entries
+
+Buttons and options (action flow)
+
+             HK-06 Task Sheet Detail: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                   Page 34 of 70
+                                                                Housekeeping Module - Functional Specification
+
+Button / option  What happens                                                  Goes to
+Add room         Adds a room from the unassigned list                          --
+Remove room      Returns the room to unassigned with reason                    --
+Reassign         Opens HK-P18 Reassign Attendant                               HK-P18
+Re-order         Drag lines; mobile list updates                               --
+Inspect          Opens HK-09 Room Inspection for a Done room                   HK-09
+Print            Prints HK-O01 Attendant task sheet                            HK-O01
+Back             Returns to HK-05                                              HK-05
+
+Data flow of this screen
+
+Reads            Task lines, statuses and times from HM app, inspections
+
+Writes           Task line order, additions, removals
+
+Sends to         HM app
+
+HK-07 Duty Roster
+
+Type             Planner
+
+Purpose          Who works in housekeeping today and tomorrow, by shift and section; marks absentees so
+                 allocation uses only staff on duty.
+
+Used by          Executive Housekeeper, Assistant Housekeeper
+
+Opened from      Menu: Allocation; HK-04, HK-18
+
+Leads to         HK-04
+
+Layout           Grid: staff rows × days (7 days); cells show shift code and section; today's column highlighted.
+
+Filters          Type         Req  Rules / validation                          Default / source
+                              .
+ Field           Date              Monday of the week                          Current week
+                 Multi-selec  M    Room attendant, PA attendant, Supervisor,   All
+ Week starting   t                 Linen room, Houseman, Turndown
+ Role                         O
+
+Cell (per staff per day)
+
+Field            Type         Req  Rules / validation                          Default / source
+                              .                                                From pattern
+Shift            Dropdown     M    Shift codes from HKS-04 (Morning
+                                   07:00-15:30, Evening 15:00-23:30, Night     Home section
+Section          Dropdown     C    23:00-07:30, General, Off, Leave)           --
+Attendance       Display      A    Required for room attendants and            --
+Note             Text         O    supervisors on duty
+                                   Present / Absent / Late from HR attendance
+                                   (when connected)
+                                   --
+
+                                                 Page 35 of 70
+                                                                Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+                  HK-07 Duty Roster: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                             Goes to
+Copy last week          Copies the previous week's pattern                                       --
+Mark absent             Sets the staff as absent for the day; their rooms go back to             HK-04
+                        unassigned in HK-04
+Add temporary staff     Adds an outsourced or cross-trained person for a date (name,             --
+                        agency, phone)
+Save                    Saves the roster                                                         --
+Open allocation         Opens HK-04 Room Allocation for today                                    HK-04
+Print                   Prints the roster                                                        --
+
+Data flow of this screen
+
+Reads             Staff (HR / HKS-04), shift codes, leave (HR)
+
+Writes            Daily roster
+
+Sends to          HK-04, HK-01
+
+HK-08 Inspection Queue
+
+Type              List
+
+Purpose           Rooms cleaned and waiting for a supervisor's inspection, with arrivals first.
+
+Used by           Floor Supervisor, Executive Housekeeper
+
+Opened from       Menu: Inspection
+
+Leads to          HK-09
+
+Filters                 Type         Req  Rules / validation                            Default / source
+                                     .    --                                            User's sections
+ Field                  Multi-selec  O    All, Arrival today, VIP, Queue guest waiting  All
+ Section                t
+ Priority               Dropdown     O
+
+Columns                  What it shows / does
+                         Room and type
+ Item                    Attendant and finish time; minutes waiting for inspection
+ Room / type             Arrival guest, ETA, VIP level, queue flag
+ Cleaned by / at
+ Arrival
+
+                                          Page 36 of 70
+                                                            Housekeeping Module - Functional Specification
+
+Item                     What it shows / does
+Inspection rule
+                         Full checklist, Spot check, Not required (from HKS-08 rule by room type / VIP /
+Previous result          attendant)
+
+                         Last inspection score of this attendant (trend)
+
+Buttons and options (action flow)
+
+                  HK-08 Inspection Queue: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                   Goes to
+Inspect               Opens HK-09 Room Inspection                                                    HK-09
+Release without       Sets the room to Inspected without a checklist (permission; reason             --
+inspection            required; logged)
+Assign to supervisor  Assigns the inspection to another supervisor                                   --
+
+Data flow of this screen
+
+Reads             Shows: Room / type; Cleaned by / at; Arrival; Inspection rule; Previous result
+
+Writes            Nothing (view only)
+
+Sends to          HK-09
+
+HK-09 Room Inspection
+
+Type              Form (Mobile)
+
+Purpose           Check a cleaned room against the checklist, score it, take photos, and either release it to the
+                  front desk or send it back for rework.
+
+Used by           Floor Supervisor, Executive Housekeeper
+
+Opened from       HK-01, HK-03, HK-06, HK-08, HK-14, HK-23
+
+Leads to          HK-X05, HK-P07, HK-P08, HK-P10, HK-O06
+
+Layout            Header with room and attendant; checklist grouped by area (Entrance, Bedroom, Bathroom,
+                  Minibar / amenities, Balcony); each item Pass / Fail / N.A. with optional photo; score and result at
+                  the bottom. Works on tablet and phone.
+
+Header                Type       Req   Rules / validation                                 Default / source
+                      Display    .                                                        From queue
+ Field                Display    A     Room, type, task type, attendant, finished at      HKS-08
+                      Radio      A     Checklist from HKS-08 for the room type and        From rule
+ Room                                  task type
+ Checklist                       M     Full, Spot check, Re-inspection, VIP check,
+                                       Guest complaint check
+ Inspection type
+
+Checklist lines       Type       Req   Rules / validation                                 Default / source
+                      Display    .                                                        HKS-08
+ Field                Radio      A     Checklist item text, area, weight (1-5),           --
+ Item                                  critical flag
+ Result                          M     Pass, Fail, N.A.
+
+                                       Page 37 of 70
+                                                   Housekeeping Module - Functional Specification
+
+Field               Type       Req  Rules / validation                               Default / source
+                               .
+Photo               Photo           Required on Fail for critical items              --
+Comment             Text       C    --                                               --
+
+                               O
+
+Result              Type       Req  Rules / validation                               Default / source
+                    Display    .                                                     Calculated
+ Field              Display    A    Sum of passed weights ÷ applicable weights       Calculated
+                                    × 100
+ Score              Checkbox   A                                                     --
+                    Checkbox        Passed when score  pass mark (HKS-08,            --
+ Result             Text area  O    default 85%) and no critical item failed; else   --
+                    Auto            Failed                                           Now
+ Amenities and                 O
+ minibar checked                    Confirms amenities placed per room type /
+ Maintenance issue             O    VIP standard
+ found                         A
+ Overall comment                    When ticked, Raise work order button
+ Inspected by / at                  becomes mandatory
+
+                                    --
+
+                                    User and time
+
+Buttons and options (action flow)
+
+                  HK-09 Room Inspection: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                                    Goes to
+Release room        Saves as Passed; room becomes Vacant Inspected (or Occupied                     HK-X05
+                    Inspected); front desk alerted if an arrival is queued (HK-X05)
+Send back for       Opens HK-P07 Fail Inspection - Rework                                           HK-P07
+rework
+Raise work order    Opens HK-P08 Raise Work Order                                                   HK-P08
+Set out of order    Opens HK-P10 OOO / OOS Entry                                                    HK-P10
+Save draft          Saves progress without a result                                                 --
+Print report        Produces HK-O06 Inspection report                                               HK-O06
+
+                                    Page 38 of 70
+                                                                      Housekeeping Module - Functional Specification
+
+Sub-screens and pop-ups
+
+Code      Name                        Type       Purpose
+                                      Pop-up     Send the room back to the attendant with the failed items
+HK-P07    Fail Inspection - Rework    Pop-up     Create an engineering work order from housekeeping
+
+HK-P08    Raise Work Order
+
+Data flow of this screen
+
+Reads            Checklist (HKS-08), task, room
+
+Writes           Inspection, inspection lines, photos, room status, task result
+
+Sends to         FD boards, HM app (rework), MT (work order), HK-R03
+
+HK-P07 Fail Inspection - Rework
+
+Type             Pop-up
+Purpose          Send a room back to the same (or another) attendant with the items to fix.
+Used by          Floor Supervisor
+Part of          HK-09 Room Inspection
+Opened from      HK-09
+
+Field            Type               Req  Rules / validation                      Default / source
+Failed items     Display            .
+Rework by        Lookup             A    Items marked Fail with photos           From HK-09
+Priority         Radio              M    Same attendant by default; another      Original attendant
+Note                                     attendant on duty
+                                    M    Normal, Rush                            Rush when an arrival
+                                                                                 is waiting
+                 Text area O             Shown on the attendant's phone          --
+
+Buttons and options (action flow)
+
+Button / option  What happens                                                                Goes to
+                                                                                             HK-08
+Send             Task status Failed - rework; room stays Dirty; attendant notified with
+                 photos; room returns to HK-08 after rework                                  HK-09
+
+Cancel           Back to HK-09
+
+Data flow of this screen
+
+Reads            Shows: Failed items
+
+Writes           Task rework line
+
+Sends to         HM app
+
+HK-P08 Raise Work Order
+
+Type             Pop-up
+Purpose          Report a repair need to Engineering from housekeeping (inspection, room detail, board).
+Used by          Floor Supervisor, Executive Housekeeper, Room Attendant (on mobile)
+Part of          HK-09 Room Inspection
+Opened from      HK-02, HK-03, HK-09, HK-15
+
+Field            Type               Req  Rules / validation                      Default / source
+Room / location                     .
+                 Display /               Room pre-filled; or a public area from HKS-07 Current room
+                 Lookup             M
+
+                                                 Page 39 of 70
+                                                                Housekeeping Module - Functional Specification
+
+Field                  Type         Req  Rules / validation                             Default / source
+Category                            .                                                   --
+                       Dropdown     M    Categories from MTS (electrical, plumbing,
+Problem                                  AC, carpentry, TV / IT, furniture, painting,   --
+Priority               Dropdown     M    civil, pest)                                   Normal
+Photo                  + Text            Problem codes of the category; free text       --
+Room usable?           Radio        M                                                   Yes
+                       Photo        O    Low, Normal, High, Emergency
+                       Radio        M    Up to 3 photos
+                                         Yes (guest can stay / room can be sold), No -
+                                         needs out of order
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                     Goes to
+                                                                                        MT-03, HK-P10
+Submit                 Creates the work order in Engineering (MT-03) with status Open;
+                       when Room usable = No opens HK-P10 OOO / OOS Entry               --
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads            Shows: Room / location
+
+Writes           Work order (MT)
+
+Sends to         Engineering (MT-02 work order queue), HK-03-4
+
+HK-10 Room Discrepancies
+
+Type             List
+
+Purpose          Compare the housekeeping check with the front desk status and resolve differences: sleeper,
+                 skipper, and person count differences.
+
+Used by          Floor Supervisor, Executive Housekeeper, Front Desk Agent, Front Office Manager
+
+Opened from      Menu: Discrepancies; HK-01
+
+Leads to         HK-X04, HK-P09, HK-O04, HK-03
+
+Filters                Type         Req  Rules / validation                             Default / source
+                                    .                                                   Business date
+ Field                 Date              Business date or past dates                    All
+ Date                  Multi-selec  M    Sleep (FO occupied, HK vacant), Skip (FO
+ Type                  t                 vacant/departed, HK occupied), Person          Open
+                                    O    count, Status mismatch
+ State                                   Open, Resolved
+                       Dropdown O
+
+Columns                What it shows / does
+                       Room number and type
+ Item                  Occupancy, guest, pax, departure
+ Room                  Occupancy found (vacant / occupied / luggage only), persons seen, checked by and
+ Front office says     time
+ Housekeeping says     Sleep, Skip, Person count, Status mismatch
+                       Text and who resolved
+ Type
+ Resolution
+
+                                              Page 40 of 70
+                                                              Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 HK-10 Room Discrepancies: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                         Goes to
+Run discrepancy        Runs HK-X04 against the latest housekeeping occupancy check; new     HK-X04
+check                  rows appear
+Resolve                Opens HK-P09 Resolve Discrepancy                                     HK-P09
+Email to front office  Sends HK-O04 Discrepancy report to the front desk distribution list  HK-O04
+Open room              Opens HK-03 Room Detail                                              HK-03
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Record how the difference was settled
+HK-P09    Resolve Discrepancy
+
+Data flow of this screen
+
+Reads            FD occupancy, HK occupancy checks (HM), pax
+
+Writes           Discrepancy records
+
+Sends to         FD-06 Room Board (discrepancy icon), FD-32, FO Manager alert
+
+HK-P09 Resolve Discrepancy
+
+Type             Pop-up
+Purpose          Record how a discrepancy was settled.
+Used by          Front Desk Agent, Floor Supervisor, Front Office Manager
+Part of          HK-10 Room Discrepancies
+Opened from      HK-10
+
+Field                  Type       Req  Rules / validation                             Default / source
+Discrepancy            Display    .                                                   --
+Re-check result        Radio      A    Room, type, FO and HK data                     --
+Action taken           Dropdown   M                                                   --
+                                       Housekeeping error, Front office error, Guest
+Note                   Text area  M    left without check-out (skip), Guest stayed    --
+                                       without record (sleeper), Extra person, Other
+                                  M
+                                       FO status corrected, HK status corrected,
+                                       Guest contacted, Charge posted for extra
+                                       person, Security informed, Reported to
+                                       manager
+
+                                       --
+
+Buttons and options (action flow)
+
+                                              Page 41 of 70
+                                                           Housekeeping Module - Functional Specification
+
+Button / option         What happens                                                          Goes to
+Resolve                                                                                       --
+                        Closes the discrepancy; corrected status flows to both boards; skips
+Cancel                  alert the FO manager for follow-up of the unpaid balance              --
+
+                        Closes without change
+
+Data flow of this screen
+
+Reads            Shows: Discrepancy
+
+Writes           Discrepancy resolution, status change
+
+Sends to         --
+
+HK-11 Out of Order / Out of Service
+
+Type             List
+
+Purpose          Rooms taken out of use for repair (out of order, removed from inventory) or briefly unavailable
+                 (out of service, still in inventory).
+
+Used by          Executive Housekeeper, Floor Supervisor, Chief Engineer, Front Office Manager (view), Revenue
+                 Manager (view)
+
+Opened from      Menu: Out of Order; HK-01
+
+Leads to         HK-P10, HK-P11, MT-03, HK-O05
+
+Filters                 Type         Req  Rules / validation                                  Default / source
+                                     .    Out of order, Out of service                        All
+ Field                  Multi-selec  O    Scheduled, Active, Returned, Cancelled              Scheduled, Active
+ Type                   t                 Overlapping the range                               Today onward
+ State                  Multi-selec  O
+ Dates                  t
+                        Date         O
+                        range
+
+Columns                 What it shows / does
+                        Room and type
+ Item                   OOO / OOS
+ Room / type            Start and end date-time; nights
+ Type                   Reason code and note; linked work order and its status
+ From - to              Assigned reservations in the period (must be moved before saving OOO)
+ Reason                 Users and times
+ Reservations affected  Calculated for OOO
+ Raised / approved by
+ Lost room-nights
+
+                                            Page 42 of 70
+                                                                 Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+          HK-11 Out of Order / Out of Service: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option    What happens                                                                Goes to
+New OOO / OOS      Opens HK-P10 OOO / OOS Entry                                                HK-P10
+Edit               Opens HK-P10 for the record                                                 HK-P10
+Return to service  Opens HK-P11 Return to Service                                              HK-P11
+Cancel record      Cancels a scheduled record (reason)                                         --
+Open work order    Opens MT-03 Work Order Detail in Engineering                                MT-03
+Print notice       Prints HK-O05 Out of order notice                                           HK-O05
+
+Sub-screens and pop-ups
+
+Code      Name                  Type               Purpose
+                                Pop-up             Take a room out of order or out of service
+HK-P10    OOO / OOS Entry       Pop-up             Bring a room back after repair
+
+HK-P11    Return to Service
+
+Data flow of this screen
+
+Reads              Rooms, reservations assigned (RS / FD), work orders (MT)
+
+Writes             OOO / OOS records, room status
+
+Sends to           Inventory and channels (RS / channel manager) for OOO, FD-06, MT, Revenue (lost room-nights)
+
+HK-P10 OOO / OOS Entry
+
+Type               Pop-up
+Purpose            Take a room out of order or out of service for a period.
+Used by            Executive Housekeeper, Floor Supervisor (OOS only), Chief Engineer
+Part of            HK-11 Out of Order / Out of Service
+Opened from        HK-02, HK-03, HK-09, HK-11, HK-16
+Leads to           FD-09, RS-09
+
+Field              Type         Req  Rules / validation                                Default / source
+Room(s)                         .                                                      From caller
+Type               Lookup /     M    Rooms; several rooms allowed for one              Out of service
+                   Multi-selec       project
+                   t            M
+                   Radio             Out of order (removed from inventory and
+                                     channels), Out of service (stays in inventory,
+                                     not assigned)
+
+                                        Page 43 of 70
+                                                                            Housekeeping Module - Functional Specification
+
+Field               Type       Req  Rules / validation                                  Default / source
+From date-time      Date-time  .                                                        Now
+To date-time        Date-time  M    Not before now (business date)                      Next day 12:00
+Reason              Dropdown   M                                                        --
+                               M    After from; OOO longer than the HKS setting
+Work order          Lookup          (default 3 nights) needs approval                   --
+Return status       Dropdown   O                                                        Dirty
+Note                Text area  M    Reason codes: Repair, Renovation, Deep              --
+Reservations        Display    O    cleaning, Pest control, Painting, Water             Calculated
+affected                       A    leakage, Electrical, Show room, Management
+Availability check  Display         hold, Other                                         Calculated
+                               A
+                                    Open work orders of the room; or create one
+
+                                    Status when returned: Dirty, Clean,
+                                    Inspected
+
+                                    --
+
+                                    Reservations assigned to the room in the
+                                    period; OOO cannot be saved until they are
+                                    moved (opens FD-09 or RS-09)
+
+                                    Warns when OOO makes a date oversold for
+                                    the room type
+
+Buttons and options (action flow)
+
+Button / option     What happens                                                        Goes to
+                                                                                        HK-X06, DA-03
+Save                Creates the record (Scheduled / Active); for OOO reduces inventory
+                    and sends availability to channels (HK-X06); approval request when  FD-09, RS-09
+                    above limit (DA-03 approvals inbox)                                 --
+
+Move reservations   Opens FD-09 Room Move or RS-09 Room Assignment for the affected
+                    reservation
+
+Cancel              Closes without saving
+
+Data flow of this screen
+
+Reads               Shows: Reservations affected; Availability check
+
+Writes              OOO / OOS record, room status, inventory change
+
+Sends to            RS inventory, channel manager, FD-06, MT
+
+HK-P11 Return to Service
+
+Type                Pop-up
+Purpose             Bring a room back into use after the work is finished.
+Used by             Executive Housekeeper, Chief Engineer
+Part of             HK-11 Out of Order / Out of Service
+Opened from         HK-11
+
+Field               Type       Req  Rules / validation                                  Default / source
+                               .
+Room / record       Display    A    Room, type, period, reason, work order              --
+                                    status
+Work order closed   Display    A    Must be Completed or Closed unless the user         From MT
+                                    has override permission
+Return status       Dropdown   M    Dirty, Clean, Inspected                             From record
+Actual end          Date-time  A    Now                                                 Now
+Note                Text area  O    --                                                  --
+
+Buttons and options (action flow)
+
+                                           Page 44 of 70
+                                                              Housekeeping Module - Functional Specification
+
+Button / option          What happens                                                     Goes to
+Return                                                                                    HK-X06
+                         Ends the record, sets the room status, adds inventory back and
+Cancel                   updates channels (HK-X06)                                        --
+
+                         Closes without change
+
+Data flow of this screen
+
+Reads              Shows: Room / record; Work order closed
+
+Writes             OOO / OOS end, room status
+
+Sends to           --
+
+HK-12 Guest Service Status
+
+Type               List
+
+Purpose            Rooms with do not disturb, make-up room requests, refused service, green choice (no service),
+                   and the follow-up of rooms not serviced.
+
+Used by            Floor Supervisor, Executive Housekeeper, Front Desk Agent (view)
+
+Opened from        Menu: Guest Service; HK-01
+
+Leads to           HK-P12, HK-03
+
+Filters                  Type         Req  Rules / validation                             Default / source
+                                      .                                                   All
+ Field                   Multi-selec       DND, Make-up room, Refused service,            User's sections
+ Flag                    t            O    Service later (time), Green choice, Sleeping,
+                                           Double lock
+ Section                 Multi-selec O     --
+                         t
+
+Columns                  What it shows / does
+                         Room, guest name (permission), VIP
+ Item                    Flag and since when; set by (attendant, guest by phone, front desk, door sensor)
+ Room / guest            Time requested by the guest
+ Flag                    Number of attempts and times
+ Service later at        Due time of the welfare check (DND longer than the HKS limit, default 14:00 or 24 h)
+ Attempts                and outcome
+ Follow-up
+
+Buttons and options (action flow)
+
+                   HK-12 Guest Service Status: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                     Goes to
+Set flag                 Opens HK-P12 Service Status Entry                                HK-P12
+Clear flag               Clears the flag (reason)                                         --
+
+                                               Page 45 of 70
+                                                                           Housekeeping Module - Functional Specification
+
+Button / option         What happens                                                         Goes to
+Welfare check done                                                                           --
+                        Records that the duty manager / security checked the room (required
+Open room               for DND over the limit)                                              HK-03
+
+                        Opens HK-03 Room Detail
+
+Sub-screens and pop-ups
+
+Code      Name                    Type         Purpose
+                                  Pop-up
+HK-P12    Service Status Entry                 Set DND, make-up room, refused service, service later,
+                                               green choice
+
+Data flow of this screen
+
+Reads               Flags from HM app, FD, door sensor (optional)
+
+Writes              Service status flags, attempts, welfare checks
+
+Sends to            HK-02, HM app, Duty Manager alert (HK-X10)
+
+HK-P12 Service Status Entry
+
+Type                Pop-up
+Purpose             Set or change a guest service status on a room.
+Used by             Floor Supervisor, Front Desk Agent, Room Attendant (mobile)
+Part of             HK-12 Guest Service Status
+Opened from         HK-12
+
+Field                   Type      Req  Rules / validation                                   Default / source
+Room                    Lookup    .
+Status                  Radio     M    Occupied rooms                                       --
+                                  M                                                         --
+Service later time      Time           DND, Make-up room, Refused service,
+Source                  Dropdown  C    Service later, Green choice (no service today,       --
+Note                    Text      M    reward from HKS), No status                          Attendant
+                                                                                            --
+                                  O    Required for Service later
+
+                                       Guest call, Door sign, Attendant, Front desk,
+                                       Sensor
+
+                                       --
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                         Goes to
+                                                                                             --
+Save                    Updates the room flag; task line becomes Paused / Skipped / Due at
+                        time; green choice posts the reward (points or F&B voucher) when     --
+                        set in HKS
+
+Cancel                  Closes without change
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Room; Status; Service later time; Source; Note
+
+Sends to            --
+
+                                               Page 46 of 70
+                                                                           Housekeeping Module - Functional Specification
+
+HK-13 Turndown Service
+
+Type               List
+
+Purpose            Evening turndown list: rooms eligible (VIP, suites, guest request, rate plan) with status and who
+                   did them.
+
+Used by            Assistant Housekeeper (evening), Turndown Attendant (mobile)
+
+Opened from        Menu: Guest Service
+
+Leads to           HKS-09, HK-P18, HK-O02
+
+Columns                  What it shows / does
+                         Room, guest, VIP, pax
+ Item                    VIP level, room type, rate plan, guest request
+ Room / guest            Turndown amenity (chocolate, water, slippers, breakfast card) from HKS-09
+ Eligible because        Required, Not required, Done, Refused, DND
+ Amenity                 Who and when
+ Status
+ Attendant / time
+
+Buttons and options (action flow)
+
+                   HK-13 Turndown Service: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                                 Goes to
+Generate list            Builds today's turndown list from eligibility rules (HKS-09)                 HKS-09
+Assign                   Opens HK-P18 Reassign Attendant for the selected rooms                       HK-P18
+Mark done / refused      Updates the line                                                             --
+Print sheet              Prints HK-O02 Turndown sheet                                                 HK-O02
+
+Data flow of this screen
+
+Reads              In-house guests, VIP, rate plans, eligibility (HKS-09)
+
+Writes             Turndown lines
+
+Sends to           HKS-09, HK-P18, HK-O02
+
+                                           Page 47 of 70
+                                                                Housekeeping Module - Functional Specification
+
+HK-14 Queue Rooms & Priority
+
+Type               List
+
+Purpose            Arrivals waiting for a room and rooms marked for priority cleaning; the shared view with the
+                   front desk queue.
+
+Used by            Floor Supervisor, Executive Housekeeper, Front Desk Agent
+
+Opened from        Menu: Guest Service; HK-01
+
+Leads to           HK-09, HK-X05
+
+Columns                        What it shows / does
+                               Guest, reservation no., room type, VIP, in lobby since (from FD-02 queue)
+ Item                          Assigned room or rooms of the type that will be ready first
+ Guest / reservation           Current status, attendant, expected ready time
+ Room                          Minutes since the guest was queued; amber at 15, red at 30
+ Room status / attendant
+ Waiting time
+
+Buttons and options (action flow)
+
+             HK-14 Queue Rooms & Priority: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                         Goes to
+Rush clean                                                                                     --
+                          Sets Rush on the room; attendant gets a mobile alert; room moves to
+Suggest room              top of the task list                                                 --
+Inspect now                                                                                    HK-09
+Notify front desk         Shows the room of the requested type with the earliest ready time    HK-X05
+
+                          Opens HK-09 Room Inspection
+
+                          Sends room-ready to the front desk (HK-X05) and the guest by SMS /
+                          WhatsApp when set
+
+Data flow of this screen
+
+Reads              FD queue (FD-02), room status, tasks
+
+Writes             Rush flags
+
+Sends to           FD-02, HM app, guest message
+
+HK-15 Public Area Cleaning
+
+Type               Board
+
+Purpose            Schedule and check cleaning of lobby, restaurants, corridors, washrooms, lifts, gym, pool deck
+                   and back-of-house areas.
+
+Used by            Executive Housekeeper, Floor Supervisor, PA Attendant (mobile)
+
+Opened from        Menu: Public Areas
+
+Leads to           HK-P13, HK-O07, HK-P08
+
+Layout             Timeline board: areas as rows, hours as columns; scheduled tasks as blocks coloured by status.
+
+                                                 Page 48 of 70
+                                                                 Housekeeping Module - Functional Specification
+
+Filters            Type             Req  Rules / validation                   Default / source
+                                    .
+ Field             Date                  --                                   Business date
+                   Multi-selec      M    Front of house, Back of house, F&B,  All
+ Date              t                     Washrooms, Outdoor
+ Area group                         O
+
+Task block                  What it shows / does
+                            Area from HKS-07 with location and frequency
+ Item                       Task from HKS-07 (e.g. lobby floor mopping, washroom check)
+ Area                       Scheduled time; frequency (hourly, every 2 h, daily, weekly)
+ Task                       PA attendant
+ Due time                   Due, Done, Late, Missed, Skipped (event in area)
+ Assigned to                Items done, photo, signature on the washroom check sheet (digital)
+ Status
+ Checklist result
+
+Buttons and options (action flow)
+
+                   HK-15 Public Area Cleaning: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option    What happens                                                            Goes to
+Add task           Opens HK-P13 PA Task Entry                                              HK-P13
+Mark done          Records completion (time, who, photo)                                   --
+Reassign           Changes the attendant                                                   --
+Print checklists   Prints HK-O07 Public area checklist                                     HK-O07
+Raise work order   Opens HK-P08 Raise Work Order for the area                              HK-P08
+
+Sub-screens and pop-ups
+
+Code         Name                   Type          Purpose
+                                    Pop-up        Add a one-off or extra public area task
+HK-P13       PA Task Entry
+
+Data flow of this screen
+
+Reads              PA areas and schedules (HKS-07), roster
+
+Writes             PA task records
+
+Sends to           HM app (PA attendant), HK-R08
+
+                                                  Page 49 of 70
+                                                                   Housekeeping Module - Functional Specification
+
+HK-P13 PA Task Entry
+
+Type             Pop-up
+Purpose          Add a one-off public area task (spillage, event clean-up, VIP walk-through).
+Used by          Floor Supervisor, Executive Housekeeper
+Part of          HK-15 Public Area Cleaning
+Opened from      HK-15
+
+Field                  Type       Req   Rules / validation               Default / source
+                                  .
+Area                   Lookup     M     PA areas                         --
+Task                   Dropdown   M     Task list or free text           --
+                       + Text
+Due by                 Date-time  M     --                               Now + 30 min
+Assigned to            Lookup     M     PA attendants on duty            --
+Priority               Radio      M     Normal, Urgent                   Normal
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               HK-15
+Save                   Adds the task to HK-15 and the attendant's phone                        --
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Area; Task; Due by; Assigned to; Priority
+
+Sends to         --
+
+HK-16 Deep Cleaning & Projects
+
+Type             Planner
+
+Purpose          Plan periodic deep cleaning of rooms (mattress turning, carpet shampoo, curtain wash,
+                 chandelier, grout) and room projects, and track completion.
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Deep Cleaning
+
+Leads to         HK-P14, HK-04, HK-P10
+
+Columns                   What it shows / does
+                          Room or area
+ Item                     Job from the rotation list (HKS-06) with frequency (e.g. every 90 days)
+ Room / area              Dates; overdue in red
+ Job                      Date chosen; only on low-occupancy dates when the room is vacant
+ Last done / next due     Whether the room must be out of service while the job is done (and hours)
+ Planned date             Due, Planned, In progress, Done, Skipped
+ Needs OOS
+ Status
+
+                                              Page 50 of 70
+                                                                    Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+              HK-16 Deep Cleaning & Projects: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                   Goes to
+Plan                  Opens HK-P14 Deep Clean Plan for the selected rooms            HK-P14
+Add to today's        Adds planned jobs to HK-04 as Deep clean tasks                 HK-04
+allocation
+Mark done             Records the date, who and minutes; next due date recalculates  --
+Set out of service    Opens HK-P10 OOO / OOS Entry for the job period                HK-P10
+
+Sub-screens and pop-ups
+
+Code       Name                       Type       Purpose
+                                      Pop-up     Plan deep-clean jobs on dates
+HK-P14     Deep Clean Plan
+
+Data flow of this screen
+
+Reads               Rotation list (HKS-06), forecast occupancy
+
+Writes              Deep-clean plan and history
+
+Sends to            HK-04, HK-R09
+
+HK-P14 Deep Clean Plan
+
+Type                Pop-up
+Purpose             Choose dates and staff for deep-clean jobs.
+Used by             Executive Housekeeper
+Part of             HK-16 Deep Cleaning & Projects
+Opened from         HK-16
+
+Field                 Type         Req  Rules / validation                           Default / source
+                                   .
+Rooms / jobs          Display           Selected rooms and jobs                      --
+Date                  Date         A    Forecast occupancy shown per date            Next low-occupancy
+                                                                                     date
+                                   M                                                 --
+
+Team                  Multi-selec O     Attendants or contractor                     From job
+Out of service hours  t                 Hours the room is OOS
+                                                                                          Goes to
+                      Number       O                                                      HK-04
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Save plan             Plans the jobs; HK-04 adds them on that date
+
+                                                 Page 51 of 70
+                                                          Housekeeping Module - Functional Specification
+
+Button / option        What happens                                                  Goes to
+Cancel                 Closes without saving                                         --
+
+Data flow of this screen
+
+Reads            Shows: Rooms / jobs
+
+Writes           Saves: Date; Team; Out of service hours
+
+Sends to         --
+
+HK-17 Housekeeping Requests
+
+Type             List
+
+Purpose          Guest requests delivered by housekeeping (extra towels, pillows, baby cot, iron, toiletries, room
+                 freshening) with the time limit and who delivered.
+
+Used by          Floor Supervisor, Executive Housekeeper, Front Desk Agent (create), Room Attendant (mobile)
+
+Opened from      Menu: Requests; HK-01
+
+Leads to         FD-P20, HK-P15, FD-X02, FD-X06, HK-03
+
+Filters                Type         Req  Rules / validation                          Default / source
+                                    .
+ Field                 Multi-selec  O    Open, Assigned, In progress, Delivered,     Open, Assigned, In
+ Status                t                 Cancelled, Escalated                        progress, Escalated
+ Type                  Multi-selec  O    Request types of department Housekeeping    All
+                       t                 (FDS-17)
+
+Columns                What it shows / does
+                       RQ-... from FD-11 or created here
+ Item                  Room, guest, VIP
+ Request no.           Type, quantity, chargeable (with price)
+ Room / guest          Time limit from FDS-17 (e.g. 15 minutes); minutes left
+ Item / service        Attendant / houseman
+ Due by                Open, Assigned, In progress, Delivered, Cancelled, Escalated
+ Assigned to
+ Status
+
+Buttons and options (action flow)
+
+                 HK-17 Housekeeping Requests: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                            Page 52 of 70
+                                                              Housekeeping Module - Functional Specification
+
+Button / option      What happens                                                    Goes to
+New request                                                                          FD-P20
+                     Opens FD-P20 Request / Complaint Entry with department
+Assign               Housekeeping                                                    HK-P15
+Mark delivered                                                                       FD-X02
+                     Opens HK-P15 Request Assignment
+Escalate                                                                             FD-X06
+                     Closes the request; chargeable items post to the folio through
+Open room            FD-X02 Charge posting                                           HK-03
+
+                     Escalates to the next level (also automatic by FD-X06 Request
+                     escalation timer)
+
+                     Opens HK-03 Room Detail
+
+Sub-screens and pop-ups
+
+Code       Name                  Type          Purpose
+                                 Pop-up        Assign a request to a person
+HK-P15     Request Assignment
+
+Data flow of this screen
+
+Reads            Requests (FD-11), types and SLA (FDS-17)
+
+Writes           Assignment, delivery, charge
+
+Sends to         FD-11, HM app, folio (FD-08)
+
+HK-P15 Request Assignment
+
+Type             Pop-up
+Purpose          Assign a housekeeping request to a person.
+Used by          Floor Supervisor
+Part of          HK-17 Housekeeping Requests
+Opened from      HK-17
+
+Field                Type        Req     Rules / validation                          Default / source
+                                 .
+Request              Display     A       Room, item, due by                          --
+Assign to            Lookup      M       Staff on duty in the room's section first   Section attendant
+Note                 Text        O       --                                          --
+
+Buttons and options (action flow)                                                         Goes to
+                                                                                          --
+Button / option      What happens                                                         --
+
+Assign               Status Assigned; mobile notification to the person
+
+Cancel               Closes without change
+
+Data flow of this screen
+
+Reads            Shows: Request
+
+Writes           Saves: Assign to; Note
+
+Sends to         --
+
+                                               Page 53 of 70
+                                                        Housekeeping Module - Functional Specification
+
+HK-18 Occupancy & Staffing Forecast
+
+Type             Report / Planner
+
+Purpose          Forecast of departures, stayovers and arrivals for the next 14 days and the attendants needed
+                 per day, for roster planning.
+
+Used by          Executive Housekeeper, GM (view)
+
+Opened from      Menu: Planning
+
+Leads to         HK-07, HK-R10
+
+Columns (per day)          What it shows / does
+                           Next 14 days
+ Item                      From reservations on the books
+ Date
+ Departures / stayovers /  Departures × departure credits + stayovers × stayover credits (+ deep clean
+ arrivals                  planned)
+ Credits needed            Credits needed ÷ maximum credits per attendant, rounded up
+                           From HK-07; gap shown in red
+ Attendants needed         Groups, VIPs, banquets that need extra PA staff
+ Attendants rostered
+ Events
+
+Buttons and options (action flow)
+
+          HK-18 Occupancy & Staffing Forecast: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                           Goes to
+Open roster      Opens HK-07 Duty Roster for that week  HK-07
+Export           Excel / PDF (HK-R10)                   HK-R10
+
+Data flow of this screen
+
+Reads            Shows: Date; Departures / stayovers / arrivals; Credits needed; Attendants needed; Attendants
+                 rostered; Events
+
+Writes           Nothing (view only)
+
+Sends to         HK-07, HK-R10
+
+                                      Page 54 of 70
+                                                                  Housekeeping Module - Functional Specification
+
+HK-19 Log Book & Handover
+
+Type                  List
+
+Purpose               Shift log of events and instructions, handed over between shifts and read by the next supervisor.
+
+Used by               Floor Supervisor, Executive Housekeeper, Assistant Housekeeper
+
+Opened from           Menu: Log Book; HK-01
+
+Leads to              HK-P16
+
+Columns                       What it shows / does
+                              When written
+ Item                         Instruction, Incident, Guest feedback, Maintenance, Staff, Lost key, Other (HKS-11)
+ Date / time / shift          Optional link
+ Category                     Text and attachments
+ Room / area                  Owner and due time; done / open
+ Entry                        Users who acknowledged the entry
+ Follow-up
+ Read by
+
+Buttons and options (action flow)
+
+                 HK-19 Log Book & Handover: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option             What happens                                                            Goes to
+New entry                   Opens HK-P16 Log Entry                                                  HK-P16
+Acknowledge                 Marks as read by the user (required at shift start for pinned entries)  --
+Close follow-up             Marks the follow-up done with note                                      --
+Print handover              Prints the shift handover                                               --
+
+Sub-screens and pop-ups
+
+Code      Name                             Type    Purpose
+                                           Pop-up  Write a log or handover entry
+HK-P16    Log Entry
+
+Data flow of this screen
+
+Reads                 Shows: Date / time / shift; Category; Room / area; Entry; Follow-up; Read by
+
+Writes                Nothing (view only)
+
+Sends to              HK-P16
+
+                                                   Page 55 of 70
+                                                                      Housekeeping Module - Functional Specification
+
+HK-P16 Log Entry
+
+Type               Pop-up
+
+Purpose            Write a log or handover entry.
+
+Used by            Floor Supervisor, Executive Housekeeper
+
+Part of            HK-19 Log Book & Handover
+
+Opened from        HK-03, HK-19
+
+Field                  Type         Req  Rules / validation             Default / source
+                                    .
+Category               Dropdown     M    Log categories (HKS-11)        Instruction
+Room / area            Lookup       O    --                             --
+Entry                  Text area    M    Up to 2,000 characters         --
+Attachment             File /       O    Up to 5 files                  --
+                       photo
+Pin to dashboard       Checkbox     O    Shows on HK-01 until unpinned  Off
+Follow-up owner /      Lookup /     O    --                             --
+due                    Date-time
+
+Buttons and options (action flow)
+
+Button / option        What happens                                     Goes to
+                                                                        HK-01
+Save                   Saves the entry; pinned entries show on HK-01    --
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Category; Room / area; Entry; Attachment; Pin to dashboard; Follow-up owner / due
+
+Sends to           --
+
+HK-20 Attendant Productivity
+
+Type               Analysis
+
+Purpose            Productivity and quality of each attendant: rooms and credits per shift, minutes per room,
+                   inspection scores and rework.
+
+Used by            Executive Housekeeper, GM (view)
+
+Opened from        Menu: Reports; HK-21
+
+Leads to           HK-05, HK-R02
+
+Filters                Type         Req  Rules / validation             Default / source
+                                    .    --                             This month
+ Field                 Date         M    --                             All
+ Period                range
+ Attendant / section   Multi-selec  O
+                       t
+
+                                                   Page 56 of 70
+                                                       Housekeeping Module - Functional Specification
+
+Columns           What it shows / does
+                  Name, section
+ Item             Count
+ Attendant        Total and per shift, by task type
+ Shifts worked    Per task type vs standard
+ Rooms / credits  Average score, failed inspections, rework %
+ Average minutes  Delivered within time %
+ Inspection       Linen and amenities used per room vs standard
+ Requests
+ Supplies
+
+Buttons and options (action flow)
+
+             HK-20 Attendant Productivity: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option   What happens                                                               Goes to
+Open attendant    Opens HK-05 Task Sheets filtered by the attendant and period               HK-05
+Export            Excel / PDF (HK-R02)                                                       HK-R02
+
+Data flow of this screen
+
+Reads             Shows: Attendant; Shifts worked; Rooms / credits; Average minutes; Inspection; Requests;
+                  Supplies
+
+Writes            Nothing (view only)
+
+Sends to          HK-05, HK-R02
+
+HK-21 Housekeeping Reports
+
+Type              Report library
+
+Purpose           All housekeeping reports with filters, print, export and scheduled email.
+
+Used by           Executive Housekeeper, Floor Supervisor (operational), GM
+
+Opened from       Menu: Reports; HK-01
+
+Leads to          AN-P02, HK-20
+
+Report list       What it shows / does
+                  Each report HK-R01 to HK-R13 with description and last run
+ Item             Date range, section, floor, room type, attendant, status (per report)
+ Report           Screen, PDF, Excel, email; schedule (daily / weekly / monthly) to a distribution list
+ Filters
+ Output
+
+                                        Page 57 of 70
+                                                                Housekeeping Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 HK-21 Housekeeping Reports: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                            Goes to
+Run                    Shows the report on screen                                              --
+Export                 PDF / Excel                                                             --
+Schedule               Opens AN-P02 Report Schedule in Analytics & Reports                     AN-P02
+Productivity           Opens HK-20 Attendant Productivity                                      HK-20
+
+Data flow of this screen
+
+Reads            Shows: Report; Filters; Output
+
+Writes           Nothing (view only)
+
+Sends to         AN-P02, HK-20
+
+HK-22 Key Control
+
+Type             List
+
+Purpose          Issue and return of floor master keys and section keys to attendants and supervisors, with
+                 lost-key handling.
+
+Used by          Floor Supervisor, Executive Housekeeper, Security (view)
+
+Opened from      Menu: Log Book
+
+Leads to         HK-P17, HK-R12
+
+Columns                What it shows / does
+                       Key / key-card number, type (floor master, section master, store key), floors it opens
+ Item                  Staff, time out, shift
+ Key                   Time back; not returned at shift end in red
+ Issued to             Digital signature at issue and return
+ Returned
+ Signature
+
+Buttons and options (action flow)
+
+Button / option  HK-22 Key Control: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Issue / return        What happens                                                             HK-P17
+                      Opens HK-P17 Key Issue / Return
+
+                                                 Page 58 of 70
+                                                                  Housekeeping Module - Functional Specification
+
+Button / option      What happens                                                        Goes to
+Report lost key                                                                          --
+                     Records a lost key; alerts Security and the Executive Housekeeper;
+Print log            door lock re-keying request to Engineering (MT)                     HK-R12
+
+                     Prints the key control log (HK-R12)
+
+Sub-screens and pop-ups
+
+Code       Name                       Type             Purpose
+                                      Pop-up           Record a key issued or returned
+HK-P17     Key Issue / Return
+
+Data flow of this screen
+
+Reads            Shows: Key; Issued to; Returned; Signature
+
+Writes           Nothing (view only)
+
+Sends to         HK-P17, HK-R12
+
+HK-P17 Key Issue / Return
+
+Type             Pop-up
+Purpose          Record a key issued to or returned by a person.
+Used by          Floor Supervisor
+Part of          HK-22 Key Control
+Opened from      HK-22
+
+Field                Type        Req  Rules / validation                                 Default / source
+                                 .    Key list (HKS-12)                                  --
+Key                  Lookup /
+                     Scan        M                                                       Issue
+Action               Radio                                                               --
+Staff                Lookup      M    Issue, Return                                      --
+Signature            Signature
+                                 M    Staff on duty                                           Goes to
+                                                                                              --
+                                 M    Staff signs on tablet                                   --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Save                 Records the movement with time
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Key; Action; Staff; Signature
+
+Sends to         --
+
+                                              Page 59 of 70
+                                                             Housekeeping Module - Functional Specification
+
+HK-23 VIP & Special Preparations
+
+Type              List
+
+Purpose           Arrivals and in-house guests that need special room preparation: VIP amenities, preferences,
+                  celebrations, extra bed, baby cot, accessibility items.
+
+Used by           Executive Housekeeper, Floor Supervisor
+
+Opened from       Menu: Guest Service; HK-01
+
+Leads to          HK-09, LN-P02
+
+Filters                 Type          Req  Rules / validation                            Default / source
+                                      .
+ Field                  Date               Arrival date                                  Business date
+                        Multi-selec   M    VIP amenity, Preference, Celebration, Extra   All
+ Date                   t                  bed / cot, Accessibility, Allergy-free room
+ Type                                 O
+
+Columns                 What it shows / does
+                        Guest, room, arrival time
+ Item                   VIP level from the reservation
+ Guest / room / ETA     Items from the VIP amenity standard (HKS-09) and preferences (feather-free pillow,
+ VIP level              extra blanket, firm pillow)
+ Preparation            Reservation, front desk, sales, GM
+                        To prepare, Prepared, Checked by supervisor
+ Requested by
+ Status
+
+Buttons and options (action flow)
+
+             HK-23 VIP & Special Preparations: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                         Goes to
+Mark prepared           Records who prepared and when; amenity items are issued from LN      --
+                        (Linen & Amenities)
+Supervisor check        Opens HK-09 Room Inspection with inspection type VIP check           HK-09
+Issue amenities         Opens LN-P02 Amenity Issue in Linen & Amenities                      LN-P02
+
+Data flow of this screen
+
+Reads             Reservations (VIP, preferences, requests), VIP amenity standards (HKS-09)
+
+Writes            Preparation status
+
+Sends to          FD-02 Arrivals (room prepared icon), LN
+
+                                              Page 60 of 70
+                                                               Housekeeping Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+               Figure 11. Housekeeping Module data flow with other modules
+
+From           To               Data passed                                           When
+Reservation    Housekeeping     Expected arrivals, departures, VIP, preferences,      Live
+                                room instructions, assigned rooms                     Live
+Front Desk     Housekeeping     Check-in, check-out, room moves, queue, requests,     Within 5 seconds
+                                extensions                                            On change
+Housekeeping   Front Desk       Room status, ready rooms, room conditions,            On publish / live
+                                discrepancies, OOO / OOS                              Live / when online
+Housekeeping   Housekeeping     Sections, credits, task types, checklists, PA areas,  On submit
+Setup                           rotation, rules                                       On completion
+Housekeeping   Housekeeping     Published task sheets, rush, rework, requests
+               Mobile App
+Housekeeping   Housekeeping     Task start / finish, statuses, occupancy check,
+Mobile App                      supplies, issues
+Housekeeping   Engineering &    Work orders, OOO requests
+               Maintenance
+Engineering &  Housekeeping     Work order completion, return to service
+Maintenance
+Housekeeping   Reservation /    OOO inventory changes                                 At start and end of
+               Channel Manager                                                        OOO
+HR & Payroll                    Staff, shifts, leave, attendance
+Housekeeping   Housekeeping     Productivity, inspection, OOO, SLA                    Daily
+
+Event          Analytics &                                                            Daily
+Task sheets    Reports
+published
+Room status    Data written                                         Who uses it
+changed        Task sheet, task lines, credits, order               HM app, HK-05, productivity
+
+               Status, status log (who, when, device, reason)       FD boards, channels (OOO), reports
+
+                                Page 61 of 70
+                                                             Housekeeping Module - Functional Specification
+
+Event                     Data written                                     Who uses it
+Inspection saved          Inspection, lines, photos, score, result         Room status, attendant quality,
+                                                                           HK-R03
+Discrepancy found /       Discrepancy, resolution                          Front Desk, FO Manager, HK-R04
+resolved
+OOO / OOS saved /         Record, inventory change, work order link        Reservation inventory, channels,
+returned                                                                   Revenue, MT
+Request delivered         Request status, delivery time, charge            FD-11, folio, HK-R07
+Night audit               Occupied rooms set dirty, linen change due, new  All modules
+                          day lists
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+RoomHKStatus
+
+Current housekeeping state of each room (one row per room).
+
+Field                     Type           Notes
+
+room_id                   FK             Room (RSS-04)
+
+hk_status                 enum           VD, VC, VI, OD, OC, OI, PU, OOO, OOS
+
+fo_status                 enum           Read from FD: vacant, occupied, due_out, arrival, departed
+
+service_flag              enum           none, dnd, makeup, refused, later, green
+
+service_later_at          datetime       --
+
+rush                      bool           --
+
+condition_code            FK             Room condition (optional) with valid_to
+
+hold_until                datetime       Ready room hidden from assignment until
+
+linen_change_due          bool           From HK-X07
+
+last_changed_by / at /    FK / datetime --
+device                    / str
+
+RoomStatusLog             Type           Notes
+                          FK             --
+Every status change.      enum           --
+ Field                    FK             Required when moving backwards or by non-HK users
+ room_id                  enum           web, mobile, fd, night_audit, system, phone
+ from_status / to_status  FK / datetime  --
+ reason_code              / str
+ source
+ user_id / at / device
+
+TaskSheet
+
+One attendant's sheet for one shift.
+
+Field                     Type           Notes
+                                         TS-YYYYMMDD-nn
+sheet_no                  str            --
+                                         Staff
+business_date / shift     date / enum    draft, published, in_progress, completed, closed
+                                         --
+attendant_id              FK
+                                         --
+status                    enum
+
+credits_planned /         dec
+
+credits_done
+
+message                   str
+
+                                             Page 62 of 70
+                                                              Housekeeping Module - Functional Specification
+
+Field                          Type            Notes
+published_by / at              FK / datetime   --
+
+Task                                           Notes
+                                               --
+One room (or area) task on a sheet.            --
+                                               departure, stayover, touch_up, arrival_check, deep_clean, turndown
+Field                          Type            Order on the sheet
+                                               From HKS-05
+sheet_id                       FK              not_started, in_progress, paused, done, failed_rework, passed,
+                                               refused, skipped
+room_id                        FK              --
+
+task_type                      FK              --
+                                               Linen and amenity counts used
+seq                            int             --
+
+credits / std_minutes          dec / int       Notes
+                                               --
+status                         enum            HKS-08
+                                               full, spot, re_inspection, vip, complaint
+started_at / finished_at       datetime /      0-100
+/ minutes                      datetime / int  passed, failed
+                               bool            --
+linen_change                   json            item_id, result (pass / fail / na), photo, comment
+supplies                       str
+remarks                                        Notes
+                                               --
+Inspection                     Type            sleep, skip, person_count, status
+                               FK              Snapshot
+One inspection of a room.      FK              open, resolved
+ Field                         enum            --
+ task_id / room_id             dec
+ checklist_id                  enum            Notes
+ type                          FK / datetime   --
+ score                         child           ooo, oos
+ result                                        --
+ inspector_id / at
+ lines                                         --
+                                               MT work order
+Discrepancy                                    VD, VC, VI
+
+Difference between HK and FO.
+
+Field                          Type
+
+room_id / business_date        FK / date
+
+type                           enum
+
+fo_data / hk_data              json
+
+state                          enum
+
+resolution / action /          str / enum /
+resolved_by / at               FK / datetime
+
+OOORecord
+
+Out of order / out of service period.
+
+Field                          Type
+
+room_id                        FK
+
+type                           enum
+
+from_at / to_at /              datetime
+actual_end
+
+reason_code                    FK
+
+work_order_id                  FK
+
+return_status                  enum
+
+                                               Page 63 of 70
+                                                                      Housekeeping Module - Functional Specification
+
+Field                Type    Notes
+state                enum    scheduled, active, returned, cancelled
+approved_by          FK      When above limit
+
+PATask, DeepCleanJob, HKRequestAssignment, LogEntry, KeyMovement,
+VIPPreparation
+
+Smaller records used by HK-15, HK-16, HK-17, HK-19, HK-22 and HK-23.
+
+Field                Type    Notes
+
+PATask               record  area_id, task_id, due_at, assigned_to, status, done_at, photo
+
+DeepCleanJob         record  room_id, job_id, last_done, next_due, planned_date, status
+
+HKRequestAssignment  record  request_id (FD-11), assigned_to, delivered_at, charge_posting_id
+
+LogEntry             record  category, room/area, text, attachments, pinned, follow_up,
+                             acknowledgements
+
+KeyMovement          record  key_id, staff_id, action, at, signature
+
+VIPPreparation       record  reservation_id, room_id, items, prepared_by/at, checked_by/at
+
+                             Page 64 of 70
+                                                               Housekeeping Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01
+BR-02  One room status for the whole system: housekeeping cleaning status plus front desk occupancy. Changes
+BR-03  from any screen or the phone appear everywhere within 5 seconds.
+BR-04
+BR-05  Only Vacant Inspected rooms can be assigned at check-in; when inspection is switched off (HKS-02), Vacant
+BR-06  Clean rooms can be assigned. A dirty room can be given only through FD-P06 Dirty Room Override.
+BR-07
+BR-08  Allowed status changes follow the lifecycle in 4.1. Moving a room backwards (e.g. Inspected to Dirty) or a
+BR-09  change by a non-housekeeping user needs a reason.
+BR-10
+BR-11  Only users with inspection right can set Inspected. Release without inspection needs permission and a
+BR-12  reason and is reported.
+BR-13
+BR-14  An attendant cannot have two rooms In progress at the same time.
+BR-15
+BR-16  Credits per task come from HKS-05 by room type and task type; the plan warns above the maximum
+BR-17  credits per attendant and blocks publishing above 120% unless overridden by the Executive Housekeeper.
+BR-18
+BR-19  Departure rooms with an arrival today come first; VIP rooms go to attendants with the required skill level
+BR-20  when that rule is on.
+
+       Linen change for stayovers every N nights (HKS-05, default 3) or on request; green choice skips the service
+       and the linen change.
+
+       An inspection passes when the score is at or above the pass mark (default 85%) and no critical item failed;
+       a failed room goes back to the same attendant unless reassigned.
+
+       Out of order removes the room from inventory and all channels for the period; out of service keeps it in
+       inventory but it cannot be assigned. OOO cannot start while reservations are assigned to the room.
+
+       OOO longer than the limit (default 3 nights) needs approval; return to service needs the linked work order
+       completed unless overridden.
+
+       DND rooms are not entered; after the limit (default 14:00, or 24 hours of continuous DND) the duty
+       manager and security must do a welfare check and record it.
+
+       Night audit sets every occupied room to Occupied Dirty and every room of a no-show reservation as set in
+       HKS-02; it never changes OOO / OOS rooms.
+
+       Discrepancies are created only from a housekeeping occupancy check of the same business date; each
+       must be resolved with a reason before the night audit (warning in FD-21).
+
+       Requests follow the time limit and escalation of FDS-17; chargeable items post to the folio at delivery and
+       cannot be posted to a checked-out room.
+
+       Keys issued must be returned before a shift is closed; a lost key raises a Security alert and an Engineering
+       re-keying request.
+
+       Guest names and details are shown only to roles with the guest-details permission; attendants see the
+       room, VIP level and instructions, not payment details.
+
+       All times use the business date and the hotel time zone (Asia/Kolkata).
+
+       Every change, print and export is written to the audit log.
+
+       Past dates are read-only on every board; corrections to past records need the Executive Housekeeper and
+       are logged.
+
+8. Notifications and Messages
+
+Trigger                                 Who is notified                      Channel
+Task sheet published / changed          Attendant
+Rush set on a room                      Attendant, supervisor                Mobile push
+
+Room released (inspected) with a guest  Front desk; guest (optional)         Mobile push with
+waiting                                 Attendant                            sound
+
+Inspection failed - rework                                                   In-app; SMS /
+                                                                             WhatsApp
+VIP room not inspected 2 hours before ETA Executive Housekeeper, FO Manager
+                                                                             Mobile push with
+                                                                             photos
+
+                                                                             In-app, mobile
+
+                                        Page 65 of 70
+                                                         Housekeeping Module - Functional Specification
+
+Trigger                                   Who is notified                        Channel
+Room over standard cleaning time by 50%   Supervisor                             In-app
+DND over the limit                        Duty Manager, Security                 In-app, mobile
+Discrepancy created (skip)                Front Office Manager, Duty Manager     In-app, email
+OOO above limit needs approval            Approver (GM / Rooms Division          Approvals inbox,
+                                          Manager)                               mobile
+OOO ending today / overdue                Chief Engineer, Executive Housekeeper  In-app
+Request overdue / escalated               Next level                             In-app, mobile
+Key not returned at shift end / lost key  Executive Housekeeper, Security        In-app
+
+                                          Page 66 of 70
+                                                                        Housekeeping Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       Attenda  Supervi  Exec.          Front       FO Mgr  Enginee     GM      Admin
+                             nt       sor      HK             Desk                r
+View dashboard and board                                                                                   R
+Change room status                O                                                    R                  --
+Set Inspected / release           O                                L          --      --                  --
+Release without inspection       --                               --          --      --                  --
+Generate / publish task          --        L                      --          --      --          --      --
+sheets                           --        L                      --                  --
+Reassign rooms                                                                                            --
+Duty roster                      --                               --      --            --    --          --
+Resolve discrepancies            --        R                      --                                      --
+OOS                              --                                       --            --    R           --
+OOO                              --                               --                                      --
+Return to service                --       --        L             --                    --                --
+DND / service flags              --       --                      --                                      --
+Requests (create / deliver)       O                                                                       --
+PA and deep cleaning              O                                                                       --
+Key control                       O                               --      L             L                 --
+Productivity and reports         --                               --                                       R
+View guest names                 --        R                       R      --                              --
+Housekeeping settings (HKS)      --                                                                       
+                                 --       --                      --                    --    
+
+                                                                                        --    
+
+                                                                          --            --    R
+
+                                                                          --            --    R
+
+                                                                          R             R     
+
+                                                                                        --    
+
+                                                                          --            --    R
+
+10. Reports
+
+Code    Report             Content                                        Filters / format    Used by
+HK-R01  Room status        Every room with HK and FO status,
+        report             attendant, times, flags                        Date, floor,        Supervisors, FO
+HK-R02                                                                    section, status ·
+        Attendant          Rooms, credits, minutes per room,              PDF / Excel         Executive
+HK-R03  productivity       inspection score, rework                                           Housekeeper,
+HK-R04                                                                    Period, attendant,  GM
+                                                                          section
+HK-R05                                                                                        Executive
+HK-R06  Inspection scores  Scores by attendant, room type and item;       Period, section     Housekeeper
+HK-R07  & failures         most failed items                              Period, type
+                                                                                              FO Manager,
+HK-R08  Discrepancy        Sleep / skip / person count with resolution                        Executive
+        history                                                                               Housekeeper
+
+        OOO / OOS history  Periods, reasons, lost room-nights, cost link  Period, reason,     GM, Revenue,
+                           to work orders                                 room                Chief Engineer
+        Cleaning time                                                     Period
+        analysis           Minutes by task type and room type vs                              Executive
+        Housekeeping       standard                                       Period, type        Housekeeper
+        requests SLA
+                           Requests by type, delivered in time %,                             Executive
+                           escalations                                                        Housekeeper,
+                                                                                              GM
+        Public area        Tasks due vs done vs late by area              Period, area
+        compliance                                                                            Executive
+                                                                                              Housekeeper
+
+                                      Page 67 of 70
+                                                                    Housekeeping Module - Functional Specification
+
+Code    Report             Content                                    Filters / format   Used by
+HK-R09                     Jobs due, overdue, done                    Period
+HK-R10  Deep cleaning due                                                                Executive
+        / overdue          HK-18 data: credits and attendants needed  Next 14 / 30 days  Housekeeper
+HK-R11                     vs rostered
+        Staffing forecast                                                                Executive
+HK-R12                                                                                   Housekeeper,
+        DND and refused    Rooms not serviced, durations, welfare     Period             GM
+HK-R13  service            checks
+                                                                                         Executive
+        Key control log    Key issues and returns, lost keys          Period, key        Housekeeper,
+                                                                                         Duty Manager
+        Room history       Status changes, cleanings, inspections,    Room, period
+                           maintenance per room                                          Executive
+                                                                                         Housekeeper,
+                                                                                         Security
+
+                                                                                         Executive
+                                                                                         Housekeeper
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Live board      Version check on every save; clear message when someone else changed the record first.
+Mobile link
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                HK-02 refreshes by push (web sockets); a 300-room board renders in under 2 seconds on a
+                tablet.
+
+                Every action on the board is also possible from the HM app where the role allows.
+
+                           Page 68 of 70
+                                                              Housekeeping Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Is the Inspected status used for every room, or only for VIP and arrival rooms (spot checks for the
+     rest)?
+
+2. Number of housekeeping sections per floor, and home sections of each attendant.
+3. Credits per task type and room type, and the maximum credits per attendant per shift (proposed 16
+
+     credits = about 14 rooms).
+4. Linen change frequency for stayovers (proposed every 3 nights) and whether a green-choice reward is
+
+     offered.
+5. DND welfare check time (proposed 14:00 and 24 hours) and who does it (duty manager with security).
+6. Limit for out of order without approval (proposed 3 nights) and the approver.
+7. Times of the two occupancy checks for discrepancies (proposed 11:00 and 17:00).
+8. Turndown eligibility: all rooms, suites only, or VIP and request only.
+9. Public areas list, cleaning frequencies and whether photos are required.
+10. Whether outsourced staff (agency attendants) work in the system with their own logins.
+11. Are master keys physical keys or key cards from the door-lock system?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                      Where it comes from                 How it is covered here
+                          Project presentation, slide 11 (HK  HK-02, HK-04, HK-08 / HK-09, HK-10, HK-15,
+Room status board,        module)                             HK-20
+attendant allocation,
+inspection and release,   Presentation, slide 20              Lifecycle 4.1; HK-02, HK-09
+discrepancy report,
+public areas,             Presentation, slide 20 controls     BR-02, BR-09, HK-P07, HK-P11
+productivity
+                          Presentation, slide 20              HK-10, HK-X04, BR-14
+Housekeeping status                                           Used as the master; HKS adds housekeeping
+cycle VD  Assigned        Front Desk Setup FDS-02             settings
+Under cleaning  VC        Front Desk FD-P06, FD-P39,          HK-14, HK-X05
+Inspected  Occupied       FD-X18                              HK-17
+                          Front Desk FD-11, FDS-17,           Status published by HK-X01
+Only ready rooms are      FD-X06, FD-X09
+sold; failed inspection   Reservation Functional
+returns to the same       Specification, scope
+attendant with photo
+notes; release blocked
+while an urgent work
+order is open
+
+Discrepancy report
+reconciles FO and HK the
+same day
+
+Room status codes,
+colours, inspection rule
+
+Dirty room override,
+queue, room-ready
+notifier
+
+Requests routed to
+departments with SLA
+
+Housekeeping room
+status read-only in
+Reservations
+
+                          Page 69 of 70
+                                                      Housekeeping Module - Functional Specification
+
+Item                       Where it comes from        How it is covered here
+                           Oracle OPERA Cloud         HK-04, HK-05, HK-09, HK-10, HK-13, HK-11,
+Task sheets, credits,      documentation              HK-P03, HK-14
+inspected / pickup
+statuses, discrepant       SetupMyHotel housekeeping  HK-07, HK-04, HK-23, HK-16, HK-10, HK-22
+rooms, turndown, OOO /     functionality checklist
+OOS, room conditions,
+queue rooms
+
+Housekeeping PMS
+checklist: staffing plan,
+points by task, VIP
+worksheet, deep
+cleaning, discrepancy
+entry, scanty baggage,
+key audit trail
+
+13.1 Research sources
+
+· Oracle OPERA Cloud - Using the Housekeeping Board - https://docs.oracle.com/en/industries/hospitality/opera-cloud/24.
+
+    2/ocsuh/t_housekeeping_using_the_housekeeping_board.htm
+
+· Oracle OPERA Cloud - OPERA Controls, Room Management -
+
+    https://docs.oracle.com/en/industries/hospitality/opera-cloud/23.1/ocsuh/c_opera_controls_room_management.htm
+
+· Oracle OPERA - Updating Room Status from Room Discrepancies -
+
+    https://docs.oracle.com/cd/E81346_01/doc.183/e81527/t_housekeeping_updating_room_status_descrepancies.htm
+
+· SetupMyHotel - Housekeeping functionalities checklist for reviewing hotel software - https://setupmyhotel.com/hotel-for
+
+    mats/housekeeping-formats/housekeeping-functionalities-checklist-for-reviewing-hotel-software-or-pms/
+
+                           Page 70 of 70
+

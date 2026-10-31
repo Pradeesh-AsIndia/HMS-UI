@@ -1,0 +1,427 @@
+HOTEL PMS · FOR GM APPROVAL
+Front Desk Setup
+Everything the system needs before the first check-in
+The Fern Kochi, Series by Marriott
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+Version 1.1 · 21 October 2026 · Hotel PMS web application
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 1
+Why you are receiving this
+The Front Desk handles guests from arrival to departure: check-in, the guest's bill, payments
+and check-out. Before it can be used at The Fern Kochi, the system must be set up with the
+hotel's check-in rules, ID and Form C requirements, bill and invoice formats, payment counters
+and night audit settings. This document lists everything that will be set up.
+How to review
+• Tick Approved or Change beside each item, and write your hotel's rule where it differs.
+• Room types (Winter Green, Fern Classic, suites – 92 rooms), rates, meal plans and taxes are in
+the Reservation Setup document and are used here as well.
+• Published hotel details are filled in; items marked (to confirm) need the hotel's answer.
+• Sign the last page and return it.
+Front desk setup builds on the reservation setup. Together they are everything the system needs
+before the first guest checks in.
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 2
+SECTION 1
+Setup at a glance
+1. Room status
+The colours and statuses that
+show whether each room is clean,
+dirty, occupied or out of order.
+2. Check-in rules
+Times, early and late charges,
+deposit, and what must be done
+before a key is given.
+3. Guest registration
+Registration card layout, ID
+documents accepted, photo and
+signature.
+4. Foreign guests (Form
+C)
+Details captured for Form C and
+the 24-hour reporting rule.
+5. Bill and invoice
+Charge types, bill layout, GST
+invoice and credit note formats,
+numbering.
+6. Payments and cashiers
+Payment modes, cashier
+counters, shifts, cash float,
+foreign exchange.
+7. Keys and devices
+Door lock system, key encoder,
+ID scanner, printers.
+8. Guest service codes
+Request and complaint types,
+departments and time limits;
+wake-up calls.
+9. Reason lists
+Reasons for room moves,
+discounts, voids, early departures
+and others.
+10. Night audit
+Close time, checks before closing,
+automatic postings and reports.
+11. Users and limits
+Front desk roles, what each can
+do and their approval limits.
+12. Reports and lists
+Daily front desk reports and
+where they are sent.
+SECTION 2
+Room status
+Every room always shows one status. Front desk, housekeeping and management see the same
+status at the same time.
+Status Meaning Can be given to a
+guest?
+Your review
+Vacant Clean Empty and cleaned Yes ☐ Approved
+☐ Change
+Vacant Inspected Empty, cleaned and checked by a
+supervisor
+Yes (preferred) ☐ Approved
+☐ Change
+Vacant Dirty Empty, not yet cleaned No (warning;
+manager can allow)
+☐ Approved
+☐ Change
+Occupied Clean /
+Occupied Dirty
+Guest staying; room serviced or not yet — ☐ Approved
+☐ Change
+Due Out Guest checking out today — ☐ Approved
+☐ Change
+Out of Order Not usable (repair); removed from sale on
+all channels
+No ☐ Approved
+☐ Change
+Out of Service Usable but held back (e.g. minor work);
+still counted
+No ☐ Approved
+☐ Change
+Do Not Disturb /
+Service Refused
+Guest asked not to be disturbed — ☐ Approved
+☐ Change
+Setting Proposal Your review
+Inspection required before a
+room is ready
+Yes ☐ Approved
+☐ Change
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 3
+Setting Proposal Your review
+Who can take a room out of
+order
+Chief Engineer / Front Office Manager, with reason
+and expected return date
+☐ Approved
+☐ Change
+Room status colours on screen Green = ready, red = dirty, blue = occupied, grey
+= out of order
+☐ Approved
+☐ Change
+Room board layout By floor, with Winter Green (garden view) and Fern
+Classic (pool view) shown separately; suites
+highlighted
+☐ Approved
+☐ Change
+SECTION 3
+Check-in and check-out rules
+Write your hotel's rule where it differs.
+Rule Proposal Your decision
+Standard check-in /
+check-out time
+3:00 pm / 12:00 noon (published)
+Minimum age to check in 18 years (published)
+Early check-in charge Free if a room is ready; before 10 am half day,
+before 6 am full night (to confirm)
+Late check-out charge Till 4 pm: half day; after 6 pm: full night
+Grace period 30 minutes after check-out time without charge
+Deposit at check-in Credit card or cash for incidental charges
+(published); walk-in: full stay; company-billed:
+none
+Card pre-authorisation
+instead of cash deposit
+Allowed
+Before a key is given, these
+must be done
+ID captured, registration card signed, deposit or
+guarantee taken, room clean
+Check-in to a dirty room Not allowed; Front Office Manager can override
+with reason
+Check-out with balance
+unpaid
+Only for company-billed guests within credit limit
+Day-use (few hours) stays (to confirm whether offered)
+Visitors in guest rooms Only registered guests in rooms (published)
+Children and extra bed 2 children aged 11 and under free; extra bed
+₹1,500 per night (published)
+Change of room during stay Reason required; rate difference asked;
+housekeeping told automatically
+Guest leaving early Remaining nights released; early departure
+charge as per policy
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 4
+SECTION 4
+Guest registration and ID
+The registration card replaces the paper guest register. All guests above 18 years sign it.
+Registration card
+What is set Proposal Your review
+Details on the card Name, address, mobile, email, nationality, arrival and
+departure, room no., rate (optional), ID type and number,
+purpose of visit, coming from / going to, company, guests in
+the room
+☐ Approved
+☐ Change
+Signature Signed on a tablet or printed and signed; one card per adult
+guest (sharers too)
+☐ Approved
+☐ Change
+Guest photo Taken with webcam or tablet at check-in ☐ Approved
+☐ Change
+Card number Serial number on every card (GRC-2026-000001) ☐ Approved
+☐ Change
+House rules on the
+card
+Check-out time, visitor policy, valuables, smoking, payment
+terms
+☐ Approved
+☐ Change
+Language English (Hindi / regional language optional) ☐ Approved
+☐ Change
+ID documents
+What is set Proposal Your review
+Accepted IDs for
+Indian guests
+Valid Government of India photo ID: Aadhaar, passport, driving
+licence, voter ID (published: government photo ID required)
+☐ Approved
+☐ Change
+Accepted IDs for
+foreign guests
+Passport and valid visa (mandatory) ☐ Approved
+☐ Change
+ID needed for Every adult guest in the room ☐ Approved
+☐ Change
+ID scanning Scan or photograph front and back; details read automatically
+where the scanner allows
+☐ Approved
+☐ Change
+Aadhaar privacy Only the last 4 digits shown on screen and printouts ☐ Approved
+☐ Change
+How long ID copies
+are kept
+As per local police rules (to be confirmed by the hotel) ☐ Approved
+☐ Change
+Local ID guests Warning shown when the guest's address is in Kochi /
+Ernakulam (hotel policy to confirm)
+☐ Approved
+☐ Change
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 5
+SECTION 5
+Foreign guests – Form C
+Indian law requires hotels to report every foreign guest to the immigration authorities.
+What is set Proposal Your review
+Hotel's FRRO
+registration
+The Fern Kochi's Form C user ID entered in settings (Bureau of
+Immigration portal; FRRO Kochi) – (to confirm)
+☐ Approved
+☐ Change
+Details captured at
+check-in
+Passport no., place and date of issue, expiry; visa no., type,
+place and date of issue, expiry; date and place of arrival in
+India; arrived from; next destination; purpose of visit; contact
+in India; intended length of stay
+☐ Approved
+☐ Change
+Documents Copy of passport photo page and visa ☐ Approved
+☐ Change
+Reporting time Within 24 hours of check-in (system alerts the front desk until
+submitted)
+☐ Approved
+☐ Change
+Departure reporting Departure details updated at check-out ☐ Approved
+☐ Change
+How it is submitted Phase 1: system prepares the details for the online portal;
+direct submission later if available
+☐ Approved
+☐ Change
+Pending Form C list Shown on the front desk home screen and in the night audit
+checklist
+☐ Approved
+☐ Change
+Please confirm any additional rules from your local police or FRRO office (for example, nationalities
+needing immediate reporting).
+SECTION 6
+Guest bill and invoices
+What is set Proposal Your review
+Charge types Room, extra bed (₹1,500), early check-in, late check-out,
+Travancore Restaurant, Seafood Grill, Cochin Trade Bar,
+in-room dining, Ayurvedic centre, laundry, airport transfer
+(₹1,940), business centre, misc. – each with its tax
+☐ Approved
+☐ Change
+Allowance (discount)
+types
+Room allowance, F&B allowance, goodwill – each with reason ☐ Approved
+☐ Change
+Paid-out types Taxi, courier, flowers, medicine paid by the desk for the guest ☐ Approved
+☐ Change
+Bill windows Up to 4 per room: e.g. room to company, extras to guest ☐ Approved
+☐ Change
+Bill layout The Fern Kochi, Series by Marriott logo, GSTIN
+32AACCE1226H1Z9, guest and company details, Bonvoy
+number, date-wise charges, taxes, payments, balance
+☐ Approved
+☐ Change
+GST invoice Tax invoice with SAC code 9963; guest's GSTIN for company
+invoices; B2C / B2B formats
+☐ Approved
+☐ Change
+E-invoice (IRN and
+QR)
+Only if the hotel is above the government turnover limit
+(accountant to confirm)
+☐ Approved
+☐ Change
+Invoice and credit
+note numbers
+FKC-INV-2026-27-000001 and FKC-CN-2026-27-000001,
+restart every financial year
+☐ Approved
+☐ Change
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 6
+What is set Proposal Your review
+Rounding Bill total rounded to nearest rupee ☐ Approved
+☐ Change
+Company billing
+(credit)
+Bill moved to the company's account after check-out, within
+credit limit
+☐ Approved
+☐ Change
+SECTION 7
+Payments and cashiers
+What is set Proposal Your review
+Payment modes Cash and credit cards (published); also debit cards, UPI, bank
+transfer, payment link, company credit, OTA prepaid, Marriott
+prepaid / Bonvoy points stays
+☐ Approved
+☐ Change
+Card machines Bank and machine per counter; linked to the system later if
+supported
+☐ Approved
+☐ Change
+Cashier counters Front desk (Travancore, Seafood Grill, Cochin Trade Bar and
+banquets added in later phases)
+☐ Approved
+☐ Change
+Shifts Morning 7 am–3 pm, evening 3 pm–11 pm, night 11 pm–7 am ☐ Approved
+☐ Change
+Opening cash float ₹5,000 per counter ☐ Approved
+☐ Change
+Shift close Cashier counts cash by notes; difference needs a reason;
+supervisor approves
+☐ Approved
+☐ Change
+Rule No cash can be taken unless the cashier's shift is open ☐ Approved
+☐ Change
+Foreign currency USD, EUR, GBP accepted; daily exchange rate entered by
+Front Office Manager
+☐ Approved
+☐ Change
+Refunds at the desk Up to ₹___ by Front Office Manager; above that GM ☐ Approved
+☐ Change
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 7
+SECTION 8
+Keys, devices, service codes and reasons
+What is set Proposal Your review
+Door lock system Brand and model: ______________ ; key cards made from the
+check-in screen
+☐ Approved
+☐ Change
+Keys per room Up to 2 keys; key expires at check-out time ☐ Approved
+☐ Change
+ID scanner, webcam,
+signature tablet
+One set per front desk counter ☐ Approved
+☐ Change
+Printers Laser for bills and invoices; thermal for receipts ☐ Approved
+☐ Change
+Guest request types Towels, extra pillow, baby cot, hair dryer, iron and board,
+repair, taxi, airport transfer, Ayurveda booking, wake-up call –
+each linked to a department with a time limit (e.g. 15 min)
+☐ Approved
+☐ Change
+House information
+for guests
+Wi-Fi, pool and gym timings, Travancore 7:30–10:30 am /
+12:30–3 pm / 7:30–10:30 pm, Seafood Grill (Oct–Mar), Cochin
+Trade Bar 11 am–11 pm, dry day on the 1st, free parking
+☐ Approved
+☐ Change
+Complaint types Room, noise, cleanliness, food, staff, billing – escalate to Front
+Office Manager if not closed in 30 min
+☐ Approved
+☐ Change
+Wake-up calls Entered by front desk; reminder on screen at the time ☐ Approved
+☐ Change
+Reason lists Room move, early departure, late check-out waiver, discount,
+void charge, re-open bill, dirty room override, cash difference
+☐ Approved
+☐ Change
+SECTION 9
+Night audit, users and reports
+What is set Proposal Your review
+Night audit time 2:00 am (business date changes after audit) ☐ Approved
+☐ Change
+Checks before
+closing
+All arrivals checked in or marked no-show; all departures
+checked out; open bills reviewed; cashier shifts closed; room
+status matches; Form C pending list reviewed
+☐ Approved
+☐ Change
+Done automatically Room charge and tax posted to every in-house guest; no-show
+charges; tentative bookings checked; business date moved
+☐ Approved
+☐ Change
+Reports after audit Flash report (occupancy of 92 rooms, ADR, RevPAR, revenue),
+in-house list, arrivals and departures, cashier report – emailed
+to GM and owner
+☐ Approved
+☐ Change
+Front desk roles Front desk agent, cashier, night auditor, duty manager, Front
+Office Manager
+☐ Approved
+☐ Change
+Limits Allowance, refund, paid-out and void limits per role (set in the
+Front Desk document)
+☐ Approved
+☐ Change
+Daily reports Arrivals, departures, in-house, room status, VIP, Form C
+pending, cashier, allowances, voids, paid-outs, balance due
+☐ Approved
+☐ Change
+Front Desk Setup · The Fern Kochi, Series by Marriott Page 8
+Information to collect from the hotel
+Item Provided by Received?
+Current registration card and guest bill
+samples
+Front Office Manager ☐
+List of charge types with tax treatment Accountant ☐
+FRRO / Form C user ID GM ☐
+Marriott brand standards for front desk
+systems (if any)
+GM / Marriott ☐
+Door lock, ID scanner and printer brand and
+model
+IT / Engineering ☐
+Cashier shift timings and float amounts Front Office Manager ☐
+Front desk staff list with roles HR / GM ☐
+Approval
+I have reviewed this document. The Front Desk setup may be built as described, with the
+changes noted in this document and below.
+Other comments or changes
+Name Designation
+Signature Date
+Please return the signed copy to the project team. Development will start after approval.
+

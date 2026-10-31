@@ -1,0 +1,1591 @@
+HOTEL PMS / HMS
+
+Laundry Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Laundry Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LA
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                      Laundry Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Guest laundry order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Guest laundry from pickup to bill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Express laundry requested at the desk . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Damage or loss claim . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.5 House linen exchange and washing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.6 Outsourced laundry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LA-01 Laundry Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LA-02 Guest Laundry Orders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LA-03 Guest Laundry Order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LA-P01 Laundry Pickup / Receive . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LA-P02 Count Difference . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LA-P03 Damage / Loss Claim . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LA-P04 Delivery . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LA-04 Production Board . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LA-P05 Rewash / Stain Record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    LA-05 Delivery & Billing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    LA-06 House Linen Exchange . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    LA-07 Washing Batches . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    LA-08 Vendor Laundry Challans . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    LA-P06 Challan Receipt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    LA-09 Uniform Exchange . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    LA-10 Machines & Run Log . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    LA-11 Laundry Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+                                                                                         Page 2 of 32
+                                                                                                                                      Laundry Module - Functional Specification
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 31
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 31
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+
+                                                                                         Page 3 of 32
+                                                                  Laundry Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Laundry module: guest laundry from pickup to delivery and billing to the
+guest's folio, house linen exchange with floors and outlets, in-house washing batches, staff uniforms,
+outsourced (vendor) laundry with challans and bills, machines and chemicals, and laundry reports.
+
+Prices, service types, items, vendors, machines and wash programmes come from Laundry Setup
+(LAS). Pickups are recorded on the Housekeeping Mobile App (HM-P04) or here; charges post to the
+guest folio through the Front Desk posting engine (FD-X02).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (Laundry Module)                                   Out of scope (other modules, interfaces only)
+
+Laundry dashboard                                           Linen stock, par levels and discard (Linen & Amenities -
+                                                            LN)
+
+Guest laundry orders: pickup, item count, service type      Prices, items, vendors, programmes (Laundry Setup -
+(regular, express, same-day, pressing, dry clean), special  LAS)
+instructions, damage notes, photos
+
+Production board: received, sorting, washing / dry          Vendor payment (Accounts Payable - FN); purchase of
+cleaning, drying, ironing, quality check, packed,           chemicals (Purchase / Stores)
+delivered
+
+Delivery to the room and posting to the guest folio; late   Machine repairs (Engineering & Maintenance - MT)
+charges after check-out
+
+Damage, loss and claim handling; rewash and complaints
+
+House linen exchange: soiled linen received from floors
+and outlets, clean linen issued (counts by item)
+
+Washing batches with machine, programme, weight,
+chemicals
+
+Outsourced laundry: challans out, receipt back,
+shortages, vendor bills to Accounts
+
+Staff uniform exchange
+
+Machine run log and downtime
+
+Laundry reports
+
+1.3 Conventions used in this document
+
+Item               Meaning
+
+Screen code        LA-nn main screens; LA-nn-n sub-screens (tabs, steps, panels); LA-Pnn pop-up windows; LA-Xnn
+                   background (off-screen) processes; LA-Rnn reports; LA-Onn outputs (prints, PDFs, messages).
+                   Codes are proposed and can be renumbered.
+
+Req.               M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                   automatic (system-filled, read-only).
+
+Field types        Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                   Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                   master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                   upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date      The hotel's working date set by the night audit. All "today" checks use the business date, not
+                   the computer clock.
+
+Web app            The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                   and above; screens marked Mobile also work on a phone (360 px and above).
+
+                                                    Page 4 of 32
+                                                                      Laundry Module - Functional Specification
+
+Item               Meaning
+Shared screens
+                   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                   profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                   specified.
+
+1.4 Users and roles
+
+Role                    Typical person       Main use of the module
+                                             Receives, counts, processes, packs; linen exchange;
+Laundry Attendant       Laundry staff        batches
+                                             Pickup and delivery to rooms
+Laundry Valet           Valet / runner       Orders, pricing exceptions, damage claims, vendor
+                                             challans, reports
+Laundry Supervisor /    Head of laundry      Pickup on the phone
+Manager                                      Guest enquiry, express request entry, view charges
+                                             Approvals, reports
+Room Attendant          Housekeeping         Vendor bills, laundry revenue
+
+Front Desk Agent        Receptionist
+
+Executive Housekeeper Head of housekeeping
+
+Accounts                Accountant
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+Housekeeping Mobile     Pickup (HM-P04) creates orders; delivery confirmed by valets on the phone.
+App (HM)
+
+Front Desk (FD)         Folio posting (FD-08, FD-X02); checked-out guests' late charges; guest enquiry from
+                        FD-11.
+
+Laundry Setup (LAS)     Items, price list, service types and times, vendors, machines, programmes, damage
+                        rules.
+
+Linen & Amenities (LN)  Clean and soiled linen counts update linen stock by location.
+
+Purchase / Accounts (PR / Vendor challans and bills; chemical stock.
+FN)
+
+                                             Page 5 of 32
+                                                            Laundry Module - Functional Specification
+
+2. Screen Inventory
+
+The Laundry Module has 11 main screens, 3 sub-screens, 6 pop-up windows, 5 background processes
+and 15 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                  Type         Purpose                                       Opened from
+LA-01    Laundry Dashboard       Dashboar                                                   Menu
+                                 d            Today's laundry at a glance: orders by
+LA-02    Guest Laundry Orders                 status and due time, express orders,          LA-01
+LA-03    Guest Laundry Order     List         overdue deliveries, linen exchange and        LA-01, LA-02, LA-04
+                                 Form         vendor challans.
+LA-P01   Laundry Pickup /                                                                   LA-02
+LA-P02   Receive                 Pop-up       All guest laundry orders with status, due     LA-03
+LA-P03   Count Difference        Pop-up       time and charges.                             LA-03
+LA-P04   Damage / Loss Claim     Pop-up                                                     LA-03, LA-05
+LA-04    Delivery                Pop-up       One guest's laundry: items, service,          LA-01, LA-03
+         Production Board        Board        instructions, condition notes, price, status
+LA-P05                                        and billing.                                  LA-04
+LA-05    Rewash / Stain Record   Pop-up                                                     Menu
+         Delivery & Billing      List         Record bags collected from rooms or
+LA-05-1                                       arriving at the laundry.                      LA-05
+LA-05-2  Ready to deliver tab    Tab                                                        LA-05
+LA-05-3  Delivered - not billed  Tab          Record a difference between the guest's       LA-05
+LA-06    tab                     Tab          list and the laundry count.                   LA-01
+         Late charges tab        Form
+LA-07    House Linen Exchange                 Record damage or loss of a guest item and     LA-06, LA-10
+                                 List / Form  how it is settled.
+LA-08    Washing Batches                                                                    LA-01
+                                 List / Form  Confirm delivery of a finished order.
+LA-P06   Vendor Laundry                                                                     LA-08
+LA-09    Challans                Pop-up       Orders by production stage, oldest and        Menu
+LA-10                            Form         express first, so the team knows what to      LA-07
+LA-11    Challan Receipt         List         do next.                                      Menu
+         Uniform Exchange        Report
+         Machines & Run Log      library      Send an item back for rewash or stain
+         Laundry Reports                      treatment.
+
+                                              Orders ready to deliver and delivered
+                                              orders to post to folios, including late
+                                              charges for checked-out guests.
+
+                                              Orders ready
+
+                                              Orders to post
+
+                                              Checked-out guests
+
+                                              Soiled linen received from floors, F&B and
+                                              other departments and clean linen issued
+                                              back, counted by item.
+
+                                              Machine loads of house linen and guest
+                                              laundry with programme, weight,
+                                              chemicals and result.
+
+                                              Linen and guest items sent to an outside
+                                              laundry: challan out, receipt back,
+                                              shortages and damages, and the vendor's
+                                              bill.
+
+                                              Record items received back from a vendor.
+
+                                              Staff uniforms received soiled and issued
+                                              clean, by employee and uniform type.
+
+                                              Machines, their runs, utilisation and
+                                              downtime.
+
+                                              All laundry reports.
+
+2.1 Background (off-screen) processes
+
+                                              Page 6 of 32
+                                                                            Laundry Module - Functional Specification
+
+Code    Process                 Runs when                What it does
+LA-X01  Due time calculator     Order saved              Calculates the due time from service, pickup time,
+LA-X02                                                   cut-off and Sunday / holiday rules (LAS)
+LA-X03  Folio posting           Delivery (or Post to     Posts the laundry charge with SAC and GST to the folio
+LA-X04                          folio)                   window through FD-X02; writes the posting link
+LA-X05  Overdue and             Every 10 minutes         Alerts for orders near due, overdue, and guests
+        departure alerts                                 departing with laundry not delivered
+        Vendor challan          Challan received / bill  Calculates shortages and amounts; flags differences
+        reconciliation          matched
+        Linen stock update      Exchange, batch,         Moves linen quantities between locations in LN
+                                challan
+
+2.2 Outputs and reports
+
+Code    Name                    Content                                       Format / filters
+LA-O01  Laundry bill / voucher  Order items, rates, tax, total; guest copy    Print / PDF / email
+                                                                              Label printer
+LA-O02  Bag and item tags       Tag labels with order no. and room            Print (2 copies)
+                                                                              Print
+LA-O03  Vendor challan          Items and quantities sent                     Print
+                                                                              WhatsApp / SMS
+LA-O04  Delivery slip           Items returned, packed                        Report: Period · PDF / Excel
+                                                                              Report: Period
+LA-O05  Linen exchange slip     Department exchange counts
+                                                                              Report: Date
+LA-O06  Guest message           Count difference / ready / delay message      Report: Period
+                                                                              Report: Period
+LA-R01  Guest laundry sales     Orders, pieces, revenue by service and item   Report: Period, vendor
+                                                                              Report: Period
+LA-R02  Turnaround and late     On-time % by service                          Report: Period
+        deliveries                                                            Report: Month
+
+LA-R03  Not billed / late charges Delivered not posted; checked-out
+
+LA-R04  Rewash and damage       Rewash count, damage claims, compensation
+
+LA-R05  House linen processed Pieces / kg by item and department
+
+LA-R06  Vendor challans         Sent, received, shortages, amounts
+
+LA-R07  Machine utilisation     Runs, kg, hours, downtime
+
+LA-R08  Chemical consumption Per kg linen
+
+LA-R09  Cost per kg             Chemicals, utilities (entered), labour vs kg
+
+                                             Page 7 of 32
+                                                                                                                                      Laundry Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Laundry Module connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                        Figure 1. Laundry Module screen flow
+
+3.1 Main menu of the module
+
+Menu item       Screen  Sub-items
+
+Dashboard       LA-01   Today's orders, due times, linen exchange
+
+Guest Laundry   LA-02   Orders; LA-03 order form
+
+Production      LA-04   Production board
+
+Delivery        LA-05   Deliveries and folio posting
+
+House Linen     LA-06   Linen exchange; LA-07 washing batches
+
+Vendor Laundry  LA-08   Challans
+
+Uniforms        LA-09   Uniform exchange
+
+Machines        LA-10   Machine log
+
+Reports         LA-11   Report library
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+· Order status chip on every order: Picked up, Received, In process, Ready, Out for delivery, Delivered,
+
+   Billed, On hold, Cancelled.
+· Barcode scanning of bag tags and item tags on every list (USB scanner or phone camera).
+
+                             Page 8 of 32
+                                                        Laundry Module - Functional Specification
+
+4. Workflows
+
+4.1 Guest laundry order
+
+                         Figure 2. Guest laundry order
+
+Status            Meaning                               Set by             Can move to
+Picked up         Bag collected from the room           Attendant / valet  Received, Cancelled
+Received          Bag at laundry, items counted         Laundry            In process, On hold
+In process        In production stages                  Laundry            Ready
+Ready             Packed with slip                      Laundry            Out for delivery
+Out for delivery  With the valet                        Valet              Delivered
+Delivered         Returned to the guest                 Valet              Billed
+Billed            Charge posted to folio                System /           --
+                                                        supervisor
+On hold           Waiting guest answer or claim         Supervisor         In process, Cancelled
+Cancelled         Not processed                         Supervisor         --
+
+4.2 Guest laundry from pickup to bill
+
+                                                                Figure 3. Guest laundry from pickup to bill
+
+1. The guest leaves the bag with the filled laundry list; the attendant records the pickup on the phone
+     (HM-P04) or the valet in LA-P01.
+
+                                                                                         Page 9 of 32
+                                                                                                                                      Laundry Module - Functional Specification
+
+2. At the laundry the bag is scanned (Received) and items are counted against the guest's list in LA-03;
+     differences are recorded (LA-P02) and the guest informed.
+
+3. Condition notes and photos are taken for stains or damage before processing.
+4. The order moves through the production board (LA-04); rewash is recorded in LA-P05.
+5. The order is packed with the delivery slip and delivered (LA-P04).
+6. The charge posts to the guest's folio with GST (LA-X02); the guest receives the laundry bill.
+7. If the guest checked out before billing, the charge appears under late charges (LA-05-3).
+
+Screen path: HM-P04 / LA-P01  LA-03  LA-P02  LA-04  LA-P05  LA-P04  LA-05  FD-08
+
+4.3 Express laundry requested at the desk
+
+1. The guest calls the front desk for express service; the agent opens LA-03 with service Express and the
+     bag is collected.
+
+2. The due time (e.g. 4 hours) is calculated; the order shows red on LA-04 when within an hour of due.
+3. If the order will miss the guest's departure, LA-X03 alerts the laundry supervisor and the front desk.
+
+Screen path: FD-11  LA-03  LA-04  LA-X03
+
+4.4 Damage or loss claim
+
+1. Damage noticed at receipt is recorded as pre-existing and the guest informed before processing.
+2. Damage or loss caused during processing is recorded in LA-P03 with photos; the supervisor agrees a
+
+     settlement within the LAS liability limit.
+3. Compensation above the limit needs GM approval (DA-03); the amount posts as an allowance or
+
+     paid-out.
+
+Screen path: LA-03  LA-P03  DA-03  FD-P10
+
+4.5 House linen exchange and washing
+
+1. Floors and outlets bring soiled linen to the laundry; counts are entered in LA-06 and the same number
+     of clean pieces are issued.
+
+2. Stained or torn pieces are separated for rewash or the discard check in Linen & Amenities.
+3. Soiled linen is loaded in washing batches (LA-07) with programme and chemicals; results are
+
+     recorded.
+4. Linen stock by location is updated automatically in LN.
+
+Screen path: LA-06  LA-07  LN-02
+
+4.6 Outsourced laundry
+
+1. Items to be sent out are listed on a challan (LA-08) and the challan is printed.
+2. When the vendor returns them, quantities received and damaged are recorded (LA-P06); shortages
+
+     are flagged.
+3. The vendor's bill is matched to the challans and sent to Accounts Payable; shortages become debit
+
+     notes.
+
+Screen path: LA-08  LA-P06  FN
+
+                                                                                        Page 10 of 32
+                                                            Laundry Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LA-01 Laundry Dashboard
+
+Type             Dashboard
+
+Purpose          Today's laundry at a glance: orders by status and due time, express orders, overdue deliveries,
+                 linen exchange and vendor challans.
+
+Used by          Laundry Supervisor, Laundry Attendant, Executive Housekeeper
+
+Opened from      Menu: Dashboard
+
+Leads to         LA-02, LA-03, LA-04, LA-06, LA-08
+
+Tiles                     What it shows / does
+                          Counts for today; click filters LA-02
+ Item
+ Orders picked up /       Orders due in the next 2 hours, red when late
+ received / in process /  Guests checking out today with laundry not delivered
+ ready / delivered
+ Express / same-day due   Delivered orders not posted to the folio
+ Departing guests with    Count
+ laundry                  Soiled received vs clean issued today by item
+ Not billed               Out, due back today, overdue
+ Damage claims open       Running, idle, down
+ House linen
+ Vendor challans
+ Machines
+
+Buttons and options (action flow)
+
+                 LA-01 Laundry Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                   Goes to
+Tile click       Opens LA-02 Guest Laundry Orders filtered                      LA-02
+New order        Opens LA-03 Guest Laundry Order                                LA-03
+
+                                   Page 11 of 32
+                                                                                Laundry Module - Functional Specification
+
+Button / option          What happens                                                   Goes to
+Production board         Opens LA-04 Production Board                                   LA-04
+Linen exchange           Opens LA-06 House Linen Exchange                               LA-06
+Vendor challans          Opens LA-08 Vendor Laundry Challans                            LA-08
+
+Data flow of this screen
+
+Reads              Orders, linen exchange, challans, machines
+
+Writes             Nothing (view only)
+
+Sends to           LA-02, LA-03, LA-04, LA-06, LA-08
+
+LA-02 Guest Laundry Orders
+
+Type               List
+
+Purpose            All guest laundry orders with status, due time and charges.
+
+Used by            Laundry Supervisor, Laundry Attendant, Front Desk Agent (view)
+
+Opened from        Menu: Guest Laundry; LA-01
+
+Leads to           LA-03, LA-P01, LA-O02
+
+Filters                  Type         Req  Rules / validation                           Default / source
+                                      .                                                 Today
+ Field                   Date         O    Pickup date                                  Open statuses
+ Date                    range
+ Status                  Multi-selec  O    Picked up, Received, In process, Ready, Out  All
+                         t                 for delivery, Delivered, Billed, On hold,    --
+ Service                                   Cancelled
+ Room / guest / bag      Multi-selec O     Regular, Express, Same-day, Pressing, Dry
+ tag                     t                 clean
+                                           --
+                         Text         O
+
+Columns                        What it shows / does
+                               LDY-YYYYMMDD-nnn
+ Item                          Room, guest name, departure date (red if today)
+ Order no.                     Tag no. and pieces (counted vs guest list)
+ Room / guest                  Service type and due time
+ Bag tag / pieces              Total including tax
+ Service / due                 Status chip
+ Amount
+ Status
+
+                                               Page 12 of 32
+                                                     Laundry Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 LA-02 Guest Laundry Orders: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                      Goes to
+New order              Opens LA-03 Guest Laundry Order                                   LA-03
+Open                   Opens LA-03 for the order                                         LA-03
+Receive bags           Opens LA-P01 Laundry Pickup / Receive to scan bags arriving from  LA-P01
+                       floors
+Print tags             Prints LA-O02 item tags for selected orders                       LA-O02
+
+Data flow of this screen
+
+Reads            Shows: Order no.; Room / guest; Bag tag / pieces; Service / due; Amount; Status
+
+Writes           Nothing (view only)
+
+Sends to         LA-03, LA-P01
+
+LA-03 Guest Laundry Order
+
+Type             Form
+
+Purpose          One guest's laundry: items, service, instructions, condition notes, price, status and billing.
+
+Used by          Laundry Attendant, Laundry Supervisor, Front Desk Agent (create express request)
+
+Opened from      LA-01, LA-02, LA-04
+
+Leads to         LA-P02, LA-P03, LA-04, LA-O04, LA-P04, FD-X02, LA-O01, FD-P11
+
+Layout           Header (room, guest, service, due), item grid (category tabs: gentlemen, ladies, children,
+                 household), notes and photos; summary panel with total and status buttons.
+
+Header                 Type      Req  Rules / validation                                 Default / source
+                                 .                                                       Generated
+ Field                 Auto      A    LDY-YYYYMMDD-nnn                                   From pickup
+                       Lookup    M    In-house rooms (and day-use); checked-out          --
+ Order no.                            allowed only for late charges with permission      Mobile pickup
+ Room                  Display   A    Guest on the room; sharers selectable              From pickup
+                       Dropdown  M    Mobile pickup, Guest call, Front desk,             Regular
+ Guest                                Laundry counter, Bag at door
+ Source                Scan /    M    Unique among open orders
+                       Text
+ Bag tag no.           Radio     M    Regular (next day), Express (4 h), Same-day
+                                      (in by 10:00, back by 19:00), Pressing only,
+ Service                              Dry clean
+
+                                      Page 13 of 32
+                                                           Laundry Module - Functional Specification
+
+Field                  Type       Req  Rules / validation                             Default / source
+                                  .
+Due date-time          Date-time  A    From LAS turnaround and cut-off; editable      Calculated
+                                       with permission
+Departure date         Display    A    Warns when due after departure                 --
+Guest list received    Radio      M    Yes / No (counted by staff)                    Yes
+Photo of guest list    Photo      O    --                                             From pickup
+
+Items (one line per item type)
+
+Field                  Type       Req  Rules / validation                             Default / source
+                                  .                                                   --
+                                       Items from LAS price list (shirt, trousers,
+Item                   Lookup     M    saree, kurta, dress, undergarment, socks,      Order service
+                                       jacket, suit 2-pc, tie, handkerchief...)       --
+Service per item       Dropdown O      Wash & press, Dry clean, Press only            --
+Guest count                            As written by the guest                        Price list
+Laundry count          Number     O    Counted on receipt; difference with guest      Calculated
+                                       count flagged                                  --
+Rate                   Number     M    From price list for item and service; express  --
+                                       surcharge added
+Line amount            Currency A      Laundry count × rate
+Condition note                         Stain, Tear, Missing button, Colour run risk,
+                       Currency A      Delicate, Shrink risk
+Photo                                  For damaged or valuable items
+                       Dropdown O
+                       + Text
+
+                       Photo      O
+
+Instructions           Type       Req  Rules / validation                             Default / source
+                                  .
+ Field                 Text area       Starch, no starch, fold, hang, separate wash   --
+                       Text       O    Recorded and returned (cash, cards, pens)      --
+ Special instructions
+ Items found in                   O
+ pockets
+
+Charges                Type       Req  Rules / validation                             Default / source
+                                  .                                                   Calculated
+ Field                 Currency        --                                             Calculated
+                       Currency   A    % from LAS                                     --
+ Sub-total                                                                            Calculated
+ Express / same-day               A                                                   Calculated
+ surcharge                                                                            Guest folio
+ Discount /            Currency / O    Permission; reason; above limit needs          Picked up
+ complimentary         Checkbox        approval
+ Tax (GST)
+                       Currency A      SAC 9971 laundry / dry-cleaning; GST rate
+ Total                                 from LAS (to confirm)
+ Bill to               Currency A
+                                       --
+ Status                Radio      M
+                                       Guest folio (window), Company (routing),
+                       Display    A    Complimentary
+
+                                       Order lifecycle
+
+                                       Page 14 of 32
+                                                                    Laundry Module - Functional Specification
+
+Buttons and options (action flow)
+
+          LA-03 Guest Laundry Order: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                            Goes to
+Save                Saves; status Received when the count is entered                        --
+Count difference    Opens LA-P02 Count Difference to record and notify the guest            LA-P02
+Mark damage         Opens LA-P03 Damage / Loss Claim                                        LA-P03
+Move to production  Status In process; order appears on LA-04                               LA-04
+Mark ready          Status Ready; packed with delivery slip LA-O04                          LA-O04
+Deliver             Opens LA-P04 Delivery                                                   LA-P04
+Post to folio       Posts the charge to the folio window (FD-X02); status Billed; prints /  FD-X02, LA-O01
+                    sends LA-O01 laundry bill
+Hold                Puts the order on hold with reason (guest asked, damage check)          --
+Cancel              Cancels before processing (reason); posted charges must be              FD-P11
+                    reversed through FD-P11 Void Posting
+Print bill          Prints LA-O01 laundry bill / voucher                                    LA-O01
+
+Sub-screens and pop-ups
+
+Code      Name                 Type    Purpose
+                               Pop-up  Record a difference between guest list and count
+LA-P02    Count Difference     Pop-up  Record damage or loss and the settlement
+                               Pop-up  Confirm delivery to the room
+LA-P03    Damage / Loss Claim
+
+LA-P04    Delivery
+
+Data flow of this screen
+
+Reads           Room and guest (FD), price list and services (LAS)
+
+Writes          Order, lines, photos, status log, charge
+
+Sends to        Folio (FD-08), LA-04, LA-05, guest message
+
+                                       Page 15 of 32
+                                                                           Laundry Module - Functional Specification
+
+LA-P01 Laundry Pickup / Receive
+
+Type               Pop-up
+Purpose            Record bags collected from rooms or arriving at the laundry.
+Used by            Laundry Valet, Laundry Attendant, Room Attendant (on phone)
+Part of            LA-02 Guest Laundry Orders
+Opened from        LA-02
+
+Field                  Type     Req  Rules / validation                                 Default / source
+                                .
+Bag tag                Scan     M    --                                                 --
+Room                   Lookup   M    In-house rooms                                     From tag
+Pieces (approx.)       Number   M    --                                                 --
+Service                Radio    M    Regular, Express, Same-day, Pressing, Dry          Regular
+                                     clean
+Photo                  Photo    O    Bag and guest list                                 --
+Picked up by / at      Auto     A    --                                                 User, now
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                        Goes to
+                                                                                           --
+Save                   Creates the order (Picked up) or marks it Received when scanned at
+                       the laundry                                                         --
+
+Next bag               Saves and clears for the next scan
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Bag tag; Room; Pieces (approx.); Service; Photo
+
+Sends to           --
+
+LA-P02 Count Difference
+
+Type               Pop-up
+Purpose            Record a difference between the guest's list and the laundry count.
+Used by            Laundry Attendant
+Part of            LA-03 Guest Laundry Order
+Opened from        LA-03
+
+Field                  Type     Req  Rules / validation                                 Default / source
+                       Display  .    Lines with a difference
+Item / guest count /                                                                    --
+laundry count                   A
+Action                                                                                  Bill as counted and
+                       Radio    M    Bill as counted and inform guest, Hold order       inform guest
+Informed by / how                    and call guest                                     Phone
+                       Dropdown M
+                                     Phone, WhatsApp, Note in bag
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                        Goes to
+                                                                                           LA-O06
+Save                   Records the difference; optional message to the guest (LA-O06)
+
+                                     Page 16 of 32
+                                                            Laundry Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Item / guest count / laundry count
+
+Writes           Saves: Action; Informed by / how
+
+Sends to         --
+
+LA-P03 Damage / Loss Claim
+
+Type             Pop-up
+Purpose          Record damage or loss of a guest item and how it is settled.
+Used by          Laundry Supervisor, Executive Housekeeper
+Part of          LA-03 Guest Laundry Order
+Opened from      LA-03
+
+Field                 Type       Req  Rules / validation                                Default / source
+Item                             .                                                      --
+Type                  Lookup     M    Order line                                        --
+Description / photos  Radio      M    Damaged in process, Lost, Pre-existing            --
+Guest informed                        damage (noted at receipt)                         --
+Settlement            Text /     M    --                                                No charge
+                      Photo
+Amount                Toggle +   M    --                                                --
+Status                Date-time                                                         Open
+                      Radio      M    No charge for the service, Compensation (up
+                                      to the LAS liability limit, e.g. 10× the service
+                      Currency   C    charge), Repair, Replace
+                      Dropdown   M    Above limit needs GM approval
+                                      Open, Settled, Rejected
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                          Goes to
+                                                                                            DA-03
+Save                  Saves the claim; compensation posts as an allowance / paid-out after
+                      approval (DA-03)                                                      --
+
+Cancel                Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Item; Type; Description / photos; Guest informed; Settlement; Amount; Status
+
+Sends to         --
+
+LA-P04 Delivery
+
+Type             Pop-up
+Purpose          Confirm delivery of a finished order.
+Used by          Laundry Valet
+Part of          LA-03 Guest Laundry Order
+Opened from      LA-03, LA-05
+
+Field                 Type       Req  Rules / validation                                Default / source
+Order / room          Scan       .    --                                                --
+
+                                 M
+
+                                             Page 17 of 32
+                                                                      Laundry Module - Functional Specification
+
+Field                    Type       Req  Rules / validation                                   Default / source
+Delivered to             Radio      .                                                         Left in room
+Time                     Auto       M    Guest in person, Left in room (hung / on             Now
+Signature                Signature       bed), Front desk (guest away)                        --
+                                    A    --
+                                    O    Guest signature when in person
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                                Goes to
+                                                                                                     --
+Confirm                  Status Delivered; posting to the folio happens automatically if LAS
+                         posts on delivery
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Order / room; Delivered to; Signature
+
+Sends to          --
+
+LA-04 Production Board
+
+Type              Board
+
+Purpose           Orders by production stage, oldest and express first, so the team knows what to do next.
+
+Used by           Laundry Attendant, Laundry Supervisor
+
+Opened from       Menu: Production; LA-01, LA-03
+
+Leads to          LA-03, LA-P05
+
+Layout            Columns by stage (Received, Sorting, Washing / Dry clean, Drying, Ironing, Quality check,
+                  Packed); cards move by drag or scan.
+
+Card                     What it shows / does
+                         Order no., room, service, due time (red when within 1 hour)
+ Item                    Count
+ Order / room / service  Minutes in the current stage
+ Pieces                  Condition notes and instructions
+ Stage time
+ Notes
+
+Buttons and options (action flow)
+
+                  LA-04 Production Board: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                                Goes to
+Drag card / scan         Moves the order to the next stage with time                                 --
+Open order               Opens LA-03 Guest Laundry Order                                             LA-03
+
+                                                  Page 18 of 32
+                                                                           Laundry Module - Functional Specification
+
+Button / option        What happens                                                    Goes to
+Rewash                 Opens LA-P05 Rewash / Stain Record                              LA-P05
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Send items back for rewash and record why
+LA-P05    Rewash / Stain Record
+
+Data flow of this screen
+
+Reads            Shows: Order / room / service; Pieces; Stage time; Notes
+
+Writes           Nothing (view only)
+
+Sends to         LA-03, LA-P05
+
+LA-P05 Rewash / Stain Record
+
+Type             Pop-up
+Purpose          Send an item back for rewash or stain treatment.
+Used by          Laundry Attendant
+Part of          LA-04 Production Board
+Opened from      LA-04
+
+Field                  Type         Req  Rules / validation                            Default / source
+Items                               .                                                  --
+Reason                 Multi-selec  M    Order lines                                   --
+Note                   t                                                               --
+                       Dropdown     M    Stain remaining, Not clean, Wrinkled, Colour
+                                         run, Guest complaint
+                       Text         O    --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                    Goes to
+                                                                                       LA-R04
+Save                   Moves items back to Washing; rewash counted in LA-R04
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Items; Reason; Note
+
+Sends to         --
+
+LA-05 Delivery & Billing
+
+Type             List
+
+Purpose          Orders ready to deliver and delivered orders to post to folios, including late charges for
+                 checked-out guests.
+
+Used by          Laundry Supervisor, Front Desk Agent
+
+Opened from      Menu: Delivery
+
+Leads to         LA-P04, FD-X02, FD-P09, LA-05-1, LA-05-2, LA-05-3
+
+                                               Page 19 of 32
+                                                                            Laundry Module - Functional Specification
+
+Tabs                       What it shows / does
+                           Orders Ready by floor and due time
+ Item                      Orders delivered but not posted
+                           Orders of guests who checked out before billing
+ Ready to deliver
+ (LA-05-1)
+
+ Delivered - not billed
+ (LA-05-2)
+
+ Late charges (LA-05-3)
+
+Columns                    What it shows / does
+
+ Item                      Total
+ Order / room / guest      Folio window or routing
+ Amount
+ Folio
+ Status
+
+Buttons and options (action flow)
+
+                 LA-05 Delivery & Billing: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                                 Goes to
+Deliver                  Opens LA-P04 Delivery                                                        LA-P04
+Post selected            Posts charges to folios (FD-X02)                                             FD-X02
+Late charge              Posts to the closed folio as a late charge via FD-P09 Post Charge            FD-P09
+                         (permission), or to the company account, or writes off with approval
+Print run sheet          Prints the delivery run sheet by floor                                       --
+
+Sub-screens and pop-ups
+
+Code     Name                        Type           Purpose
+                                     Tab            Orders ready
+LA-05-1  Ready to deliver tab        Tab            Orders to post
+                                     Tab            Checked-out guests
+LA-05-2  Delivered - not billed tab
+
+LA-05-3  Late charges tab
+
+                                           Page 20 of 32
+                                                          Laundry Module - Functional Specification
+
+Data flow of this screen
+
+Reads          Shows: Ready to deliver (LA-05-1); Delivered - not billed (LA-05-2); Late charges (LA-05-3);
+               Order / room / guest; Amount; Folio; Status
+
+Writes         Nothing (view only)
+
+Sends to       Folio (FD-08), FD-R... late charge report
+
+LA-06 House Linen Exchange
+
+Type           Form
+
+Purpose        Soiled linen received from floors, F&B and other departments and clean linen issued back,
+               counted by item.
+
+Used by        Laundry Attendant, Linen Room Attendant, Floor Supervisor
+
+Opened from    Menu: House Linen; LA-01
+
+Leads to       LA-O05, LA-07
+
+Header                 Type       Req    Rules / validation                             Default / source
+                       Auto       .                                                     Generated
+ Field                 Dropdown   A      LEX-YYYYMMDD-nn                                --
+                       Radio      M      Floor pantries, Restaurant, Banquets,          Exchange
+ Exchange no.                            Kitchen, Spa, Gym, Pool, Front office
+ Department /                     M      Soiled received, Clean issued, Exchange
+ location                                (both)
+ Type
+
+Item lines             Type       Req    Rules / validation                             Default / source
+                       Lookup     .                                                     --
+ Field                            M      Linen items from LNS (bed sheet king /
+                       Number            single, duvet cover, pillow case, bath towel,  0
+ Item                  Number     C      hand towel, face towel, bath mat, bathrobe,    0
+                                  O      table cloth, napkin, chef coat...)
+ Soiled received       Number            --                                             Soiled received
+ Stained / torn (sent  Display           --                                             --
+ to rewash or discard  Signature                                                        --
+ check)                           C      Normally equal to soiled received
+ Clean issued
+                                         (one-for-one)
+ Difference
+                                  A      Clean issued - soiled received; shortage
+ Received / issued by
+                                         flagged
+
+                                  M      Both parties
+
+Buttons and options (action flow)
+
+               LA-06 House Linen Exchange: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                         Page 21 of 32
+                                                                 Laundry Module - Functional Specification
+
+Button / option          What happens                                                               Goes to
+Save                     Updates linen stock by location in LN (soiled at laundry, clean at the     --
+                         department)
+Print slip               Prints LA-O05 Linen exchange slip                                          LA-O05
+Send to batch            Adds soiled linen to a washing batch in LA-07                              LA-07
+
+Data flow of this screen
+
+Reads             Shows: Difference
+
+Writes            Linen exchange, stock movements
+
+Sends to          LN-02 stock by location, LA-07
+
+LA-07 Washing Batches
+
+Type              List / Form
+
+Purpose           Machine loads of house linen and guest laundry with programme, weight, chemicals and result.
+
+Used by           Laundry Attendant, Laundry Supervisor
+
+Opened from       Menu: House Linen; LA-06, LA-10
+
+Leads to          LA-10
+
+Field                    Type        Req  Rules / validation                                     Default / source
+                                     .
+Batch no.                Auto        A    WB-YYYYMMDD-nn                                         Generated
+Machine                  Dropdown    M    Machines from LAS (washer-extractor, dryer,            --
+                                          flatwork ironer, dry-cleaning machine)
+Programme                Dropdown    M    Wash programmes from LAS (white cotton,                --
+                                          coloured, heavily soiled, delicates, F&B linen)
+Load weight (kg)         Number      M    Up to the machine capacity                             --
+Items                    Grid        O    Linen items and quantities, or guest orders            --
+Chemicals used           Grid        A    From programme dosage; editable                        Programme
+Start / end              Date-time   A    --                                                     --
+Result                   Radio       M    OK, Rewash needed (pieces)                             OK
+
+Buttons and options (action flow)
+
+                  LA-07 Washing Batches: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                               Goes to
+Start batch              Records start; machine Running on LA-10                                    LA-10
+End batch                Records end and result; chemicals consumed reduce stock in Stores          --
+
+                                                  Page 22 of 32
+                                                                Laundry Module - Functional Specification
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Batch, chemical consumption
+
+Sends to            LA-10, ST stock
+
+LA-08 Vendor Laundry Challans
+
+Type                List / Form
+
+Purpose             Linen and guest items sent to an outside laundry: challan out, receipt back, shortages and
+                    damages, and the vendor's bill.
+
+Used by             Laundry Supervisor, Accounts (bill)
+
+Opened from         Menu: Vendor Laundry; LA-01
+
+Leads to            LA-O03, LA-P06
+
+Challan                 Type         Req  Rules / validation                             Default / source
+                                     .
+ Field                  Auto         A    LCH-YYYY-nnnn                                  Generated
+                        Lookup       M    Laundry vendors from LAS                       --
+ Challan no.            Date         M    Due from vendor turnaround                     Today / +1 day
+ Vendor                 Grid         M    Item, quantity sent, rate (vendor rate card)   --
+ Date / due back        Number       C    On receipt; shortage = sent - received         --
+ Items                  Number       O    With photos                                    --
+ Quantity received      Currency     A    Received quantity × rate                       Calculated
+ Damaged                Display      A    Sent, Part received, Received, Billed, Closed  Sent
+ Amount
+ Status
+
+Buttons and options (action flow)
+
+             LA-08 Vendor Laundry Challans: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                         Goes to
+New challan             Creates a challan; prints LA-O03                                     LA-O03
+Receive                 Opens LA-P06 Challan Receipt                                         LA-P06
+Match vendor bill       Matches the vendor's invoice with challans; sends to Accounts        --
+                        Payable bill passing (FN)
+Shortage claim          Raises a debit note request to Accounts for missing / damaged items  --
+
+Sub-screens and pop-ups
+
+Code      Name                       Type                Purpose
+                                     Pop-up              Record items received back from the vendor
+LA-P06    Challan Receipt
+
+                                                 Page 23 of 32
+                                                                          Laundry Module - Functional Specification
+
+Data flow of this screen
+
+Reads              Shows: Status
+
+Writes             Saves: Vendor; Date / due back; Items; Quantity received; Damaged
+
+Sends to           FN bill passing, LN stock
+
+LA-P06 Challan Receipt
+
+Type               Pop-up
+Purpose            Record items received back from a vendor.
+Used by            Laundry Supervisor
+Part of            LA-08 Vendor Laundry Challans
+Opened from        LA-08
+
+Field                  Type       Req         Rules / validation                         Default / source
+                                  .                                                      --
+Challan                Lookup     M           Open challans                              --
+Item lines             Number     M           Quantity received, damaged                 --
+Remarks                Text       O           --
+                                                                                              Goes to
+Buttons and options (action flow)                                                             --
+
+Button / option        What happens
+
+Save                   Updates the challan status and linen stock
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Challan; Item lines; Remarks
+
+Sends to           --
+
+LA-09 Uniform Exchange
+
+Type               Form
+Purpose            Staff uniforms received soiled and issued clean, by employee and uniform type.
+Used by            Laundry Attendant, Linen Room Attendant
+Opened from        Menu: Uniforms
+
+Field                  Type       Req         Rules / validation                         Default / source
+                                  .                                                      --
+Employee               Lookup /   M           Active staff (HR)                          --
+                       Scan ID                                                           --
+Uniform item           Lookup     M           Uniform types from LNS (shirt, trousers,   OK
+                                              saree, apron, chef coat...)
+Soiled received /      Number     M           One-for-one rule; extra needs entitlement
+clean issued                                  check
+Condition              Dropdown   O           OK, Damaged, Replace
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                      Goes to
+                                                                                         --
+Save                   Records the exchange; damaged items go to LN uniform room for
+                       replacement
+
+                                              Page 24 of 32
+                                                                      Laundry Module - Functional Specification
+
+Data flow of this screen
+
+Reads        --
+
+Writes       Saves: Employee; Uniform item; Soiled received / clean issued; Condition
+
+Sends to     --
+
+LA-10 Machines & Run Log
+
+Type         List
+Purpose      Machines, their runs, utilisation and downtime.
+Used by      Laundry Supervisor
+Opened from  Menu: Machines; LA-07
+Leads to     HK-P08, LA-07
+
+Item              What it shows / does
+Machine           Name, type, capacity
+Status            Running, Idle, Down
+Today             Batches, kg processed, hours running
+Downtime          Since, reason, work order
+
+Buttons and options (action flow)
+
+             LA-10 Machines & Run Log: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option   What happens                                                         Goes to
+Report breakdown                                                                       HK-P08
+                  Opens HK-P08 Raise Work Order with the machine as location
+Open batches      (Engineering)                                                        LA-07
+
+                  Opens LA-07 Washing Batches for the machine
+
+Data flow of this screen
+
+Reads        Shows: Machine; Status; Today; Downtime
+
+Writes       Nothing (view only)
+
+Sends to     HK-P08, LA-07
+
+LA-11 Laundry Reports
+
+Type         Report library
+Purpose      All laundry reports.
+Used by      Laundry Supervisor, Executive Housekeeper, GM, Accounts
+Opened from  Menu: Reports
+Leads to     AN-P02
+
+Item              What it shows / does
+Reports           LA-R01 to LA-R09 with filters, PDF / Excel, schedule
+
+                                   Page 25 of 32
+                                                     Laundry Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 LA-11 Laundry Reports: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                      Goes to
+Run              Shows the report                                                                  --
+Schedule         Opens AN-P02 Report Schedule                                                      AN-P02
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         AN-P02
+
+                                      Page 26 of 32
+                                                                 Laundry Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+From              To          Figure 4. Laundry Module data flow with other modules  When
+Housekeeping      Laundry                    Data passed                             On pickup
+Mobile App                                   Bag pickups with photos
+Front Desk                                                                           Live
+Laundry Setup     Laundry        In-house guests, folio windows, express requests    On change
+                  Laundry
+Laundry                          Items, prices, services, vendors, machines,         On delivery /
+                  Front Desk     programmes                                          billing
+Laundry                                                                              On exchange /
+                                 Laundry charges to folio; late charges              batch / challan
+Laundry                                                                              On match /
+                  Linen & Amenities Linen movements by location                      approval
+Laundry                                                                              On batch end
+Laundry           Accounts       Vendor challans and bills; damage compensation      On report
+
+                  Stores         Chemical consumption
+                                 Machine breakdowns
+                  Engineering &
+                  Maintenance
+
+Event             Data written                                   Who uses it
+Order received /  Order, lines, differences                      Production, guest message
+counted
+Order delivered   Delivery record                                Folio posting
+Charge posted     Folio posting link                             FD folio, revenue reports
+Linen exchanged   Exchange lines                                 LN stock
+Challan sent /    Challan lines                                  Accounts, LN
+received
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+                                             Page 27 of 32
+                                                              Laundry Module - Functional Specification
+
+LaundryOrder                     Type          Notes
+                                 str           LDY-YYYYMMDD-nnn
+Guest laundry order.             FK            --
+ Field
+ order_no                        str / enum /  --
+ room_id / guest_id /            enum
+ folio_window                    datetime /    --
+ bag_tag / source /              enum
+ service                         dec           --
+ due_at / status
+                                 enum / FK     --
+ subtotal / surcharge /          child         item_id, service, guest_qty, count_qty, rate, amount, condition, photo
+ discount / tax / total
+ bill_to / posting_id
+ lines
+
+LaundryClaim                     Type          Notes
+                                               --
+Damage or loss.                  FK            --
+ Field
+                                 enum / str /  --
+ order_line_id                   file
+
+ type / description /            enum / dec /
+ photos                          enum / FK
+
+ settlement / amount /
+ status / approved_by
+
+LinenExchange / WashBatch / VendorChallan / UniformExchange
+
+House linen and vendor records.
+
+Field                            Type          Notes
+
+LinenExchange                    record        no, location, type, lines (item, soiled, stained, clean), signatures
+
+WashBatch                        record        no, machine_id, programme_id, kg, items, chemicals, start, end,
+                                               result
+
+VendorChallan                    record        no, vendor_id, date, due, lines (item, sent, received, damaged, rate),
+                                               status, bill_ref
+
+UniformExchange                  record        employee_id, item_id, soiled, clean, condition
+
+                                               Page 28 of 32
+                                                                Laundry Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01
+       Every order needs a room, a bag tag and a service; checked-out rooms only through late charges with
+BR-02  permission.
+
+BR-03  Items are counted at receipt; the laundry count is billed; differences with the guest list are recorded and
+       the guest informed before delivery.
+BR-04
+BR-05  Rates come from the LAS price list for the item and service; express / same-day add the LAS surcharge;
+       manual price changes need permission.
+BR-06
+BR-07  Due time from LAS turnaround and cut-off times; orders received after cut-off move to the next cycle.
+
+BR-08  Charges post to the folio with SAC 9971 and the GST rate set in LAS; posting is on delivery (or on Ready,
+       setting).
+BR-09
+BR-10  Laundry for a guest departing today gets priority; LA-X03 alerts if it will not be ready before departure.
+
+       Compensation for damage or loss is limited to the LAS liability limit (as printed on the laundry list); above it
+       needs GM approval.
+
+       Clean linen issued to a department equals soiled linen received unless the supervisor approves an extra
+       issue.
+
+       Vendor bills are paid only for quantities received; shortages create debit notes.
+
+       Every status change, count, price change and posting is in the audit log.
+
+8. Notifications and Messages
+
+Trigger                                     Who is notified                 Channel
+Express / same-day due in 1 hour            Laundry team                    In-app
+Order overdue                               Laundry Supervisor, Front Desk  In-app
+Guest departing with laundry not delivered  Laundry Supervisor, Front Desk  In-app
+Count difference / laundry ready            Guest                           WhatsApp / SMS
+                                                                            (optional)
+Damage claim above limit                    GM                              Approvals inbox
+Vendor challan overdue                      Laundry Supervisor              In-app
+
+                                            Page 29 of 32
+                                                                          Laundry Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       Laundry  Valet   Laundry        Room         Front   Exec.     Account  GM
+                             Att.             Mgr            Att.         Desk    HK        s
+Create / receive orders                                                                                  --
+Production board                          --                      O                             --       --
+Price change / discount                   --                     --           --       R        --       
+Post to folio / late charge      --       --       L             --           --       L        --       
+Damage claim                     --       --                     --                              R       
+Linen exchange, batches          --       --       L             --           --       L         R       --
+Vendor challans                           --                     --           --                --        R
+Reports                          --       --                     --           --                         
+                                 --                              --            R                
+
+10. Reports
+
+Code    Report               Content                                      Filters / format  Used by
+LA-R01                       Orders, pieces, revenue by service and item
+        Guest laundry                                                     Period · PDF /    Laundry
+        sales                                                             Excel             Manager,
+                                                                                            Accounts
+LA-R02  Turnaround and       On-time % by service                         Period
+LA-R03  late deliveries                                                   Date              Laundry
+LA-R04                       Delivered not posted; checked-out            Period            Manager
+LA-R05  Not billed / late                                                 Period
+LA-R06  charges              Rewash count, damage claims,                 Period, vendor    Accounts, FO
+LA-R07                       compensation                                 Period            Manager
+LA-R08  Rewash and           Pieces / kg by item and department           Period
+        damage                                                                              Executive
+                             Sent, received, shortages, amounts                             Housekeeper
+        House linen          Runs, kg, hours, downtime
+        processed            Per kg linen                                                   Executive
+                                                                                            Housekeeper
+        Vendor challans
+                                                                                            Accounts
+        Machine utilisation
+                                                                                            Chief Engineer
+        Chemical
+        consumption                                                                         Laundry
+                                                                                            Manager,
+LA-R09 Cost per kg           Chemicals, utilities (entered), labour vs kg Month             Purchase
+
+                                                                                            GM
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+
+              Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                                              Page 30 of 32
+                                                             Laundry Module - Functional Specification
+
+Area            Requirement
+Audit
+Usability       Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+Availability
+Multi-property  Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+Integrations    column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+ready           screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Is guest laundry done in-house, outsourced, or both? Which items go to the vendor (dry cleaning)?
+2. Service types and times offered (regular next day, express 4 hours, same-day cut-off 10:00) and the
+
+     express surcharge.
+3. Current guest laundry price list and the GST rate the hotel applies.
+4. Liability limit printed on the laundry list for damage or loss.
+5. Is laundry billed on delivery or when ready?
+6. Machines in the laundry, capacities and wash programmes.
+7. Laundry vendors and their rate cards.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from               How it is covered here
+                           Presentation slide 11 (LA         LA-03, LA-06, LA-07, LA-08, LA-X02
+Guest laundry posted to    module)
+the folio, house linen                                       Direct folio posting from LA-03 / LA-05
+washing, vendor challans   Presentation slide 4 (missed      HM-P04  LA-P01
+and laundry billing        charges)                          Laundry charge codes linked in LAS
+                           Presentation slide 11 (HM)        LA-O01, BR-05, LA-R01
+Laundry vouchers walked    Front Desk Setup FDS-08
+to the front office;       SetupMyHotel laundry billing SOP  LA-02 to LA-11
+charges missed
+                           myHotelLine laundry article; FCS
+Laundry pickup from the    e-Laundry
+attendant's app
+
+Charge codes with SAC
+and GST
+
+Guest laundry billing
+procedure: bill in
+duplicate, post before
+returning garments,
+in-house laundry record
+
+Laundry management in
+PMS: request tracking,
+express service, itemised
+invoices, linen tracking,
+reports
+
+13.1 Research sources
+
+· SetupMyHotel - Guest Laundry Billing Procedure - https://setupmyhotel.com/?p=2252
+
+                           Page 31 of 32
+                                                                                                                                      Laundry Module - Functional Specification
+
+· myHotelLine - Laundry and guest laundry management in hotel PMS -
+
+   https://www.myhotelline.com/blog/what-an-important-hotel-laundry-and-guest-laundry-management-in-hotel-pms
+
+· FCS e-Laundry automated tracking (Hospitality Net) - https://www.hospitalitynet.org/news/4074970/fcs-e-laundry-autom
+
+   ated-tracking-solution-helps-hotels-go-green-and-streamline-laundry-operations
+
+                                                                                        Page 32 of 32
+

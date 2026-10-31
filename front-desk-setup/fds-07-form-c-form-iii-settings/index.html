@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form C / Form III Settings · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="fds-07-form-c-form-iii-settings.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="FDS-07" data-code="FDS-07" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup" open>
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item is-active" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="FDS-07" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code, filters and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <a class="fd-back" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-leads-to="FDS-01">← Front Desk Setup</a>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/front-desk-setup/fds-01-front-desk-setup-home/">Front Desk Setup</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Form C / Form III Settings</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Form C / Form III Settings</h1>
+              </div>
+              <span class="code-chip" title="Screen code">FDS-07</span>
+              <div class="page-header__actions">
+                <a class="btn" href="#log-FDS-07">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>Change log</a>
+                <a class="btn" href="#FDS-07a">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>Visa types &amp; purposes</a>
+              </div>
+            </div>
+          </header>
+          <nav class="fd-anchors" aria-label="Sections">
+            <a href="#sec-efrro">e-FRRO account</a><a href="#sec-rules">Reporting rules</a><a href="#sec-fields">Form III fields</a>
+          </nav>
+          <form class="fd-form" action="/front-desk-setup/fds-07-form-c-form-iii-settings/#done" method="get">
+            <section class="fd-sec" id="sec-efrro">
+              <h2 class="fd-sec__t">e-FRRO account</h2>
+              <p class="fd-sec__d">The hotel's registration on the foreigners' reporting portal.</p>
+              <div class="s-grid2">
+                <div class="field field--toggle">
+                  <label class="sw" for="f188">
+                    <input id="f188" type="checkbox" role="switch" name="registered" checked>
+                    <span class="sw__track">
+                    </span>Accommodation registered on e-FRRO</label>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f189">e-FRRO user ID / accommodation ID <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f189" type="text" value="KL-ACC-482291" name="efrro_id" required>
+                  <span class="field__hint">Demo value. The hotel's real FRRO user ID is to be confirmed by the GM</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f190">Accommodation name and address</label>
+                  <textarea class="field__input field__input--area" id="f190" name="acc">The Aviv Kochi, Bristow Road, Willingdon Island, Kochi 682 003, Kerala</textarea>
+                  <span class="field__hint">From hotel details (RSS-02)</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f191">Registration / licence no.</label>
+                  <input class="field__input" id="f191" type="text" value="" name="licence">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f192">Responsible person <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f192" type="text" value="Meera Pillai – Front Office Manager" name="person" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f193">Responsible person mobile <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input num" id="f193" type="tel" value="+91 98470 11002" name="mobile" required pattern="\+91[ 0-9]{10,12}">
+                  <span class="field__hint">The OTP for the portal goes to this Indian mobile</span>
+                </div>
+              </div>
+            </section>
+            <section class="fd-sec" id="sec-rules">
+              <h2 class="fd-sec__t">Reporting rules</h2>
+              <p class="fd-sec__d">How soon reports are due and who is reminded.</p>
+              <div class="s-grid2">
+                <fieldset class="field fd-fieldset">
+                  <legend class="field__label">Report applies to <span class="field__req" title="Required">*</span></legend>
+                  <div class="row fd-multi">
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="applies" value="Foreign nationals" checked>
+                      <span class="check__box">
+                      </span>Foreign nationals</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="applies" value="OCI cardholders" checked>
+                      <span class="check__box">
+                      </span>OCI cardholders</label>
+                  </div>
+                  <span class="field__hint">OCI cardholders are included under the 2025 rules</span>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="f195">Arrival report due within (hours) <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input num" id="f195" type="number" value="24" name="arr_h" required min="1" max="24">
+                  <span class="field__hint">Legal limit 24 hours</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f196">Departure report due within (hours) <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input num" id="f196" type="number" value="24" name="dep_h" required min="1" max="24">
+                  <span class="field__hint">Legal limit 24 hours</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f197">Reminder every (hours)</label>
+                  <input class="field__input num" id="f197" type="number" value="4" name="remind_h" min="1" max="24">
+                  <span class="field__hint">Until marked submitted</span>
+                </div>
+                <fieldset class="field fd-fieldset">
+                  <legend class="field__label">Remind roles <span class="field__req" title="Required">*</span></legend>
+                  <div class="row fd-multi">
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="roles" value="Front Office Manager" checked>
+                      <span class="check__box">
+                      </span>Front Office Manager</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="roles" value="Duty Manager" checked>
+                      <span class="check__box">
+                      </span>Duty Manager</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="roles" value="Night Auditor" checked>
+                      <span class="check__box">
+                      </span>Night Auditor</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="f199">Keep records for (months) <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input num" id="f199" type="number" value="12" name="keep" required min="12" max="120">
+                  <span class="field__hint">Minimum 12</span>
+                </div>
+              </div>
+            </section>
+            <section class="fd-sec" id="sec-fields">
+              <h2 class="fd-sec__t">Form III fields</h2>
+              <p class="fd-sec__d">What the check-in captures for foreign guests.</p>
+              <div class="fd-grid1">
+                <fieldset class="field fd-fieldset">
+                  <legend class="field__label">Mandatory Form III fields <span class="field__req" title="Required">*</span></legend>
+                  <div class="row fd-multi">
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Passport no." checked>
+                      <span class="check__box">
+                      </span>Passport no.</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Place and date of issue" checked>
+                      <span class="check__box">
+                      </span>Place and date of issue</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Passport expiry" checked>
+                      <span class="check__box">
+                      </span>Passport expiry</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Visa no." checked>
+                      <span class="check__box">
+                      </span>Visa no.</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Visa type" checked>
+                      <span class="check__box">
+                      </span>Visa type</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Visa issue place and date" checked>
+                      <span class="check__box">
+                      </span>Visa issue place and date</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Visa expiry" checked>
+                      <span class="check__box">
+                      </span>Visa expiry</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Date and place of arrival in India" checked>
+                      <span class="check__box">
+                      </span>Date and place of arrival in India</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Arrived from" checked>
+                      <span class="check__box">
+                      </span>Arrived from</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Next destination" checked>
+                      <span class="check__box">
+                      </span>Next destination</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Purpose of visit" checked>
+                      <span class="check__box">
+                      </span>Purpose of visit</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Employment in India" checked>
+                      <span class="check__box">
+                      </span>Employment in India</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Contact in India" checked>
+                      <span class="check__box">
+                      </span>Contact in India</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="mandatory" value="Intended length of stay" checked>
+                      <span class="check__box">
+                      </span>Intended length of stay</label>
+                  </div>
+                  <span class="field__hint">All legal fields (see FD-03-3)</span>
+                </fieldset>
+                <div class="field field--toggle">
+                  <label class="sw" for="f201">
+                    <input id="f201" type="checkbox" role="switch" name="sign" checked>
+                    <span class="sw__track">
+                    </span>Guest signs particulars</label>
+                  <span class="field__hint">Signature on the registration card Form III section</span>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f202">
+                    <input id="f202" type="checkbox" role="switch" name="block">
+                    <span class="sw__track">
+                    </span>Block check-out if arrival report not submitted</label>
+                  <span class="field__hint">Warn only when off</span>
+                </div>
+              </div>
+            </section>
+            <div class="fd-formfoot">
+              <span class="fd-spacer">Changes are written to the setup audit log (FDS-X07).</span>
+              <a class="btn" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-leads-to="FDS-01">Cancel</a>
+              <button class="btn btn--primary" type="submit">Save</button>
+            </div>
+          </form>
+          <div class="modal modal--full" id="FDS-07a" data-code="FDS-07a" role="dialog" aria-modal="true" aria-labelledby="FDS-07a-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-07-form-c-form-iii-settings/#done" method="get">
+              <div class="modal__head">
+                <a class="modal__back" href="#main">← Back</a>
+                <div>
+                  <h2 class="modal__title" id="FDS-07a-t">Visa types and purposes of visit</h2>
+                  <p class="modal__desc">Lists used on Form C / Form III. Each entry has a code, a name and an Active switch.</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="stabs">
+                  <input type="radio" name="fds07a" id="fds07a-1" checked aria-label="Visa type"><input type="radio" name="fds07a" id="fds07a-2" aria-label="Visa sub-type"><input type="radio" name="fds07a" id="fds07a-3" aria-label="Purpose of visit"><input type="radio" name="fds07a" id="fds07a-4" aria-label="Arriving-from port">
+                  <div class="stabs__list" role="tablist">
+                    <label for="fds07a-1">Visa type<span class="stabs__n">12</span></label>
+                    <label for="fds07a-2">Visa sub-type<span class="stabs__n">5</span></label>
+                    <label for="fds07a-3">Purpose of visit<span class="stabs__n">10</span></label>
+                    <label for="fds07a-4">Arriving-from port<span class="stabs__n">8</span></label>
+                  </div>
+                  <div class="stabs__panels">
+                    <section class="stabs__panel" id="FDS-07a-1" data-code="FDS-07a-1" aria-label="Visa type">
+                      <div class="s-scroll">
+                        <table class="dt__table dt--hug">
+                          <caption class="sr-only">Visa type list</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Code</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Active</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-1" value="VISA-01" aria-label="Code 1" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-1" value="e-Tourist Visa" aria-label="Name 1" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-1" checked aria-label="Active 1">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-2" value="VISA-02" aria-label="Code 2" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-2" value="Tourist Visa" aria-label="Name 2" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-2" checked aria-label="Active 2">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-3" value="VISA-03" aria-label="Code 3" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-3" value="e-Business Visa" aria-label="Name 3" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-3" checked aria-label="Active 3">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-4" value="VISA-04" aria-label="Code 4" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-4" value="Business Visa" aria-label="Name 4" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-4" checked aria-label="Active 4">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-5" value="VISA-05" aria-label="Code 5" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-5" value="Employment Visa" aria-label="Name 5" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-5" checked aria-label="Active 5">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-6" value="VISA-06" aria-label="Code 6" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-6" value="e-Medical Visa" aria-label="Name 6" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-6" checked aria-label="Active 6">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-7" value="VISA-07" aria-label="Code 7" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-7" value="Medical Visa" aria-label="Name 7" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-7" checked aria-label="Active 7">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-8" value="VISA-08" aria-label="Code 8" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-8" value="Student Visa" aria-label="Name 8" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-8" checked aria-label="Active 8">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-9" value="VISA-09" aria-label="Code 9" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-9" value="Conference Visa" aria-label="Name 9" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-9" checked aria-label="Active 9">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-10" value="VISA-10" aria-label="Code 10" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-10" value="Journalist Visa" aria-label="Name 10" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-10" checked aria-label="Active 10">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-11" value="VISA-11" aria-label="Code 11" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-11" value="Transit Visa" aria-label="Name 11" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-11" checked aria-label="Active 11">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-12" value="VISA-12" aria-label="Code 12" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-12" value="Research Visa" aria-label="Name 12" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-12" checked aria-label="Active 12">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p class="fd-muted">12 entries · add new rows by typing in the empty row below on the live system.</p>
+                    </section>
+                    <section class="stabs__panel" id="FDS-07a-2" data-code="FDS-07a-2" aria-label="Visa sub-type">
+                      <div class="s-scroll">
+                        <table class="dt__table dt--hug">
+                          <caption class="sr-only">Visa sub-type list</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Code</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Active</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-1" value="VISA-01" aria-label="Code 1" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-1" value="30 days" aria-label="Name 1" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-1" checked aria-label="Active 1">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-2" value="VISA-02" aria-label="Code 2" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-2" value="1 year" aria-label="Name 2" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-2" checked aria-label="Active 2">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-3" value="VISA-03" aria-label="Code 3" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-3" value="5 years" aria-label="Name 3" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-3" checked aria-label="Active 3">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-4" value="VISA-04" aria-label="Code 4" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-4" value="Double entry" aria-label="Name 4" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-4" checked aria-label="Active 4">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-VISA-5" value="VISA-05" aria-label="Code 5" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-VISA-5" value="Multiple entry" aria-label="Name 5" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-VISA-5" checked aria-label="Active 5">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p class="fd-muted">5 entries · add new rows by typing in the empty row below on the live system.</p>
+                    </section>
+                    <section class="stabs__panel" id="FDS-07a-3" data-code="FDS-07a-3" aria-label="Purpose of visit">
+                      <div class="s-scroll">
+                        <table class="dt__table dt--hug">
+                          <caption class="sr-only">Purpose of visit list</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Code</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Active</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-1" value="PURP-01" aria-label="Code 1" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-1" value="Tourism" aria-label="Name 1" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-1" checked aria-label="Active 1">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-2" value="PURP-02" aria-label="Code 2" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-2" value="Business" aria-label="Name 2" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-2" checked aria-label="Active 2">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-3" value="PURP-03" aria-label="Code 3" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-3" value="Employment" aria-label="Name 3" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-3" checked aria-label="Active 3">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-4" value="PURP-04" aria-label="Code 4" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-4" value="Conference" aria-label="Name 4" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-4" checked aria-label="Active 4">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-5" value="PURP-05" aria-label="Code 5" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-5" value="Medical" aria-label="Name 5" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-5" checked aria-label="Active 5">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-6" value="PURP-06" aria-label="Code 6" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-6" value="Student" aria-label="Name 6" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-6" checked aria-label="Active 6">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-7" value="PURP-07" aria-label="Code 7" required maxlength="10">
+                              </td>
+                              <td class="dt__td">
+                                <input class="field__input" name="name-PURP-7" value="Visiting friends / relatives" aria-label="Name 7" required>
+                              </td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-7" checked aria-label="Active 7">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-8" value="PURP-08" aria-label="Code 8" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-8" value="Pilgrimage" aria-label="Name 8" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-8" checked aria-label="Active 8">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-9" value="PURP-09" aria-label="Code 9" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-9" value="Transit" aria-label="Name 9" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-9" checked aria-label="Active 9">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-PURP-10" value="PURP-10" aria-label="Code 10" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-PURP-10" value="Other" aria-label="Name 10" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-PURP-10" checked aria-label="Active 10">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p class="fd-muted">10 entries · add new rows by typing in the empty row below on the live system.</p>
+                    </section>
+                    <section class="stabs__panel" id="FDS-07a-4" data-code="FDS-07a-4" aria-label="Arriving-from port">
+                      <div class="s-scroll">
+                        <table class="dt__table dt--hug">
+                          <caption class="sr-only">Arriving-from port list</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Code</th>
+                              <th scope="col">Name</th>
+                              <th scope="col">Active</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-1" value="ARRI-01" aria-label="Code 1" required maxlength="10">
+                              </td>
+                              <td class="dt__td">
+                                <input class="field__input" name="name-ARRI-1" value="Cochin International Airport (COK)" aria-label="Name 1" required>
+                              </td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-1" checked aria-label="Active 1">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-2" value="ARRI-02" aria-label="Code 2" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-2" value="Mumbai (BOM)" aria-label="Name 2" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-2" checked aria-label="Active 2">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-3" value="ARRI-03" aria-label="Code 3" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-3" value="Delhi (DEL)" aria-label="Name 3" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-3" checked aria-label="Active 3">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-4" value="ARRI-04" aria-label="Code 4" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-4" value="Chennai (MAA)" aria-label="Name 4" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-4" checked aria-label="Active 4">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-5" value="ARRI-05" aria-label="Code 5" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-5" value="Bengaluru (BLR)" aria-label="Name 5" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-5" checked aria-label="Active 5">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-6" value="ARRI-06" aria-label="Code 6" required maxlength="10">
+                              </td>
+                              <td class="dt__td">
+                                <input class="field__input" name="name-ARRI-6" value="Thiruvananthapuram (TRV)" aria-label="Name 6" required>
+                              </td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-6" checked aria-label="Active 6">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-7" value="ARRI-07" aria-label="Code 7" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-7" value="Land border" aria-label="Name 7" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-7" checked aria-label="Active 7">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td class="dt__td nw">
+                                <input class="field__input" name="code-ARRI-8" value="ARRI-08" aria-label="Code 8" required maxlength="10">
+                              </td>
+                              <td class="dt__td"><input class="field__input" name="name-ARRI-8" value="Seaport – Kochi" aria-label="Name 8" required></td>
+                              <td class="dt__td">
+                                <label class="sw">
+                                  <input type="checkbox" role="switch" name="act-ARRI-8" checked aria-label="Active 8">
+                                  <span class="sw__track">
+                                  </span>
+                                </label>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <p class="fd-muted">8 entries · add new rows by typing in the empty row below on the live system.</p>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--lg" id="log-FDS-07" data-code="FDS-07-log" role="dialog" aria-modal="true" aria-labelledby="log-FDS-07-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <div class="modal__box">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="log-FDS-07-t">Change log – Form C / Form III Settings</h2>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-scroll">
+                  <table class="srt dt__table " style="--srt-cols:auto auto auto auto auto">
+                    <caption class="sr-only">Change log</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><input class="srt-i srt-a0" type="radio" name="stfds070" id="stfds070-0a" aria-label="Sort by When, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds070" id="stfds070-0d" aria-label="Sort by When, highest or Z first"><label class="srt-l srt-l--a" for="stfds070-0a">When</label><label class="srt-l srt-l--d" for="stfds070-0d" aria-hidden="true">When</label></th>
+                        <th scope="col"><input class="srt-i srt-a1" type="radio" name="stfds070" id="stfds070-1a" aria-label="Sort by User, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stfds070" id="stfds070-1d" aria-label="Sort by User, highest or Z first"><label class="srt-l srt-l--a" for="stfds070-1a">User</label><label class="srt-l srt-l--d" for="stfds070-1d" aria-hidden="true">User</label></th>
+                        <th scope="col">Setting</th>
+                        <th scope="col"><input class="srt-i srt-a3" type="radio" name="stfds070" id="stfds070-3a" aria-label="Sort by Old → new, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stfds070" id="stfds070-3d" aria-label="Sort by Old → new, highest or Z first"><label class="srt-l srt-l--a" for="stfds070-3a">Old → new</label><label class="srt-l srt-l--d" for="stfds070-3d" aria-hidden="true">Old → new</label></th>
+                        <th scope="col"><input class="srt-i srt-a4" type="radio" name="stfds070" id="stfds070-4a" aria-label="Sort by Note, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stfds070" id="stfds070-4d" aria-label="Sort by Note, highest or Z first"><label class="srt-l srt-l--a" for="stfds070-4a">Note</label><label class="srt-l srt-l--d" for="stfds070-4d" aria-hidden="true">Note</label></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="--k0:3;--k1:1;--k3:3;--k4:3">
+                        <td class="dt__td nw">22 Oct 09:12</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Form C / Form III Settings</td>
+                        <td class="dt__td nw">Updated settings</td>
+                        <td class="dt__td nw">Saved from this screen</td>
+                      </tr>
+                      <tr style="--k0:2;--k1:2;--k3:2;--k4:2">
+                        <td class="dt__td nw">21 Oct 17:40</td>
+                        <td class="dt__td nw">System Admin</td>
+                        <td class="dt__td">Form C / Form III Settings</td>
+                        <td class="dt__td">Reviewed with the GM approval document</td>
+                        <td class="dt__td nw">No change</td>
+                      </tr>
+                      <tr style="--k0:1;--k1:1;--k3:1;--k4:1">
+                        <td class="dt__td nw">20 Oct 11:05</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Form C / Form III Settings</td>
+                        <td class="dt__td nw">Created demo values</td>
+                        <td class="dt__td nw">Initial setup</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fd-muted">Every change is recorded with the user, the time and the old and new value (FDS-X07).</p>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Close</a>
+              </div>
+            </div>
+          </div>
+          <div class="fd-toast" id="done" role="status" aria-live="polite">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
+            <div class="fd-toast__text">
+              Form C / Form III Settings saved<small>The change was written to the setup audit log. The checklist on Setup Home is updated.</small>
+            </div>
+            <a class="fd-toast__x" href="#main" aria-label="Dismiss">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+            </a>
+          </div>
+          <!-- Help box: purpose of the screen, where it is opened from, where it leads to -->
+          <details class="helpbox">
+            <summary>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg> Help for this screen <span class="code-chip">FDS-07</span>
+            </summary>
+            <dl class="helpbox__body">
+              <dt>What it is for</dt>
+              <dd>Foreigner reporting: e-FRRO account, 24-hour arrival and departure rules, visa types, purposes, OCI rule</dd>
+              <dt>Opened from</dt>
+              <dd><a href="/front-desk-setup/fds-01-front-desk-setup-home/">FDS-01</a></dd>
+              <dt>Leads to</dt>
+              <dd><a href="/front-desk-setup/fds-07-form-c-form-iii-settings/#FDS-07a">FDS-07a</a></dd>
+              <dt>Note</dt>
+              <dd>Static screen (HTML and CSS only): it shows the layout, fields and sample data. Saving and live data come when the backend is connected.</dd>
+            </dl>
+          </details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

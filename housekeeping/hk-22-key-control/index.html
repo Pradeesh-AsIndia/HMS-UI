@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Key Control · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="hk-22-key-control.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="HK-22" data-code="HK-22" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping" open>
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="HK-22" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/housekeeping/hk-01-housekeeping-dashboard/">Housekeeping</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/housekeeping/hk-19-log-book-and-handover/">Log Book</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Key Control</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Key Control</h1>
+              </div>
+              <span class="code-chip" title="Screen code">HK-22</span>
+              <div class="page-header__actions"><a class="btn" href="/housekeeping/hk-r12-key-control-log/" data-leads-to="HK-R12"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Print log</a>
+                <a class="btn btn--primary" href="#hk-p17" data-leads-to="HK-P17"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>Issue / return</a></div>
+            </div>
+          </header>
+          <div class="kcw" data-code="HK-22-list">
+            <div class="hb-mks" aria-hidden="true"><i class="pm" id="moved-FM-F1"></i><i class="pm" id="moved-FM-F2"></i><i class="pm" id="moved-FM-F3"></i><i class="pm" id="moved-FM-F5"></i><i class="pm" id="moved-SK-S1"></i><i class="pm" id="moved-SK-S2"></i><i class="pm" id="moved-SK-S3"></i><i class="pm" id="moved-SK-S4"></i><i class="pm" id="moved-SK-S5"></i><i class="pm" id="moved-SK-S6"></i><i class="pm" id="moved-SK-S7B"></i><i class="pm" id="moved-ST-01"></i><i class="pm" id="moved-LR-01"></i><i class="pm" id="lost-FM-F1"></i><i class="pm" id="lost-FM-F2"></i><i class="pm" id="lost-FM-F3"></i><i class="pm" id="lost-SK-S1"></i><i class="pm" id="lost-SK-S2"></i><i class="pm" id="lost-SK-S3"></i><i class="pm" id="lost-SK-S4"></i><i class="pm" id="lost-SK-S5"></i><i class="pm" id="lost-SK-S6"></i><i class="pm" id="lost-SK-S7B"></i><i class="pm" id="lost-ST-01"></i><i class="pm" id="lost-LR-01"></i></div>
+            <section class="hkh" aria-label="Keys now">
+              <div><span class="hkh__kick">Key control · 15 keys in the register (HKS-12)</span>
+                <p class="hkh__lead"><b>12 keys are out</b> with the morning shift and must be back before the shift closes at 15:30. Floor master <b>FM-F5 came back 8 hours late</b> this morning (Latha Nair) and <b>FM-F4</b> is still lost – floor 4 is being re-keyed (WO-2196).</p></div>
+              <ul class="hkh__k"><li><b>12</b>issued</li><li><b>1</b>available</li><li><b>1</b>lost</li><li><b>1</b>late return</li></ul>
+            </section>
+            <div class="pgw"><div class="s-scroll">
+              <table class="srt dt__table kc-t" style="--srt-cols:auto auto auto auto auto auto max-content">
+                <caption class="sr-only">Keys</caption>
+                <thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="sthk220" id="sthk220-0a" aria-label="Sort by Key, lowest or A first"><input class="srt-i srt-d0" type="radio" name="sthk220" id="sthk220-0d" aria-label="Sort by Key, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-0a">Key</label><label class="srt-l srt-l--d" for="sthk220-0d" aria-hidden="true">Key</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="sthk220" id="sthk220-1a" aria-label="Sort by Opens, lowest or A first"><input class="srt-i srt-d1" type="radio" name="sthk220" id="sthk220-1d" aria-label="Sort by Opens, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-1a">Opens</label><label class="srt-l srt-l--d" for="sthk220-1d" aria-hidden="true">Opens</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="sthk220" id="sthk220-2a" aria-label="Sort by Issued to, lowest or A first"><input class="srt-i srt-d2" type="radio" name="sthk220" id="sthk220-2d" aria-label="Sort by Issued to, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-2a">Issued to</label><label class="srt-l srt-l--d" for="sthk220-2d" aria-hidden="true">Issued to</label></th><th scope="col"><input class="srt-i srt-a3" type="radio" name="sthk220" id="sthk220-3a" aria-label="Sort by Returned, lowest or A first"><input class="srt-i srt-d3" type="radio" name="sthk220" id="sthk220-3d" aria-label="Sort by Returned, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-3a">Returned</label><label class="srt-l srt-l--d" for="sthk220-3d" aria-hidden="true">Returned</label></th><th scope="col"><input class="srt-i srt-a4" type="radio" name="sthk220" id="sthk220-4a" aria-label="Sort by Signature, lowest or A first"><input class="srt-i srt-d4" type="radio" name="sthk220" id="sthk220-4d" aria-label="Sort by Signature, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-4a">Signature</label><label class="srt-l srt-l--d" for="sthk220-4d" aria-hidden="true">Signature</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="sthk220" id="sthk220-5a" aria-label="Sort by State, lowest or A first"><input class="srt-i srt-d5" type="radio" name="sthk220" id="sthk220-5d" aria-label="Sort by State, highest or Z first"><label class="srt-l srt-l--a" for="sthk220-5a">State</label><label class="srt-l srt-l--d" for="sthk220-5d" aria-hidden="true">State</label></th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody><tr class="kc is-issued" id="FM-F1" style="--k0:1;--k1:1;--k2:2;--k3:3;--k4:3;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>FM-F1</b></span><span class="fd-sub">Floor master · key card</span></td>
+                      <td class="dt__td nw">Floor F1 · 19 rooms</td>
+                      <td class="dt__td nw">Beena Thomas<span class="fd-sub">out 07:02 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:02</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-FM-F1" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-FM-F1">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="FM-F2" style="--k0:2;--k1:2;--k2:2;--k3:3;--k4:3;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>FM-F2</b></span><span class="fd-sub">Floor master · key card</span></td>
+                      <td class="dt__td nw">Floor F2 · 19 rooms</td>
+                      <td class="dt__td nw">Beena Thomas<span class="fd-sub">out 07:02 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:02</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-FM-F2" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-FM-F2">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="FM-F3" style="--k0:3;--k1:3;--k2:5;--k3:3;--k4:6;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>FM-F3</b></span><span class="fd-sub">Floor master · key card</span></td>
+                      <td class="dt__td nw">Floor F3 · 19 rooms</td>
+                      <td class="dt__td nw">Joseph Paul<span class="fd-sub">out 07:05 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:05</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-FM-F3" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-FM-F3">Report lost key</a></td>
+                    </tr><tr class="kc is-lost" id="FM-F4" style="--k0:4;--k1:4;--k2:6;--k3:2;--k4:7;--k5:3">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>FM-F4</b></span><span class="fd-sub">Floor master · key card</span></td>
+                      <td class="dt__td nw">Floor F4 · 18 rooms</td>
+                      <td class="dt__td nw">Joseph Paul<span class="fd-sub">out 18 Oct 07:04 · Morning shift</span></td>
+                      <td class="dt__td"><span class="">Lost 18 Oct 16:10</span></td>
+                      <td class="dt__td nw"><span class="fd-muted">–</span></td>
+                      <td class="dt__td nw"><span class="pill pill--cancelled"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Lost</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"></td>
+                    </tr><tr class="kc is-available" id="FM-F5" style="--k0:5;--k1:5;--k2:13;--k3:1;--k4:7;--k5:1">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>FM-F5</b></span><span class="fd-sub">Floor master · key card</span></td>
+                      <td class="dt__td nw">Floor F5 · 17 rooms</td>
+                      <td class="dt__td nw"><span class="fd-muted">–</span></td>
+                      <td class="dt__td"><span class="kc-late">In the key box 07:30 (returned late by Latha Nair – out since 21 Oct 15:05)</span></td>
+                      <td class="dt__td nw"><span class="fd-muted">–</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Available</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-FM-F5" data-leads-to="HK-P17">Issue</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S1" style="--k0:7;--k1:8;--k2:1;--k3:3;--k4:1;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S1</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S1 · 13 rooms</td>
+                      <td class="dt__td nw">Anitha P<span class="fd-sub">out 07:00 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:00</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S1" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S1">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S2" style="--k0:8;--k1:9;--k2:3;--k3:3;--k4:2;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S2</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S2 · 13 rooms</td>
+                      <td class="dt__td nw">Divya M<span class="fd-sub">out 07:01 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:01</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S2" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S2">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S3" style="--k0:9;--k1:10;--k2:9;--k3:3;--k4:1;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S3</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S3 · 13 rooms</td>
+                      <td class="dt__td nw">Mariamma Varghese<span class="fd-sub">out 07:00 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:00</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S3" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S3">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S4" style="--k0:10;--k1:11;--k2:12;--k3:3;--k4:4;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S4</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S4 · 13 rooms</td>
+                      <td class="dt__td nw">Shiny Joseph<span class="fd-sub">out 07:03 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:03</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S4" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S4">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S5" style="--k0:11;--k1:12;--k2:10;--k3:3;--k4:3;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S5</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S5 · 13 rooms</td>
+                      <td class="dt__td nw">Rekha S<span class="fd-sub">out 07:02 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:02</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S5" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S5">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S6" style="--k0:12;--k1:13;--k2:7;--k3:3;--k4:5;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S6</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S6 · 13 rooms</td>
+                      <td class="dt__td nw">Lissy George<span class="fd-sub">out 07:04 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:04</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S6" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S6">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="SK-S7B" style="--k0:14;--k1:15;--k2:11;--k3:3;--k4:1;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S7B</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S7 · 11 rooms</td>
+                      <td class="dt__td nw">Saritha K<span class="fd-sub">out 07:00 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:00</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-SK-S7B" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-SK-S7B">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="ST-01" style="--k0:15;--k1:6;--k2:8;--k3:3;--k4:1;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>ST-01</b></span><span class="fd-sub">Store key · key card</span></td>
+                      <td class="dt__td nw">Housekeeping store</td>
+                      <td class="dt__td nw">Manoj T<span class="fd-sub">out 07:00 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:00</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-ST-01" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-ST-01">Report lost key</a></td>
+                    </tr><tr class="kc is-issued" id="LR-01" style="--k0:6;--k1:7;--k2:4;--k3:3;--k4:1;--k5:2">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>LR-01</b></span><span class="fd-sub">Linen room key · key card</span></td>
+                      <td class="dt__td nw">Linen room</td>
+                      <td class="dt__td nw">Girija N<span class="fd-sub">out 07:00 · Morning shift</span></td>
+                      <td class="dt__td"><span class="fd-muted">Not yet – shift ends 15:30</span></td>
+                      <td class="dt__td nw"><span class="kc-sig"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Signed 07:00</span></td>
+                      <td class="dt__td nw"><span class="pill pill--occupied"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>Issued</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"><a class="btn btn--sm btn--primary" href="#kp-LR-01" data-leads-to="HK-P17">Return</a> <a class="btn btn--sm" href="#kl-LR-01">Report lost key</a></td>
+                    </tr><tr class="kc is-retired" id="SK-S7A" style="--k0:13;--k1:14;--k2:13;--k3:4;--k4:7;--k5:4">
+                      <td class="dt__td nw"><span class="kc-key"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><b>SK-S7A</b></span><span class="fd-sub">Section master · key card</span></td>
+                      <td class="dt__td nw">Section S7 (retired card)</td>
+                      <td class="dt__td nw"><span class="fd-muted">–</span></td>
+                      <td class="dt__td"><span class="">Retired 19 Oct – re-encoded as SK-S7B</span></td>
+                      <td class="dt__td nw"><span class="fd-muted">–</span></td>
+                      <td class="dt__td nw"><span class="pill pill--ooo"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>Retired</span><span class="kc-now"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><span class="kc-now__t"></span></span></td>
+                      <td class="dt__td nw"></td>
+                    </tr></tbody>
+              </table>
+            </div></div>
+            <section aria-labelledby="kc-m"><h2 class="kc-h" id="kc-m">Latest movements</h2>
+              <ol class="kc-mv"><li class=""><b>21 Oct 23:28</b><span>SK-S6 · Return · Sheeba T</span><small>Signed</small></li><li class=""><b>21 Oct 23:31</b><span>SK-S7B · Return · Latha Nair</span><small>Signed</small></li><li class=""><b>21 Oct 15:05</b><span>FM-F5 · Issue · Latha Nair</span><small>Signed</small></li><li class="is-late"><b>22 Oct 07:30</b><span>FM-F5 · Return · Latha Nair</span><small>Signed – returned 8 h late (after the shift end 23:30)</small></li><li class=""><b>22 Oct 07:00</b><span>SK-S1 · Issue · Anitha P</span><small>Signed</small></li><li class=""><b>22 Oct 07:02</b><span>FM-F1 · Issue · Beena Thomas</span><small>Signed</small></li><li class=""><b>22 Oct 07:05</b><span>FM-F3 · Issue · Joseph Paul</span><small>Signed</small></li><li class="is-lost"><b>18 Oct 16:10</b><span>FM-F4 · Lost · Joseph Paul</span><small>Reported to security · re-keying WO-2196</small></li></ol></section>
+          </div>
+          <div class="modal modal--lg" id="hk-p17" data-code="HK-P17" role="dialog" aria-modal="true" aria-labelledby="hk-p17-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/housekeeping/hk-22-key-control/" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="hk-p17-t">Key issue / return</h2><p class="modal__desc">Record a key issued to or returned by a person. The staff member signs on the tablet; the time is recorded automatically.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="pm-wrap field--wide"><i class="pm" id="kp-FM-F1"></i><i class="pm" id="kp-FM-F2"></i><i class="pm" id="kp-FM-F3"></i><i class="pm" id="kp-FM-F5"></i><i class="pm" id="kp-SK-S1"></i><i class="pm" id="kp-SK-S2"></i><i class="pm" id="kp-SK-S3"></i><i class="pm" id="kp-SK-S4"></i><i class="pm" id="kp-SK-S5"></i><i class="pm" id="kp-SK-S6"></i><i class="pm" id="kp-SK-S7B"></i><i class="pm" id="kp-ST-01"></i><i class="pm" id="kp-LR-01"></i></div><div class="field field--wide"><span class="field__label">Key <span class="field__req">*</span></span><div class="pr pr--FM-F1"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F1 · Floor master · Floor F1 · 19 rooms</b><small>Now with Beena Thomas since 07:02 – action: Return</small></span></div><div class="pr pr--FM-F2"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F2 · Floor master · Floor F2 · 19 rooms</b><small>Now with Beena Thomas since 07:02 – action: Return</small></span></div><div class="pr pr--FM-F3"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F3 · Floor master · Floor F3 · 19 rooms</b><small>Now with Joseph Paul since 07:05 – action: Return</small></span></div><div class="pr pr--FM-F5"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F5 · Floor master · Floor F5 · 17 rooms</b><small>In the key box – action: Issue</small></span></div><div class="pr pr--SK-S1"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S1 · Section master · Section S1 · 13 rooms</b><small>Now with Anitha P since 07:00 – action: Return</small></span></div><div class="pr pr--SK-S2"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S2 · Section master · Section S2 · 13 rooms</b><small>Now with Divya M since 07:01 – action: Return</small></span></div><div class="pr pr--SK-S3"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S3 · Section master · Section S3 · 13 rooms</b><small>Now with Mariamma Varghese since 07:00 – action: Return</small></span></div><div class="pr pr--SK-S4"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S4 · Section master · Section S4 · 13 rooms</b><small>Now with Shiny Joseph since 07:03 – action: Return</small></span></div><div class="pr pr--SK-S5"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S5 · Section master · Section S5 · 13 rooms</b><small>Now with Rekha S since 07:02 – action: Return</small></span></div><div class="pr pr--SK-S6"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S6 · Section master · Section S6 · 13 rooms</b><small>Now with Lissy George since 07:04 – action: Return</small></span></div><div class="pr pr--SK-S7B"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S7B · Section master · Section S7 · 11 rooms</b><small>Now with Saritha K since 07:00 – action: Return</small></span></div><div class="pr pr--ST-01"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>ST-01 · Store key · Housekeeping store</b><small>Now with Manoj T since 07:00 – action: Return</small></span></div><div class="pr pr--LR-01"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>LR-01 · Linen room key · Linen room</b><small>Now with Girija N since 07:00 – action: Return</small></span></div><div class="pr pr--def"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#scan"/></svg></span><span class="pr__t"><b>Scan or choose a key</b><small>Captured from the scanner: FM-F5 (floor 5 master) · in the key box</small></span></div></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Action <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio "><input class="check__input" type="radio" name="action" value="issue" checked required><span class="check__box"></span>Issue</label><label class="check check--radio "><input class="check__input" type="radio" name="action" value="return" required><span class="check__box"></span>Return</label></div></fieldset><div class="field"><label class="field__label" for="p17-st">Staff <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p17-st" name="staff" required><option value="" selected disabled>Choose a person on duty</option><option>Beena Thomas</option><option>Joseph Paul</option><option>Latha Nair (evening)</option><option>Anitha P</option><option>Remya K</option><option>Divya M</option><option>Mariamma Varghese</option><option>Shiny Joseph</option><option>Jincy Mathew</option><option>Rekha S</option><option>Lissy George</option><option>Saritha K</option><option>Rani V</option><option>Manoj T</option><option>Girija N</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Only roles allowed for the key (HKS-12)</span></div><div class="field"><span class="field__label">Signature <span class="field__req">*</span></span><div class="sig-pad"><svg class="sig" viewBox="0 0 220 60" aria-hidden="true"><path d="M8 42c18-26 28-30 30-14s-6 22 6 8 16-30 24-12-2 24 10 10 18-20 22-6 6 14 18 2 16-14 26-4 10 10 22 0 16-10 24-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sig-ok"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Captured on the tablet 09:42</span></div></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary pb pb--def" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-FM-F5">Save</button><button class="btn btn--primary pb pb--FM-F1" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-FM-F1">Save</button><button class="btn btn--primary pb pb--FM-F2" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-FM-F2">Save</button><button class="btn btn--primary pb pb--FM-F3" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-FM-F3">Save</button><button class="btn btn--primary pb pb--FM-F5" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-FM-F5">Save</button><button class="btn btn--primary pb pb--SK-S1" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S1">Save</button><button class="btn btn--primary pb pb--SK-S2" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S2">Save</button><button class="btn btn--primary pb pb--SK-S3" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S3">Save</button><button class="btn btn--primary pb pb--SK-S4" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S4">Save</button><button class="btn btn--primary pb pb--SK-S5" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S5">Save</button><button class="btn btn--primary pb pb--SK-S6" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S6">Save</button><button class="btn btn--primary pb pb--SK-S7B" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-SK-S7B">Save</button><button class="btn btn--primary pb pb--ST-01" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-ST-01">Save</button><button class="btn btn--primary pb pb--LR-01" type="submit" formaction="/housekeeping/hk-22-key-control/#moved-LR-01">Save</button></div></form></div><div class="modal modal--sm" id="kc-lost" data-code="HK-22-lost" role="dialog" aria-modal="true" aria-labelledby="kc-lost-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/housekeeping/hk-22-key-control/" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="kc-lost-t">Report lost key</h2><p class="modal__desc">Security and the Executive Housekeeper are alerted at once, and Engineering gets a door-lock re-keying request for every door the key opens.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="pm-wrap field--wide"><i class="pm" id="kl-FM-F1"></i><i class="pm" id="kl-FM-F2"></i><i class="pm" id="kl-FM-F3"></i><i class="pm" id="kl-SK-S1"></i><i class="pm" id="kl-SK-S2"></i><i class="pm" id="kl-SK-S3"></i><i class="pm" id="kl-SK-S4"></i><i class="pm" id="kl-SK-S5"></i><i class="pm" id="kl-SK-S6"></i><i class="pm" id="kl-SK-S7B"></i><i class="pm" id="kl-ST-01"></i><i class="pm" id="kl-LR-01"></i></div><div class="field field--wide"><div class="pr pr--FM-F1"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F1 · Floor F1 · 19 rooms</b><small>Issued to Beena Thomas at 07:02</small></span></div><div class="pr pr--FM-F2"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F2 · Floor F2 · 19 rooms</b><small>Issued to Beena Thomas at 07:02</small></span></div><div class="pr pr--FM-F3"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>FM-F3 · Floor F3 · 19 rooms</b><small>Issued to Joseph Paul at 07:05</small></span></div><div class="pr pr--SK-S1"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S1 · Section S1 · 13 rooms</b><small>Issued to Anitha P at 07:00</small></span></div><div class="pr pr--SK-S2"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S2 · Section S2 · 13 rooms</b><small>Issued to Divya M at 07:01</small></span></div><div class="pr pr--SK-S3"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S3 · Section S3 · 13 rooms</b><small>Issued to Mariamma Varghese at 07:00</small></span></div><div class="pr pr--SK-S4"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S4 · Section S4 · 13 rooms</b><small>Issued to Shiny Joseph at 07:03</small></span></div><div class="pr pr--SK-S5"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S5 · Section S5 · 13 rooms</b><small>Issued to Rekha S at 07:02</small></span></div><div class="pr pr--SK-S6"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S6 · Section S6 · 13 rooms</b><small>Issued to Lissy George at 07:04</small></span></div><div class="pr pr--SK-S7B"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>SK-S7B · Section S7 · 11 rooms</b><small>Issued to Saritha K at 07:00</small></span></div><div class="pr pr--ST-01"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>ST-01 · Housekeeping store</b><small>Issued to Manoj T at 07:00</small></span></div><div class="pr pr--LR-01"><span class="pr__no"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg></span><span class="pr__t"><b>LR-01 · Linen room</b><small>Issued to Girija N at 07:00</small></span></div></div><div class="field field--wide"><label class="field__label" for="kl-w">Last seen <span class="field__req" title="Required">*</span></label><input class="field__input" id="kl-w" name="where" type="text" value="" required maxlength="80"><span class="field__hint">Where and when</span></div><div class="hks-note field--wide kc-warn"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-alert"/></svg><span><strong>The key card is blocked in the door-lock system now.</strong> A re-keying work order goes to Engineering (MT) and the key is marked Lost in the key register (HKS-12).</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary pb pb--FM-F1" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-FM-F1">Report lost key</button><button class="btn btn--primary pb pb--FM-F2" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-FM-F2">Report lost key</button><button class="btn btn--primary pb pb--FM-F3" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-FM-F3">Report lost key</button><button class="btn btn--primary pb pb--SK-S1" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S1">Report lost key</button><button class="btn btn--primary pb pb--SK-S2" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S2">Report lost key</button><button class="btn btn--primary pb pb--SK-S3" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S3">Report lost key</button><button class="btn btn--primary pb pb--SK-S4" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S4">Report lost key</button><button class="btn btn--primary pb pb--SK-S5" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S5">Report lost key</button><button class="btn btn--primary pb pb--SK-S6" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S6">Report lost key</button><button class="btn btn--primary pb pb--SK-S7B" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-SK-S7B">Report lost key</button><button class="btn btn--primary pb pb--ST-01" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-ST-01">Report lost key</button><button class="btn btn--primary pb pb--LR-01" type="submit" formaction="/housekeeping/hk-22-key-control/#lost-LR-01">Report lost key</button></div></form></div>
+          <div class="fd-toast" id="t-moved" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg><div class="fd-toast__text">Key <b class="tt-key"></b> recorded<small>Issue / return saved with the time and the signature – it shows in the key control log (HK-R12).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+          <div class="fd-toast" id="t-lost" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-alert"/></svg><div class="fd-toast__text">Key <b class="tt-key"></b> reported lost<small>Security and the Executive Housekeeper are alerted; the card is blocked and a re-keying request is with Engineering.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,433 @@
+HOTEL PMS · FOR GM APPROVAL
+
+Housekeeping Module
+
+What it will do, and what we need you to approve
+
+Version 1.0 · 28 October 2026 · Phase 1 of the Hotel PMS web application
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+                                                    Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+Why you are receiving this
+
+We are building the hotel software module by module. After Reservations and the Front Desk comes
+Housekeeping. Before development starts, we need to confirm that it matches how your housekeeping
+team works today, and to agree the rules and limits it will follow.
+
+How to review
+· Read each section. It takes about 20 minutes.
+· Tick Approved or Change beside each item. Write any change in the space given.
+· Where we have made a proposal (approvals, limits and rules), fill in your decision if our proposal does
+
+   not suit your hotel.
+· Sign the last page and return it.
+
+What "Housekeeping" covers: the executive housekeeper's and supervisors' screens - room status,
+daily room allocation, inspection and release of rooms, discrepancies with the front desk, out-of-order
+rooms, do-not-disturb, turndown, public areas, deep cleaning, requests, log book and productivity. The
+room attendants' phone app, laundry, minibar, linen and lost & found have their own documents.
+
+SECTION 1
+
+What your team will be able to do
+
+The Housekeeping Module works in a web browser on any computer or tablet and on the staff mobile
+app. Each person has their own login.
+
+See every room live                                     Plan the day in minutes
+
+Board by floor with status colours, guests, flags and   Rooms allocated to attendants automatically by
+who is cleaning - the same status the front desk sees.  workload (credits) and section, then adjusted by drag
+                                                        and drop.
+
+Send work to phones                                     Inspect and release
+
+Each attendant gets her list on the phone; supervisors  Checklist with score and photos; a passed room is
+see progress room by room.                              instantly ready for the front desk.
+
+Catch discrepancies                                     Control out-of-order rooms
+
+Sleepers, skippers and person-count differences found   Rooms taken out with reason and dates; inventory and
+and settled the same day.                               OTAs updated automatically.
+
+Respect DND                                             Handle waiting guests
+
+Do-not-disturb, refused service, service later and      Guests waiting in the lobby shown to housekeeping;
+green choice with welfare checks.                       rush cleaning and room-ready alert.
+
+Public areas and deep cleaning                          Requests and VIPs
+
+Area schedules with checklists; deep-clean rotation     Extra towels, baby cots and VIP amenities tracked
+planned on quiet days.                                  against time limits.
+
+Log book and keys                                       Productivity
+
+Shift handover and master keys issued and returned.     Rooms, minutes and inspection scores per attendant.
+
+                                                     Page 2 of 8
+                                                  Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 2
+
+How a room is cleaned and released
+
+This is the normal path of a departure room. At step 6 the room is ready for the front desk.
+
+1                                  2                                      3
+
+Guest checks out                   Room on the list                         Attendant cleans
+Front desk checks the guest out;  The room is at the top of the
+                                                                      Starts on the phone, counts
+the room turns Vacant Dirty on     attendant's list when an arrival
+                                                                              minibar, records found items,
+every screen.                      is waiting.
+                                                                              finishes - Vacant Clean.
+
+4                                       5                                 6
+
+Supervisor inspects                       Repairs reported                  Room ready
+
+Checklist and score on the          Any defect becomes a work         Room becomes Inspected; the
+
+tablet; failed rooms go back with  order for Engineering; the room            front desk is alerted if a guest is
+
+photos.                            can be put out of order.                   waiting.
+
+What the system does by itself
+· Sets every occupied room to Occupied Dirty at night audit and marks linen changes due.
+· Allocates rooms to attendants by credits and section; warns when anyone is overloaded.
+· Shows the front desk the moment a room is ready, and alerts it for waiting guests.
+· Removes out-of-order rooms from sale on every channel and adds them back on return.
+· Finds discrepancies between housekeeping and front desk status.
+· Alerts the duty manager when a room has been on DND too long.
+
+Statuses your team will see
+
+Status             Meaning                                           Can be sold?
+
+Vacant Dirty (VD)  Empty, needs cleaning                             No
+
+Vacant Clean (VC)  Cleaned, waiting for inspection                   Only if inspection is
+                                                                     off
+
+Vacant Inspected   Inspected and ready                               Yes
+
+(VI)
+
+Occupied Dirty /   Guest in room, service due / done                 --
+
+Clean
+
+Out of Order       Under repair, removed from sale                   No
+
+Out of Service     Briefly unavailable, still counted                No (not assigned)
+
+Is this how rooms should flow in your hotel?                             Your review
+________________________________________________
+                                                                          Approved
+                                                                          Change
+
+                                                  Page 3 of 8
+                          Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 3
+
+Screens in the Housekeeping Module
+
+These are the screens your team will use. Please tick each one.
+
+Screen                    What staff can do on it                                                  Your review
+Housekeeping Dashboard                                                                              Approved
+                          Today's housekeeping position at a glance: rooms by status,               Change
+Room Status Board         rooms to clean and inspect, arrivals waiting, staff on duty and
+                          alerts.                                                                   Approved
+Room Detail                                                                                         Change
+Room Allocation           Live status of every room with occupancy, cleaning status, guest
+                          service flags and who is cleaning it; change status for one or many       Approved
+Task Sheets               rooms.                                                                    Change
+Task Sheet Detail                                                                                   Approved
+Duty Roster               Everything about one room: current status, guest, today's task,           Change
+Inspection Queue          notes, and its full history.
+Room Inspection                                                                                     Approved
+Room Discrepancies        Plan the day: generate task sheets automatically by credits and           Change
+                          sections, adjust by drag and drop, then publish to the attendants'        Approved
+Out of Order / Out of     phones and print.                                                         Change
+Service                                                                                             Approved
+Guest Service Status      All task sheets of the day with progress, so supervisors can follow       Change
+                          every attendant.                                                          Approved
+Turndown Service                                                                                    Change
+Queue Rooms & Priority    One attendant's rooms for the shift in order, with live progress;         Approved
+Public Area Cleaning      supervisors can add, remove, re-order or reassign rooms.                  Change
+Deep Cleaning & Projects                                                                            Approved
+                          Who works in housekeeping today and tomorrow, by shift and                Change
+Housekeeping Requests     section; marks absentees so allocation uses only staff on duty.
+                                                                                                    Approved
+Occupancy & Staffing      Rooms cleaned and waiting for a supervisor's inspection, with             Change
+Forecast                  arrivals first.                                                           Approved
+Log Book & Handover                                                                                 Change
+Attendant Productivity    Check a cleaned room against the checklist, score it, take photos,
+                          and either release it to the front desk or send it back for rework.       Approved
+                                                                                                    Change
+                          Compare the housekeeping check with the front desk status and             Approved
+                          resolve differences: sleeper, skipper, and person count                   Change
+                          differences.                                                              Approved
+                                                                                                    Change
+                          Rooms taken out of use for repair (out of order, removed from             Approved
+                          inventory) or briefly unavailable (out of service, still in inventory).   Change
+
+                          Rooms with do not disturb, make-up room requests, refused                 Approved
+                          service, green choice (no service), and the follow-up of rooms not        Change
+                          serviced.
+                                                                                                    Approved
+                          Evening turndown list: rooms eligible (VIP, suites, guest request,        Change
+                          rate plan) with status and who did them.                                  Approved
+                                                                                                    Change
+                          Arrivals waiting for a room and rooms marked for priority cleaning;       Approved
+                          the shared view with the front desk queue.                                Change
+
+                          Schedule and check cleaning of lobby, restaurants, corridors,
+                          washrooms, lifts, gym, pool deck and back-of-house areas.
+
+                          Plan periodic deep cleaning of rooms (mattress turning, carpet
+                          shampoo, curtain wash, chandelier, grout) and room projects, and
+                          track completion.
+
+                          Guest requests delivered by housekeeping (extra towels, pillows,
+                          baby cot, iron, toiletries, room freshening) with the time limit and
+                          who delivered.
+
+                          Forecast of departures, stayovers and arrivals for the next 14 days
+                          and the attendants needed per day, for roster planning.
+
+                          Shift log of events and instructions, handed over between shifts
+                          and read by the next supervisor.
+
+                          Productivity and quality of each attendant: rooms and credits per
+                          shift, minutes per room, inspection scores and rework.
+
+                          Page 4 of 8
+                                               Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+Screen                      What staff can do on it                                             Your review
+Housekeeping Reports
+Key Control                 All housekeeping reports with filters, print, export and scheduled   Approved
+VIP & Special Preparations  email.                                                               Change
+
+                            Issue and return of floor master keys and section keys to            Approved
+                            attendants and supervisors, with lost-key handling.                  Change
+
+                            Arrivals and in-house guests that need special room preparation:     Approved
+                            VIP amenities, preferences, celebrations, extra bed, baby cot,       Change
+                            accessibility items.
+
+SECTION 4
+
+Information recorded
+
+Bold items must always be filled in. Others are filled when available.
+
+Room status                                                 Task
+
+Room, status, who changed it, when, reason (for             Attendant, room, task type, start and finish
+backward changes); room condition and holds.                time; linen and amenities used; remarks.
+
+Inspection                                                  Out of order
+
+Checklist result, score, inspector, time; photos of         Room, from-to, reason; work order; who approved;
+failed items; work order raised.                            return status.
+
+Discrepancy                                                 Requests and VIP
+
+Room, what FO says, what HK found, resolution;              Room, item, time limit, who delivered; amenities
+who resolved.                                               placed.
+
+Is any information missing that your team needs to record?                               Your review
+________________________________________________
+                                                                                          Approved
+                                                                                          Change
+
+Messages and alerts
+
+Message / alert             When                                 How                            Your review
+
+Task list on the phone      When sheets are published or         Mobile app                      Approved
+                            changed                                                              Change
+
+Room ready                  Inspected room with a guest waiting  Front desk screen; guest        Approved
+                                                                 SMS / WhatsApp (optional)       Change
+
+Rework                      Inspection failed                    Attendant's phone with          Approved
+                                                                 photos                          Change
+
+DND too long                After the limit                      Duty manager and security       Approved
+                                                                                                 Change
+
+Alerts to managers: VIP room not ready 2 hours before arrival, rooms over the standard time, skips
+found, out-of-order approvals, requests overdue, keys not returned.
+
+                                               Page 5 of 8
+                                                      Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 5
+
+Reports and who can do what
+
+Reports you will get
+
+All reports can be viewed on screen, printed, or downloaded as PDF or Excel. Any report can be emailed automatically.
+
+Daily                               Staff                                  Control
+
+Room status report, task sheets,    Productivity, cleaning time per        Out-of-order history and lost
+inspection results, discrepancies.  room, inspection scores, rework.       room-nights, DND and refused
+                                                                           service, key log, requests within
+                                                                           time.
+
+Do you need any other report?                                                          Your review
+________________________________________________
+                                                                                        Approved
+                                                                                        Change
+
+Who can do what
+
+Each person gets their own login and sees only what their job needs.  = allowed, L = allowed up to their limit (section
+6), R = view only, -- = not allowed.
+
+Action                              Attenda  Supervi         Exec.  Front  FO Mgr  Enginee GM      Admin
+                                    nt       sor             HK     Desk           r
+
+View dashboard and board            O                                              R                R
+
+Change room status                  O                               L              --               --
+
+Set Inspected / release             --                              --     --      --               --
+
+Release without inspection          --            L                 --     --      --               --
+
+Generate / publish task             --            L                 --     --      --          --   --
+sheets
+
+Reassign rooms                      --                              --     --      --          --   --
+
+Duty roster                         --            R                 --     --      --          R    --
+
+Resolve discrepancies               --                                             --               --
+
+OOS                                 --                              --                              --
+
+OOO                                 --            --         L      --     L       L                --
+
+Return to service                   --            --                --     --                       --
+
+DND / service flags                 O                                              --               --
+
+Requests (create / deliver)         O                                              --               --
+
+PA and deep cleaning                O                               --     --      --          R    --
+
+Key control                         --                              --     --      --          R    --
+
+Productivity and reports            --            R                 R      R       R                R
+
+View guest names                    --                                             --               --
+
+Housekeeping settings (HKS)         --            --                --     --      --          R    
+
+Is this how responsibilities should be split in your hotel?                            Your review
+________________________________________________
+                                                                                        Approved
+                                                                                        Change
+
+                                                      Page 6 of 8
+                                   Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 6
+
+Approvals and limits
+
+These actions go to a manager for approval when they are above the person's limit. Requests reach
+the approver on screen and on their phone. If not answered within the set time, they move to the
+next level. Every decision is recorded.
+
+Action                             Our proposal                                        Your decision
+Out of order longer than 3 nights  Executive Housekeeper requests; Rooms Division
+                                   Manager / GM approves
+Release a room without             Floor Supervisor (with reason); reported daily
+inspection
+Publishing task sheets above       Executive Housekeeper only
+120% of maximum credits
+Correcting a past day's record     Executive Housekeeper (with reason)
+Returning a room to service with   Chief Engineer and Executive Housekeeper
+the work order still open
+Time before a request moves to     30 minutes
+the next level
+
+SECTION 7
+
+Hotel rules the system will follow
+
+These are our starting proposals. Please write your hotel's rule where it differs.
+
+Rule                               Our proposal                                        Your decision
+Is inspection required for every   Yes for departures, arrivals and VIP rooms; spot
+room?                              check 1 in 5 stayovers
+Pass mark for inspection           85%, and no critical item failed
+Maximum work per attendant per     16 credits (about 14 standard rooms)
+shift
+Linen change for stayover guests   Every 3rd night or on request
+Green choice (guest skips
+service)                           Offered; reward to be decided by the hotel (to
+DND welfare check                  confirm)
+
+Turndown                           At 14:00 and after 24 hours of DND, by duty
+Room occupancy checks for          manager with security
+discrepancies
+Shifts                             VIP 1-3 and suites; others on request (to confirm)
+
+Who can mark a room Inspected      11:00 and 17:00
+
+                                   Morning 07:00-15:30, Evening 15:00-23:30, Night
+                                   23:00-07:30 (to confirm)
+
+                                   Floor supervisors, assistant and executive
+                                   housekeeper
+
+                                   Page 7 of 8
+                                                                                        Housekeeping Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 8
+
+Not part of this phase
+
+These come in other modules or later phases and will connect to the Housekeeping Module:
+· Room attendants' phone screens (Housekeeping Mobile App document)
+· Guest laundry and house linen washing (Laundry document)
+· Minibar count and posting (Minibar document)
+· Linen and amenity stock and par levels (Linen & Amenities document)
+· Found items, claims and disposal (Lost & Found document)
+· Repairs and preventive maintenance (Engineering & Maintenance document)
+· Staff attendance and payroll (HR & Payroll document)
+· Door sensors and in-room energy controls (later, when the hardware is chosen)
+
+  Also needed from you: list of floors and sections with the attendants who work them, shift timings, your
+  current room inspection checklist, public areas list with cleaning frequencies, the deep-cleaning schedule,
+  VIP amenity standards, and samples of today's task sheet and discrepancy report.
+
+Approval
+
+I have reviewed this document. The Housekeeping Module may be built as described, with the
+changes noted in this document and below.
+
+  Other comments or changes
+
+Name       Designation
+
+Signature  Date
+
+Please return the signed copy to the project team. Development will start after approval.
+
+           Page 8 of 8
+

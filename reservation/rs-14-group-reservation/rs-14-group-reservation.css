@@ -1,0 +1,16 @@
+/* Show / hide logic: tabs, record switching, filters. Display toggles only, no design. */
+#list:target ~ .v-list {
+  display: block;
+}
+
+#GRP-0001:target ~ .v-GRP-0001 {
+  display: block;
+}
+
+#GRP-0002:target ~ .v-GRP-0002 {
+  display: block;
+}
+
+#GRP-0003:target ~ .v-GRP-0003 {
+  display: block;
+}

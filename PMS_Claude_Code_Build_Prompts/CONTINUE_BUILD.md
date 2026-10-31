@@ -1,0 +1,42 @@
+# CONTINUE_BUILD – where the build stands and how to carry on (any Claude account)
+
+**Say to Claude Code on any account:** "Continue the build by reading `PMS_Claude_Code_Build_Prompts/CONTINUE_BUILD.md`."
+
+> **Status line (updated after every screen):**
+> <!--STATUS-->2026-10-31 · STOPPED (usage limit) building prompt 05 LA: LA-01 … LA-07 with LA-P01 … LA-P05 and LA-05-1/2/3 Done; LA-08 + LA-P06 built, need a screenshot check; NEXT: verify LA-08, then LA-09, LA-10, LA-11 and outputs LA-O01…O06, reports LA-R01…R09 (pages they link to do not exist yet – check-links will show them until built). Builders (la_lib.py, la_data.py, build_laNN.py, write_docs.py, state.py) archived in ../live screens_ARCHIVE/la-builders-2026-10-31/ – set the scratch path, run python build_laNN.py, then python write_docs.py. Finished: 01 HKS, 02 HK, 04 LAS · Skipped: 03 HM<!--/STATUS-->
+
+## 1. What to read, in this order
+1. `CLAUDE.md` (project rules) and `docs/DESIGN_RULES_FROM_FEEDBACK.md` (the user's design rules – they win over the prompts).
+2. This file, then `PMS_Claude_Code_Build_Prompts/BUILD_PROGRESS.md` (checkbox list of every prompt and every screen code).
+3. The prompt being built (see the status line) – it is also saved in `docs/` as `<CODE>_BUILD_INSTRUCTIONS.md` – and its tracker `docs/<CODE>_BUILD_TRACKER.md`. Continue from the first tracker row that is not `Done`.
+4. For Housekeeping: `docs/HKS_HANDOFF.md` §6, `docs/HK_DEMO_DATA.md`, spec text `docs/spec-text/hk_*.txt`.
+
+## 2. Order of the prompts
+`00_README_Build_Order.md` – a setup before its module, then the numbers 01 → 47 (Housekeeping, Department, Management, Super Admin). The functional specifications / inventories / GM approvals of each module are the PDFs under `docs/03 - Housekeeping/`, `docs/04 - Department/`, `docs/05 - Management/`, `docs/06 - Super_Admin/`, `docs/07 - Finance/`; extract the text into `docs/spec-text/<code>_*.txt` before starting a module (as done for HK).
+
+## 3. How each screen is built (summary – details in the prompt Part A/B and the HKS handoff)
+* HTML + CSS only, no `<script>`. One folder per screen: `<module>/<code>-<name>/index.html` + `<code>-<name>.css`. Shared module CSS in `css/aviv/<module>.css`.
+* Unbuilt HK screens already exist as stubs (marker `<!-- hk-coming-stub -->`): replace the stub section inside `<main>` – keep the shell (sidebar, top bar, breadcrumb) exactly as it is.
+* For a new module: copy the shell of a built page, add the module's sidebar group to every page, create the tracker from the prompt's Part J and the stubs.
+* Premium look: navy hero / command cards (rule 24), callouts (25), `dt--hug` tables (26), room status colours `hk--<code>` (29).
+* After each screen: `python tools/check-links.py` (0 broken) · `python tools/check-housekeeping.py` (0 problems) · screenshot at 1440 and read it · mark the tracker row `Done` with evidence · **`python tools/build-progress.py`** (ticks the checkboxes) · update the status line above.
+
+## 3b. Optional helper scripts (2026-10-29)
+HK-02 onwards were written with small Python helpers that splice hand-designed HTML into the stub pages (the stub shell is kept byte-for-byte). They are archived in `../live screens_ARCHIVE/hk-builders-2026-10-29/` (`hkpage.py` = helpers: `fill()` for a stub page, `new_page()` for outputs, `modal()`, `sel()`, `radios()`, `toast()`…; `build_hkNN.py` + `hkNN.css` per screen; `stubs/` = the original stub pages; `hk_board.py`/`hk_data.py`/`sheets.py` = the room / task data). To reuse: copy the folder to a scratch place, set `PROJ` in `hkpage.py`, run `python build_hkNN.py`. **Never run a builder over a page that was edited by hand afterwards** – the HTML in the project is the source of truth.
+Patterns used: one modal per pop-up opened per record by a hidden `:target` marker inside it (`#p01-NNN`, `.modal:has(.pm:target)`), per-record content shown by generated CSS rules; toasts shown by `body:has(.pm[id^=…]:target)`; views as radio inputs; tabs as `:target` or radios.
+
+## 4. If the usage limit is close
+Mark the half-done screen `Building` in its tracker with what is missing, update the status line above, run `python tools/build-progress.py`, stop.
+
+## 5. Session log
+| Date | What was done |
+|---|---|
+| 2026-10-29 | Verified HKS complete. Added `tools/build-progress.py` → `BUILD_PROGRESS.md` + `/dev-tools/build-progress/`. Started HK-02. |
+| 2026-10-29 | **Prompt 04 LAS finished** (18 / 18 Done, 0 broken links). Prompt 03 HM skipped by the user (marked SKIPPED in BUILD_PROGRESS via `SKIPPED` in tools/build-progress.py). |
+| 2026-10-29 | **Prompt 02 HK finished**: HK-02 … HK-23 with all pop-ups, outputs HK-O01…O07, reports HK-R01…R13, background processes (System notes). 80 / 80 rows Done; check-links 0 broken; check-housekeeping 0 problems. Final documents: `docs/HK_NAVIGATION_MAP.md`, `docs/HK_FLOW_INDEX.md`, `docs/HK_FINAL_VERIFICATION.md`. Shared HK patterns added to `css/aviv/housekeeping.css` (.hkh, .hv, .pm, .pr, .hk-sys). |
+
+## 6. Next: prompt 05 LA – Laundry Module (03 HM was skipped by the user on 2026-10-29)
+1. Copy `PMS_Claude_Code_Build_Prompts/1_Housekeeping/05_LA_Laundry_Module_Build_Prompt.md` to `docs/LA_BUILD_INSTRUCTIONS.md`; create `docs/LA_BUILD_TRACKER.md` from its Part J (folders `laundry/la-NN-name/`); extract the PDFs in `docs/03 - Housekeeping/Laundry/PRAD-12 …/` with `pdftotext -layout` into `docs/spec-text/la_*.txt`.
+2. Use the LAS records (`docs/LAS_DEMO_DATA.md`: services, prices PV-2026-01, LND / DRY, vendors V-1021 / V-1034, machines, programmes, locations, LDY-/LCH- numbers) and the HK story (rooms, guests, attendants; HK-03 links laundry pickup to `coming-next/#LA-P01` – relink to the real LA-P01 when built, and LAS-10 "Preview bill" to LA-O01).
+3. Add a **Laundry** sidebar group (like the Housekeeping group) to every page and `js/core/nav.js`; page shells can be made with `lpage.py` (archive folder) using the HKS-02 template and `nav=`.
+4. Then 06 MBS → 07 MB → … in the order of `00_README_Build_Order.md`.

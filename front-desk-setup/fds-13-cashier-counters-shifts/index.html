@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cashier Counters &amp; Shifts · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="fds-13-cashier-counters-shifts.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="FDS-13" data-code="FDS-13" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup" open>
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item is-active" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="FDS-13" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code, filters and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <a class="fd-back" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-leads-to="FDS-01">← Front Desk Setup</a>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/front-desk-setup/fds-01-front-desk-setup-home/">Front Desk Setup</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Cashier Counters &amp; Shifts</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Cashier Counters &amp; Shifts</h1>
+              </div>
+              <span class="code-chip" title="Screen code">FDS-13</span>
+              <div class="page-header__actions">
+                <a class="btn" href="#log-FDS-13">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>Change log</a>
+                <a class="btn" href="#FDS-13a">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Shift timings</a>
+                <a class="btn" href="#FDS-13b">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>Denominations</a>
+                <a class="btn" href="/front-desk-setup/fds-o05-cashier-shift-report-template/" data-leads-to="FDS-O05">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Shift report template</a>
+              </div>
+            </div>
+          </header>
+          <div class="fd-stack">
+            <section class="card " data-code="FDS-13-counters">
+              <div class="fd-cardhead">
+                <h2 class="s-card-title">Counters</h2>
+                <a class="btn btn--primary" href="#FDS-P10">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>Add counter</a>
+              </div>
+              <div class="pgw">
+                <div class="s-scroll">
+                  <table class="dt__table dt--hug" data-code="FDS-13-counters">
+                    <caption class="sr-only">Counters list</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Counter</th>
+                        <th scope="col">Location</th>
+                        <th scope="col" class="dt__th--right">Opening float</th>
+                        <th scope="col">Printers</th>
+                        <th scope="col">Card machine</th>
+                        <th scope="col">Key encoder</th>
+                        <th scope="col">Status</th>
+                        <th scope="col"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="dt__td nw"><a class="fd-link" href="#FDS-P10-counters-c1"><strong>Front Desk 1</strong></a></td>
+                        <td class="dt__td nw">Lobby</td>
+                        <td class="dt__td dt__td--right num nw">₹5,000.00</td>
+                        <td class="dt__td nw">RP-01 receipt · A4-01</td>
+                        <td class="dt__td nw">HDFC-01</td>
+                        <td class="dt__td nw">Encoder 1</td>
+                        <td class="dt__td">
+                          <span class="pill pill--ready">
+                            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span>
+                        </td>
+                        <td class="dt__td nw"><a class="btn" href="#FDS-P10-counters-c1" aria-label="Edit Front Desk 1">Edit</a></td>
+                      </tr>
+                      <tr>
+                        <td class="dt__td nw"><a class="fd-link" href="#FDS-P10-counters-c2"><strong>Front Desk 2</strong></a></td>
+                        <td class="dt__td nw">Lobby (peak hours)</td>
+                        <td class="dt__td dt__td--right num nw">₹5,000.00</td>
+                        <td class="dt__td nw">–</td>
+                        <td class="dt__td nw">HDFC-02</td>
+                        <td class="dt__td nw">Encoder 2</td>
+                        <td class="dt__td">
+                          <span class="pill pill--ready">
+                            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span>
+                        </td>
+                        <td class="dt__td nw"><a class="btn" href="#FDS-P10-counters-c2" aria-label="Edit Front Desk 2">Edit</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <nav class="pg pg--off" aria-label="Table pages" title="All rows fit on one page – paging switches on when the list has more than 10 rows">
+                  <label class="pg-rpp">
+                    <span>Rows per page</span>
+                    <select class="pg-rpp__c" disabled>
+                      <option value="10" selected>10</option>
+                      <option value="15">15</option>
+                      <option value="20">20</option>
+                      <option value="25">25</option>
+                      <option value="30">30</option>
+                    </select>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </label>
+                  <div class="pg-set pg-set--10">
+                    <input class="pg-in" type="radio" name="pg1r10" id="pg1r10p1" checked>
+                    <label class="pg-n" for="pg1r10p1" aria-label="Page 1">1</label>
+                    <span class="pg-info">
+                      <span>Showing <b>1–2</b> of 2</span>
+                    </span>
+                    <span class="pg-prev">
+                      <span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                      </span>
+                    </span>
+                    <span class="pg-next">
+                      <span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="pg-set pg-set--15">
+                    <input class="pg-in" type="radio" name="pg1r15" id="pg1r15p1" checked>
+                    <label class="pg-n" for="pg1r15p1" aria-label="Page 1">1</label>
+                    <span class="pg-info"><span>Showing <b>1–2</b> of 2</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                      </span></span><span class="pg-next"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                      </span></span>
+                  </div>
+                  <div class="pg-set pg-set--20">
+                    <input class="pg-in" type="radio" name="pg1r20" id="pg1r20p1" checked>
+                    <label class="pg-n" for="pg1r20p1" aria-label="Page 1">1</label>
+                    <span class="pg-info"><span>Showing <b>1–2</b> of 2</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                      </span></span><span class="pg-next"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                      </span></span>
+                  </div>
+                  <div class="pg-set pg-set--25">
+                    <input class="pg-in" type="radio" name="pg1r25" id="pg1r25p1" checked>
+                    <label class="pg-n" for="pg1r25p1" aria-label="Page 1">1</label>
+                    <span class="pg-info"><span>Showing <b>1–2</b> of 2</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                      </span></span><span class="pg-next"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                      </span></span>
+                  </div>
+                  <div class="pg-set pg-set--30">
+                    <input class="pg-in" type="radio" name="pg1r30" id="pg1r30p1" checked>
+                    <label class="pg-n" for="pg1r30p1" aria-label="Page 1">1</label>
+                    <span class="pg-info"><span>Showing <b>1–2</b> of 2</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                      </span></span><span class="pg-next"><span class="pg-arr is-off">
+                        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                      </span></span>
+                  </div>
+                </nav>
+              </div>
+            </section>
+            <form class="" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <section class="fd-sec">
+                <h2 class="fd-sec__t">Cash control rules</h2>
+                <p class="fd-sec__d">Rules the cashier shift (FD-18) follows.</p>
+                <div class="s-grid2">
+                  <div class="field field--toggle">
+                    <label class="sw" for="f239">
+                      <input id="f239" type="checkbox" role="switch" name="shift_pay" checked>
+                      <span class="sw__track">
+                      </span>Shift needed for payments</label>
+                    <span class="field__hint">Open-shift guard (FD-X23)</span>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f240">
+                      <input id="f240" type="checkbox" role="switch" name="one" checked>
+                      <span class="sw__track">
+                      </span>One open shift per user</label>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f241">
+                      <input id="f241" type="checkbox" role="switch" name="logout" checked>
+                      <span class="sw__track">
+                      </span>Block logout with open shift</label>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f242">
+                      <input id="f242" type="checkbox" role="switch" name="blind" checked>
+                      <span class="sw__track">
+                      </span>Blind cash count</label>
+                    <span class="field__hint">Expected cash is hidden until the count is entered</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f243">Variance allowed without approval <span class="field__req" title="Required">*</span></label>
+                    <div class="field__wrap field__wrap--money">
+                      <span class="field__prefix">₹</span><input class="field__input num" id="f243" type="number" inputmode="decimal" value="100.00" name="variance" required step="0.01">
+                    </div>
+                    <span class="field__hint">Above this the supervisor approves (FD-P25): up to ₹500 supervisor, above that Front Office Manager</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f244">Cash handover to finance required</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f244" name="handover">
+                        <option value="At shift close">At shift close</option>
+                        <option value="At day end" selected>At day end</option>
+                        <option value="Not required">Not required</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f245">
+                      <input id="f245" type="checkbox" role="switch" name="batch" checked>
+                      <span class="sw__track">
+                      </span>Card batch settlement check</label>
+                    <span class="field__hint">In night audit step 9</span>
+                  </div>
+                </div>
+              </section>
+              <div class="fd-formfoot">
+                <span class="fd-spacer">Changes are written to the setup audit log (FDS-X07).</span>
+                <button class="btn btn--primary" type="submit">Save rules</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--full" id="FDS-P10-counters-c1" data-code="FDS-P10" role="dialog" aria-modal="true" aria-labelledby="FDS-P10-counters-c1-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <div class="modal__head">
+                <a class="modal__back" href="#main">← Back</a>
+                <div>
+                  <h2 class="modal__title" id="FDS-P10-counters-c1-t">Counter form: Front Desk 1</h2>
+                  <p class="modal__desc">Changes are written to the setup audit log (FDS-X07).</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-grid2">
+                  <div class="field">
+                    <label class="field__label" for="f217">Counter name <span class="field__req" title="Required">*</span></label>
+                    <input class="field__input" id="f217" type="text" value="Front Desk 1" name="name" required maxlength="40">
+                    <span class="field__hint">e.g. Front Desk 1, Front Desk 2, Night Audit</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f218">Location</label>
+                    <input class="field__input" id="f218" type="text" value="Lobby" name="location" maxlength="40">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f219">Default opening float <span class="field__req" title="Required">*</span></label>
+                    <div class="field__wrap field__wrap--money">
+                      <span class="field__prefix">₹</span><input class="field__input num" id="f219" type="number" inputmode="decimal" value="5000.00" name="float" required step="0.01">
+                    </div>
+                    <span class="field__hint">Hotel rule: ₹5,000 per counter</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f220">Receipt printer / A4 printer</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f220" name="printer">
+                        <option value="RP-01 receipt · A4-01" selected>RP-01 receipt · A4-01</option>
+                        <option value="RP-02 receipt · A4-02">RP-02 receipt · A4-02</option>
+                        <option value="–">–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-16</span>
+                  </div>
+                  <fieldset class="field fd-fieldset">
+                    <legend class="field__label">Card machines</legend>
+                    <div class="row fd-multi">
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-01" checked>
+                        <span class="check__box">
+                        </span>HDFC-01</label>
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-02">
+                        <span class="check__box">
+                        </span>HDFC-02</label>
+                    </div>
+                    <span class="field__hint">From FDS-12</span>
+                  </fieldset>
+                  <div class="field">
+                    <label class="field__label" for="f222">Key encoder</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f222" name="encoder">
+                        <option value="Encoder 1" selected>Encoder 1</option>
+                        <option value="Encoder 2">Encoder 2</option>
+                        <option value="–">–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-15</span>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f223">
+                      <input id="f223" type="checkbox" role="switch" name="active" checked>
+                      <span class="sw__track">
+                      </span>Active</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn btn--danger fd-spacer" href="#deact-FDS-13-counters-c1">Deactivate</a>
+                <button class="btn" type="submit" name="then" value="new">Save &amp; New</button>
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--sm" id="deact-FDS-13-counters-c1" data-code="CM-P07" role="alertdialog" aria-modal="true" aria-labelledby="deact-FDS-13-counters-c1-t">
+            <a class="modal__backdrop" href="#FDS-P10-counters-c1" aria-label="Cancel" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#deactivated" method="get">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="deact-FDS-13-counters-c1-t">Deactivate Front Desk 1?</h2>
+                </div>
+                <a class="modal__close" href="#FDS-P10-counters-c1" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <p>Items already used in transactions are deactivated, never deleted. Front Desk 1 will no longer be offered on new transactions.</p>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#FDS-P10-counters-c1">Cancel</a>
+                <button class="btn btn--danger" type="submit">Deactivate</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--full" id="FDS-P10-counters-c2" data-code="FDS-P10" role="dialog" aria-modal="true" aria-labelledby="FDS-P10-counters-c2-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <div class="modal__head">
+                <a class="modal__back" href="#main">← Back</a>
+                <div>
+                  <h2 class="modal__title" id="FDS-P10-counters-c2-t">Counter form: Front Desk 2</h2>
+                  <p class="modal__desc">Changes are written to the setup audit log (FDS-X07).</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-grid2">
+                  <div class="field">
+                    <label class="field__label" for="f224">Counter name <span class="field__req" title="Required">*</span></label>
+                    <input class="field__input" id="f224" type="text" value="Front Desk 2" name="name" required maxlength="40">
+                    <span class="field__hint">e.g. Front Desk 1, Front Desk 2, Night Audit</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f225">Location</label>
+                    <input class="field__input" id="f225" type="text" value="Lobby (peak hours)" name="location" maxlength="40">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f226">Default opening float <span class="field__req" title="Required">*</span></label>
+                    <div class="field__wrap field__wrap--money">
+                      <span class="field__prefix">₹</span><input class="field__input num" id="f226" type="number" inputmode="decimal" value="5000.00" name="float" required step="0.01">
+                    </div>
+                    <span class="field__hint">Hotel rule: ₹5,000 per counter</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f227">Receipt printer / A4 printer</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f227" name="printer">
+                        <option value="RP-01 receipt · A4-01">RP-01 receipt · A4-01</option>
+                        <option value="RP-02 receipt · A4-02">RP-02 receipt · A4-02</option>
+                        <option value="–" selected>–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-16</span>
+                  </div>
+                  <fieldset class="field fd-fieldset">
+                    <legend class="field__label">Card machines</legend>
+                    <div class="row fd-multi">
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-01">
+                        <span class="check__box">
+                        </span>HDFC-01</label>
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-02" checked>
+                        <span class="check__box">
+                        </span>HDFC-02</label>
+                    </div>
+                    <span class="field__hint">From FDS-12</span>
+                  </fieldset>
+                  <div class="field">
+                    <label class="field__label" for="f229">Key encoder</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f229" name="encoder">
+                        <option value="Encoder 1">Encoder 1</option>
+                        <option value="Encoder 2" selected>Encoder 2</option>
+                        <option value="–">–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-15</span>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f230">
+                      <input id="f230" type="checkbox" role="switch" name="active" checked>
+                      <span class="sw__track">
+                      </span>Active</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn btn--danger fd-spacer" href="#deact-FDS-13-counters-c2">Deactivate</a>
+                <button class="btn" type="submit" name="then" value="new">Save &amp; New</button>
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--sm" id="deact-FDS-13-counters-c2" data-code="CM-P07" role="alertdialog" aria-modal="true" aria-labelledby="deact-FDS-13-counters-c2-t">
+            <a class="modal__backdrop" href="#FDS-P10-counters-c2" aria-label="Cancel" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#deactivated" method="get">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="deact-FDS-13-counters-c2-t">Deactivate Front Desk 2?</h2>
+                </div>
+                <a class="modal__close" href="#FDS-P10-counters-c2" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <p>Items already used in transactions are deactivated, never deleted. Front Desk 2 will no longer be offered on new transactions.</p>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#FDS-P10-counters-c2">Cancel</a>
+                <button class="btn btn--danger" type="submit">Deactivate</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--full" id="FDS-P10" data-code="FDS-P10" role="dialog" aria-modal="true" aria-labelledby="FDS-P10-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <div class="modal__head">
+                <a class="modal__back" href="#main">← Back</a>
+                <div>
+                  <h2 class="modal__title" id="FDS-P10-t">Add counter</h2>
+                  <p class="modal__desc">Counter name, float and devices.</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-grid2">
+                  <div class="field">
+                    <label class="field__label" for="f231">Counter name <span class="field__req" title="Required">*</span></label>
+                    <input class="field__input" id="f231" type="text" value="" name="name" required maxlength="40">
+                    <span class="field__hint">e.g. Front Desk 1, Front Desk 2, Night Audit</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f232">Location</label>
+                    <input class="field__input" id="f232" type="text" value="" name="location" maxlength="40">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f233">Default opening float <span class="field__req" title="Required">*</span></label>
+                    <div class="field__wrap field__wrap--money">
+                      <span class="field__prefix">₹</span><input class="field__input num" id="f233" type="number" inputmode="decimal" value="5000.00" name="float" required step="0.01">
+                    </div>
+                    <span class="field__hint">Hotel rule: ₹5,000 per counter</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="f234">Receipt printer / A4 printer</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f234" name="printer">
+                        <option value="RP-01 receipt · A4-01">RP-01 receipt · A4-01</option>
+                        <option value="RP-02 receipt · A4-02">RP-02 receipt · A4-02</option>
+                        <option value="–">–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-16</span>
+                  </div>
+                  <fieldset class="field fd-fieldset">
+                    <legend class="field__label">Card machines</legend>
+                    <div class="row fd-multi">
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-01">
+                        <span class="check__box">
+                        </span>HDFC-01</label>
+                      <label class="check">
+                        <input class="check__input" type="checkbox" name="machines" value="HDFC-02">
+                        <span class="check__box">
+                        </span>HDFC-02</label>
+                    </div>
+                    <span class="field__hint">From FDS-12</span>
+                  </fieldset>
+                  <div class="field">
+                    <label class="field__label" for="f236">Key encoder</label>
+                    <div class="field__wrap">
+                      <select class="field__input field__input--select" id="f236" name="encoder">
+                        <option value="Encoder 1">Encoder 1</option>
+                        <option value="Encoder 2">Encoder 2</option>
+                        <option value="–">–</option>
+                      </select>
+                      <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </div>
+                    <span class="field__hint">From FDS-15</span>
+                  </div>
+                  <div class="field field--toggle">
+                    <label class="sw" for="f237">
+                      <input id="f237" type="checkbox" role="switch" name="active" checked>
+                      <span class="sw__track">
+                      </span>Active</label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <button class="btn" type="submit" name="then" value="new">Save &amp; New</button>
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--lg" id="FDS-13a" data-code="FDS-13a" role="dialog" aria-modal="true" aria-labelledby="FDS-13a-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="FDS-13a-t">Shift timings</h2>
+                  <p class="modal__desc">Morning, evening and night shift times.</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <p class="fd-muted">Hotel rule: Morning 7 am–3 pm, Evening 3 pm–11 pm, Night 11 pm–7 am.</p>
+                <div class="s-scroll">
+                  <table class="dt__table dt--hug">
+                    <caption class="sr-only">Shift timings</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Shift</th>
+                        <th scope="col">Start</th>
+                        <th scope="col">End</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="dt__td"><input class="field__input" name="sn-1" value="Morning" required aria-label="Shift 1 name"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="ss-1" value="07:00" required aria-label="Shift 1 start"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="se-1" value="15:00" required aria-label="Shift 1 end"></td>
+                      </tr>
+                      <tr>
+                        <td class="dt__td"><input class="field__input" name="sn-2" value="Evening" required aria-label="Shift 2 name"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="ss-2" value="15:00" required aria-label="Shift 2 start"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="se-2" value="23:00" required aria-label="Shift 2 end"></td>
+                      </tr>
+                      <tr>
+                        <td class="dt__td"><input class="field__input" name="sn-3" value="Night" required aria-label="Shift 3 name"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="ss-3" value="23:00" required aria-label="Shift 3 start"></td>
+                        <td class="dt__td"><input class="field__input num" type="time" name="se-3" value="07:00" required aria-label="Shift 3 end"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--lg" id="FDS-13b" data-code="FDS-13b" role="dialog" aria-modal="true" aria-labelledby="FDS-13b-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="/front-desk-setup/fds-13-cashier-counters-shifts/#done" method="get">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="FDS-13b-t">Cash denominations</h2>
+                  <p class="modal__desc">Notes and coins used in the cash count.</p>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="pgw">
+                  <div class="s-scroll">
+                    <table class="srt dt__table dt--hug" style="--srt-cols:auto auto auto">
+                      <caption class="sr-only">Denominations</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col"><input class="srt-i srt-a0" type="radio" name="stfds130" id="stfds130-0a" aria-label="Sort by Type, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds130" id="stfds130-0d" aria-label="Sort by Type, highest or Z first"><label class="srt-l srt-l--a" for="stfds130-0a">Type</label><label class="srt-l srt-l--d" for="stfds130-0d" aria-hidden="true">Type</label></th>
+                          <th scope="col" class="dt__th--right"><input class="srt-i srt-a1" type="radio" name="stfds130" id="stfds130-1a" aria-label="Sort by Value, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stfds130" id="stfds130-1d" aria-label="Sort by Value, highest or Z first"><label class="srt-l srt-l--a" for="stfds130-1a">Value</label><label class="srt-l srt-l--d" for="stfds130-1d" aria-hidden="true">Value</label></th>
+                          <th scope="col">Used in the cash count</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style="--k0:2;--k1:9">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹500</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n500" checked aria-label="Use ₹500 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:2;--k1:8">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹200</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n200" checked aria-label="Use ₹200 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:2;--k1:7">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹100</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n100" checked aria-label="Use ₹100 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:2;--k1:6">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹50</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n50" checked aria-label="Use ₹50 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:2;--k1:5">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹20</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n20" checked aria-label="Use ₹20 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:2;--k1:4">
+                          <td class="dt__td">Note</td>
+                          <td class="dt__td num">₹10</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-n10" checked aria-label="Use ₹10 note">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:1;--k1:5">
+                          <td class="dt__td">Coin</td>
+                          <td class="dt__td num">₹20</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-c20" checked aria-label="Use ₹20 coin">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:1;--k1:4">
+                          <td class="dt__td">Coin</td>
+                          <td class="dt__td num">₹10</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-c10" checked aria-label="Use ₹10 coin">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:1;--k1:3">
+                          <td class="dt__td">Coin</td>
+                          <td class="dt__td num">₹5</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-c5" checked aria-label="Use ₹5 coin">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:1;--k1:2">
+                          <td class="dt__td">Coin</td>
+                          <td class="dt__td num">₹2</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-c2" checked aria-label="Use ₹2 coin">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                        <tr style="--k0:1;--k1:1">
+                          <td class="dt__td">Coin</td>
+                          <td class="dt__td num">₹1</td>
+                          <td class="dt__td">
+                            <label class="sw">
+                              <input type="checkbox" role="switch" name="den-c1" checked aria-label="Use ₹1 coin">
+                              <span class="sw__track">
+                              </span>
+                            </label>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <nav class="pg" aria-label="Table pages">
+                    <label class="pg-rpp">
+                      <span>Rows per page</span>
+                      <select class="pg-rpp__c">
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                        <option value="20">20</option>
+                        <option value="25">25</option>
+                        <option value="30">30</option>
+                      </select>
+                      <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                    </label>
+                    <div class="pg-set pg-set--10">
+                      <input class="pg-in" type="radio" name="pg2r10" id="pg2r10p1" checked>
+                      <label class="pg-n" for="pg2r10p1" aria-label="Page 1">1</label>
+                      <input class="pg-in" type="radio" name="pg2r10" id="pg2r10p2">
+                      <label class="pg-n" for="pg2r10p2" aria-label="Page 2">2</label>
+                      <span class="pg-info">
+                        <span>Showing <b>1–10</b> of 11</span><span>Showing <b>11–11</b> of 11</span>
+                      </span>
+                      <span class="pg-prev">
+                        <span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </span>
+                      <label class="pg-arr" for="pg2r10p1" title="Previous page">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </label>
+                      </span><span class="pg-next">
+                      <label class="pg-arr" for="pg2r10p2" title="Next page">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </label>
+                      <span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </span>
+                      </span>
+                    </div>
+                    <div class="pg-set pg-set--15">
+                      <input class="pg-in" type="radio" name="pg2r15" id="pg2r15p1" checked>
+                      <label class="pg-n" for="pg2r15p1" aria-label="Page 1">1</label>
+                      <span class="pg-info"><span>Showing <b>1–11</b> of 11</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </span></span><span class="pg-next"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </span></span>
+                    </div>
+                    <div class="pg-set pg-set--20">
+                      <input class="pg-in" type="radio" name="pg2r20" id="pg2r20p1" checked>
+                      <label class="pg-n" for="pg2r20p1" aria-label="Page 1">1</label>
+                      <span class="pg-info"><span>Showing <b>1–11</b> of 11</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </span></span><span class="pg-next"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </span></span>
+                    </div>
+                    <div class="pg-set pg-set--25">
+                      <input class="pg-in" type="radio" name="pg2r25" id="pg2r25p1" checked>
+                      <label class="pg-n" for="pg2r25p1" aria-label="Page 1">1</label>
+                      <span class="pg-info"><span>Showing <b>1–11</b> of 11</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </span></span><span class="pg-next"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </span></span>
+                    </div>
+                    <div class="pg-set pg-set--30">
+                      <input class="pg-in" type="radio" name="pg2r30" id="pg2r30p1" checked>
+                      <label class="pg-n" for="pg2r30p1" aria-label="Page 1">1</label>
+                      <span class="pg-info"><span>Showing <b>1–11</b> of 11</span></span><span class="pg-prev"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-left"/></svg>
+                        </span></span><span class="pg-next"><span class="pg-arr is-off">
+                          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                        </span></span>
+                    </div>
+                  </nav>
+                </div>
+                <div class="fd-sec" style="margin-top:16px">
+                  <div class="field field--toggle">
+                    <label class="sw" for="f238">
+                      <input id="f238" type="checkbox" role="switch" name="fxcount" checked>
+                      <span class="sw__track">
+                      </span>Foreign currency count</label>
+                    <span class="field__hint">Count foreign notes held from exchange (FD-19)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Cancel</a>
+                <button class="btn btn--primary" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--lg" id="log-FDS-13" data-code="FDS-13-log" role="dialog" aria-modal="true" aria-labelledby="log-FDS-13-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <div class="modal__box">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="log-FDS-13-t">Change log – Cashier Counters & Shifts</h2>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-scroll">
+                  <table class="srt dt__table " style="--srt-cols:auto auto auto auto auto">
+                    <caption class="sr-only">Change log</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><input class="srt-i srt-a0" type="radio" name="stfds131" id="stfds131-0a" aria-label="Sort by When, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds131" id="stfds131-0d" aria-label="Sort by When, highest or Z first"><label class="srt-l srt-l--a" for="stfds131-0a">When</label><label class="srt-l srt-l--d" for="stfds131-0d" aria-hidden="true">When</label></th>
+                        <th scope="col"><input class="srt-i srt-a1" type="radio" name="stfds131" id="stfds131-1a" aria-label="Sort by User, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stfds131" id="stfds131-1d" aria-label="Sort by User, highest or Z first"><label class="srt-l srt-l--a" for="stfds131-1a">User</label><label class="srt-l srt-l--d" for="stfds131-1d" aria-hidden="true">User</label></th>
+                        <th scope="col">Setting</th>
+                        <th scope="col"><input class="srt-i srt-a3" type="radio" name="stfds131" id="stfds131-3a" aria-label="Sort by Old → new, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stfds131" id="stfds131-3d" aria-label="Sort by Old → new, highest or Z first"><label class="srt-l srt-l--a" for="stfds131-3a">Old → new</label><label class="srt-l srt-l--d" for="stfds131-3d" aria-hidden="true">Old → new</label></th>
+                        <th scope="col"><input class="srt-i srt-a4" type="radio" name="stfds131" id="stfds131-4a" aria-label="Sort by Note, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stfds131" id="stfds131-4d" aria-label="Sort by Note, highest or Z first"><label class="srt-l srt-l--a" for="stfds131-4a">Note</label><label class="srt-l srt-l--d" for="stfds131-4d" aria-hidden="true">Note</label></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="--k0:3;--k1:1;--k3:3;--k4:3">
+                        <td class="dt__td nw">22 Oct 09:12</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Cashier Counters & Shifts</td>
+                        <td class="dt__td nw">Updated settings</td>
+                        <td class="dt__td nw">Saved from this screen</td>
+                      </tr>
+                      <tr style="--k0:2;--k1:2;--k3:2;--k4:2">
+                        <td class="dt__td nw">21 Oct 17:40</td>
+                        <td class="dt__td nw">System Admin</td>
+                        <td class="dt__td">Cashier Counters & Shifts</td>
+                        <td class="dt__td">Reviewed with the GM approval document</td>
+                        <td class="dt__td nw">No change</td>
+                      </tr>
+                      <tr style="--k0:1;--k1:1;--k3:1;--k4:1">
+                        <td class="dt__td nw">20 Oct 11:05</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Cashier Counters & Shifts</td>
+                        <td class="dt__td nw">Created demo values</td>
+                        <td class="dt__td nw">Initial setup</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fd-muted">Every change is recorded with the user, the time and the old and new value (FDS-X07).</p>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Close</a>
+              </div>
+            </div>
+          </div>
+          <div class="fd-toast" id="done" role="status" aria-live="polite">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
+            <div class="fd-toast__text">
+              Setting saved<small>The change was written to the setup audit log.</small>
+            </div>
+            <a class="fd-toast__x" href="#main" aria-label="Dismiss">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+            </a>
+          </div>
+          <div class="fd-toast fd-toast--warn" id="deactivated" role="status" aria-live="polite">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+            <div class="fd-toast__text">
+              Setting deactivated<small>It is kept for history and no longer offered on new transactions.</small>
+            </div>
+            <a class="fd-toast__x" href="#main" aria-label="Dismiss">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+            </a>
+          </div>
+          <div class="fd-toast" id="exported" role="status" aria-live="polite">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
+            <div class="fd-toast__text">
+              Export ready<small>Downloaded as Excel.</small>
+            </div>
+            <a class="fd-toast__x" href="#main" aria-label="Dismiss">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+            </a>
+          </div>
+          <!-- Help box: purpose of the screen, where it is opened from, where it leads to -->
+          <details class="helpbox">
+            <summary>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg> Help for this screen <span class="code-chip">FDS-13</span>
+            </summary>
+            <dl class="helpbox__body">
+              <dt>What it is for</dt>
+              <dd>Counters, opening float, shift timings, cash denominations, close and variance rules</dd>
+              <dt>Opened from</dt>
+              <dd><a href="/front-desk-setup/fds-01-front-desk-setup-home/">FDS-01</a></dd>
+              <dt>Leads to</dt>
+              <dd>
+                <a href="/front-desk-setup/fds-13-cashier-counters-shifts/#FDS-13a">FDS-13a</a>, <a href="/front-desk-setup/fds-13-cashier-counters-shifts/#FDS-13b">FDS-13b</a>, <a href="/front-desk-setup/fds-13-cashier-counters-shifts/#FDS-P10">FDS-P10</a>
+              </dd>
+              <dt>Note</dt>
+              <dd>Static screen (HTML and CSS only): it shows the layout, fields and sample data. Saving and live data come when the backend is connected.</dd>
+            </dl>
+          </details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

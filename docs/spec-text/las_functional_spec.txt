@@ -1,0 +1,1024 @@
+HOTEL PMS / HMS
+
+Laundry Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Laundry Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LAS (setup for LA)
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                         Laundry Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Price list version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up laundry before go-live . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.3 Changing prices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    LAS-01 Laundry Setup Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    LAS-02 Service Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LAS-P01 Service Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LAS-03 Items & Price List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LAS-P02 Item Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LAS-04 Posting & Tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    LAS-05 Liability & Laundry List Terms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    LAS-06 Laundry Vendors & Rate Cards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    LAS-P03 Vendor Rate Card . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LAS-07 Machines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LAS-08 Wash Programmes & Dosage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LAS-09 Linen Exchange Locations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LAS-10 Numbering, Prints & Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+                                                                                         Page 2 of 23
+                                                                                                                                         Laundry Setup - Functional Specification
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 23
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 23
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+                                                                                         Page 3 of 23
+                                                           Laundry Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Laundry Setup module: the masters and settings the Laundry module (LA)
+needs - service types and turnaround times, guest laundry items and the price list, charge codes and
+tax, damage liability rules, laundry vendors and rate cards, machines, wash programmes and chemical
+dosage, uniform types, numbering and alerts.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+                                                           Linen item master and par levels (Linen & Amenities
+ In scope (Laundry Setup)                                  Setup - LNS)
+ Laundry setup home                                        Charge code master (Front Desk Setup FDS-08) - only
+                                                           linked here
+ Service types (regular, express, same-day, pressing, dry
+ clean) with turnaround, cut-off times, surcharges and     Vendor master creation and payment terms (Purchase /
+ working days                                              Accounts Payable)
+ Guest laundry item master and price list by service       Chemical items and stock (Stores)
+
+ Charge code, SAC and GST mapping for posting
+ Damage and loss liability rules and laundry-list terms
+ Laundry vendors and vendor rate cards
+ Machines and capacities
+ Wash programmes and chemical dosage
+ Laundry locations and departments for linen exchange
+ Numbering, tags and print layouts
+ Posting rules and alerts
+
+1.3 Conventions used in this document
+
+Item             Meaning
+
+Screen code      LAS-nn main screens; LAS-nn-n sub-screens (tabs, steps, panels); LAS-Pnn pop-up windows;
+                 LAS-Xnn background (off-screen) processes; LAS-Rnn reports; LAS-Onn outputs (prints, PDFs,
+                 messages). Codes are proposed and can be renumbered.
+
+Req.             M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                 automatic (system-filled, read-only).
+
+Field types      Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                 Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                 master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                 upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date    The hotel's working date set by the night audit. All "today" checks use the business date, not
+                 the computer clock.
+
+Web app          The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                 and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role             Typical person                            Main use of the module
+                                                           Items, prices, services, programmes, vendors' rate cards
+Laundry Manager  Head of laundry
+
+                                  Page 4 of 23
+                                                           Laundry Setup - Functional Specification
+
+Role                     Typical person            Main use of the module
+                                                   Approves price list and liability rules
+Executive Housekeeper Head of housekeeping         Charge code and tax mapping, vendor rate cards check
+                                                   Numbering, print layouts, alerts
+Accounts                 Accountant
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Laundry (LA)             Uses every setting here.
+
+Front Desk Setup (FDS) Charge codes and tax (FDS-08); laundry charge codes are linked.
+
+Linen & Amenities Setup  Linen and uniform items used in exchange and vendor rate cards.
+(LNS)
+
+Purchase (PR) / Stores   Vendor master; chemical items.
+(ST)
+
+                                             Page 5 of 23
+                                                                         Laundry Setup - Functional Specification
+
+2. Screen Inventory
+
+The Laundry Setup has 10 main screens, 0 sub-screens, 3 pop-up windows, 3 background processes
+and 2 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                    Type          Purpose                                      Opened from
+LAS-01   Laundry Setup Home        Setup hub     Checklist of laundry settings with status    Menu
+                                                 and links.
+LAS-02   Service Types             Setup list    Laundry services, turnaround and             LAS-01
+                                                 surcharges.
+LAS-P01  Service Form              Pop-up        Create or edit a laundry service.            LAS-02
+LAS-03   Items & Price List        Setup list    Guest laundry items and prices for each      Menu
+                                                 service, with validity dates.
+LAS-P02  Item Form                 Pop-up        Create or edit a laundry item.               LAS-03
+LAS-04   Posting & Tax             Setup         How laundry charges post to folios.          Menu
+                                   form
+LAS-05   Liability & Laundry List  Setup         Damage and loss rules and the terms          Menu
+         Terms                     form          printed on the laundry list.
+LAS-06   Laundry Vendors &         Setup list    Outside laundries and their rates.           Menu
+         Rate Cards
+LAS-P03  Vendor Rate Card          Pop-up        Enter a vendor's rates.                      LAS-06
+LAS-07   Machines                  Setup list    Laundry machines and capacities.             Menu
+LAS-08   Wash Programmes &         Setup list    Wash programmes and chemical dosage          Menu
+         Dosage                                  per kg.
+LAS-09   Linen Exchange            Setup list    Departments and locations that exchange      Menu
+         Locations                               linen with the laundry.
+LAS-10   Numbering, Prints &       Setup         Number series, tag and print layouts, alert  LAS-01
+         Alerts                    form          thresholds.
+
+2.1 Background (off-screen) processes
+
+Code     Process                   Runs when               What it does
+
+LAS-X01 Setup validation           Validate on LAS-01      Checks services, prices for every active item, charge
+                                                           codes linked, liability text
+
+LAS-X02  Price version switch      Midnight of valid-from  Activates the new price list version
+                                   date
+
+LAS-X03 Setup audit logger         Every change            Old and new values, user, time
+
+2.2 Outputs and reports
+
+Code     Name                      Content                               Format / filters
+                                                                         Print / PDF
+LAS-O01  Guest laundry list        Items, prices, services, terms
+         (room form)                                                     PDF
+
+LAS-O02 Price list                 All prices by service
+
+                                                 Page 6 of 23
+                                                                                                                                         Laundry Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Laundry Setup connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                            Figure 1. Laundry Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Setup Home          LAS-01  Checklist
+
+Services            LAS-02  Service types and times
+
+Items & Prices      LAS-03  Item master and price list
+
+Posting & Tax       LAS-04  Charge codes, tax, posting rules
+
+Liability           LAS-05  Damage / loss rules, laundry list terms
+
+Vendors             LAS-06  Vendor rate cards
+
+Machines &          LAS-07  Machines; LAS-08 programmes
+Programmes
+
+Locations           LAS-09  Departments for linen exchange
+
+Numbering & Alerts  LAS-10  Numbering, tags, prints, alerts
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 23
+                                                                                    Laundry Setup - Functional Specification
+
+4. Workflows
+
+4.1 Price list version
+
+Status                                                Figure 2. Price list version  Set by           Can move to
+Draft       Meaning                                                                 Laundry Manager  Pending approval
+Pending     New version being prepared                                              System           Approved, Draft
+approval    Waiting for approval                                                                     (rejected)
+Approved                                                                                             Active
+Active      Will apply from valid-from date                                         Approver         Superseded
+Superseded  In use                                                                  LAS-X02          --
+            Replaced by a newer version                                             LAS-X02
+
+4.2 Setting up laundry before go-live
+
+                                                                Figure 3. Setting up laundry before go-live
+
+1. Services, turnaround and surcharges are created (LAS-02).
+2. Items and prices are entered or imported and the price list is approved (LAS-03).
+3. Charge codes and posting rules are linked with Accounts (LAS-04).
+4. Liability rules and laundry list terms are approved (LAS-05); the guest laundry list is printed for rooms.
+5. Vendors, machines, programmes and exchange locations are entered (LAS-06 to LAS-09); numbering
+
+     and alerts set (LAS-10).
+6. Validation on LAS-01 shows no missing items.
+
+Screen path: LAS-02  LAS-03  LAS-04  LAS-05  LAS-06 ... LAS-10  LAS-01
+
+                                                                                         Page 8 of 23
+                                                                                                                                         Laundry Setup - Functional Specification
+
+4.3 Changing prices
+
+1. The Laundry Manager creates a new price version with a future valid-from date.
+2. The version goes for approval to the Executive Housekeeper (and GM when set).
+3. On the valid-from date LAS-X02 activates it; orders before that date keep the old prices.
+
+Screen path: LAS-03  DA-03  LAS-X02
+
+                                                                                         Page 9 of 23
+                                                                       Laundry Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LAS-01 Laundry Setup Home
+
+Type             Setup hub
+Purpose          Checklist of laundry settings with status and links.
+Used by          Laundry Manager, Administrator
+Opened from      Menu: Setup Home
+Leads to         LAS-02, LAS-10, LAS-X01
+
+Item             What it shows / does
+Cards
+                 One per setup screen with status (Complete / Warning / Missing): services, price list
+                 (items without price), charge codes linked, liability text, vendors with rate cards,
+                 machines, programmes, locations, numbering
+
+Buttons and options (action flow)
+
+                 LAS-01 Laundry Setup Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                          Goes to
+Open card        Opens LAS-02 to LAS-10                                LAS-02, LAS-10
+Validate         Runs LAS-X01 Setup validation                         LAS-X01
+
+Data flow of this screen
+
+Reads            Shows: Cards
+
+Writes           Nothing (view only)
+
+Sends to         LAS-02, LAS-10, LAS-X01
+
+                                          Page 10 of 23
+                                                               Laundry Setup - Functional Specification
+
+LAS-02 Service Types
+
+Type             Setup list
+
+Purpose          Laundry services, turnaround and surcharges.
+
+Used by          Laundry Manager
+
+Opened from      Menu: Services; LAS-01
+
+Leads to         LAS-P01
+
+Field                   Type      Req    Rules / validation                            Default / source
+Service code / name     Text      .                                                    --
+Turnaround                               REG Regular, EXP Express, SDY Same-day,       --
+Cut-off time                      M      PRS Pressing only, DRY Dry clean              10:00
+Surcharge                                Hours or next-day time (e.g. next day 18:00)  EXP 50%, SDY 25%
+Working days            Number + M                                                     Mon-Sat
+Available for           unit             Bags received after cut-off move to next      Guests
+Active                                   cycle                                         On
+                        Time      C      On the item rate
+
+                        Number    O      Mon-Sun; holidays from calendar
+
+                        (%)              Guests, staff, outside
+
+                        Multi-selec M    --
+                        t
+
+                        Multi-selec O
+                        t
+
+                        Toggle    M
+
+Buttons and options (action flow)
+
+                 LAS-02 Service Types: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                              Goes to
+Add service             Opens LAS-P01 Service Form                                                LAS-P01
+
+Sub-screens and pop-ups
+
+Code      Name                         Type         Purpose
+                                       Pop-up       Create or edit a service type
+LAS-P01   Service Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Service code / name; Turnaround; Cut-off time; Surcharge; Working days; Available for;
+                 Active
+
+Sends to         LAS-P01
+
+                                               Page 11 of 23
+                                                                            Laundry Setup - Functional Specification
+
+LAS-P01 Service Form
+
+Type               Pop-up
+Purpose            Create or edit a laundry service.
+Used by            Laundry Manager
+Part of            LAS-02 Service Types
+Opened from        LAS-02
+
+Field                  Type          Req  Rules / validation                              Default / source
+                                     .                                                    --
+Code / name            Text          M    Unique                                          --
+Turnaround / cut-off   Number /      M    --                                              0
+                       Time                                                               --
+Surcharge %            Number        O    0-200
+Working days           Multi-selec   M    --                                                   Goes to
+                       t                                                                       --
+                                                                                               --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Saves the service
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Code / name; Turnaround / cut-off; Surcharge %; Working days
+
+Sends to           --
+
+LAS-03 Items & Price List
+
+Type               Setup list
+
+Purpose            Guest laundry items and prices for each service, with validity dates.
+
+Used by            Laundry Manager (edit), Executive Housekeeper (approve)
+
+Opened from        Menu: Items & Prices
+
+Leads to           LAS-P02, LAS-O01
+
+Layout             Grid: items as rows grouped by category (Gentlemen, Ladies, Children, Household); one price
+                   column per service; validity from date on top.
+
+Field                  Type          Req  Rules / validation                              Default / source
+Item                   Text          .                                                    --
+                                     M    e.g. Shirt, T-shirt, Trousers, Jeans, Shorts,
+Category               Dropdown           Suit (2 pc), Blazer, Tie, Kurta, Saree, Salwar  --
+Price per service      Currency      M    suit, Dress, Skirt, Blouse, Night suit,         --
+Dry-clean only         Toggle        C    Undergarment, Socks (pair), Handkerchief,       Off
+Valid from             Date               Jacket, Sweater                                 --
+Image                  Image         O                                                    --
+                                     M    Gentlemen, Ladies, Children, Household
+                                     O
+                                          Price for each active service (blank = not
+                                          offered)
+
+                                          Item allowed only with dry clean
+
+                                          New price list versions apply from this date
+
+                                          Shown on the mobile pickup
+
+                                              Page 12 of 23
+                                                                   Laundry Setup - Functional Specification
+
+Buttons and options (action flow)
+
+                 LAS-03 Items & Price List: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                   Goes to
+Add item                Opens LAS-P02 Item Form                                                        LAS-P02
+New price version       Copies the current list to a new version with a future valid-from date;        --
+                        approval required
+Print laundry list      Prints LAS-O01 guest laundry list (form placed in rooms)                       LAS-O01
+
+Sub-screens and pop-ups
+
+Code      Name                          Type        Purpose
+                                        Pop-up      Create or edit an item and its prices
+LAS-P02   Item Form
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Item; Category; Price per service; Dry-clean only; Valid from; Image
+
+Sends to            LAS-P02, LAS-O01
+
+LAS-P02 Item Form
+
+Type                Pop-up
+Purpose             Create or edit a laundry item.
+Used by             Laundry Manager
+Part of             LAS-03 Items & Price List
+Opened from         LAS-03
+
+Field                   Type          Req  Rules / validation                              Default / source
+                                      .                                                    --
+Item name               Text          M    Unique in category                              --
+Category                Dropdown      M    --                                              --
+Prices                  Currency      C    --
+                        per                                                                Off
+Dry-clean only          service       O    --                                              --
+Sort order              Toggle        O    --
+                        Number                                                                  Goes to
+                                                                                                --
+Buttons and options (action flow)                                                               --
+
+Button / option         What happens
+
+Save                    Saves the item
+
+Cancel                  Closes without saving
+
+                                                    Page 13 of 23
+                                                                 Laundry Setup - Functional Specification
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Item name; Category; Prices; Dry-clean only; Sort order
+
+Sends to          --
+
+LAS-04 Posting & Tax
+
+Type              Setup form
+
+Purpose           How laundry charges post to folios.
+
+Used by           Accounts, Laundry Manager
+
+Opened from       Menu: Posting & Tax
+
+Leads to          FDS-08
+
+Field                 Type         Req  Rules / validation                         Default / source
+                                   .    FDS-08 charge code with SAC 9971           LDRY
+Charge code           Lookup
+(laundry)             Lookup       M
+                      Display
+Charge code (dry                   M    FDS-08                                     LDRC
+cleaning)
+                                   A    From the charge code (to confirm with the  Charge code
+GST rate
+
+                                        hotel's tax adviser)
+
+Post when             Radio        M    On delivery, When ready                    On delivery
+Itemised posting      Radio
+Late charge window    Number       M    One line per order, One line per item      One line per order
+                      (days)
+Staff laundry         Toggle       M    Days after check-out a late charge can be  2
+charged
+                                        posted
+
+                                   O    Staff laundry billed through payroll deduction Off
+
+                                        (HR)
+
+Buttons and options (action flow)
+
+                  LAS-04 Posting & Tax: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                 Goes to
+Save                  Saves posting rules                                                          --
+Open charge codes     Opens FDS-08 Charge Codes                                                    FDS-08
+
+Data flow of this screen
+
+Reads             Shows: GST rate
+
+Writes            Saves: Charge code (laundry); Charge code (dry cleaning); Post when; Itemised posting; Late
+                  charge window; Staff laundry charged
+
+Sends to          FDS-08
+
+                                              Page 14 of 23
+                                                                              Laundry Setup - Functional Specification
+
+LAS-05 Liability & Laundry List Terms
+
+Type             Setup form
+Purpose          Damage and loss rules and the terms printed on the laundry list.
+Used by          Executive Housekeeper (edit), GM (approve)
+Opened from      Menu: Liability
+
+Field                 Type         Req  Rules / validation                              Default / source
+                                   .
+Liability limit       Number            Multiple of the service charge for the item     10
+Claims accepted       Number       M    After delivery                                  24
+within                (hours)
+Count rule            Radio        M                                                    Laundry count is final
+Not responsible for   Text area                                                         Standard text
+                                   M    Laundry count is final; Guest count if signed
+Terms text            Text area                                                         Standard text
+                                   M    Shrinkage, colour fastness, buttons and
+
+                                        ornaments, items left in pockets
+
+                                   M    Printed on the laundry list and bill
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Save                  Saves; change needs approval
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Liability limit; Claims accepted within; Count rule; Not responsible for; Terms text
+
+Sends to         --
+
+LAS-06 Laundry Vendors & Rate Cards
+
+Type             Setup list
+Purpose          Outside laundries and their rates.
+Used by          Laundry Manager, Accounts
+Opened from      Menu: Vendors
+Leads to         LAS-P03
+
+Field                 Type         Req  Rules / validation                              Default / source
+                                   .
+Vendor                Lookup       M    From the vendor master (Purchase)               --
+Services              Multi-selec  M    Linen washing, Dry cleaning, Guest laundry      --
+                      t
+Turnaround (days)     Number       M    --                                              1
+Rate card             Grid         M    Item (linen / uniform / guest item) × rate per  --
+                                        piece or per kg; valid from
+Shortage charge rule  Text         O    Value recovered for lost pieces                 --
+Active                                  --                                              On
+                      Toggle       M
+
+                                        Page 15 of 23
+                                                                   Laundry Setup - Functional Specification
+
+Buttons and options (action flow)
+
+          LAS-06 Laundry Vendors & Rate Cards: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                               Goes to
+Add vendor              Opens LAS-P03 Vendor Rate Card             LAS-P03
+
+Sub-screens and pop-ups
+
+Code      Name                  Type           Purpose
+                                Pop-up         Rates of a vendor
+LAS-P03   Vendor Rate Card
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Vendor; Services; Turnaround (days); Rate card; Shortage charge rule; Active
+
+Sends to            LAS-P03
+
+LAS-P03 Vendor Rate Card
+
+Type                Pop-up
+Purpose             Enter a vendor's rates.
+Used by             Laundry Manager
+Part of             LAS-06 Laundry Vendors & Rate Cards
+Opened from         LAS-06
+
+Field                   Type    Req          Rules / validation    Default / source
+                                .
+Vendor                  Lookup  M            --                    --
+Item / rate / unit      Grid    M            Per piece or per kg   --
+Valid from              Date    M            --                    --
+
+Buttons and options (action flow)                                       Goes to
+                                                                        --
+Button / option         What happens                                    --
+
+Save                    Saves the rate card
+
+Cancel                  Closes without saving
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Vendor; Item / rate / unit; Valid from
+
+Sends to            --
+
+                                               Page 16 of 23
+                                                                         Laundry Setup - Functional Specification
+
+LAS-07 Machines
+
+Type             Setup list
+
+Purpose          Laundry machines and capacities.
+
+Used by          Laundry Manager, Chief Engineer
+
+Opened from      Menu: Machines & Programmes
+
+Field                Type        Req  Rules / validation                           Default / source
+                                 .                                                 --
+Machine              Text        M    e.g. Washer-extractor 25 kg, Tumble dryer
+                                      35 kg, Flatwork ironer, Steam press,         --
+Type                 Dropdown    M    Dry-cleaning machine                         --
+Capacity (kg)        Number      C    Washer, Dryer, Ironer, Press, Dry-cleaning   --
+Asset no.            Lookup      O    --                                           On
+Active               Toggle      M    Asset in Engineering (MTS) for maintenance
+                                      --                                                Goes to
+                                                                                        --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add machine          Adds a row
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Machine; Type; Capacity (kg); Asset no.; Active
+
+Sends to         --
+
+LAS-08 Wash Programmes & Dosage
+
+Type             Setup list
+Purpose          Wash programmes and chemical dosage per kg.
+Used by          Laundry Manager
+Opened from      Menu: Machines & Programmes
+
+Field                Type        Req  Rules / validation                           Default / source
+Programme            Text        .                                                 --
+                                      White cotton, Coloured, Heavily soiled,
+Temperature / time               M    Delicates, F&B linen, Kitchen cloths, Stain  --
+Chemicals                             treatment                                    --
+Suitable items       Number      O    °C and minutes                               --
+                                      Chemical item (Stores) and dose per kg
+                     Grid        M    Linen items                                       Goes to
+                                                                                        --
+                     Multi-selec O
+                     t
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add programme        Adds a row
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Programme; Temperature / time; Chemicals; Suitable items
+
+Sends to         --
+
+                                              Page 17 of 23
+                                                                            Laundry Setup - Functional Specification
+
+LAS-09 Linen Exchange Locations
+
+Type               Setup list
+Purpose            Departments and locations that exchange linen with the laundry.
+Used by            Laundry Manager
+Opened from        Menu: Locations
+
+Field                  Type        Req  Rules / validation                                   Default / source
+                       Text        .                                                         --
+Location                           M    Floor pantries (each floor), Restaurant, Bar,
+                       Lookup           Banquets, Kitchen, Spa, Gym, Pool, Front             --
+Department / cost      Text        M    office, Uniform room                                 Daily 09:00
+centre                 Toggle           For linen cost by department                         On
+Exchange days /
+times                              O    --
+Active
+                                   M    --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                          Goes to
+                                                                                             --
+Add location           Adds a row
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Location; Department / cost centre; Exchange days / times; Active
+
+Sends to           --
+
+LAS-10 Numbering, Prints & Alerts
+
+Type               Setup form
+Purpose            Number series, tag and print layouts, alert thresholds.
+Used by            System Administrator
+Opened from        Menu: Numbering & Alerts; LAS-01
+Leads to           LA-O01
+
+Field                  Type        Req  Rules / validation                                   Default / source
+                                   .    --                                                   LDY-YYYYMMDD-nnn
+Order number           Text                                                                  LCH-YYYY-nnnn
+format                             M                                                         --
+Challan number         Text                                                                  Standard
+format                             M    --                                                   60
+Tag printer            Lookup                                                                On
+Bill layout            Template    O    Device from FDS-16
+Alert: express due in  Number                                                                1
+                       (minutes)   M    LA-O01 template
+Alert: guest           Toggle
+departing with                     M    --
+laundry                Number
+Alert: challan         (days)      M    --
+overdue after
+                                   M    --
+
+                                            Page 18 of 23
+                                                    Laundry Setup - Functional Specification
+
+Buttons and options (action flow)
+
+          LAS-10 Numbering, Prints & Alerts: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                   Goes to
+Save                 Saves settings                 --
+Preview bill         Shows LA-O01 with sample data  LA-O01
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Order number format; Challan number format; Tag printer; Bill layout; Alert: express due
+                 in; Alert: guest departing with laundry; Alert: challan overdue after
+
+Sends to         LA-O01
+
+                                   Page 19 of 23
+                                                            Laundry Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                           Figure 4. Laundry Setup data flow with other modules
+
+From              To               Data passed                                          When
+Front Desk        Laundry Setup    Charge codes and tax                                 On change
+Setup
+Purchase          Laundry Setup    Vendor master                                        On change
+Stores            Laundry Setup    Chemical items                                       On change
+Linen &           Laundry Setup    Linen and uniform items                              On change
+Amenities Setup
+Laundry Setup     Laundry          Services, prices, posting rules, vendors, machines,  On save / version
+                                   programmes, locations                                date
+
+Event             Data written                              Who uses it
+                  Active version                            LA-03 pricing
+Price version
+activated         Audit line                                LA
+
+Setting saved
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+LaundryService / LaundryItem / PriceVersion / VendorRate / Machine / Programme /
+ExchangeLocation
+
+Laundry masters.
+
+Field                      Type    Notes
+
+LaundryService             record  code, name, turnaround, cutoff, surcharge_pct, working_days, active
+
+LaundryItem                record  name, category, dry_clean_only, image, sort
+
+PriceVersion               record  valid_from, status, lines (item_id, service_id, price)
+
+VendorRate                 record  vendor_id, item_id, unit, rate, valid_from
+
+Machine                    record  name, type, capacity_kg, asset_id, active
+
+Programme                  record  name, temp, minutes, chemicals (item, dose_per_kg), items
+
+ExchangeLocation           record  name, cost_centre, schedule, active
+
+                                   Page 20 of 23
+                                                   Laundry Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every active item must have a price for at least one service before go-live.
+BR-02  Price changes are made as new versions with a valid-from date and need approval; orders keep the price of
+       their pickup date.
+BR-03  Laundry charge codes must have SAC 9971 and a tax rule before posting is allowed.
+BR-04  Liability terms printed on the laundry list must match LAS-05.
+BR-05  Masters in use are deactivated, never deleted.
+
+8. Notifications and Messages
+
+Trigger                             Who is notified             Channel
+Price version waiting for approval  Executive Housekeeper / GM  Approvals inbox
+Price version activated             Laundry team                In-app
+
+                                    Page 21 of 23
+                                                                    Laundry Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Laundry Mgr  Exec. HK       Accounts     GM           Admin
+Services
+Items and prices                                                 R            R           
+Posting and tax                             Approve              R      Approve           
+Liability terms                      R                                                    
+Vendors, machines,                                R              R            R           
+programmes, locations                                            R      Approve           
+Numbering, prints, alerts                        
+                                                                --            R           
+                           R            R
+                                                                             --
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                        Page 22 of 23
+                                                  Laundry Setup - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Current guest laundry price list (regular, express, dry clean, pressing).
+2. Express surcharge and timings; same-day cut-off.
+3. GST rate applied on laundry by the hotel (confirm with tax adviser).
+4. Liability limit and laundry list terms.
+5. Laundry machines and vendors.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from      How it is covered here
+                         Front Desk Setup FDS-08  LAS-04 links laundry charge codes
+Charge codes with SAC /
+GST                      Presentation slide 11    LA module uses LAS-03, LAS-04, LAS-06
+
+Guest laundry posted to
+folio; vendor challans
+
+13.1 Research sources
+
+· SetupMyHotel - Guest Laundry Billing Procedure - https://setupmyhotel.com/?p=2252
+
+                         Page 23 of 23
+

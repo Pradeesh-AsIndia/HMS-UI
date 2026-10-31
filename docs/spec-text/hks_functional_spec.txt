@@ -1,0 +1,2568 @@
+HOTEL PMS / HMS
+
+Housekeeping Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Housekeeping Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   HKS (setup for HK)
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                               Housekeeping Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    4.1 Setup record status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    4.2 Setting up housekeeping before go-live . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    4.3 Changing a setting that needs approval . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    4.4 New checklist version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    HKS-01 Housekeeping Setup Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    HKS-P16 Import Setup Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    HKS-02 Housekeeping Status Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    HKS-03 Sections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    HKS-P01 Section Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    HKS-04 Housekeeping Staff & Shifts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    HKS-P02 Staff Housekeeping Profile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    HKS-P03 Shift Code Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    HKS-05 Task Types & Credits . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    HKS-P04 Task Type Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    HKS-06 Deep Cleaning Rotation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    HKS-P05 Deep Clean Job Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    HKS-07 Public Areas & Schedules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    HKS-P06 Public Area Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+    HKS-P07 PA Task Schedule Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    HKS-08 Inspection Checklists & Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+    HKS-P08 Checklist Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+    HKS-P09 Checklist Item Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+    HKS-P10 Inspection Rule Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+
+                                                                                         Page 2 of 48
+                                                                                                                               Housekeeping Setup - Functional Specification
+    HKS-09 Room Standards, VIP Amenities & Turndown . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+    HKS-P11 Amenity Standard Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+    HKS-P12 Turndown Rule Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+    HKS-10 Allocation Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+    HKS-11 Housekeeping Codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+    HKS-P13 Code Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+    HKS-12 Key Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+    HKS-P14 Key Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+    HKS-13 Attendant Cleaning Steps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+    HKS-P15 Cleaning Step Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+    HKS-14 Mobile App Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+    HKS-15 Guest Service Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+    HKS-16 Floor Plans . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+    HKS-17 Housekeeping Alerts & Escalation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 48
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 48
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+
+                                                                                         Page 3 of 48
+                                                              Housekeeping Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Housekeeping Setup module: every setting and master list the
+Housekeeping module (HK) and the Housekeeping Mobile App (HM) need before the first task sheet is
+published. It covers status rules, sections, housekeeping staff profiles and shifts, task types and
+credits, deep-cleaning rotation, public areas, inspection checklists, room and VIP amenity standards,
+turndown rules, allocation rules, reason codes, keys, attendant cleaning steps, mobile app settings,
+guest service settings, floor plans and alerts.
+
+Room types and rooms come from Reservation Setup (RSS-03, RSS-04); room status codes and colours,
+floors and blocks come from Front Desk Setup (FDS-02, FDS-03); staff come from HR & Payroll. This
+module adds the housekeeping-specific settings on top of them and never duplicates them.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                          Out of scope (other modules, interfaces only)
+                                                              Room types, rooms, room features (Reservation Setup
+ In scope (Housekeeping Setup)                                RSS-03 / RSS-04)
+ Housekeeping setup home with completion checklist            Room status codes and colours, floors and blocks (Front
+                                                              Desk Setup FDS-02 / FDS-03)
+ Status rules: inspection, pickup, night-audit status         Request types and time limits (Front Desk Setup FDS-17)
+ updates, no-show room status, dirty-room rules               Staff master, payroll, leave (HR & Payroll - HRS)
+ Housekeeping sections and the rooms in each section
+ Housekeeping staff profiles, skills, languages, home         Laundry, minibar, linen and lost & found settings (LAS,
+ sections; shift codes                                        MBS, LNS, LFS)
+ Task types, credits by room type, standard minutes,          Users, roles and passwords (Super Admin - User &
+ linen-change cycle                                           Access Management)
+ Deep-cleaning jobs and rotation frequencies
+
+ Public areas, area tasks and schedules
+ Inspection checklists, items, weights, critical items, pass
+ mark and inspection rules
+ Room amenity standards by room type and VIP level;
+ turndown eligibility and amenities
+ Allocation rules and limits
+ Reason codes, room condition codes and log categories
+ for housekeeping
+ Key register (floor masters, section keys)
+ Attendant cleaning steps (mobile checklist per task type)
+ Mobile app settings (offline, photos, occupancy checks,
+ languages)
+ Guest service settings: DND limits, welfare check, green
+ choice
+ Floor plans for the floor view
+ Alerts, thresholds and escalation for housekeeping
+
+1.3 Conventions used in this document
+
+Item         Meaning
+
+Screen code  HKS-nn main screens; HKS-nn-n sub-screens (tabs, steps, panels); HKS-Pnn pop-up windows;
+             HKS-Xnn background (off-screen) processes; HKS-Rnn reports; HKS-Onn outputs (prints, PDFs,
+             messages). Codes are proposed and can be renumbered.
+
+                      Page 4 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+Item            Meaning
+Req.
+Field types     M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+Business date
+Web app         Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+Shared screens  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+                The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+                The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+                CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                     Typical person      Main use of the module
+
+Executive Housekeeper Head of housekeeping   Owns all housekeeping settings; edits checklists, credits,
+                                             rules
+Assistant Housekeeper Deputy
+                                             Edits sections, staff profiles, PA schedules; views the rest
+Rooms Division           Management
+Manager / GM                                 Approves changes to credits, pass mark, DND rules; views
+                                             all
+ System Administrator IT or vendor admin
+The full permission matrix is in section 9.  Mobile app settings, keys, floor plans, audit; all settings
+
+1.5 Related modules
+
+Module                   What is shared
+
+Housekeeping (HK)        Uses every setting here for boards, allocation, inspection, PA, deep cleaning,
+                         turndown and alerts.
+
+Housekeeping Mobile      Uses cleaning steps, checklists, photo rules, offline and language settings.
+App (HM)
+
+Reservation Setup (RSS) Room types and rooms are read from RSS-03 / RSS-04.
+
+Front Desk Setup (FDS)   Status codes (FDS-02), floors and blocks (FDS-03), request types (FDS-17), reason
+                         codes (FDS-19).
+
+HR & Payroll (HR / HRS) Staff list, departments, designations; shift codes can be shared.
+
+Linen & Amenities (LN /  Amenity and linen items used in room standards come from the LNS item master.
+LNS)
+
+                                             Page 5 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+2. Screen Inventory
+
+The Housekeeping Setup has 17 main screens, 9 sub-screens, 16 pop-up windows, 3 background
+processes and 3 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code      Screen                 Type        Purpose                                     Opened from
+HKS-01    Housekeeping Setup     Setup hub                                               Menu
+          Home                               Checklist of every housekeeping setting
+HKS-P16                          Pop-up      with status (Complete, Warning, Missing)    HKS-01
+HKS-02    Import Setup Data      Setup       and a card that opens each setup screen.    HKS-01
+          Housekeeping Status    form
+HKS-03    Rules                  Setup list  Load setup data from Excel templates.       Menu
+
+HKS-P01   Sections               Pop-up      How housekeeping statuses behave:           HKS-03
+HKS-04                           Setup list  inspection, pickup, night audit updates,    Menu
+          Section Form                       no-show rooms, who may set each status.
+HKS-04-1  Housekeeping Staff &   Tab                                                     HKS-04
+HKS-04-2  Shifts                 Tab         Housekeeping sections (groups of rooms      HKS-04
+HKS-P02                          Pop-up      one attendant normally cleans) and the      HKS-04
+HKS-P03   Staff profiles tab     Pop-up      rooms in each section.                      HKS-04
+HKS-05    Shift codes tab        Setup list                                              Menu
+          Staff Housekeeping                 Create or edit a section.
+HKS-P04   Profile                Pop-up                                                  HKS-05
+HKS-06    Shift Code Form        Setup list  Housekeeping profile of each staff          Menu
+          Task Types & Credits               member (role, skill, languages, home
+HKS-P05                          Pop-up      section, mobile login) and the shift codes  HKS-06
+HKS-07    Task Type Form         Setup list  used in the duty roster.                    Menu
+          Deep Cleaning
+HKS-07-1  Rotation               Tab         Housekeeping profile per staff member       HKS-07
+HKS-07-2                         Tab                                                     HKS-07
+HKS-P06   Deep Clean Job Form    Pop-up      Shift codes and times                       HKS-07
+HKS-P07   Public Areas &         Pop-up                                                  HKS-07
+HKS-08    Schedules                          Edit one staff member's housekeeping        Menu
+                                             profile.
+HKS-08-1  Areas tab                                                                      HKS-08
+HKS-08-2  Schedules tab                      Create or edit a shift code.                HKS-08
+HKS-P08   Public Area Form                                                               HKS-08
+HKS-P09   PA Task Schedule                   Cleaning task types and the credits and     HKS-08
+HKS-P10   Form                               standard minutes of each task for each      HKS-08
+          Inspection Checklists              room type; linen-change cycle.
+          & Rules
+                                             Create or edit a task type.
+          Checklists tab
+          Inspection rules tab               Periodic deep-cleaning jobs, how often
+          Checklist Form                     they are done and which rooms they
+          Checklist Item Form                cover.
+          Inspection Rule Form
+                                             Create or edit a deep-clean job.
+
+                                             Public and back-of-house areas, the
+                                             cleaning tasks in each and how often they
+                                             are done.
+
+                                             Area list
+
+                                             Area tasks and frequencies
+
+                                             Create or edit a public area.
+
+                                             Create or edit an area task schedule.
+
+                                 Setup list  Inspection checklists by room type and
+                                             task type, their items and weights, the
+                                 Tab         pass mark, and rules saying which rooms
+                                 Tab         are inspected.
+                                 Pop-up
+                                 Pop-up      Checklists and items
+                                 Pop-up
+                                             Which rooms are inspected
+
+                                             Create or edit a checklist.
+
+                                             Create or edit a checklist item.
+
+                                             Create or edit an inspection rule.
+
+                                             Page 6 of 48
+                                                            Housekeeping Setup - Functional Specification
+
+Code      Screen                  Type        Purpose                                       Opened from
+HKS-09                            Setup list                                                Menu
+          Room Standards, VIP                 What is placed in each room type
+HKS-09-1  Amenities & Turndown                (standard set-up), what each VIP level        HKS-09
+HKS-09-2                                      receives, and which rooms get turndown        HKS-09
+HKS-09-3  Room set-up tab         Tab         and what amenity.                             HKS-09
+HKS-P11   VIP amenities tab       Tab                                                       HKS-09
+HKS-P12   Turndown tab            Tab         Standard items per room type
+HKS-10    Amenity Standard        Pop-up
+HKS-11    Form                                Amenities by VIP level
+          Turndown Rule Form      Pop-up
+HKS-P13   Allocation Rules        Setup       Eligibility and amenity
+HKS-12                            form
+          Housekeeping Codes      Setup list  Edit a room or VIP amenity standard.
+HKS-P14
+HKS-13    Code Form               Pop-up      Edit turndown eligibility and amenity.        HKS-09
+          Key Register            Setup list                                                Menu
+HKS-P15                                       Default rules for automatic room allocation   Menu
+HKS-14    Key Form                Pop-up      and the workload limits.
+HKS-15                            Setup list                                                HKS-11
+HKS-16    Attendant Cleaning                  Reason codes, room condition codes,           Menu
+HKS-17    Steps                               refused-service reasons, OOO / OOS
+                                              reasons and log categories used in            HKS-12
+          Cleaning Step Form      Pop-up      housekeeping.                                 Menu
+          Mobile App Settings
+          Guest Service Settings  Setup       Create or edit a housekeeping code.           HKS-13
+          Floor Plans             form                                                      Menu
+                                              Floor master, section and store keys          Menu
+                                  Setup       (physical or key cards) used by               HKS-03
+                                  form        housekeeping staff.                           HKS-01
+
+                                  Setup list  Create or edit a key.
+
+          Housekeeping Alerts & Setup         The step-by-step cleaning checklist an
+                                              attendant sees on the phone for each task
+          Escalation              form        type (separate from the supervisor's
+                                              inspection checklist).
+
+                                              Create or edit a cleaning step.
+
+                                              How the Housekeeping Mobile App
+                                              behaves for this hotel.
+
+                                              Do not disturb, refused service, service
+                                              later and green choice settings.
+
+                                              Floor layout images with room positions
+                                              for the floor view of the room status board.
+
+                                              Thresholds and recipients for
+                                              housekeeping alerts.
+
+2.1 Background (off-screen) processes
+
+Code      Process                 Runs when               What it does
+HKS-X01   Setup validation
+                                  Run validation on       Checks completeness: rooms in sections, credits and
+                                  HKS-01; before go-live  checklists for every room type, staff with sections,
+                                                          inspection right exists
+
+HKS-X02 Setup audit logger        Every setup change      Writes old and new value, user and time; changes
+                                                          needing approval wait in DA-03
+
+HKS-X03 Settings publisher        On save                 Pushes changed settings to HK, the allocation engine
+                                                          and the mobile app (next sync)
+
+2.2 Outputs and reports
+
+Code      Name                    Content                                      Format / filters
+HKS-O01   Settings audit report                                                PDF / Excel
+                                  Every setting with value, last change, who
+                                  changed it                                   PDF
+
+HKS-O02 Checklist print           Inspection checklist and cleaning steps for
+                                  training and paper fallback
+
+                                              Page 7 of 48
+                                                               Housekeeping Setup - Functional Specification
+
+Code     Name            Content                               Format / filters
+HKS-O03  Area QR labels  QR labels for public areas and rooms  PDF labels
+
+                         Page 8 of 48
+                                                                                                                               Housekeeping Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Housekeeping Setup connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                               Figure 1. Housekeeping Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item         Screen       Sub-items
+
+Setup Home        HKS-01       Checklist of all housekeeping settings
+
+Status & Guest Service HKS-02  Status rules; HKS-15 guest service settings
+
+Sections & Staff  HKS-03       Sections; HKS-04 staff and shifts
+
+Tasks & Credits   HKS-05       Task types and credits; HKS-13 cleaning steps; HKS-10 allocation rules
+
+Deep Cleaning     HKS-06       Jobs and rotation
+
+Public Areas      HKS-07       Areas and schedules
+
+Inspection        HKS-08       Checklists and rules
+
+Room Standards    HKS-09       Amenities, VIP standards, turndown
+
+Codes & Keys      HKS-11       Reason codes, log categories; HKS-12 keys
+
+Mobile & Plans    HKS-14       Mobile settings; HKS-16 floor plans
+
+Alerts            HKS-17       Thresholds and escalation
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+
+                               Page 9 of 48
+                                                                                                                               Housekeeping Setup - Functional Specification
+
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+· Every setup list: Add, Edit, Copy, Deactivate (never delete when used), Import from Excel template,
+
+   Export, View change history.
+· Every setting shows "Last changed by ... on ..."; changes that need approval show a Pending approval
+
+   banner until approved.
+
+                                                                                        Page 10 of 48
+                                                                Housekeeping Setup - Functional Specification
+
+4. Workflows
+
+4.1 Setup record status
+
+                                 Figure 2. Setup record status
+
+Status    Meaning                                               Set by           Can move to
+Draft     Created, not yet used                                                  Active
+                                                                Executive
+Active    Used by housekeeping                                  Housekeeper      Inactive, Retired
+                                                                                 (checklists)
+                                                                Save / approval  Active (approved),
+                                                                                 previous value kept
+Pending   Change waiting for approver                           System           (rejected)
+approval                                                                         Active
+
+Inactive  Hidden from new use; history kept                     Executive        --
+Retired   Old checklist version                                 Housekeeper
+
+                                                                New version
+                                                                activated
+
+4.2 Setting up housekeeping before go-live
+
+                                                           Figure 3. Setting up housekeeping before go-live
+
+1. Room types and rooms are confirmed in Reservation Setup (RSS-03, RSS-04); floors, blocks and status
+     codes in Front Desk Setup (FDS-02, FDS-03).
+
+2. The Executive Housekeeper sets status rules (HKS-02) and guest service settings (HKS-15).
+3. Sections are created and every room is placed in one section (HKS-03).
+4. Staff are synced from HR and given housekeeping profiles, home sections and mobile logins; shift
+
+     codes are created (HKS-04).
+
+                                                                                        Page 11 of 48
+                                                                                                                               Housekeeping Setup - Functional Specification
+
+5. Task types, credits by room type and the linen-change cycle are entered (HKS-05); allocation rules are
+     set (HKS-10).
+
+6. Inspection checklists, items and rules are created and activated (HKS-08); cleaning steps for the
+     phone are entered (HKS-13).
+
+7. Room standards, VIP amenities and turndown rules are entered (HKS-09); deep-clean jobs (HKS-06)
+     and public areas with schedules (HKS-07).
+
+8. Codes, keys, mobile settings, floor plans and alerts are completed (HKS-11, HKS-12, HKS-14, HKS-16,
+     HKS-17).
+
+9. Validation (HKS-X01) on HKS-01 must show no missing items; a test task is sent to one phone; the GM
+     signs off the approval document.
+
+Screen path: RSS-03/04  FDS-02/03  HKS-02  HKS-03  HKS-04  HKS-05  HKS-10  HKS-08  HKS-13  HKS-09
+ HKS-06  HKS-07  HKS-11  HKS-12  HKS-14  HKS-17  HKS-01
+
+4.3 Changing a setting that needs approval
+
+1. The user edits credits, pass mark, inspection rules, DND rules or VIP standards and saves.
+2. The change is stored as Pending approval and sent to the approver (Rooms Division Manager / GM) in
+
+     the approvals inbox (DA-03).
+3. Until approved, the old value stays in use; the screen shows a Pending approval banner.
+4. On approval the new value becomes active from the next business date (or immediately if chosen); on
+
+     rejection the request closes with the reason.
+5. Every step is in the audit log (HKS-X02).
+
+Screen path: HKS-05 / HKS-08 / HKS-15  DA-03  HKS-X02
+
+4.4 New checklist version
+
+1. The Executive Housekeeper opens an active checklist and chooses New version.
+2. A draft copy is made; items are added, changed or removed; weights and critical flags set.
+3. On Activate the old version is retired; past inspections keep their old version for reports.
+
+Screen path: HKS-08  HKS-P08  HKS-P09
+
+                                                                                        Page 12 of 48
+                                                                   Housekeeping Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+HKS-01 Housekeeping Setup Home
+
+Type              Setup hub
+
+Purpose           Checklist of every housekeeping setting with status (Complete, Warning, Missing) and a card
+                  that opens each setup screen.
+
+Used by           Executive Housekeeper, System Administrator
+
+Opened from       Menu: Setup Home
+
+Leads to          HKS-02, HKS-17, HKS-X01, HKS-O01, HKS-P16
+
+Layout            Progress bar on top; cards in setup order, each with status, count of records and warnings;
+                  Go-live readiness panel on the right.
+
+Cards (one per setup screen)
+
+Item                         What it shows / does
+
+Status rules                 HKS-02 status; inspection on / off; night audit rules set
+
+Sections                     Number of sections; rooms not in any section (warning)
+
+Staff & shifts               Attendants with profile and home section; staff without mobile login (warning)
+
+Task types & credits         Room types without credits (warning)
+
+Deep cleaning                Jobs defined; rooms covered
+
+Public areas                 Areas and schedules
+
+Inspection checklists        Checklists per room type / task type; missing combinations (warning)
+
+Room standards               Amenity standards per room type and VIP level
+
+Allocation rules             Method and limits
+
+Codes & keys                 Reason codes, keys registered
+
+Mobile settings              Offline, photo and language settings
+
+Alerts                       Thresholds set
+
+Go-live readiness            What it shows / does
+
+ Item                        Every room in a section; every room type has credits and a checklist; at least one
+ Checks                      supervisor with inspection right; shift codes defined; mobile app tested on one phone
+
+                                                  Page 13 of 48
+                                                             Housekeeping Setup - Functional Specification
+
+Buttons and options (action flow)
+
+          HKS-01 Housekeeping Setup Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                  Goes to
+Open card              Opens the matching screen (HKS-02 to HKS-17)                  HKS-02, HKS-17
+Run validation         Runs HKS-X01 Setup validation and lists problems with links   HKS-X01
+Settings audit         Produces HKS-O01 Settings audit report                        HKS-O01
+Import all from Excel  Opens HKS-P16 Import Setup Data                               HKS-P16
+
+Sub-screens and pop-ups
+
+Code      Name                     Type    Purpose
+                                   Pop-up
+HKS-P16   Import Setup Data                Upload Excel templates for sections, staff profiles, credits,
+                                           checklists, PA areas
+
+Data flow of this screen
+
+Reads           All HKS settings, RSS rooms, FDS floors
+
+Writes          --
+
+Sends to        HKS-02 ... HKS-17
+
+HKS-P16 Import Setup Data
+
+Type            Pop-up
+Purpose         Load setup data from Excel templates.
+Used by         System Administrator, Executive Housekeeper
+Part of         HKS-01 Housekeeping Setup Home
+Opened from     HKS-01
+
+Field                  Type        Req  Rules / validation                           Default / source
+Template               Dropdown    .                                                 --
+Download template      Button      M    Sections and rooms, Staff profiles, Credits  --
+                                        matrix, Checklists, PA areas and schedules,
+                                   --   Deep-clean jobs, Amenity standards
+                                        Downloads the Excel template with current
+                                        data
+
+                                           Page 14 of 48
+                                                                    Housekeeping Setup - Functional Specification
+
+Field                  Type      Req     Rules / validation                          Default / source
+File                             .       .xlsx up to 5 MB                            --
+Mode                   File                                                          Add new only
+                       upload    M
+                       Radio                                                              Goes to
+                                 M       Add new only, Add and update                     --
+                                                                                          --
+Buttons and options (action flow)                                                         --
+
+Button / option        What happens
+
+Validate               Checks every row; shows errors by row and column
+
+Import                 Imports valid rows; writes the audit log; shows a summary
+
+Cancel                 Closes without importing
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Template; File; Mode
+
+Sends to         --
+
+HKS-02 Housekeeping Status Rules
+
+Type             Setup form
+
+Purpose          How housekeeping statuses behave: inspection, pickup, night audit updates, no-show rooms,
+                 who may set each status.
+
+Used by          Executive Housekeeper (edit), Rooms Division Manager (approve)
+
+Opened from      Menu: Status & Guest Service; HKS-01
+
+Leads to         DA-03, HKS-X02, FDS-02
+
+Statuses used          Type      Req     Rules / validation                          Default / source
+                       Toggle    .                                                   On
+ Field                                   When off, Vacant Clean rooms are sellable
+                                 M       and HK-08 / HK-09 are optional              Departures, Arrivals
+ Use Inspected status                    All rooms, Departures, Arrivals today, VIP  today, VIP rooms
+                       Multi-selec C     rooms, Suites, Spot check of stayovers      20
+ Inspection required   t                 0-100
+ for                                                                                 Off
+ Spot-check rate for   Number    C       Adds PU for rooms needing a quick touch
+ stayovers                                                                           Off
+ Use Pickup /          (%)               --
+ touch-up status                                                                     FDS-02
+ Use Occupied          Toggle    O       Read from FDS-02 Room Status Settings
+ Inspected                               (link)
+ Status codes and      Toggle    O
+ colours
+                       Display   A
+
+Night audit updates
+
+Field                  Type      Req     Rules / validation                          Default / source
+                                 .
+Occupied rooms at      Dropdown  M       Occupied Dirty, No change                   Occupied Dirty
+night audit become
+                       Number +  O       After N days (1-7) set to Pickup or Dirty (dust 3 days  Pickup
+Vacant clean rooms     Dropdown          check)
+not sold for N days
+become
+
+                                                 Page 15 of 48
+                                                                 Housekeeping Setup - Functional Specification
+
+Field                Type         Req  Rules / validation                                Default / source
+                     Dropdown     .    No change, Dirty, Pickup                          No change
+Rooms of no-show     Dropdown     M    Dirty, Pickup                                     Dirty
+reservations become
+Day-use rooms at                  M
+check-out become
+
+Who may change status
+
+Field                Type         Req  Rules / validation                                Default / source
+                                  .                                                      Dirty
+Front desk may set   Multi-selec  M    Statuses front desk users may set (e.g. Dirty
+                     t                 only)                                             All
+Reason required                   M    Moving backwards, Non-housekeeping user,
+when                 Multi-selec       Past date                                         Executive
+Release without      t            O    Roles                                             Housekeeper
+inspection allowed
+for                  Multi-selec
+                     t
+
+Room conditions and holds
+
+Field                Type         Req  Rules / validation                                Default / source
+                                  .    1-72                                              24
+Maximum hold time    Number                                                              On
+                     (hours)      M
+Show room condition
+at check-in          Toggle       O    --
+
+Buttons and options (action flow)
+
+          HKS-02 Housekeeping Status Rules: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                        Goes to
+Save                 Saves; changes to inspection rules go to approval (DA-03) when the  DA-03, HKS-X02
+                     setting is on; audit logged (HKS-X02)
+Room status codes    Opens FDS-02 Room Status Settings                                   FDS-02
+Cancel               Discards changes                                                    --
+
+Data flow of this screen
+
+Reads     Shows: Status codes and colours
+
+Writes    Saves: Use Inspected status; Inspection required for; Spot-check rate for stayovers; Use Pickup /
+          touch-up status; Use Occupied Inspected; Occupied rooms at night audit become; Vacant clean
+          rooms not sold for N days become; Rooms of no-show reservations become...
+
+Sends to  DA-03, HKS-X02, FDS-02
+
+                                           Page 16 of 48
+                                                                      Housekeeping Setup - Functional Specification
+
+HKS-03 Sections
+
+Type               Setup list
+
+Purpose            Housekeeping sections (groups of rooms one attendant normally cleans) and the rooms in each
+                   section.
+
+Used by            Executive Housekeeper, Assistant Housekeeper
+
+Opened from        Menu: Sections & Staff
+
+Leads to           HKS-P01, HKS-16
+
+Columns                        What it shows / does
+                               e.g. S2A - 2nd floor east
+ Item                          From FDS-03
+ Section code / name           Count and room numbers
+ Floor / block                 Sum of departure credits of the rooms
+ Rooms                         Attendants whose home section it is
+ Credits (full house)          Floor supervisor responsible
+ Home attendants               Active / Inactive (closed for season)
+ Supervisor
+ Status
+
+Buttons and options (action flow)
+
+Button / option        HKS-03 Sections: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Add section                What happens                                                            HKS-P01
+Edit                       Opens HKS-P01 Section Form                                              HKS-P01
+Rooms not in a             Opens HKS-P01 for the section                                           --
+section                    Filter showing unassigned rooms (must be empty for go-live)
+Close section for                                                                                  --
+season                     Sets Inactive between dates; rooms hidden from allocation (rooms
+Floor plan                 must be OOO / OOS)                                                      HKS-16
+                           Opens HKS-16 Floor Plans
+
+Sub-screens and pop-ups
+
+Code      Name                      Type            Purpose
+                                    Pop-up          Create or edit a section and its rooms
+HKS-P01   Section Form
+
+Data flow of this screen
+
+Reads              Shows: Section code / name; Floor / block; Rooms; Credits (full house); Home attendants;
+                   Supervisor; Status
+
+Writes             Sections, section-room links
+
+Sends to           HK-02 filters, HK-04 allocation
+
+                                                    Page 17 of 48
+                                                                     Housekeeping Setup - Functional Specification
+
+HKS-P01 Section Form
+
+Type                Pop-up
+Purpose             Create or edit a section.
+Used by             Executive Housekeeper
+Part of             HKS-03 Sections
+Opened from         HKS-03
+
+Field                   Type         Req       Rules / validation                             Default / source
+                                     .
+Section code            Text         M         Unique, 2-6 characters                         --
+Section name            Text         M         --                                             --
+Floor / block           Dropdown     M         FDS-03                                         --
+Rooms                   Multi-selec  M         Rooms of the floor; a room can be in only one  --
+                        t                      section
+Supervisor              Lookup       O         Staff with supervisor role                     --
+Sort order              Number       O         Order on boards and sheets                     Next
+Active                  Toggle       M         --                                             On
+Inactive from / to      Date         C         For seasonal closure                           --
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                          Goes to
+                                                                                              --
+Save                    Saves; credits of the section recalculate                             --
+
+Cancel                  Closes without saving
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: Section code; Section name; Floor / block; Rooms; Supervisor; Sort order; Active; Inactive
+                    from / to
+
+Sends to            --
+
+HKS-04 Housekeeping Staff & Shifts
+
+Type                Setup list
+
+Purpose             Housekeeping profile of each staff member (role, skill, languages, home section, mobile login)
+                    and the shift codes used in the duty roster.
+
+Used by             Executive Housekeeper, Assistant Housekeeper
+
+Opened from         Menu: Sections & Staff
+
+Leads to            HKS-P02, HKS-P03, HR-02, HKS-04-1, HKS-04-2
+
+Staff profiles (tab HKS-04-1)
+
+Item                            What it shows / does
+
+Staff                           Name, employee no., photo (from HR)
+
+HK role                         Room attendant, Senior attendant, PA attendant, Houseman, Turndown attendant,
+                                Linen room attendant, Floor supervisor, Assistant housekeeper, Executive
+                                housekeeper
+
+Skill level                     1-3 (VIP and suite rooms need level 3 when that rule is on)
+
+Languages                       Languages spoken (for guest-language matching)
+
+Home section                    Section from HKS-03
+
+                                                     Page 18 of 48
+                                                                          Housekeeping Setup - Functional Specification
+
+Item                          What it shows / does
+Default shift                 Shift code
+Mobile login                  Active / not set; device registered
+Inspection right              Yes / No
+Max credits override          Personal maximum (e.g. trainee 10 credits)
+
+Shift codes (tab HKS-04-2)
+
+Item                          What it shows / does
+
+Code / name                   M, E, N, G, OFF, LV
+
+Start / end                   Times; crosses midnight allowed
+
+Break                         Minutes
+
+Counts as working             Yes / No
+
+Buttons and options (action flow)
+
+             HKS-04 Housekeeping Staff & Shifts: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                        Goes to
+Edit profile          Opens HKS-P02 Staff Housekeeping Profile                            HKS-P02
+Add shift code        Opens HKS-P03 Shift Code Form                                       HKS-P03
+Sync from HR          Pulls new and left staff from HR & Payroll (HR-02 Employee Master)  HR-02
+
+Sub-screens and pop-ups
+
+Code         Name                       Type        Purpose
+                                        Tab         Housekeeping profile per staff member
+HKS-04-1 Staff profiles tab             Tab         Shift codes and times
+                                        Pop-up      Edit one staff member's housekeeping profile
+HKS-04-2 Shift codes tab
+                                        Pop-up      Create or edit a shift code
+HKS-P02      Staff Housekeeping
+             Profile
+
+HKS-P03      Shift Code Form
+
+                                                   Page 19 of 48
+                                                                Housekeeping Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            Employees (HR)
+
+Writes           HK profiles, shift codes
+
+Sends to         HK-07, HK-04, HM login
+
+HKS-P02 Staff Housekeeping Profile
+
+Type             Pop-up
+Purpose          Edit one staff member's housekeeping profile.
+Used by          Executive Housekeeper
+Part of          HKS-04 Housekeeping Staff & Shifts
+Opened from      HKS-04
+
+Field                 Type         Req       Rules / validation                           Default / source
+                                   .
+Staff                 Display      A         From HR                                      --
+HK role               Dropdown     M         Roles listed in HKS-04                       Room attendant
+Skill level           Dropdown     M         1, 2, 3                                      1
+Languages             Multi-selec  O         English, Malayalam, Hindi, Tamil, Arabic,    --
+                      t                      other
+Home section          Dropdown     C         Required for attendants and supervisors      --
+Default shift         Dropdown     M         Shift codes                                  M
+Inspection right      Toggle       O         Only for supervisor roles                    Off
+Max credits override  Number       O         1-30                                         --
+Mobile login          Display /    A         Shows status; "Create login" opens the user  --
+                      Button                 in Super Admin user management
+Agency staff          Toggle       O         Outsourced; agency name and contract end     Off
+                                             date
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                        Goes to
+                                                                                          --
+Save                  Saves the profile                                                   --
+
+Cancel                Closes without saving
+
+Data flow of this screen
+
+Reads            Shows: Staff; Mobile login
+
+Writes           Saves: HK role; Skill level; Languages; Home section; Default shift; Inspection right; Max credits
+                 override; Agency staff
+
+Sends to         --
+
+                                             Page 20 of 48
+                                                                        Housekeeping Setup - Functional Specification
+
+HKS-P03 Shift Code Form
+
+Type             Pop-up
+Purpose          Create or edit a shift code.
+Used by          Executive Housekeeper
+Part of          HKS-04 Housekeeping Staff & Shifts
+Opened from      HKS-04
+
+Field                Type    Req           Rules / validation           Default / source
+                             .
+Code                 Text    M             Unique, 1-4 characters       --
+Name                 Text    M             --                           --
+Start / end time     Time    C             Required for working shifts  --
+Break minutes        Number  O             0-90                         30
+Counts as working    Toggle  M             --                           On
+Colour               Colour  O             Used on the roster           --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                       Goes to
+                                                                        --
+Save                 Saves the shift code                               --
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Code; Name; Start / end time; Break minutes; Counts as working; Colour
+
+Sends to         --
+
+HKS-05 Task Types & Credits
+
+Type             Setup list
+
+Purpose          Cleaning task types and the credits and standard minutes of each task for each room type;
+                 linen-change cycle.
+
+Used by          Executive Housekeeper (edit), Rooms Division Manager (approve credit changes)
+
+Opened from      Menu: Tasks & Credits
+
+Leads to         HKS-P04
+
+Layout           Top: task type list. Below: matrix with room types as rows and task types as columns; each cell
+                 holds credits and minutes.
+
+Task types                   What it shows / does
+
+ Item                        DEP Departure clean, STY Stayover, TCH Touch-up, ARR Arrival check, DCL Deep
+ Code / name                 clean, TDN Turndown, LCH Linen change (added to stayover)
+
+ Applies when                Rule: departure today, in-house, vacant pickup, arrival today, deep-clean due,
+                             evening eligible
+ Priority order
+                             Order in the attendant list
+
+                                            Page 21 of 48
+                                                                    Housekeeping Setup - Functional Specification
+
+Credits matrix (per room type × task type)
+
+Field               Type      Req  Rules / validation                         Default / source
+                              .                                               1.0 for a standard
+                                                                              departure
+Credits             Number    M    0.1-10, one decimal; 1 credit  30 minutes  30
+                                                                              0.5
+                                   (setting)                                  0.2
+
+Standard minutes    Number    M    5-240                                      Default / source
+                                                                              3
+Extra for VIP       Number    O    Added credits for VIP rooms                On guest request
+                                                                              On
+Extra for extra bed / Number  O    --
+
+cot
+
+Linen change        Type      Req  Rules / validation
+                              .
+ Field              Number    M    1-7
+                    (nights)
+ Stayover linen     Dropdown  M    Daily, On guest request (towel on floor),
+ change every                      Every N nights
+ Towels change      Toggle    O    Guest can ask any day
+
+ Change on request
+
+Buttons and options (action flow)
+
+               HKS-05 Task Types & Credits: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                              Goes to
+Add task type       Opens HKS-P04 Task Type Form                              HKS-P04
+Edit cell           Edits credits / minutes in place                          --
+Copy room type      Copies one room type's row to another                     --
+Save matrix         Saves; changes go to approval when set                    --
+Preview workload    Shows credits for tomorrow's forecast with these values   --
+
+Sub-screens and pop-ups
+
+Code      Name                   Type         Purpose
+                                 Pop-up       Create or edit a task type
+HKS-P04   Task Type Form
+
+Data flow of this screen
+
+Reads             Shows: Code / name; Applies when; Priority order
+
+Writes            Task types, credits matrix, linen rules
+
+Sends to          HK-X03 allocation engine, HK-X07, HK-18
+
+                                         Page 22 of 48
+                                                              Housekeeping Setup - Functional Specification
+
+HKS-P04 Task Type Form
+
+Type             Pop-up
+Purpose          Create or edit a task type.
+Used by          Executive Housekeeper
+Part of          HKS-05 Task Types & Credits
+Opened from      HKS-05
+
+Field                 Type       Req       Rules / validation                           Default / source
+                      Text       .
+Code                  Text       M         Unique, 2-4 characters                       --
+Name                  Dropdown   M         --                                           --
+Trigger                          M         Departure, In-house, Vacant pickup, Arrival  --
+                      Lookup               today, Deep-clean due, Evening eligible,
+Checklist (cleaning              O         Manual only                                  --
+steps)                                     From HKS-13
+Inspection checklist                                                                    --
+Priority              Lookup     O         From HKS-08                                  --
+Active                                                                                  On
+                      Number     M         1 = first
+
+                      Toggle     M         --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Save                  Saves the task type                                               --
+
+Cancel                Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Code; Name; Trigger; Checklist (cleaning steps); Inspection checklist; Priority; Active
+
+Sends to         --
+
+HKS-06 Deep Cleaning Rotation
+
+Type             Setup list
+
+Purpose          Periodic deep-cleaning jobs, how often they are done and which rooms they cover.
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Deep Cleaning
+
+Leads to         HKS-P05, HK-16
+
+Columns                      What it shows / does
+                             e.g. Mattress turning, Carpet shampoo, Curtain wash, Upholstery shampoo, Grout and
+ Item                        tile scrub, AC grill and vent clean, Chandelier / light fittings, Window glass outside,
+ Job                         Balcony wash, Bed base and headboard clean
+                             Days (e.g. 90)
+ Frequency                   Where it applies
+ Room types / areas          Standard time
+ Minutes per room            Yes / No and hours
+ Needs room out of
+ service                     In-house or contractor
+ Done by
+
+                                               Page 23 of 48
+                                                                         Housekeeping Setup - Functional Specification
+
+Buttons and options (action flow)
+
+             HKS-06 Deep Cleaning Rotation: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                            Goes to
+Add job                                                                                       HKS-P05
+Generate schedule     Opens HKS-P05 Deep Clean Job Form                                       HK-16
+
+                      Spreads first due dates over the cycle so jobs do not fall on the same
+                      day (writes HK-16 due dates)
+
+Sub-screens and pop-ups
+
+Code      Name                        Type         Purpose
+                                      Pop-up       Create or edit a job
+HKS-P05   Deep Clean Job Form
+
+Data flow of this screen
+
+Reads            Shows: Job; Frequency; Room types / areas; Minutes per room; Needs room out of service; Done
+                 by
+
+Writes           Deep-clean jobs
+
+Sends to         HK-16
+
+HKS-P05 Deep Clean Job Form
+
+Type             Pop-up
+Purpose          Create or edit a deep-clean job.
+Used by          Executive Housekeeper
+Part of          HKS-06 Deep Cleaning Rotation
+Opened from      HKS-06
+
+Field                 Type         Req  Rules / validation                           Default / source
+                                   .
+Job name              Text         M    --                                           --
+Frequency (days)      Number       M    7-730                                        90
+Applies to            Multi-selec  M    Room types or public areas                   --
+                      t
+Minutes               Number       M    --                                           60
+Needs out of service  Toggle +     O    Hours OOS                                    Off
+                      Number
+Done by               Radio        M    In-house, Contractor (vendor from Purchase)  In-house
+Chemicals /           Text         O    --                                           --
+equipment
+Active                Toggle       M    --                                           On
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                            Goes to
+                                                                                              --
+Save                  Saves the job
+
+                                                   Page 24 of 48
+                                                                Housekeeping Setup - Functional Specification
+
+Button / option       What happens                                                       Goes to
+Cancel                Closes without saving                                              --
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Job name; Frequency (days); Applies to; Minutes; Needs out of service; Done by;
+                  Chemicals / equipment; Active
+
+Sends to          --
+
+HKS-07 Public Areas & Schedules
+
+Type              Setup list
+
+Purpose           Public and back-of-house areas, the cleaning tasks in each and how often they are done.
+
+Used by           Executive Housekeeper, Assistant Housekeeper
+
+Opened from       Menu: Public Areas
+
+Leads to          HKS-P06, HKS-P07, HKS-07-1, HKS-07-2
+
+Areas (tab HKS-07-1)          What it shows / does
+                              Lobby, Front desk, Lifts, Corridors per floor, Restaurant, Bar, Banquet halls,
+ Item                         Pre-function, Public washrooms, Gym, Pool deck, Spa, Business centre, Staff cafeteria,
+ Area                         Locker rooms, Back-of-house corridors, Staircases, Car park, Entrance and porch
+                              Front of house, Back of house, F&B, Washrooms, Outdoor
+ Group
+ Location / floor             Yes / No
+ Photo required
+
+Schedules (tab HKS-07-2)
+
+Item                          What it shows / does
+
+Area task                     e.g. Lobby floor mopping, Glass doors, Washroom check, Lift car clean
+
+Frequency                     Every N hours between times, Daily at time, Weekly on day
+
+Shift                         Morning / Evening / Night
+
+Standard minutes
+
+Buttons and options (action flow)
+
+             HKS-07 Public Areas & Schedules: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                          Page 25 of 48
+                                                              Housekeeping Setup - Functional Specification
+
+Button / option      What happens                                                       Goes to
+Add area             Opens HKS-P06 Public Area Form                                     HKS-P06
+Add schedule         Opens HKS-P07 PA Task Schedule Form                                HKS-P07
+Preview day          Shows the tasks this schedule will create for a date               --
+
+Sub-screens and pop-ups
+
+Code      Name                       Type         Purpose
+                                     Tab          Area list
+HKS-07-1 Areas tab                   Tab          Area tasks and frequencies
+                                     Pop-up       Create or edit an area
+HKS-07-2 Schedules tab               Pop-up       Create or edit an area task schedule
+
+HKS-P06   Public Area Form
+
+HKS-P07   PA Task Schedule Form
+
+Data flow of this screen
+
+Reads            Shows: Area; Group; Location / floor; Photo required; Area task; Frequency; Shift; Standard
+                 minutes
+
+Writes           PA areas, PA schedules
+
+Sends to         HK-15, HM
+
+HKS-P06 Public Area Form
+
+Type             Pop-up
+Purpose          Create or edit a public area.
+Used by          Executive Housekeeper
+Part of          HKS-07 Public Areas & Schedules
+Opened from      HKS-07
+
+Field                Type        Req     Rules / validation                             Default / source
+                                 .                                                      --
+Area name            Text        M       Unique                                         --
+Group                Dropdown    M       Front of house, Back of house, F&B,            --
+                                         Washrooms, Outdoor                             Generated
+Floor / location     Dropdown    O       FDS-03 floors                                  Off
+QR code              Auto        A       Printed and fixed in the area; scanning on     On
+                                         the phone opens its tasks
+Photo required on    Toggle      O       --
+completion
+Active               Toggle      M       --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                       Goes to
+                                                                                        --
+Save                 Saves the area                                                     --
+                                                                                        --
+Print QR             Prints the area QR label
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Area name; Group; Floor / location; Photo required on completion; Active
+
+Sends to         --
+
+                                               Page 26 of 48
+                                                             Housekeeping Setup - Functional Specification
+
+HKS-P07 PA Task Schedule Form
+
+Type              Pop-up
+Purpose           Create or edit an area task schedule.
+Used by           Executive Housekeeper
+Part of           HKS-07 Public Areas & Schedules
+Opened from       HKS-07
+
+Field                 Type          Req       Rules / validation                        Default / source
+                                    .
+Area                  Lookup        M         --                                        --
+Task                  Text          M         --                                        --
+Frequency type        Radio         M         Every N hours, Daily at times, Weekly on  Daily at times
+                                              days, Monthly on date
+Times / interval      Time list /   M         --                                        --
+                      Number
+Between               Time          C         For every-N-hours                         07:00-23:00
+                      range
+Shift                 Dropdown      M         --                                        Morning
+Minutes               Number        M         --                                        15
+Checklist             Lookup        O         HKS-08 checklist for PA                   --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                          Goes to
+                                                                                            --
+Save                  Saves the schedule                                                    --
+
+Cancel                Closes without saving
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Area; Task; Frequency type; Times / interval; Between; Shift; Minutes; Checklist
+
+Sends to          --
+
+HKS-08 Inspection Checklists & Rules
+
+Type              Setup list
+
+Purpose           Inspection checklists by room type and task type, their items and weights, the pass mark, and
+                  rules saying which rooms are inspected.
+
+Used by           Executive Housekeeper (edit), Rooms Division Manager (approve pass mark)
+
+Opened from       Menu: Inspection
+
+Leads to          HKS-P08, HKS-P09, HKS-P10, HKS-O02, HKS-08-1, HKS-08-2
+
+Checklists (tab HKS-08-1)
+
+Item                          What it shows / does
+
+Checklist                     Name, applies to room types and task types (or PA areas), version, status (Draft,
+                              Active, Retired)
+
+Items                         Count; critical items count
+
+Pass mark                     % (default 85)
+
+                                              Page 27 of 48
+                                                              Housekeeping Setup - Functional Specification
+
+Items (inside a checklist)
+
+Item                      What it shows / does
+
+Area                      Entrance, Bedroom, Bathroom, Wardrobe, Minibar & amenities, Windows & balcony,
+                          Technical
+
+Item                      e.g. "Bed linen tight, no stains or hair", "Toilet bowl clean incl. under rim", "All lights
+                          working"
+
+Weight                    1-5
+
+Critical                  Yes / No (failing a critical item fails the room)
+
+Photo on fail             Required / optional
+
+Inspection rules (tab HKS-08-2)
+
+Item                      What it shows / does
+
+Rule                      Which rooms are inspected and how: by task type, VIP level, room type, attendant
+                          (new staff 100%), random %
+
+Buttons and options (action flow)
+
+          HKS-08 Inspection Checklists & Rules: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                            Goes to
+Add checklist    Opens HKS-P08 Checklist Form                                            HKS-P08
+Add item         Opens HKS-P09 Checklist Item Form                                       HKS-P09
+Add rule         Opens HKS-P10 Inspection Rule Form                                      HKS-P10
+New version      Copies an active checklist into a new draft; activating it retires the  --
+                 old one (history keeps old results)
+Print checklist  Prints HKS-O02 Checklist print                                          HKS-O02
+
+Sub-screens and pop-ups
+
+Code      Name                 Type             Purpose
+                               Tab              Checklists and items
+HKS-08-1 Checklists tab        Tab              Which rooms are inspected
+                               Pop-up           Create or edit a checklist
+HKS-08-2 Inspection rules tab
+
+HKS-P08   Checklist Form
+
+                                               Page 28 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+Code      Name                     Type              Purpose
+HKS-P09   Checklist Item Form      Pop-up            Create or edit an item
+HKS-P10   Inspection Rule Form     Pop-up            Create or edit an inspection rule
+
+Data flow of this screen
+
+Reads            Shows: Checklist; Items; Pass mark; Area; Item; Weight; Critical; Photo on fail...
+
+Writes           Checklists, items, rules, versions
+
+Sends to         HK-08, HK-09, HM
+
+HKS-P08 Checklist Form
+
+Type             Pop-up
+Purpose          Create or edit a checklist.
+Used by          Executive Housekeeper
+Part of          HKS-08 Inspection Checklists & Rules
+Opened from      HKS-08
+
+Field                Type          Req    Rules / validation                            Default / source
+                                   .
+Name                 Text          M      --                                            --
+Type                 Radio         M      Room inspection, PA inspection, VIP check     Room inspection
+Room types           Multi-selec   C      Required for room checklists                  --
+                     t
+Task types           Multi-selec   C      --                                            DEP
+                     t
+Pass mark (%)        Number        M      50-100; change needs approval                 85
+Status               Dropdown      M      Draft, Active, Retired                        Draft
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                            Goes to
+                                                                                             --
+Save                 Saves the checklist                                                     --
+
+Activate             Makes it active (retires the previous version for the same room / task  --
+                     types)
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Name; Type; Room types; Task types; Pass mark (%); Status
+
+Sends to         --
+
+                                            Page 29 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+HKS-P09 Checklist Item Form
+
+Type             Pop-up
+Purpose          Create or edit a checklist item.
+Used by          Executive Housekeeper
+Part of          HKS-08 Inspection Checklists & Rules
+Opened from      HKS-08
+
+Field                Type         Req  Rules / validation                               Default / source
+                                  .
+Area                 Dropdown     M    Areas listed in HKS-08                           --
+Item text            Text         M    Up to 150 characters; Malayalam / Hindi          --
+                                       translation optional
+Weight               Number       M    1-5                                              1
+Critical             Toggle       O    --                                               Off
+Photo on fail        Dropdown     M    Required, Optional                               Optional
+Sort order           Number       O    --                                               Next
+
+Buttons and options (action flow)                                                            Goes to
+                                                                                             --
+Button / option      What happens                                                            --
+
+Save                 Saves the item
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Area; Item text; Weight; Critical; Photo on fail; Sort order
+
+Sends to         --
+
+HKS-P10 Inspection Rule Form
+
+Type             Pop-up
+Purpose          Create or edit an inspection rule.
+Used by          Executive Housekeeper
+Part of          HKS-08 Inspection Checklists & Rules
+Opened from      HKS-08
+
+Field                Type         Req  Rules / validation                               Default / source
+                                  .
+Rule name            Text              --                                               --
+When                 Multi-selec  M                                                     --
+                     t                 Task type, VIP level, room type, arrival today,
+Inspection                        M    attendant skill level / new joiner (first 30     Full checklist
+Random %                               days)                                            20
+Priority             Radio        M                                                     --
+                                       Full checklist, Spot check, Not required
+                     Number       C
+                                       For spot check
+                     Number       M
+                                       First matching rule applies
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                       Goes to
+                                                                                        --
+Save                 Saves the rule                                                     --
+
+Cancel               Closes without saving
+
+                                            Page 30 of 48
+                                                               Housekeeping Setup - Functional Specification
+
+Data flow of this screen
+
+Reads          --
+
+Writes         Saves: Rule name; When; Inspection; Random %; Priority
+
+Sends to       --
+
+HKS-09 Room Standards, VIP Amenities & Turndown
+
+Type           Setup list
+
+Purpose        What is placed in each room type (standard set-up), what each VIP level receives, and which
+               rooms get turndown and what amenity.
+
+Used by        Executive Housekeeper (edit), GM (approve VIP standards)
+
+Opened from    Menu: Room Standards
+
+Leads to       HKS-P11, HKS-P12, HKS-09-1, HKS-09-2, HKS-09-3
+
+Room set-up standard (tab HKS-09-1)
+
+Item                       What it shows / does
+
+Room type                  From RSS-03
+
+Item                       Linen and amenity items from LNS (e.g. bath towel, hand towel, bath mat, bathrobe,
+                           slippers, shampoo, soap, dental kit, water bottles, tea / coffee sachets)
+
+Quantity per guest / per   Number
+room
+
+Replenish                  Daily, On use, Departure only
+
+VIP amenities (tab HKS-09-2)
+
+Item                       What it shows / does
+
+VIP level                  VIP1, VIP2, VIP3 (from RSS / FDS)
+
+Amenity                    e.g. Welcome fruit basket, Cookies, Flowers, Welcome card from GM, Wine / juice,
+                           Chocolates, Bathrobe upgrade
+
+Prepared by                Housekeeping, F&B (amenity order raised to F&B)
+
+Turndown (tab HKS-09-3)
+
+Item                       What it shows / does
+
+Eligible when              VIP levels, room types, rate plans, guest request
+
+Turndown time window e.g. 18:00-21:00
+
+Turndown amenity           e.g. Chocolate, Breakfast door-knob card, Water, Slippers on bath mat
+
+                                        Page 31 of 48
+                                                                   Housekeeping Setup - Functional Specification
+
+Buttons and options (action flow)
+
+      HKS-09 Room Standards, VIP Amenities & Turndown: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                         Goes to
+Edit standard       Opens HKS-P11 Amenity Standard Form                  HKS-P11
+Edit turndown rule  Opens HKS-P12 Turndown Rule Form                     HKS-P12
+Copy room type      Copies a standard to another room type               --
+
+Sub-screens and pop-ups
+
+Code        Name                   Type    Purpose
+                                   Tab     Standard items per room type
+HKS-09-1 Room set-up tab           Tab     Amenities by VIP level
+                                   Tab     Eligibility and amenity
+HKS-09-2 VIP amenities tab         Pop-up  Edit a room or VIP standard
+                                   Pop-up  Edit turndown eligibility
+HKS-09-3 Turndown tab
+
+HKS-P11     Amenity Standard Form
+
+HKS-P12     Turndown Rule Form
+
+Data flow of this screen
+
+Reads             Room types (RSS), items (LNS), VIP levels
+
+Writes            Standards, VIP amenities, turndown rules
+
+Sends to          HK-23, HK-13, LN (expected consumption), HM
+
+HKS-P11 Amenity Standard Form
+
+Type              Pop-up
+Purpose           Edit a room or VIP amenity standard.
+Used by           Executive Housekeeper
+Part of           HKS-09 Room Standards, VIP Amenities & Turndown
+Opened from       HKS-09
+
+Field               Type           Req  Rules / validation               Default / source
+Applies to                         .    Room type or VIP level           --
+Item                Radio +        M    Item master (LNS)                --
+                    Dropdown
+                    Lookup         M
+
+                                           Page 32 of 48
+                                                                  Housekeeping Setup - Functional Specification
+
+Field                Type         Req  Rules / validation                           Default / source
+                                  .
+Quantity             Number       M    --                                           1
+Per                  Radio        M    Room, Guest, Night                           Guest
+Replenish            Dropdown     M    Daily, On use, Departure only, Arrival only  On use
+Prepared by          Dropdown     M    Housekeeping, F&B                            Housekeeping
+
+Buttons and options (action flow)                                                        Goes to
+                                                                                         --
+Button / option      What happens                                                        --
+
+Save                 Saves the line
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Applies to; Item; Quantity; Per; Replenish; Prepared by
+
+Sends to         --
+
+HKS-P12 Turndown Rule Form
+
+Type             Pop-up
+Purpose          Edit turndown eligibility and amenity.
+Used by          Executive Housekeeper
+Part of          HKS-09 Room Standards, VIP Amenities & Turndown
+Opened from      HKS-09
+
+Field                Type         Req  Rules / validation                           Default / source
+Eligible VIP levels               .    --
+Eligible room types  Multi-selec  O    --                                           VIP1-VIP3
+Eligible rate plans  t                 From RSS rate plans
+On guest request     Multi-selec  O    --                                           Suites
+Window               t                 --
+Amenity              Multi-selec  O    Items                                        --
+List generated at    t                 --
+                     Toggle       O                                                 On
+                     Time         M                                                 18:00-21:00
+                     range
+                     Multi-selec  O                                                 Chocolate, breakfast
+                     t                                                              card
+                     Time         M                                                 17:00
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                   Goes to
+                                                                                    --
+Save                 Saves the rule                                                 --
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Eligible VIP levels; Eligible room types; Eligible rate plans; On guest request; Window;
+                 Amenity; List generated at
+
+Sends to         --
+
+                                            Page 33 of 48
+                                                       Housekeeping Setup - Functional Specification
+
+HKS-10 Allocation Rules
+
+Type             Setup form
+
+Purpose          Default rules for automatic room allocation and the workload limits.
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Tasks & Credits
+
+Field                Type       Req     Rules / validation                             Default / source
+                                .       By section, By credits, Mixed                  Mixed
+Default method       Radio      M       5-30                                           16
+Maximum credits per  Number     M       100-150 of maximum                             120
+attendant                               Per extra floor in a sheet                     0.5
+Block publishing     Number     M       1-5                                            2
+above                (%)                --                                             On
+Floor travel credit  Number     O       Off, Level 2+, Level 3                         Level 3
+Maximum floors per   Number     O       --                                             Off
+attendant                               Continuity for stayovers                       On
+Departures with      Toggle     O
+arrivals first                          Minutes represented by 1 credit                30
+VIP rooms to skill   Dropdown   O       Draft plan made automatically at this time     07:00
+level                                   for review
+Language matching    Toggle     O
+Keep attendant on    Toggle     O
+same rooms during a
+guest's stay         Number     M
+Credit value         (minutes)
+                     Time       O
+Auto-generate time
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                      Goes to
+                                                                                       --
+Save                 Saves the rules; audit logged                                     --
+
+Cancel               Discards changes
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Default method; Maximum credits per attendant; Block publishing above; Floor travel
+                 credit; Maximum floors per attendant; Departures with arrivals first; VIP rooms to skill level;
+                 Language matching...
+
+Sends to         --
+
+                                        Page 34 of 48
+                                                                    Housekeeping Setup - Functional Specification
+
+HKS-11 Housekeeping Codes
+
+Type             Setup list
+
+Purpose          Reason codes, room condition codes, refused-service reasons, OOO / OOS reasons and log
+                 categories used in housekeeping.
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Codes & Keys
+
+Leads to         HKS-P13
+
+Code lists (tabs)            What it shows / does
+                             e.g. Guest complaint, Re-clean, Wrong status, Power cut, Pest seen
+ Item                        Repair, Renovation, Deep cleaning, Pest control, Painting, Water leakage, Electrical,
+ Status change reasons       Show room, Management hold
+ OOO / OOS reasons           Twin made as king, Extra bed in room, Baby cot in room, Show room, Smell / paint,
+                             Under inspection
+ Room conditions             Guest sleeping, Guest working, Guest unwell, Privacy, No reason given
+                             Instruction, Incident, Guest feedback, Maintenance, Staff, Lost key
+ Refused-service reasons     Housekeeping error, Front office error, Skip, Sleeper, Extra person
+ Log categories
+ Discrepancy outcomes
+
+Buttons and options (action flow)
+
+                 HKS-11 Housekeeping Codes: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                Goes to
+Add code             Opens HKS-P13 Code Form for the selected list               HKS-P13
+Deactivate           Hides the code from new entries                             --
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Create or edit a code in any list
+HKS-P13   Code Form
+
+Data flow of this screen
+
+Reads            Shows: Status change reasons; OOO / OOS reasons; Room conditions; Refused-service reasons;
+                 Log categories; Discrepancy outcomes
+
+Writes           Nothing (view only)
+
+Sends to         HKS-P13
+
+                                              Page 35 of 48
+                                                               Housekeeping Setup - Functional Specification
+
+HKS-P13 Code Form
+
+Type              Pop-up
+Purpose           Create or edit a housekeeping code.
+Used by           Executive Housekeeper
+Part of           HKS-11 Housekeeping Codes
+Opened from       HKS-11
+
+Field                 Type     Req    Rules / validation                         Default / source
+                               .
+List                  Display  A      --                                         Selected list
+Code                  Text     M      Unique in the list, 2-8 characters         --
+Description           Text     M      --                                         --
+Needs note            Toggle   O      Entry requires a note                      Off
+Default for OOO       Toggle   C      Only in OOO / OOS list                     Off
+Active                Toggle   M      --                                         On
+
+Buttons and options (action flow)                                                     Goes to
+                                                                                      --
+Button / option       What happens                                                    --
+
+Save                  Saves the code
+
+Cancel                Closes without saving
+
+Data flow of this screen
+
+Reads             Shows: List
+
+Writes            Saves: Code; Description; Needs note; Default for OOO; Active
+
+Sends to          --
+
+HKS-12 Key Register
+
+Type              Setup list
+
+Purpose           Floor master, section and store keys (physical or key cards) used by housekeeping staff.
+
+Used by           Executive Housekeeper, System Administrator
+
+Opened from       Menu: Codes & Keys
+
+Leads to          HKS-P14
+
+Columns                       What it shows / does
+                              Number / tag
+ Item                         Floor master, Section master, Grand master, Store key, Linen room key
+ Key no.                      Floors / sections / rooms
+ Type                         Physical key or key card (encoded through the door-lock system FDS-15)
+ Opens                        Roles allowed to take it
+ Physical / card              Available, Issued, Lost, Retired
+ Holder role
+ Status
+
+                                             Page 36 of 48
+                                                                Housekeeping Setup - Functional Specification
+
+Buttons and options (action flow)
+
+                 HKS-12 Key Register: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                Goes to
+Add key              Opens HKS-P14 Key Form                                                      HKS-P14
+Retire               Retires a key (after loss and re-keying)                                    --
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Create or edit a key
+HKS-P14   Key Form
+
+Data flow of this screen
+
+Reads            Shows: Key no.; Type; Opens; Physical / card; Holder role; Status
+
+Writes           Nothing (view only)
+
+Sends to         HK-22
+
+HKS-P14 Key Form
+
+Type             Pop-up
+Purpose          Create or edit a key.
+Used by          Executive Housekeeper
+Part of          HKS-12 Key Register
+Opened from      HKS-12
+
+Field                Type         Req   Rules / validation                          Default / source
+                                  .
+Key no.              Text         M     Unique                                      --
+Type                 Dropdown     M     Types listed in HKS-12                      Section master
+Opens                Multi-selec  M     Floors / sections                           --
+                     t
+Physical / card      Radio        M     --                                          Card
+Allowed roles        Multi-selec  M     --                                          Room attendant, Floor
+                     t                                                              supervisor
+
+Buttons and options (action flow)                                                        Goes to
+                                                                                         --
+Button / option      What happens                                                        --
+
+Save                 Saves the key
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Key no.; Type; Opens; Physical / card; Allowed roles
+
+Sends to         --
+
+                                              Page 37 of 48
+                                                                      Housekeeping Setup - Functional Specification
+
+HKS-13 Attendant Cleaning Steps
+
+Type             Setup list
+
+Purpose          The step-by-step cleaning checklist an attendant sees on the phone for each task type (separate
+                 from the supervisor's inspection checklist).
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Tasks & Credits
+
+Leads to         HKS-P15
+
+Columns                      What it shows / does
+                             DEP, STY, TCH, ARR, TDN
+ Item                        e.g. Knock and announce, Open curtains and windows, Strip bed, Remove trash, Clean
+ Task type                   bathroom, Make bed, Dust, Replenish amenities, Vacuum, Final check, Report issues
+ Step                        Yes / No (the attendant cannot finish without ticking)
+                             Linen / amenity count asked at this step
+ Mandatory tick
+ Count entry
+
+Buttons and options (action flow)
+
+             HKS-13 Attendant Cleaning Steps: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                     Goes to
+Add step         Opens HKS-P15 Cleaning Step Form                                 HKS-P15
+Re-order         Drag steps                                                       --
+
+Sub-screens and pop-ups
+
+Code       Name                       Type        Purpose
+                                      Pop-up      Create or edit a cleaning step
+HKS-P15    Cleaning Step Form
+
+Data flow of this screen
+
+Reads            Shows: Task type; Step; Mandatory tick; Count entry
+
+Writes           Nothing (view only)
+
+Sends to         HM-04 Room Task
+
+HKS-P15 Cleaning Step Form
+
+Type             Pop-up
+Purpose          Create or edit a cleaning step.
+Used by          Executive Housekeeper
+Part of          HKS-13 Attendant Cleaning Steps
+Opened from      HKS-13
+
+Field            Type             Req   Rules / validation                        Default / source
+                                  .
+Task type        Dropdown               --                                        --
+Step text        Text             M     English; Malayalam / Hindi optional       --
+
+                                  M
+
+                                              Page 38 of 48
+                                                                      Housekeeping Setup - Functional Specification
+
+Field                  Type         Req  Rules / validation                               Default / source
+Mandatory tick                      .    --                                               Off
+Asks for count of      Toggle       O    Linen / amenity items                            --
+Photo                  Multi-selec  O    None, Optional, Required                         None
+                       t
+                       Dropdown     O                                                          Goes to
+                                                                                               --
+Buttons and options (action flow)                                                              --
+
+Button / option        What happens
+
+Save                   Saves the step
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Task type; Step text; Mandatory tick; Asks for count of; Photo
+
+Sends to           --
+
+HKS-14 Mobile App Settings
+
+Type               Setup form
+
+Purpose            How the Housekeeping Mobile App behaves for this hotel.
+
+Used by            System Administrator, Executive Housekeeper
+
+Opened from        Menu: Mobile & Plans
+
+Features on the app
+
+Field                  Type         Req  Rules / validation                               Default / source
+                                    .    Requires Minibar (MB)                            On
+Minibar count from     Toggle       O    Requires Laundry (LA)                            On
+app                    Toggle            Requires Lost & Found (LF)                       On
+                       Toggle       O    Requires Engineering (MT)                        On
+Laundry pickup from    Toggle            Off, Per room, End of shift                      Per room
+app                    Dropdown     O
+                                    O                                                     Default / source
+Found item from app                                                                       11:00, 17:00
+                                    O
+Raise work order                                                                          Default / source
+from app                                                                                  Off
+                                                                                          Off
+Linen / amenity
+counts
+
+Occupancy checks       Type         Req  Rules / validation
+                                    .    For discrepancies
+ Field
+                                    O
+Occupancy check        Time list
+times
+
+Controls               Type         Req  Rules / validation
+                                    .    Proves presence in room
+ Field
+                                    O
+Start requires         Toggle
+scanning room QR /     Toggle       O    --
+NFC tag
+
+Show guest name to
+attendants
+
+                                              Page 39 of 48
+                                                                      Housekeeping Setup - Functional Specification
+
+Field                 Type         Req  Rules / validation                                   Default / source
+Photos stored for                  .
+Offline queue limit   Number       M    30-365                                               90
+Languages             (days)
+Device policy         Number       M    Actions older than this need supervisor check 8
+                      (hours)
+                      Multi-selec  M    English, Malayalam, Hindi                            English, Malayalam
+                      t
+                      Radio        M    Hotel devices only, Personal phones allowed Hotel devices only
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                               Goes to
+                                                                                                 --
+Save                  Saves settings; app picks them up at next sync                             --
+
+Test on a device      Sends a test task to a chosen device
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Minibar count from app; Laundry pickup from app; Found item from app; Raise work order
+                  from app; Linen / amenity counts; Occupancy check times; Start requires scanning room QR /
+                  NFC tag; Show guest name to attendants...
+
+Sends to          --
+
+HKS-15 Guest Service Settings
+
+Type              Setup form
+
+Purpose           Do not disturb, refused service, service later and green choice settings.
+
+Used by           Executive Housekeeper (edit), GM (approve)
+
+Opened from       Menu: Status & Guest Service
+
+Field                 Type         Req  Rules / validation                                   Default / source
+                      Time         .                                                         14:00
+DND check time                          Rooms on DND at this time get a call from
+                                   M    the front desk                                       24
+DND welfare check                       Continuous DND hours before duty manager
+after                 Number       M    + security check                                     Duty Manager,
+Welfare check by                        Duty Manager, Security, Executive                    Security
+                      (hours)           Housekeeper                                          until 18:00
+Service later window                    Latest time service can be given
+                      Multi-selec M                                                          On
+Green choice offered  t                 Guest can skip service                               None (to confirm)
+Green choice reward                     None, Loyalty points, F&B voucher (value),
+                      Time         O    Donation                                             --
+Reward value                            --
+                      range                                                                  3
+Maximum nights                          Room serviced at least every N nights
+without service       Toggle       O    anyway
+
+                      Dropdown C
+
+                      Number / C
+                      Currency
+
+                      Number       O
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                               Goes to
+                                                                                                 --
+Save                  Saves settings; audit logged
+
+                                                Page 40 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: DND check time; DND welfare check after; Welfare check by; Service later window; Green
+                 choice offered; Green choice reward; Reward value; Maximum nights without service
+
+Sends to         --
+
+HKS-16 Floor Plans
+
+Type             Setup list
+Purpose          Floor layout images with room positions for the floor view of the room status board.
+Used by          System Administrator
+Opened from      Menu: Mobile & Plans; HKS-03
+
+Field                Type      Req        Rules / validation              Default / source
+Floor                          .          FDS-03 floors                   --
+Plan image           Dropdown  M          PNG / JPG / PDF up to 10 MB     --
+Room positions       File      M          Drag room tiles onto the image  --
+                     upload
+                     Drag      O
+
+Buttons and options (action flow)
+
+Button / option  HKS-16 Floor Plans: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Upload                 What happens                                                             --
+Place rooms            Uploads the plan                                                         --
+Remove plan            Enters placement mode; Save writes positions                             --
+                       Removes the plan (floor view falls back to tiles)
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Floor; Plan image; Room positions
+
+Sends to         HK-02-3 Floor plan view
+
+                                          Page 41 of 48
+                                                                     Housekeeping Setup - Functional Specification
+
+HKS-17 Housekeeping Alerts & Escalation
+
+Type             Setup form
+
+Purpose          Thresholds and recipients for housekeeping alerts.
+
+Used by          Executive Housekeeper
+
+Opened from      Menu: Alerts; HKS-01
+
+Alert lines (one per alert)
+
+Field                Type       Req     Rules / validation                            Default / source
+                                .
+Alert                Display    A       Room over standard time; VIP room not         --
+                                        inspected before ETA; inspection waiting too
+Threshold            Number     M       long; queue guest waiting; DND over limit;    Room over time
+                                        OOO ending; key not returned; request         +50%; VIP 120 min;
+                                        overdue                                       inspection 30 min;
+                                                                                      queue 15 min
+                                        Minutes / hours / % per alert                 Supervisor / Executive
+                                                                                      Housekeeper / Duty
+Level 1 / 2 / 3      Multi-selec M      Roles or users                                Manager
+recipients           t                                                                15
+                                        --
+Escalate after       Number     O       In-app, Mobile push, SMS, Email               In-app, Mobile push
+                                        --
+Channel              (minutes)                                                        On
+
+Active               Multi-selec M
+                     t
+
+                     Toggle     M
+
+Buttons and options (action flow)
+
+           HKS-17 Housekeeping Alerts & Escalation: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                               Goes to
+Save                 Saves alert settings                                                       --
+Send test            Sends a test alert to level 1                                              --
+
+Data flow of this screen
+
+Reads            Shows: Alert
+
+Writes           Saves: Threshold; Level 1 / 2 / 3 recipients; Escalate after; Channel; Active
+
+Sends to         --
+
+                                        Page 42 of 48
+                                                            Housekeeping Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                           Figure 4. Housekeeping Setup data flow with other modules
+
+From                 To                   Data passed                                           When
+Reservation          Housekeeping         Room types, rooms                                     On change
+Setup                Setup                                                                      On change
+                                          Status codes, floors, blocks, request types           Daily sync
+Front Desk           Housekeeping                                                               On change
+Setup                Setup                Staff, designations                                   On save
+                                                                                                Next sync
+HR & Payroll         Housekeeping         Item master for room standards                        On save
+                     Setup
+Linen &                                   Sections, rules, credits, checklists, standards, PA,
+Amenities Setup      Housekeeping         alerts
+                     Setup                Cleaning steps, checklists, app settings
+Housekeeping
+Setup                Housekeeping         Changes needing approval
+
+Housekeeping         Housekeeping
+Setup                Mobile App
+
+Housekeeping         Dashboards &
+Setup                Approvals
+
+Event                   Data written                        Who uses it
+Setting saved           Setting value, audit line           HK, HM
+Change needing          Pending change, approval request    DA-03, audit
+approval
+Checklist activated     Checklist version, retired version  HK-09, HM
+Validation run          Validation result                   HKS-01
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+HKSettings
+
+One record per property with status, allocation, guest service and mobile settings.
+
+Field                      Type             Notes
+
+use_inspected /            bool / json /    HKS-02
+inspect_for / spot_pct     int
+
+night_audit_rules          json             Occupied, vacant N days, no-show, day-use
+
+max_credits / block_pct /  dec / int / dec  HKS-10
+travel_credit /            / int
+max_floors
+
+                                            Page 43 of 48
+                                                                     Housekeeping Setup - Functional Specification
+
+Field                             Type           Notes
+                                  time / int /   HKS-15
+dnd_check_time /                  bool / json
+welfare_hours /                                  HKS-14 settings
+green_choice / reward             json
+
+mobile
+
+Section                           Type           Notes
+                                  str            --
+Housekeeping section.             FK             FDS-03
+ Field                            M2M            Room
+ code / name                      FK             --
+ floor_id                         bool / date /  --
+ rooms                            date
+ supervisor_id
+ active / inactive_from /
+ inactive_to
+
+HKStaffProfile / ShiftCode
+
+Housekeeping profile of an employee and shift codes.
+
+Field                             Type           Notes
+
+employee_id                       FK             HR
+
+hk_role / skill_level /           enum / int /   --
+
+languages                         json
+
+home_section_id /                 FK             --
+
+default_shift
+
+inspection_right /                bool / dec /   --
+max_credits / agency
+                                  json
+
+ShiftCode                         record         code, name, start, end, break_min, working, colour
+
+TaskType / CreditCell
+
+Task types and the credits matrix.
+
+Field                             Type           Notes
+                                                 code, name, trigger, cleaning_steps_id, checklist_id, priority, active
+TaskType                          record         room_type_id, task_type_id, credits, std_minutes, vip_extra,
+                                                 bed_extra
+CreditCell                        record         stayover_nights, towels_rule, on_request
+
+LinenRule                         record
+
+Checklist / ChecklistItem / InspectionRule
+
+Inspection set-up with versions.
+
+Field                             Type           Notes
+
+Checklist                         record         name, type, room_types, task_types, pass_mark, version, status
+
+ChecklistItem                     record         checklist_id, area, text, translations, weight, critical, photo_on_fail,
+                                                 sort
+
+InspectionRule                    record         name, conditions (json), inspection (full/spot/none), random_pct,
+                                                 priority
+
+PAArea / PASchedule / DeepCleanJob / AmenityStandard / TurndownRule / HKCode /
+Key / CleaningStep / AlertRule / FloorPlan
+
+Other masters.
+
+Field                             Type           Notes
+
+PAArea                            record         name, group, floor, qr, photo_required
+
+PASchedule                        record         area_id, task, freq_type, times, between, shift, minutes, checklist_id
+
+DeepCleanJob                      record         name, freq_days, applies_to, minutes, oos_hours, done_by
+
+                                                      Page 44 of 48
+Field            Type                                                  Housekeeping Setup - Functional Specification
+AmenityStandard  record
+                         Notes
+TurndownRule     record  applies_to (room type / VIP level), item_id, qty, per, replenish,
+                         prepared_by
+HKCode           record  vip_levels, room_types, rate_plans, on_request, window, amenities,
+Key              record  list_time
+CleaningStep     record  list, code, description, needs_note, default, active
+AlertRule        record  key_no, type, opens, card, allowed_roles, status
+FloorPlan        record  task_type_id, text, translations, mandatory, counts, photo, sort
+                         alert, threshold, levels, escalate_after, channels, active
+                         floor_id, image, room_positions (json)
+
+                         Page 45 of 48
+                                                               Housekeeping Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every active room must belong to exactly one active section before go-live and before allocation runs.
+BR-02  Every room type must have credits for every active task type, and an active inspection checklist for
+       departures, before go-live.
+BR-03  Room types, rooms, floors and status codes are read from RSS and FDS; they cannot be changed here.
+BR-04  Codes and masters in use are never deleted, only deactivated; history keeps the old values.
+BR-05  Changes to credits, pass mark, inspection rules, DND / welfare rules and VIP standards need approval when
+       the approval setting is on; the old value applies until approved.
+BR-06  Checklist changes are made through versions; inspections always keep the version they used.
+BR-07  Pass mark between 50% and 100%; maximum credits between 5 and 30; linen-change cycle between 1 and
+       7 nights.
+BR-08  A staff member can have one home section; supervisors with inspection right must exist for every active
+       section.
+BR-09  Mobile settings take effect on each device at its next sync; the device shows the settings version.
+BR-10  Every setting change is written to the audit log with old and new values.
+
+8. Notifications and Messages
+
+Trigger                                       Who is notified                       Channel
+Setting change waiting for approval           Approver                              Approvals inbox,
+                                                                                    mobile
+Change approved / rejected                    Requester                             In-app
+                                              Executive Housekeeper, Administrator  In-app
+Validation problems before go-live            Executive Housekeeper                 In-app
+
+Staff without home section or login after HR
+sync
+
+                                              Page 46 of 48
+                                                          Housekeeping Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                        Exec. HK     Asst. HK       Supervisor   RDM / GM     Admin
+View all settings
+Status rules, guest service                                         R                        
+Sections                                             R             --      Approve           
+Staff profiles and shifts                                           R                        
+Credits and allocation rules                                        R            R           
+Checklists and inspection                            R             --            R           
+rules                                                R              R      Approve           
+Room and VIP standards,                                                    Approve
+turndown                                             R              R                        
+Deep cleaning and PA                                                       Approve
+Codes and keys                                                      R                        
+Mobile settings, floor plans                                       --            R           
+Alerts                                  R           --             --            R           
+Import and audit report                              R             --            R           
+                                                    --             --            R           
+                                                                                 R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                           Page 47 of 48
+                                                           Housekeeping Setup - Functional Specification
+
+Area        Requirement
+Versioning
+            Checklists and approvals keep every version; reports can show settings as they were on any
+            date.
+
+12. Open Points to Confirm with the Hotel
+
+1. Number of floors and how the 92 rooms are split into sections; home attendant of each section.
+2. Shift timings for housekeeping and whether night housekeeping is staffed.
+3. Credits per room type (Winter Green, Fern Classic, Fern Classic Suite, Premium Suite) and the value of
+
+     one credit.
+4. Your current inspection checklist and pass mark.
+5. VIP amenity standards by VIP level, and who prepares them (housekeeping or F&B).
+6. Turndown: which rooms and what amenity.
+7. Public areas and cleaning frequencies; whether QR codes are to be fixed in areas.
+8. Deep-cleaning jobs and frequencies; contractors used.
+9. Whether attendants use hotel phones or their own phones.
+10. Green choice reward (if any).
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                      Where it comes from              How it is covered here
+                          Front Desk Setup FDS-02          Used as master; HKS-02 adds inspection and
+Room status codes,                                         night-audit rules
+colours, inspection rule  FDS-03                           Read only here; sections built on floors
+                          Reservation Setup GM approval /  Credits matrix and standards per room type
+Floors, blocks, features  RSS-03 / RSS-04
+                                                           HKS-05, HKS-10
+Room types and rooms      SetupMyHotel checklist; OPERA
+(92 rooms: WGR 48, FCR    credits                          HKS-02, HKS-05, HKS-09
+40, FCS 3, FPS 1)
+                          Oracle OPERA Cloud room          Not repeated here
+Attendant allocation by   management controls
+points per task and room
+type                      FDS-17
+
+Inspected / pickup
+statuses, night-audit
+status updates,
+linen-change frequency,
+turndown, task
+scheduling by VIP
+
+Housekeeping request
+types and SLA
+
+13.1 Research sources
+
+· Oracle OPERA Cloud - OPERA Controls, Room Management -
+
+    https://docs.oracle.com/en/industries/hospitality/opera-cloud/23.1/ocsuh/c_opera_controls_room_management.htm
+
+· SetupMyHotel - Housekeeping functionalities checklist - https://setupmyhotel.com/hotel-formats/housekeeping-formats/
+
+    housekeeping-functionalities-checklist-for-reviewing-hotel-software-or-pms/
+
+                          Page 48 of 48
+

@@ -1,0 +1,90 @@
+/* rs-21-reservation-reports.css: no screen-specific rules, this screen uses the shared styles. */
+
+/* ── RS-21: full filter bar on every report, detailed pickup report (2026-10-31) ── */
+.rep-f2 {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+}
+
+.rep-f2__go {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rep-summary.rep-summary--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.rep-sec {
+  margin-top: 16px;
+}
+
+.rep-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rep-h small {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rep-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.rep-table td.rep-up {
+  color: var(--st-ready);
+  font-weight: 700;
+}
+
+.rep-table td.rep-dn {
+  color: var(--st-cancelled);
+  font-weight: 700;
+}
+
+.rep-table tfoot :is(th, td) {
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  font-weight: 700;
+}
+
+.rep-bar {
+  display: inline-block;
+  width: 70px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--sunken);
+  vertical-align: middle;
+}
+
+.rep-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--em-600);
+}
+
+@media (max-width: 1180px) {
+  .rep-f2 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rep-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

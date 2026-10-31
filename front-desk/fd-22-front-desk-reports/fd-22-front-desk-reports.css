@@ -1,0 +1,33 @@
+.fd-rep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.fd-rep {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.fd-rep__h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fd-rep__t {
+  margin: 0;
+  font-size: 15px;
+}
+
+.fd-rep__h .code-chip {
+  flex: none;
+  white-space: nowrap;
+}
+
+.fd-rep__f {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}

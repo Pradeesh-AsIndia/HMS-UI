@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invoice &amp; Credit Note Settings · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="fds-11-invoice-credit-note-settings.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="FDS-11" data-code="FDS-11" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup" open>
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item is-active" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="FDS-11" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code, filters and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <a class="fd-back" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-leads-to="FDS-01">← Front Desk Setup</a>
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/front-desk-setup/fds-01-front-desk-setup-home/">Front Desk Setup</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Invoice &amp; Credit Note Settings</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Invoice &amp; Credit Note Settings</h1>
+              </div>
+              <span class="code-chip" title="Screen code">FDS-11</span>
+              <div class="page-header__actions">
+                <a class="btn" href="#log-FDS-11">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>Change log</a>
+                <a class="btn" href="#FDS-11a">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#eye"/></svg>Preview</a>
+                <a class="btn" href="/front-desk-setup/fds-o02-invoice-templates/" data-leads-to="FDS-O02">
+                  <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>Templates</a>
+              </div>
+            </div>
+          </header>
+          <nav class="fd-anchors" aria-label="Sections">
+            <a href="#sec-legal">A · Legal particulars</a><a href="#sec-b2b">B · B2B, B2C and e-invoice</a><a href="#sec-layout">C · Layout</a>
+          </nav>
+          <form class="fd-form" action="/front-desk-setup/fds-11-invoice-credit-note-settings/#done" method="get">
+            <section class="fd-sec" id="sec-legal">
+              <h2 class="fd-sec__t">A · Legal particulars</h2>
+              <p class="fd-sec__d">Rule 46 of the CGST Rules – what every tax invoice must show.</p>
+              <div class="s-grid2">
+                <div class="field">
+                  <label class="field__label" for="f1">Supplier legal name / trade name</label>
+                  <input class="field__input" id="f1" type="text" value="The Aviv Kochi (trade name)" name="supplier">
+                  <span class="field__hint">From hotel details (RSS-02)</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f2">Supplier GSTIN and state code</label>
+                  <input class="field__input" id="f2" type="text" value="32AACCE1226H1Z9 · 32 Kerala" name="gstin">
+                  <span class="field__hint">From hotel details (RSS-02)</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f3">Invoice series <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f3" type="text" value="INV/26-27/000001" name="inv" required pattern="[A-Za-z0-9\/\-]{1,16}" maxlength="16">
+                  <span class="field__hint">Consecutive, unique per financial year, max 16 characters (letters, numbers, - and /)</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f4">Credit note series <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f4" type="text" value="CN/26-27/000001" name="cn" required pattern="[A-Za-z0-9\/\-]{1,16}" maxlength="16">
+                  <span class="field__hint">Same rule</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f5">Receipt series <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f5" type="text" value="RCPT/26-27/000001" name="rcpt" required pattern="[A-Za-z0-9\/\-]{1,16}" maxlength="16">
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f6">Advance receipt series <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f6" type="text" value="ADV/26-27/000001" name="adv" required pattern="[A-Za-z0-9\/\-]{1,16}" maxlength="16">
+                  <span class="field__hint">Receipt voucher for advances</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f7">Paid-out voucher series <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f7" type="text" value="PO/26-27/000001" name="po" required pattern="[A-Za-z0-9\/\-]{1,16}" maxlength="16">
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f8">
+                    <input id="f8" type="checkbox" role="switch" name="reset" checked>
+                    <span class="sw__track">
+                    </span>Reset every financial year</label>
+                  <span class="field__hint">April to March</span>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f9">
+                    <input id="f9" type="checkbox" role="switch" name="per_gstin" checked>
+                    <span class="sw__track">
+                    </span>Separate series per GSTIN / property</label>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f10">
+                    <input id="f10" type="checkbox" role="switch" name="sac" checked>
+                    <span class="sw__track">
+                    </span>Show SAC per line</label>
+                  <span class="field__hint">SAC from the charge code (FDS-08)</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f11">Place of supply rule</label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f11" name="pos">
+                      <option value="Hotel accommodation: location of the hotel (CGST + SGST)" selected>Hotel accommodation: location of the hotel (CGST + SGST)</option>
+                      <option value="Recipient state for other-state companies (IGST)">Recipient state for other-state companies (IGST)</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f12">
+                    <input id="f12" type="checkbox" role="switch" name="gstin_check" checked>
+                    <span class="sw__track">
+                    </span>Recipient GSTIN check</label>
+                  <span class="field__hint">Format and state code check</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f13">Reverse charge statement <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f13" type="text" value="Tax payable on reverse charge: No" name="rcm" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f14">Authorised signatory <span class="field__req" title="Required">*</span></label>
+                  <input class="field__input" id="f14" type="text" value="Meera Pillai, Front Office Manager" name="signatory" required>
+                  <span class="field__hint">Not needed on an e-invoice</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f15">Signature image</label>
+                  <input class="field__input" id="f15" type="file" name="sig_img"><span class="field__hint">PNG</span>
+                </div>
+              </div>
+            </section>
+            <section class="fd-sec" id="sec-b2b">
+              <h2 class="fd-sec__t">B · B2B, B2C and e-invoice</h2>
+              <p class="fd-sec__d">Who gets an IRN and a QR code.</p>
+              <div class="s-grid2">
+                <div class="field field--toggle">
+                  <label class="sw" for="f16">
+                    <input id="f16" type="checkbox" role="switch" name="einv" checked>
+                    <span class="sw__track">
+                    </span>E-invoicing applicable</label>
+                  <span class="field__hint">On when the hotel's aggregate turnover is above the notified threshold (accountant to confirm). Demo: on.</span>
+                </div>
+                <div class="field">
+                  <span class="field__label">IRP connection</span>
+                  <div class="fd-display">
+                    Connected (simulated) · FD-X22
+                  </div>
+                  <span class="field__hint">Connector status</span>
+                </div>
+                <fieldset class="field fd-fieldset">
+                  <legend class="field__label">Generate IRN for</legend>
+                  <div class="row fd-multi">
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="irn_for" value="B2B invoices" checked>
+                      <span class="check__box">
+                      </span>B2B invoices</label>
+                    <label class="check">
+                      <input class="check__input" type="checkbox" name="irn_for" value="B2B credit notes" checked>
+                      <span class="check__box">
+                      </span>B2B credit notes</label>
+                  </div>
+                </fieldset>
+                <div class="field">
+                  <label class="field__label" for="f19">IRN cancel window (hours)</label>
+                  <input class="field__input num" id="f19" type="number" value="24" name="irn_h" min="1" max="72">
+                  <span class="field__hint">As allowed by the IRP</span>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f20">
+                    <input id="f20" type="checkbox" role="switch" name="qr" checked>
+                    <span class="sw__track">
+                    </span>Print QR code</label>
+                  <span class="field__hint">On the invoice</span>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f21">
+                    <input id="f21" type="checkbox" role="switch" name="b2c_all" checked>
+                    <span class="sw__track">
+                    </span>B2C invoice for every guest</label>
+                  <span class="field__hint">Or a daily consolidated invoice where the guest does not need one</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f22">Recipient address required above <span class="field__req" title="Required">*</span></label>
+                  <div class="field__wrap field__wrap--money">
+                    <span class="field__prefix">₹</span><input class="field__input num" id="f22" type="number" inputmode="decimal" value="50000.00" name="addr_above" required step="0.01">
+                  </div>
+                  <span class="field__hint">For unregistered recipients above this value</span>
+                </div>
+              </div>
+            </section>
+            <section class="fd-sec" id="sec-layout">
+              <h2 class="fd-sec__t">C · Layout</h2>
+              <p class="fd-sec__d">How the invoice looks and rounds.</p>
+              <div class="s-grid2">
+                <fieldset class="field fd-fieldset">
+                  <legend class="field__label">Layout <span class="field__req" title="Required">*</span></legend>
+                  <div class="row fd-multi">
+                    <label class="check check--radio">
+                      <input class="check__input" type="radio" name="layout" value="Detailed (date-wise)" checked required>
+                      <span class="check__box">
+                      </span>Detailed (date-wise)</label>
+                    <label class="check check--radio">
+                      <input class="check__input" type="radio" name="layout" value="Summary by charge group" required>
+                      <span class="check__box">
+                      </span>Summary by charge group</label>
+                  </div>
+                </fieldset>
+                <div class="field field--toggle">
+                  <label class="sw" for="f24">
+                    <input id="f24" type="checkbox" role="switch" name="per_window" checked>
+                    <span class="sw__track">
+                    </span>Invoice per window</label>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f25">Rounding <span class="field__req" title="Required">*</span></label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f25" name="rounding" required>
+                      <option value="None">None</option>
+                      <option value="Nearest rupee (round-off line)" selected>Nearest rupee (round-off line)</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                  <span class="field__hint">Hotel rule: the bill total is rounded to the nearest rupee</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f26">Currency display</label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f26" name="cur">
+                      <option value="INR (foreign currency equivalent optional)" selected>INR (foreign currency equivalent optional)</option>
+                      <option value="INR only">INR only</option>
+                      <option value="INR with USD equivalent">INR with USD equivalent</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f27">Bank details</label>
+                  <textarea class="field__input field__input--area" id="f27" name="bank">HDFC Bank, Willingdon Island branch · A/c 5020 0012 3456 78 · IFSC HDFC0000123 (demo values)</textarea>
+                  <span class="field__hint">Printed on company invoices</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f28">Terms and declaration</label>
+                  <textarea class="field__input field__input--area" id="f28" name="terms">Subject to Kochi jurisdiction. Interest at 18 % per annum on overdue company bills. E&amp;OE.</textarea>
+                </div>
+                <div class="field field--toggle">
+                  <label class="sw" for="f29">
+                    <input id="f29" type="checkbox" role="switch" name="sig_line" checked>
+                    <span class="sw__track">
+                    </span>Show guest signature line</label>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f30">Logo</label>
+                  <input class="field__input" id="f30" type="file" name="logo"><span class="field__hint">Default: hotel logo from RSS-02</span>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f31">Email / WhatsApp template <span class="field__req" title="Required">*</span></label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f31" name="tpl" required>
+                      <option value="" disabled>Choose…</option>
+                      <option value="Invoice – email and WhatsApp">Invoice – email and WhatsApp</option>
+                      <option value="Invoice – email only">Invoice – email only</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                  <span class="field__hint">From the RSS-21 templates</span>
+                </div>
+              </div>
+            </section>
+            <div class="fd-formfoot">
+              <span class="fd-spacer">Changes are written to the setup audit log (FDS-X07).</span>
+              <a class="btn" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-leads-to="FDS-01">Cancel</a>
+              <button class="btn btn--primary" type="submit">Save</button>
+            </div>
+          </form>
+          <div class="modal modal--full" id="FDS-11a" data-code="FDS-11a" role="dialog" aria-modal="true" aria-labelledby="FDS-11a-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <div class="modal__box">
+              <div class="modal__head">
+                <a class="modal__back" href="#main">← Back</a>
+                <div>
+                  <h2 class="modal__title" id="FDS-11a-t">Invoice layout preview</h2>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <p class="fd-muted">Preview with sample data. The same layouts are printed from Check-out and from Invoices &amp; Credit Notes.</p>
+                <div class="stabs">
+                  <input type="radio" name="fds11a" id="fds11a-1" checked aria-label="B2B invoice"><input type="radio" name="fds11a" id="fds11a-2" aria-label="B2C invoice"><input type="radio" name="fds11a" id="fds11a-3" aria-label="Credit note"><input type="radio" name="fds11a" id="fds11a-4" aria-label="Receipt">
+                  <div class="stabs__list" role="tablist">
+                    <label for="fds11a-1">B2B invoice</label>
+                    <label for="fds11a-2">B2C invoice</label>
+                    <label for="fds11a-3">Credit note</label>
+                    <label for="fds11a-4">Receipt</label>
+                  </div>
+                  <div class="stabs__panels">
+                    <section class="stabs__panel" id="FDS-11a-1" data-code="FDS-11a-1" aria-label="B2B invoice">
+                      <article class="paper" data-code="FDS-O02">
+                        <header class="paper__head">
+                          <div>
+                            <div class="paper__brand">
+                              The Aviv Kochi
+                            </div>
+                            <div>
+                              Bristow Road, Willingdon Island, Kochi 682 003, Kerala<br>GSTIN 32AACCE1226H1Z9 · State Kerala (32) · PAN AACCE1226H<br>+91 4842668888 · reservations@avivkochi.example
+                            </div>
+                          </div>
+                          <div class="paper__meta">
+                            <strong>TAX INVOICE – B2B</strong><br>No. <strong>INV/26-27/000001</strong><br>Date 25-10-2026
+                          </div>
+                        </header>
+                        <div class="inv-cols">
+                          <div>
+                            <strong>Bill to</strong><br>Willingdon Logistics LLP<br>83/11, Church Landing Road, Kochi 682003, Kerala<br>GSTIN <strong>32VJPCW7788C1ZP</strong> · State code 32
+                          </div>
+                          <div>
+                            <strong>Guest</strong><br>Mrs Rekha Kurup<br>Room 515 · 18 – 25 Oct 2026 (7 nights)<br>Place of supply: Kerala (32)
+                          </div>
+                        </div>
+                        <table class="srt" style="--srt-cols:auto auto auto auto auto auto auto">
+                          <thead>
+                            <tr>
+                              <th><input class="srt-i srt-a0" type="radio" name="stfds110" id="stfds110-0a" aria-label="Sort by Date, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds110" id="stfds110-0d" aria-label="Sort by Date, highest or Z first"><label class="srt-l srt-l--a" for="stfds110-0a">Date</label><label class="srt-l srt-l--d" for="stfds110-0d" aria-hidden="true">Date</label></th>
+                              <th>Description</th>
+                              <th>SAC</th>
+                              <th class="num"><input class="srt-i srt-a3" type="radio" name="stfds110" id="stfds110-3a" aria-label="Sort by Taxable value, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stfds110" id="stfds110-3d" aria-label="Sort by Taxable value, highest or Z first"><label class="srt-l srt-l--a" for="stfds110-3a">Taxable value</label><label class="srt-l srt-l--d" for="stfds110-3d" aria-hidden="true">Taxable value</label></th>
+                              <th class="num"><input class="srt-i srt-a4" type="radio" name="stfds110" id="stfds110-4a" aria-label="Sort by CGST, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stfds110" id="stfds110-4d" aria-label="Sort by CGST, highest or Z first"><label class="srt-l srt-l--a" for="stfds110-4a">CGST</label><label class="srt-l srt-l--d" for="stfds110-4d" aria-hidden="true">CGST</label></th>
+                              <th class="num"><input class="srt-i srt-a5" type="radio" name="stfds110" id="stfds110-5a" aria-label="Sort by SGST, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stfds110" id="stfds110-5d" aria-label="Sort by SGST, highest or Z first"><label class="srt-l srt-l--a" for="stfds110-5a">SGST</label><label class="srt-l srt-l--d" for="stfds110-5d" aria-hidden="true">SGST</label></th>
+                              <th class="num"><input class="srt-i srt-a6" type="radio" name="stfds110" id="stfds110-6a" aria-label="Sort by Amount, lowest or A first"><input class="srt-i srt-d6" type="radio" name="stfds110" id="stfds110-6d" aria-label="Sort by Amount, highest or Z first"><label class="srt-l srt-l--a" for="stfds110-6a">Amount</label><label class="srt-l srt-l--d" for="stfds110-6d" aria-hidden="true">Amount</label></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:1;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">18 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹12,760.00</td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹15,056.80</td>
+                            </tr>
+                            <tr style="--k0:2;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">19 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹12,760.00</td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹15,056.80</td>
+                            </tr>
+                            <tr style="--k0:3;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">20 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹12,760.00</td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹15,056.80</td>
+                            </tr>
+                            <tr style="--k0:4;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">21 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹12,760.00</td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹15,056.80</td>
+                            </tr>
+                            <tr style="--k0:5;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">22 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹12,760.00</td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,148.40<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹15,056.80</td>
+                            </tr>
+                            <tr style="--k0:6;--k3:2;--k4:2;--k5:2;--k6:2">
+                              <td class="nw">23 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹14,079.00</td>
+                              <td class="num">₹1,267.11<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,267.11<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹16,613.22</td>
+                            </tr>
+                            <tr style="--k0:7;--k3:2;--k4:2;--k5:2;--k6:2">
+                              <td class="nw">24 Oct 2026</td>
+                              <td>Room charge – DLXS (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹14,079.00</td>
+                              <td class="num">₹1,267.11<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹1,267.11<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹16,613.22</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="inv-cols">
+                          <div>
+                            <h2>Tax summary</h2>
+                            <table>
+                              <thead>
+                                <tr>
+                                  <th>Rate</th>
+                                  <th class="num">Taxable</th>
+                                  <th class="num">CGST</th>
+                                  <th class="num">SGST</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>18% (CGST 9% + SGST 9%)</td>
+                                  <td class="num">₹91,958.00</td>
+                                  <td class="num">₹8,276.22</td>
+                                  <td class="num">₹8,276.22</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <p class="paper__small">Tax payable on reverse charge: <strong>No</strong>. Place of supply: Kerala (32) (CGST + SGST).</p>
+                          </div>
+                          <div>
+                            <h2>Total</h2>
+                            <table>
+                              <tbody>
+                                <tr>
+                                  <td>Taxable value</td>
+                                  <td class="num">₹91,958.00</td>
+                                </tr>
+                                <tr>
+                                  <td>Total tax</td>
+                                  <td class="num">₹16,552.44</td>
+                                </tr>
+                                <tr>
+                                  <td>Round off</td>
+                                  <td class="num">−₹0.44</td>
+                                </tr>
+                                <tr>
+                                  <td><strong>Invoice total</strong></td>
+                                  <td class="num"><strong>₹1,08,510.00</strong></td>
+                                </tr>
+                                <tr>
+                                  <td><strong>Balance</strong></td>
+                                  <td class="num"><strong>₹1,08,510.00</strong></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <p><strong>Amount in words:</strong> Rupees One lakh eight thousand five hundred and ten only</p>
+                        <div class="inv-irn">
+                          <div class="inv-qr" aria-label="QR code placeholder">
+                            QR
+                          </div>
+                          <div class="fd-muted">
+                            IRN 9f3c1a7e5b…d2e8<br>Ack no. 112610000482 · Ack date 25-10-2026<br>Signed QR code on the e-invoice
+                          </div>
+                        </div>
+                        <div class="paper__sign">
+                          <div>
+                            Guest signature
+                          </div>
+                          <div>
+                            For The Aviv Kochi – Meera Pillai, Front Office Manager (not needed on e-invoice)
+                          </div>
+                        </div>
+                        <footer class="paper__foot">
+                          Registered office: Bristow Road, Willingdon Island, Kochi 682 003, Kerala. Subject to Kochi jurisdiction. Bank: HDFC Bank, Willingdon Island – A/c 5020 0012 3456 78 – IFSC HDFC0000123 (demo). This is a computer-generated invoice.
+                        </footer>
+                      </article>
+                    </section>
+                    <section class="stabs__panel" id="FDS-11a-2" data-code="FDS-11a-2" aria-label="B2C invoice">
+                      <article class="paper" data-code="FDS-O02">
+                        <header class="paper__head">
+                          <div>
+                            <div class="paper__brand">
+                              The Aviv Kochi
+                            </div>
+                            <div>
+                              Bristow Road, Willingdon Island, Kochi 682 003, Kerala<br>GSTIN 32AACCE1226H1Z9 · State Kerala (32) · PAN AACCE1226H<br>+91 4842668888 · reservations@avivkochi.example
+                            </div>
+                          </div>
+                          <div class="paper__meta">
+                            <strong>TAX INVOICE</strong><br>No. <strong>INV/26-27/000002</strong><br>Date 25-10-2026
+                          </div>
+                        </header>
+                        <div class="inv-cols">
+                          <div>
+                            <strong>Bill to</strong><br>Mrs Kavita Singh<br>Walk-in guest<br>Unregistered recipient (B2C)
+                          </div>
+                          <div>
+                            <strong>Guest</strong><br>Mrs Kavita Singh<br>Room 402 · 17 – 25 Oct 2026<br>Place of supply: Kerala (32)
+                          </div>
+                        </div>
+                        <table class="srt" style="--srt-cols:auto auto auto auto auto auto auto">
+                          <thead>
+                            <tr>
+                              <th><input class="srt-i srt-a0" type="radio" name="stfds111" id="stfds111-0a" aria-label="Sort by Date, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds111" id="stfds111-0d" aria-label="Sort by Date, highest or Z first"><label class="srt-l srt-l--a" for="stfds111-0a">Date</label><label class="srt-l srt-l--d" for="stfds111-0d" aria-hidden="true">Date</label></th>
+                              <th>Description</th>
+                              <th>SAC</th>
+                              <th class="num"><input class="srt-i srt-a3" type="radio" name="stfds111" id="stfds111-3a" aria-label="Sort by Taxable value, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stfds111" id="stfds111-3d" aria-label="Sort by Taxable value, highest or Z first"><label class="srt-l srt-l--a" for="stfds111-3a">Taxable value</label><label class="srt-l srt-l--d" for="stfds111-3d" aria-hidden="true">Taxable value</label></th>
+                              <th class="num"><input class="srt-i srt-a4" type="radio" name="stfds111" id="stfds111-4a" aria-label="Sort by CGST, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stfds111" id="stfds111-4d" aria-label="Sort by CGST, highest or Z first"><label class="srt-l srt-l--a" for="stfds111-4a">CGST</label><label class="srt-l srt-l--d" for="stfds111-4d" aria-hidden="true">CGST</label></th>
+                              <th class="num"><input class="srt-i srt-a5" type="radio" name="stfds111" id="stfds111-5a" aria-label="Sort by SGST, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stfds111" id="stfds111-5d" aria-label="Sort by SGST, highest or Z first"><label class="srt-l srt-l--a" for="stfds111-5a">SGST</label><label class="srt-l srt-l--d" for="stfds111-5d" aria-hidden="true">SGST</label></th>
+                              <th class="num"><input class="srt-i srt-a6" type="radio" name="stfds111" id="stfds111-6a" aria-label="Sort by Amount, lowest or A first"><input class="srt-i srt-d6" type="radio" name="stfds111" id="stfds111-6d" aria-label="Sort by Amount, highest or Z first"><label class="srt-l srt-l--a" for="stfds111-6a">Amount</label><label class="srt-l srt-l--d" for="stfds111-6d" aria-hidden="true">Amount</label></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="--k0:1;--k3:2;--k4:2;--k5:2;--k6:2">
+                              <td class="nw">17 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹9,299.00</td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,972.82</td>
+                            </tr>
+                            <tr style="--k0:2;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">18 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹8,499.00</td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,028.82</td>
+                            </tr>
+                            <tr style="--k0:3;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">19 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹8,499.00</td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,028.82</td>
+                            </tr>
+                            <tr style="--k0:4;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">20 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹8,499.00</td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,028.82</td>
+                            </tr>
+                            <tr style="--k0:5;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">21 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹8,499.00</td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,028.82</td>
+                            </tr>
+                            <tr style="--k0:6;--k3:1;--k4:1;--k5:1;--k6:1">
+                              <td class="nw">22 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹8,499.00</td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹764.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,028.82</td>
+                            </tr>
+                            <tr style="--k0:7;--k3:2;--k4:2;--k5:2;--k6:2">
+                              <td class="nw">23 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹9,299.00</td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,972.82</td>
+                            </tr>
+                            <tr style="--k0:8;--k3:2;--k4:2;--k5:2;--k6:2">
+                              <td class="nw">24 Oct 2026</td>
+                              <td>Room charge – PDLX (incl. breakfast)</td>
+                              <td class="nw">996311</td>
+                              <td class="num">₹9,299.00</td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹836.91<br><span class="paper__small">9%</span></td>
+                              <td class="num">₹10,972.82</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="inv-cols">
+                          <div>
+                            <h2>Tax summary</h2>
+                            <table>
+                              <thead>
+                                <tr>
+                                  <th>Rate</th>
+                                  <th class="num">Taxable</th>
+                                  <th class="num">CGST</th>
+                                  <th class="num">SGST</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>18% (CGST 9% + SGST 9%)</td>
+                                  <td class="num">₹70,392.00</td>
+                                  <td class="num">₹6,335.28</td>
+                                  <td class="num">₹6,335.28</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <p class="paper__small">Tax payable on reverse charge: <strong>No</strong>. Place of supply: Kerala (32) (CGST + SGST).</p>
+                          </div>
+                          <div>
+                            <h2>Total</h2>
+                            <table>
+                              <tbody>
+                                <tr>
+                                  <td>Taxable value</td>
+                                  <td class="num">₹70,392.00</td>
+                                </tr>
+                                <tr>
+                                  <td>Total tax</td>
+                                  <td class="num">₹12,670.56</td>
+                                </tr>
+                                <tr>
+                                  <td>Round off</td>
+                                  <td class="num">+₹0.44</td>
+                                </tr>
+                                <tr>
+                                  <td><strong>Invoice total</strong></td>
+                                  <td class="num"><strong>₹83,063.00</strong></td>
+                                </tr>
+                                <tr>
+                                  <td>Card ending 4821</td>
+                                  <td class='num'>₹83,062.00</td>
+                                </tr>
+                                <tr>
+                                  <td><strong>Balance</strong></td>
+                                  <td class="num"><strong>₹1.00</strong></td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        <p><strong>Amount in words:</strong> Rupees Eighty-three thousand sixty-three only</p>
+                        <div class="paper__sign">
+                          <div>
+                            Guest signature
+                          </div>
+                          <div>
+                            For The Aviv Kochi – Meera Pillai, Front Office Manager
+                          </div>
+                        </div>
+                        <footer class="paper__foot">
+                          Registered office: Bristow Road, Willingdon Island, Kochi 682 003, Kerala. Subject to Kochi jurisdiction. Bank: HDFC Bank, Willingdon Island – A/c 5020 0012 3456 78 – IFSC HDFC0000123 (demo). This is a computer-generated invoice.
+                        </footer>
+                      </article>
+                    </section>
+                    <section class="stabs__panel" id="FDS-11a-3" data-code="FDS-11a-3" aria-label="Credit note">
+                      <article class="paper" data-code="FDS-O03">
+                        <header class="paper__head">
+                          <div>
+                            <div class="paper__brand">
+                              The Aviv Kochi
+                            </div>
+                            <div>
+                              Bristow Road, Willingdon Island, Kochi 682 003, Kerala<br>GSTIN 32AACCE1226H1Z9 · State Kerala (32) · PAN AACCE1226H<br>+91 4842668888 · reservations@avivkochi.example
+                            </div>
+                          </div>
+                          <div class="paper__meta">
+                            <strong>CREDIT NOTE</strong>
+                            <br>No. <strong>CN/26-27/000001</strong>
+                            <br>Date 26-10-2026<br>Against invoice INV/26-27/000001 dated 25-10-2026
+                          </div>
+                        </header>
+                        <div class="inv-cols">
+                          <div>
+                            <strong>Issued to</strong><br>Willingdon Logistics LLP<br>83/11, Church Landing Road, Kochi 682003, Kerala<br>GSTIN <strong>32VJPCW7788C1ZP</strong>
+                          </div>
+                          <div>
+                            <strong>Reason</strong><br>Rate correction – agreed corporate rate applied<br>Approved by Vikram Nair (GM)
+                          </div>
+                        </div>
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>Description</th>
+                              <th>SAC</th>
+                              <th class="num">Taxable value</th>
+                              <th class="num">CGST</th>
+                              <th class="num">SGST</th>
+                              <th class="num">Amount</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>Room charge correction – 1 night (DLXS)</td>
+                              <td>996311</td>
+                              <td class="num">₹1,276.00</td>
+                              <td class="num">₹114.84</td>
+                              <td class="num">₹114.84</td>
+                              <td class="num">₹1,505.68</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <p>
+                          <strong>Credit note total:</strong> ₹1,505.68 · <strong>In words:</strong> Rupees One thousand five hundred and five and sixty-eight paise only</p>
+                        <p class="paper__small">GST on the original supply is reversed in proportion (Section 34 CGST Act). Reverse charge: No.</p>
+                        <div class="paper__sign">
+                          <div>
+                            Receiver
+                          </div>
+                          <div>
+                            For The Aviv Kochi – Authorised signatory
+                          </div>
+                        </div>
+                      </article>
+                    </section>
+                    <section class="stabs__panel" id="FDS-11a-4" data-code="FDS-11a-4" aria-label="Receipt">
+                      <article class="paper paper--a5" data-code="FDS-O04">
+                        <header class="paper__head">
+                          <div>
+                            <div class="paper__brand">
+                              The Aviv Kochi
+                            </div>
+                            <div>
+                              Bristow Road, Willingdon Island, Kochi 682 003, Kerala<br>GSTIN 32AACCE1226H1Z9 · State Kerala (32) · PAN AACCE1226H<br>+91 4842668888 · reservations@avivkochi.example
+                            </div>
+                          </div>
+                          <div class="paper__meta">
+                            <strong>PAYMENT RECEIPT</strong><br>No. <strong>RCPT/26-27/000001</strong><br>Date 22-10-2026
+                          </div>
+                        </header>
+                        <table>
+                          <tbody>
+                            <tr>
+                              <th>Received from</th>
+                              <td>Mr Ajay Joshi</td>
+                            </tr>
+                            <tr>
+                              <th>Booking / folio</th>
+                              <td>FK-10008 · Folio 1</td>
+                            </tr>
+                            <tr>
+                              <th>Mode</th>
+                              <td>Card · Visa ending 4821 · approval 884213</td>
+                            </tr>
+                            <tr>
+                              <th>Amount</th>
+                              <td><strong>₹50,000.00</strong></td>
+                            </tr>
+                            <tr>
+                              <th>Amount in words</th>
+                              <td>Rupees Fifty thousand only</td>
+                            </tr>
+                            <tr>
+                              <th>Received by</th>
+                              <td>Sneha Joseph · Counter 1 · shift SH-0422-M</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        <div class="paper__sign">
+                          <div>
+                            Guest signature
+                          </div>
+                          <div>
+                            Cashier
+                          </div>
+                        </div>
+                        <footer class="paper__foot">
+                          Card numbers are never stored; only the last 4 digits appear on receipts.
+                        </footer>
+                      </article>
+                    </section>
+                  </div>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Close</a>
+              </div>
+            </div>
+          </div>
+          <div class="modal modal--lg" id="log-FDS-11" data-code="FDS-11-log" role="dialog" aria-modal="true" aria-labelledby="log-FDS-11-t">
+            <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
+            <div class="modal__box">
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="log-FDS-11-t">Change log – Invoice & Credit Note Settings</h2>
+                </div>
+                <a class="modal__close" href="#main" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="s-scroll">
+                  <table class="srt dt__table " style="--srt-cols:auto auto auto auto auto">
+                    <caption class="sr-only">Change log</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col"><input class="srt-i srt-a0" type="radio" name="stfds112" id="stfds112-0a" aria-label="Sort by When, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stfds112" id="stfds112-0d" aria-label="Sort by When, highest or Z first"><label class="srt-l srt-l--a" for="stfds112-0a">When</label><label class="srt-l srt-l--d" for="stfds112-0d" aria-hidden="true">When</label></th>
+                        <th scope="col"><input class="srt-i srt-a1" type="radio" name="stfds112" id="stfds112-1a" aria-label="Sort by User, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stfds112" id="stfds112-1d" aria-label="Sort by User, highest or Z first"><label class="srt-l srt-l--a" for="stfds112-1a">User</label><label class="srt-l srt-l--d" for="stfds112-1d" aria-hidden="true">User</label></th>
+                        <th scope="col">Setting</th>
+                        <th scope="col"><input class="srt-i srt-a3" type="radio" name="stfds112" id="stfds112-3a" aria-label="Sort by Old → new, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stfds112" id="stfds112-3d" aria-label="Sort by Old → new, highest or Z first"><label class="srt-l srt-l--a" for="stfds112-3a">Old → new</label><label class="srt-l srt-l--d" for="stfds112-3d" aria-hidden="true">Old → new</label></th>
+                        <th scope="col"><input class="srt-i srt-a4" type="radio" name="stfds112" id="stfds112-4a" aria-label="Sort by Note, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stfds112" id="stfds112-4d" aria-label="Sort by Note, highest or Z first"><label class="srt-l srt-l--a" for="stfds112-4a">Note</label><label class="srt-l srt-l--d" for="stfds112-4d" aria-hidden="true">Note</label></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr style="--k0:3;--k1:1;--k3:3;--k4:3">
+                        <td class="dt__td nw">22 Oct 09:12</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Invoice & Credit Note Settings</td>
+                        <td class="dt__td nw">Updated settings</td>
+                        <td class="dt__td nw">Saved from this screen</td>
+                      </tr>
+                      <tr style="--k0:2;--k1:2;--k3:2;--k4:2">
+                        <td class="dt__td nw">21 Oct 17:40</td>
+                        <td class="dt__td nw">System Admin</td>
+                        <td class="dt__td">Invoice & Credit Note Settings</td>
+                        <td class="dt__td">Reviewed with the GM approval document</td>
+                        <td class="dt__td nw">No change</td>
+                      </tr>
+                      <tr style="--k0:1;--k1:1;--k3:1;--k4:1">
+                        <td class="dt__td nw">20 Oct 11:05</td>
+                        <td class="dt__td nw">Meera Pillai</td>
+                        <td class="dt__td">Invoice & Credit Note Settings</td>
+                        <td class="dt__td nw">Created demo values</td>
+                        <td class="dt__td nw">Initial setup</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="fd-muted">Every change is recorded with the user, the time and the old and new value (FDS-X07).</p>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#main">Close</a>
+              </div>
+            </div>
+          </div>
+          <div class="fd-toast" id="done" role="status" aria-live="polite">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
+            <div class="fd-toast__text">
+              Invoice & Credit Note Settings saved<small>The change was written to the setup audit log. The checklist on Setup Home is updated.</small>
+            </div>
+            <a class="fd-toast__x" href="#main" aria-label="Dismiss">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+            </a>
+          </div>
+          <!-- Help box: purpose of the screen, where it is opened from, where it leads to -->
+          <details class="helpbox">
+            <summary>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg> Help for this screen <span class="code-chip">FDS-11</span>
+            </summary>
+            <dl class="helpbox__body">
+              <dt>What it is for</dt>
+              <dd>GST invoice particulars, number series, B2B / B2C rules, e-invoice (IRN / QR), layout, rounding</dd>
+              <dt>Opened from</dt>
+              <dd><a href="/front-desk-setup/fds-01-front-desk-setup-home/">FDS-01</a></dd>
+              <dt>Leads to</dt>
+              <dd><a href="/front-desk-setup/fds-11-invoice-credit-note-settings/#FDS-11a">FDS-11a</a></dd>
+              <dt>Note</dt>
+              <dd>Static screen (HTML and CSS only): it shows the layout, fields and sample data. Saving and live data come when the backend is connected.</dd>
+            </dl>
+          </details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

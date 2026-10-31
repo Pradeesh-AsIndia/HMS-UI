@@ -1,0 +1,1300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Enquiry List · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/reservation.css">
+    <link rel="stylesheet" href="rs-03-enquiry-list.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="RS-03" data-code="RS-03" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="reservations" open>
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item is-active" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" aria-current="page" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="RS-03" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code, filters and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/reservation/rs-01-reservation-dashboard/">Reservations</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Enquiry List</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Enquiry List</h1>
+              </div>
+              <span class="code-chip" title="Screen code">RS-03</span>
+              <div class="page-header__filters">
+                <div class="hctl">
+                  <div class="hctl__extra">
+                    <a class="btn" href="#RS-03a" data-opens="RS-03a">Reassign selected</a>
+                    <a class="btn" href="#RS-02b-list" data-opens="RS-02b">Mark selected lost</a>
+                  </div>
+                  <div class="hsearch">
+                    <input class="hsearch__input" id="hs710" type="search" name="q" placeholder="Search guest or number" aria-label="Search guest or number" autocomplete="off">
+                    <label class="hsearch__ic" for="hs710" title="Search">
+                      <svg class="icon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                      <span class="sr-only">Search</span>
+                    </label>
+                  </div>
+                  <label class="hfilter__btn" for="hf711" title="Show or hide the filters">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#filter"/></svg>
+                    <span>Filter</span>
+                    <i class="hfilter__dot" aria-hidden="true"></i>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </label>
+                  <input class="hfilter__tg" type="checkbox" id="hf711" aria-label="Show filters">
+                  <form class="hfilter" method="get" role="search" aria-label="Filters">
+                    <span class="hfilter__hic" title="Filters">
+                      <svg class="icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                    </span>
+                    <div class="hfilter__grid">
+                      <label class="hf-f">
+                        <span class="hf-f__l"><svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>Date based on</span>
+                        <select class="hf-f__c" name="eqb"><option value="cr" selected>Enquiry created</option><option value="ci">Check-in date</option></select>
+                        <svg class="icon hf-f__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                      </label>
+                      <label class="hf-f hf-f--date">
+                        <span class="hf-f__l">
+                          <svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>From</span>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f hf-f__c" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v">
+                              <span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span>
+                            </span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="eqf-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="eqf-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="eqf" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+                      <label class="hf-f hf-f--date">
+                        <span class="hf-f__l">
+                          <svg class="icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>To</span>
+                        <div class="dpk">
+                          <button type="button" class="dpk-f hf-f__c" aria-haspopup="dialog">
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                            <span class="dpk-f__v">
+                              <span class="dpk-f__d"></span> <span class="dpk-f__m"></span> <span class="dpk-f__y"></span>
+                            </span>
+                            <span class="dpk-f__ph">Select date</span>
+                          </button>
+                          <div class="dpk-pop" tabindex="-1" role="dialog" aria-label="Choose a date">
+                            <div class="dpk-h">
+                              <select class="dpk-m" name="eqt-month" aria-label="Month">
+                                <option value="01">Jan</option>
+                                <option value="02">Feb</option>
+                                <option value="03">Mar</option>
+                                <option value="04">Apr</option>
+                                <option value="05">May</option>
+                                <option value="06">Jun</option>
+                                <option value="07">Jul</option>
+                                <option value="08">Aug</option>
+                                <option value="09">Sep</option>
+                                <option value="10" selected>Oct</option>
+                                <option value="11">Nov</option>
+                                <option value="12">Dec</option>
+                              </select>
+                              <select class="dpk-y" name="eqt-year" aria-label="Year">
+                                <option value="2024" class="lp">2024</option>
+                                <option value="2025">2025</option>
+                                <option value="2026" selected>2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028" class="lp">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                              </select>
+                            </div>
+                            <div class="dpk-g">
+                              <span class="dpk-w">Mo</span>
+                              <span class="dpk-w">Tu</span>
+                              <span class="dpk-w">We</span>
+                              <span class="dpk-w">Th</span>
+                              <span class="dpk-w">Fr</span>
+                              <span class="dpk-w">Sa</span>
+                              <span class="dpk-w">Su</span>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="01">1</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="02">2</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="03">3</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="04">4</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="05">5</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="06">6</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="07">7</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="08">8</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="09">9</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="10">10</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="11">11</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="12">12</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="13">13</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="14">14</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="15">15</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="16">16</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="17">17</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="18">18</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="19">19</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="20">20</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="21">21</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="22">22</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="23">23</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="24">24</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="25">25</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="26">26</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="27">27</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="28">28</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="29">29</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="30">30</label>
+                              <label class="dpk-d"><input type="radio" name="eqt" value="31">31</label>
+                            </div>
+                          </div>
+                        </div>
+                      </label>
+                      <label class="hf-f ">
+                        <span class="hf-f__l">Stage</span>
+                        <select class="hf-f__c">
+                          <option>All stages</option>
+                          <option>Open</option>
+                          <option>Quoted</option>
+                          <option>Converted</option>
+                          <option>Lost</option>
+                        </select>
+                        <svg class="icon hf-f__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                      </label>
+                      <label class="hf-f ">
+                        <span class="hf-f__l">Follow-up</span>
+                        <select class="hf-f__c">
+                          <option>Any time</option>
+                          <option>Due today</option>
+                          <option>Overdue</option>
+                          <option>This week</option>
+                        </select>
+                        <svg class="icon hf-f__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                      </label>
+                      <label class="hf-f ">
+                        <span class="hf-f__l">Assigned to</span>
+                        <select class="hf-f__c">
+                          <option>Everyone</option>
+                          <option>Anita Menon</option>
+                          <option>Rahul Varma</option>
+                          <option>Sneha Joseph</option>
+                          <option>Thomas Kurian</option>
+                          <option>Farah Khan</option>
+                        </select>
+                        <svg class="icon hf-f__chev" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                      </label>
+                    </div>
+                    <div class="hfilter__acts">
+                      <button class="hfilter__clear" type="reset" title="Clear all filters">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                        <span>Clear</span>
+                      </button>
+                      <label class="hfilter__done" for="hf711">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>Done</label>
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <div class="page-header__actions">
+                <a class="btn btn--primary" href="/reservation/rs-02-enquiry-entry/#new" data-leads-to="RS-02">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>New enquiry</a>
+              </div>
+            </div>
+          </header>
+          <div class="pgw">
+            <div class="s-scroll s-scroll--tall">
+              <table class="srt  dt__table dt--hug" data-code="RS-03-list" style="--srt-cols:max-content auto auto auto auto auto auto max-content">
+                <caption class="sr-only">Enquiries</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"></th>
+                    <th scope="col"><input class="srt-i srt-a1" type="radio" name="strs031" id="strs031-1a" aria-label="Sort by Enquiry, lowest or A first"><input class="srt-i srt-d1" type="radio" name="strs031" id="strs031-1d" aria-label="Sort by Enquiry, highest or Z first"><label class="srt-l srt-l--a" for="strs031-1a">Enquiry</label><label class="srt-l srt-l--d" for="strs031-1d" aria-hidden="true">Enquiry</label></th>
+                    <th scope="col"><input class="srt-i srt-a2" type="radio" name="strs031" id="strs031-2a" aria-label="Sort by Guest and source, lowest or A first"><input class="srt-i srt-d2" type="radio" name="strs031" id="strs031-2d" aria-label="Sort by Guest and source, highest or Z first"><label class="srt-l srt-l--a" for="strs031-2a">Guest and source</label><label class="srt-l srt-l--d" for="strs031-2d" aria-hidden="true">Guest and source</label></th>
+                    <th scope="col"><input class="srt-i srt-a3" type="radio" name="strs031" id="strs031-3a" aria-label="Sort by Stay, lowest or A first"><input class="srt-i srt-d3" type="radio" name="strs031" id="strs031-3d" aria-label="Sort by Stay, highest or Z first"><label class="srt-l srt-l--a" for="strs031-3a">Stay</label><label class="srt-l srt-l--d" for="strs031-3d" aria-hidden="true">Stay</label></th>
+                    <th scope="col" class="dt__th--right"><input class="srt-i srt-a4" type="radio" name="strs031" id="strs031-4a" aria-label="Sort by Quote, lowest or A first"><input class="srt-i srt-d4" type="radio" name="strs031" id="strs031-4d" aria-label="Sort by Quote, highest or Z first"><label class="srt-l srt-l--a" for="strs031-4a">Quote</label><label class="srt-l srt-l--d" for="strs031-4d" aria-hidden="true">Quote</label></th>
+                    <th scope="col"><input class="srt-i srt-a5" type="radio" name="strs031" id="strs031-5a" aria-label="Sort by Follow-up · owner, lowest or A first"><input class="srt-i srt-d5" type="radio" name="strs031" id="strs031-5d" aria-label="Sort by Follow-up · owner, highest or Z first"><label class="srt-l srt-l--a" for="strs031-5a">Follow-up · owner</label><label class="srt-l srt-l--d" for="strs031-5d" aria-hidden="true">Follow-up · owner</label></th>
+                    <th scope="col"><input class="srt-i srt-a6" type="radio" name="strs031" id="strs031-6a" aria-label="Sort by Stage, lowest or A first"><input class="srt-i srt-d6" type="radio" name="strs031" id="strs031-6d" aria-label="Sort by Stage, highest or Z first"><label class="srt-l srt-l--a" for="strs031-6a">Stage</label><label class="srt-l srt-l--d" for="strs031-6d" aria-hidden="true">Stage</label></th>
+                    <th scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="eq-cr-20261022 eq-ci-20261203" style="--k1:3;--k2:9;--k3:2;--k4:3;--k5:2;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0003"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0003" data-leads-to="RS-02"><strong>EQ-26-27-0003</strong></a><br><span class="field__hint">Created 22 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Kavita Gupta<br><span class="field__hint">+91 9016219168 · Company booking</span></td>
+                    <td class="dt__td">3 – 4 Dec<br><span class="field__hint">1 × PDLX · 3 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹10,028.82</td>
+                    <td class="dt__td nw">21 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0003" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0003" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261006 eq-ci-20261228" style="--k1:7;--k2:14;--k3:18;--k4:21;--k5:2;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0007"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0007" data-leads-to="RS-02"><strong>EQ-26-27-0007</strong></a><br><span class="field__hint">Created 6 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Pooja Patel<br><span class="field__hint">+91 9084726485 · WhatsApp</span></td>
+                    <td class="dt__td">28 – 30 Dec<br><span class="field__hint">2 × PDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹54,275.28</td>
+                    <td class="dt__td nw">21 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0007" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0007" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261005 eq-ci-20261220" style="--k1:2;--k2:10;--k3:14;--k4:9;--k5:3;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0002"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0002" data-leads-to="RS-02"><strong>EQ-26-27-0002</strong></a><br><span class="field__hint">Created 5 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Kiran Rahman<br><span class="field__hint">+91 9088766211 · WhatsApp</span></td>
+                    <td class="dt__td">20 – 22 Dec<br><span class="field__hint">1 × PDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹27,137.64</td>
+                    <td class="dt__td nw">22 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0002" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0002" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261014 eq-ci-20261210" style="--k1:5;--k2:23;--k3:7;--k4:1;--k5:3;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0005"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0005" data-leads-to="RS-02"><strong>EQ-26-27-0005</strong></a><br><span class="field__hint">Created 14 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Sreelakshmi Unnithan<br><span class="field__hint">+91 8049562708 · Travel agent</span></td>
+                    <td class="dt__td">10 – 11 Dec<br><span class="field__hint">1 × GDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹7,768.95</td>
+                    <td class="dt__td nw">22 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0005" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0005" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261016 eq-ci-20261128" style="--k1:4;--k2:2;--k3:18;--k4:5;--k5:4;--k6:4">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0004"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0004" data-leads-to="RS-02"><strong>EQ-26-27-0004</strong></a><br><span class="field__hint">Created 16 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Anjali Unnithan<br><span class="field__hint">+91 6074709199 · Email</span></td>
+                    <td class="dt__td">28 – 30 Nov<br><span class="field__hint">1 × GDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹17,325.77</td>
+                    <td class="dt__td nw">23 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--occupied">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0004" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0004" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261022 eq-ci-20261129" style="--k1:6;--k2:2;--k3:19;--k4:6;--k5:4;--k6:4">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0006"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0006" data-leads-to="RS-02"><strong>EQ-26-27-0006</strong></a><br><span class="field__hint">Created 22 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Anjali Unnithan<br><span class="field__hint">+91 6074709199 · Email</span></td>
+                    <td class="dt__td">29 Nov – 1 Dec<br><span class="field__hint">1 × GDLX · 3 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹18,877.64</td>
+                    <td class="dt__td nw">23 Oct<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--occupied">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0006" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0006" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261015 eq-ci-20261028" style="--k1:8;--k2:5;--k3:18;--k4:6;--k5:4;--k6:4">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0008"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0008" data-leads-to="RS-02"><strong>EQ-26-27-0008</strong></a><br><span class="field__hint">Created 15 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Claire Dubois<br><span class="field__hint">+33 766049375 · WhatsApp</span></td>
+                    <td class="dt__td">28 – 30 Oct<br><span class="field__hint">1 × GDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹18,877.64</td>
+                    <td class="dt__td nw">23 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--occupied">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0008" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0008" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261013 eq-ci-20261130" style="--k1:1;--k2:21;--k3:20;--k4:17;--k5:5;--k6:4">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0001"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0001" data-leads-to="RS-02"><strong>EQ-26-27-0001</strong></a><br><span class="field__hint">Created 13 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Sindhu Warrier<br><span class="field__hint">+91 6058475901 · WhatsApp</span></td>
+                    <td class="dt__td">30 Nov – 5 Dec<br><span class="field__hint">1 × PDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹46,958.10</td>
+                    <td class="dt__td nw">24 Oct<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--occupied">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Open</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0001" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0001" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261014 eq-ci-20261123" style="--k1:11;--k2:22;--k3:16;--k4:10;--k5:1;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0011"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0011" data-leads-to="RS-02"><strong>EQ-26-27-0011</strong></a><br><span class="field__hint">Created 14 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Sophie de Vries<br><span class="field__hint">+31 767969895 · Email</span></td>
+                    <td class="dt__td">23 – 26 Nov<br><span class="field__hint">1 × PDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹30,086.46</td>
+                    <td class="dt__td nw">20 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0011" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0011" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261004 eq-ci-20261109" style="--k1:13;--k2:7;--k3:6;--k4:19;--k5:1;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0013"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0013" data-leads-to="RS-02"><strong>EQ-26-27-0013</strong></a><br><span class="field__hint">Created 4 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Gopan Varma<br><span class="field__hint">+91 7032596219 · Company booking</span></td>
+                    <td class="dt__td">9 – 14 Nov<br><span class="field__hint">1 × PDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹52,622.10</td>
+                    <td class="dt__td nw">20 Oct<br><span class="field__hint">Sneha Joseph</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0013" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0013" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261014 eq-ci-20261119" style="--k1:15;--k2:12;--k3:13;--k4:3;--k5:1;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0015"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0015" data-leads-to="RS-02"><strong>EQ-26-27-0015</strong></a><br><span class="field__hint">Created 14 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Neethu Nair<br><span class="field__hint">+91 7078821282 · Aviv website</span></td>
+                    <td class="dt__td">19 – 20 Nov<br><span class="field__hint">1 × PDLX · 3 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹10,028.82</td>
+                    <td class="dt__td nw">20 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0015" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0015" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261002 eq-ci-20261205" style="--k1:10;--k2:20;--k3:4;--k4:23;--k5:2;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0010"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0010" data-leads-to="RS-02"><strong>EQ-26-27-0010</strong></a><br><span class="field__hint">Created 2 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Sanjay Abraham<br><span class="field__hint">+91 7095317983 · Aviv website</span></td>
+                    <td class="dt__td">5 – 9 Dec<br><span class="field__hint">1 × DLXS · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹70,208.82</td>
+                    <td class="dt__td nw">21 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0010" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0010" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261014 eq-ci-20261101" style="--k1:14;--k2:15;--k3:1;--k4:12;--k5:2;--k6:2">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0014"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0014" data-leads-to="RS-02"><strong>EQ-26-27-0014</strong></a><br><span class="field__hint">Created 14 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Ravi Rao<br><span class="field__hint">+91 9097885025 · Travel agent</span></td>
+                    <td class="dt__td">1 – 5 Nov<br><span class="field__hint">1 × GDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹37,755.28</td>
+                    <td class="dt__td nw">21 Oct<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--dirty">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>Follow up now</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0014" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0014" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261021 eq-ci-20261128" style="--k1:12;--k2:11;--k3:18;--k4:8;--k5:4;--k6:5">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0012"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0012" data-leads-to="RS-02"><strong>EQ-26-27-0012</strong></a><br><span class="field__hint">Created 21 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Naveen Hegde<br><span class="field__hint">+91 8091084404 · Phone</span></td>
+                    <td class="dt__td">28 – 30 Nov<br><span class="field__hint">1 × GDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹19,821.64</td>
+                    <td class="dt__td nw">23 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--tentative">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Quoted</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0012" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0012" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261005 eq-ci-20261108" style="--k1:9;--k2:18;--k3:5;--k4:15;--k5:6;--k6:5">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0009"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0009" data-leads-to="RS-02"><strong>EQ-26-27-0009</strong></a><br><span class="field__hint">Created 5 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Rohit Kapoor<br><span class="field__hint">+91 8034283779 · Phone</span></td>
+                    <td class="dt__td">8 – 12 Nov<br><span class="field__hint">1 × PDLX · 3 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹43,183.28</td>
+                    <td class="dt__td nw">25 Oct<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--tentative">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Quoted</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0009" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0009" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261018 eq-ci-20261111" style="--k1:16;--k2:24;--k3:8;--k4:2;--k5:7;--k6:5">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0016"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0016" data-leads-to="RS-02"><strong>EQ-26-27-0016</strong></a><br><span class="field__hint">Created 18 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Suresh Kurup<br><span class="field__hint">+91 7058691950 · Company booking</span></td>
+                    <td class="dt__td">11 – 12 Nov<br><span class="field__hint">1 × GDLX · 3 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹9,438.82</td>
+                    <td class="dt__td nw">26 Oct<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--tentative">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>Quoted</span>
+                    </td>
+                    <td class="dt__td nw">
+                      <a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0016" data-leads-to="RS-02">Open</a> <a class="btn" href="/reservation/rs-05-new-reservation/#EQ-26-27-0016" data-leads-to="RS-05">Convert</a>
+                    </td>
+                  </tr>
+                  <tr class="eq-cr-20261005 eq-ci-20261120" style="--k1:17;--k2:3;--k3:14;--k4:7;--k5:8;--k6:1">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0017"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0017" data-leads-to="RS-02"><strong>EQ-26-27-0017</strong></a><br><span class="field__hint">Created 5 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Aswathy Namboothiri<br><span class="field__hint">+91 6046881212 · Phone</span></td>
+                    <td class="dt__td">20 – 22 Nov<br><span class="field__hint">1 × GDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹19,113.64</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--ready">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Converted</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0017" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261006 eq-ci-20261122" style="--k1:18;--k2:8;--k3:15;--k4:24;--k5:8;--k6:1">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0018"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0018" data-leads-to="RS-02"><strong>EQ-26-27-0018</strong></a><br><span class="field__hint">Created 6 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Jyoti Sharma<br><span class="field__hint">+91 9079543971 · Phone</span></td>
+                    <td class="dt__td">22 – 26 Nov<br><span class="field__hint">3 × GDLX · 8 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹1,13,265.84</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--ready">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Converted</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0018" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261015 eq-ci-20261024" style="--k1:19;--k2:19;--k3:17;--k4:4;--k5:9;--k6:1">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0019"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0019" data-leads-to="RS-02"><strong>EQ-26-27-0019</strong></a><br><span class="field__hint">Created 15 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Sandeep Shetty<br><span class="field__hint">+91 6061575161 · Travel agent</span></td>
+                    <td class="dt__td">24 – 25 Oct<br><span class="field__hint">1 × GDLX · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹10,382.82</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--ready">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Converted</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0019" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261017 eq-ci-20261218" style="--k1:20;--k2:6;--k3:12;--k4:11;--k5:10;--k6:1">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0020"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0020" data-leads-to="RS-02"><strong>EQ-26-27-0020</strong></a><br><span class="field__hint">Created 17 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Fatima Al Mansoori<br><span class="field__hint">+91 8083726775 · Phone</span></td>
+                    <td class="dt__td">18 – 21 Dec<br><span class="field__hint">1 × PDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹32,800.46</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Rahul Varma</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--ready">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Converted</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0020" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261018 eq-ci-20261228" style="--k1:21;--k2:25;--k3:18;--k4:16;--k5:9;--k6:1">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0021"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0021" data-leads-to="RS-02"><strong>EQ-26-27-0021</strong></a><br><span class="field__hint">Created 18 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Swathi Mehta<br><span class="field__hint">+91 8052147906 · Company booking</span></td>
+                    <td class="dt__td">28 – 30 Dec<br><span class="field__hint">1 × DLXS · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹46,253.64</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--ready">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Converted</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0021" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261005 eq-ci-20261114" style="--k1:22;--k2:4;--k3:10;--k4:20;--k5:8;--k6:3">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0022"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0022" data-leads-to="RS-02"><strong>EQ-26-27-0022</strong></a><br><span class="field__hint">Created 5 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Claire Dubois<br><span class="field__hint">+33 713995636 · Aviv website</span></td>
+                    <td class="dt__td">14 – 17 Nov<br><span class="field__hint">1 × DLXS · 2 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹53,098.82</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Anita Menon</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--cancelled">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x-circle"/></svg>Lost</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0022" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261004 eq-ci-20261204" style="--k1:23;--k2:13;--k3:3;--k4:14;--k5:9;--k6:3">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0023"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0023" data-leads-to="RS-02"><strong>EQ-26-27-0023</strong></a><br><span class="field__hint">Created 4 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Olivia Clark<br><span class="field__hint">+61 723459148 · Travel agent</span></td>
+                    <td class="dt__td">4 – 9 Dec<br><span class="field__hint">1 × GDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹42,420.49</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--cancelled">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x-circle"/></svg>Lost</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0023" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261021 eq-ci-20261105" style="--k1:24;--k2:1;--k3:4;--k4:22;--k5:11;--k6:3">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0024"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0024" data-leads-to="RS-02"><strong>EQ-26-27-0024</strong></a><br><span class="field__hint">Created 21 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Amit Chatterjee<br><span class="field__hint">+91 6050175895 · Aviv website</span></td>
+                    <td class="dt__td">5 – 10 Nov<br><span class="field__hint">1 × PDLX · 4 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹55,100.10</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Sneha Joseph</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--cancelled">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x-circle"/></svg>Lost</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0024" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261016 eq-ci-20261213" style="--k1:25;--k2:17;--k3:9;--k4:18;--k5:11;--k6:3">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0025"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0025" data-leads-to="RS-02"><strong>EQ-26-27-0025</strong></a><br><span class="field__hint">Created 16 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Remya Jacob<br><span class="field__hint">+91 7031025998 · Aviv website</span></td>
+                    <td class="dt__td">13 – 18 Dec<br><span class="field__hint">1 × PDLX · 4 guests</span></td>
+                    <td class="dt__td dt__td--right num nw">₹50,144.10</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Sneha Joseph</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--cancelled">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x-circle"/></svg>Lost</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0025" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                  <tr class="eq-cr-20261008 eq-ci-20261115" style="--k1:26;--k2:16;--k3:11;--k4:13;--k5:9;--k6:3">
+                    <td class="dt__td nw"><input type="checkbox" aria-label="Select EQ-26-27-0026"></td>
+                    <td class="dt__td nw">
+                      <a href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0026" data-leads-to="RS-02"><strong>EQ-26-27-0026</strong></a><br><span class="field__hint">Created 8 Oct 2026</span>
+                    </td>
+                    <td class="dt__td">Rekha Kurup<br><span class="field__hint">+91 7080613480 · Company booking</span></td>
+                    <td class="dt__td">15 – 20 Nov<br><span class="field__hint">1 × GDLX · 1 guest</span></td>
+                    <td class="dt__td dt__td--right num nw">₹38,844.75</td>
+                    <td class="dt__td nw">–<br><span class="field__hint">Farah Khan</span></td>
+                    <td class="dt__td">
+                      <span class="pill pill--cancelled">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x-circle"/></svg>Lost</span>
+                    </td>
+                    <td class="dt__td nw"><a class="btn" href="/reservation/rs-02-enquiry-entry/#EQ-26-27-0026" data-leads-to="RS-02">Open</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+          <div class="modal modal--sm" id="RS-03a" data-code="RS-03a" role="dialog" aria-modal="true" aria-labelledby="RS-03a-t">
+            <a class="modal__backdrop" href="#" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="#" novalidate>
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="RS-03a-t">Reassign enquiries</h2>
+                  <p class="modal__desc">Applies to the enquiries you ticked</p>
+                </div>
+                <a class="modal__close" href="#" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="field">
+                  <label class="field__label" for="f712">Assign to <span class="field__req">*</span></label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f712">
+                      <option>Anita Menon</option>
+                      <option selected>Rahul Varma</option>
+                      <option>Sneha Joseph</option>
+                      <option>Thomas Kurian</option>
+                      <option>Farah Khan</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f713">Note for the new owner</label>
+                  <input class="field__input" id="f713" type="text" value="">
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#">Cancel</a>
+                <button class="btn btn--primary" type="submit">Reassign</button>
+              </div>
+            </form>
+          </div>
+          <div class="modal modal--sm" id="RS-02b-list" data-code="RS-02b" role="dialog" aria-modal="true" aria-labelledby="RS-02b-list-t">
+            <a class="modal__backdrop" href="#" aria-label="Close without saving" tabindex="-1"></a>
+            <form class="modal__box" action="#" novalidate>
+              <div class="modal__head">
+                <div>
+                  <h2 class="modal__title" id="RS-02b-list-t">Mark enquiries lost</h2>
+                  <p class="modal__desc">Applies to the enquiries you ticked</p>
+                </div>
+                <a class="modal__close" href="#" aria-label="Close">
+                  <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
+                </a>
+              </div>
+              <div class="modal__body">
+                <div class="field">
+                  <label class="field__label" for="f714">Reason <span class="field__req">*</span></label>
+                  <div class="field__wrap">
+                    <select class="field__input field__input--select" id="f714">
+                      <option selected>Price too high</option>
+                      <option>No availability</option>
+                      <option>Booked elsewhere</option>
+                      <option>No response</option>
+                    </select>
+                    <svg class="icon field__chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="f715">Remarks</label>
+                  <textarea class="field__input field__input--area" id="f715"></textarea>
+                </div>
+              </div>
+              <div class="modal__foot">
+                <a class="btn" href="#">Cancel</a>
+                <button class="btn btn--primary" type="submit">Mark as lost</button>
+              </div>
+            </form>
+          </div>
+          <!-- Help box: purpose of the screen, where it is opened from, where it leads to -->
+          <details class="helpbox">
+            <summary>
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg> Help for this screen <span class="code-chip">RS-03</span>
+            </summary>
+            <dl class="helpbox__body">
+              <dt>What it is for</dt>
+              <dd>All enquiries with follow-up status and filters</dd>
+              <dt>Opened from</dt>
+              <dd><a href="/reservation/rs-01-reservation-dashboard/">RS-01</a>, menu</dd>
+              <dt>Leads to</dt>
+              <dd><a href="/reservation/rs-02-enquiry-entry/">RS-02</a>, <a href="/reservation/rs-05-new-reservation/">RS-05</a></dd>
+              <dt>Note</dt>
+              <dd>Static screen (HTML and CSS only): it shows the layout, fields and sample data. Saving and live data come when the backend is connected.</dd>
+            </dl>
+          </details>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

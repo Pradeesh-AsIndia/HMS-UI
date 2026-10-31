@@ -1,0 +1,816 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Housekeeping Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   HKS
+Module group:  Housekeeping
+Application:   Hotel PMS web application
+                                                        Screen Inventory & Flows · Housekeeping Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Housekeeping Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Housekeeping Setup Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main      Sub-scre  Pop-up   Off-screen                       Outputs &  Total
+                           screens   ens       windows  processes                        reports    48
+ Module
+                           17        9         16       3                                3
+ Housekeeping Setup (HKS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           HKS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           HKS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  HKS-P01
+                 own.
+                                                                                           HKS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 HKS-O01 /
+                                                                                           HKS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+HKS              Housekeeping Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                     Page 2 of 19
+                                                                                                                             Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Housekeeping Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                                  When
+                         Room types, rooms                                            On change
+Reservation Setup        Status codes, floors, blocks, request types                  On change
+Housekeeping Setup       Staff, designations                                          Daily sync
+                         Item master for room standards                               On change
+Front Desk Setup         Sections, rules, credits, checklists, standards, PA, alerts  On save
+Housekeeping Setup       Cleaning steps, checklists, app settings                     Next sync
+
+HR & Payroll             Changes needing approval                                     On save
+Housekeeping Setup
+
+Linen & Amenities Setup
+ Housekeeping Setup
+
+Housekeeping Setup 
+Housekeeping
+
+Housekeeping Setup 
+Housekeeping Mobile
+App
+
+Housekeeping Setup 
+Dashboards & Approvals
+
+Events and the data they write
+
+Event           Data written                             Who uses it
+                                                         HK, HM
+Setting saved   Setting value, audit line                DA-03, audit
+
+Change needing  Pending change, approval request         HK-09, HM
+approval                                                 HKS-01
+
+Checklist activated Checklist version, retired version
+
+Validation run  Validation result
+
+                                           Page 3 of 19
+                                                          Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen                 Who          What happens                     Data written      Next
+1     HKS-01 Setup Home                   Sees what is missing             --                HKS-02
+2                            Executive                                     HKSettings        HKS-03
+3     HKS-02 / HKS-15        Housekeeper  Status and guest-service rules   Sections          HKS-04
+4                                                                          Profiles, shifts  HKS-05
+5     HKS-03 Sections        Executive    Sections and rooms               Credits, rules    HKS-08
+6                            Housekeeper                                   Checklists        HKS-09
+7     HKS-04 Staff & Shifts               Profiles, logins, shift codes    Masters           HKS-11
+8                            Executive                                     Masters           HKS-01
+      HKS-05 / HKS-10        Housekeeper  Credits and allocation rules
+9                                                                          Validation        Go-live
+      HKS-08 / HKS-13        Assistant    Checklists and cleaning steps                      (HK-04)
+                             Housekeeper
+      HKS-09 / HKS-06 /                   Standards, deep clean, public
+      HKS-07                 Executive    areas
+      HKS-11 / HKS-12 /      Housekeeper  Codes, keys, app, plans, alerts
+      HKS-14 / HKS-16 /
+      HKS-17                 Executive
+      HKS-01 Validation      Housekeeper
+
+                             Executive
+                             Housekeeper
+
+                             Admin +
+                             Exec. HK
+
+                             Admin        No missing items; test task
+
+                                          Page 4 of 19
+                                                                                                                             Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 3
+
+Housekeeping Setup - screen flow
+
+17 main screens · 9 sub-screens · 16 pop-up windows · 3 off-screen processes · 3 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Setup record status
+
+Status    Meaning                                                             Set by           Can move to
+Draft     Created, not yet used                                               Executive        Active
+          Used by housekeeping                                                Housekeeper
+Active    Change waiting for approver                                         Save / approval  Inactive, Retired
+                                                                                               (checklists)
+Pending                                                         Page 5 of 19  System           Active (approved),
+approval                                                                                       previous value kept
+                                                                                               (rejected)
+                                             Screen Inventory & Flows · Housekeeping Setup
+
+Status    Meaning                            Set by       Can move to
+Inactive  Hidden from new use; history kept               Active
+                                             Executive
+Retired   Old checklist version              Housekeeper  --
+
+                                             New version
+                                             activated
+
+Workflows                 Screen path
+                          RSS-03/04  FDS-02/03  HKS-02  HKS-03  HKS-04  HKS-05  HKS-10  HKS-08
+ Workflow                  HKS-13  HKS-09  HKS-06  HKS-07  HKS-11  HKS-12  HKS-14  HKS-17 
+ Setting up housekeeping  HKS-01
+ before go-live           HKS-05 / HKS-08 / HKS-15  DA-03  HKS-X02
+
+ Changing a setting that  HKS-08  HKS-P08  HKS-P09
+ needs approval
+ New checklist version
+
+Setting up housekeeping before go-live
+
+                          Page 6 of 19
+                                                    Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                          Writes                           Sends to
+HKS-01               All HKS settings, RSS rooms,   --                               HKS-02 ... HKS-17
+Housekeeping Setup   FDS floors                                                      --
+Home                 --                             Saves: Template; File; Mode      DA-03, HKS-X02, FDS-02
+HKS-P16 Import       Shows: Status codes and
+Setup Data           colours                        Saves: Use Inspected status;     HK-02 filters, HK-04
+HKS-02                                              Inspection required for;         allocation
+Housekeeping Status  Shows: Section code / name;    Spot-check rate for              --
+Rules                Floor / block; Rooms; Credits  stayovers; Use Pickup /          HK-07, HK-04, HM login
+                     (full house); Home             touch-up status; Use             --
+HKS-03 Sections      attendants; Supervisor;        Occupied Inspected;
+                     Status                         Occupied rooms at night          --
+HKS-P01 Section      --                             audit become; Vacant clean       HK-X03 allocation engine,
+Form                                                rooms not sold for N days        HK-X07, HK-18
+                     Employees (HR)                 become; Rooms of no-show         --
+HKS-04                                              reservations become...           HK-16
+Housekeeping Staff   Shows: Staff; Mobile login     Sections, section-room links     --
+& Shifts
+HKS-P02 Staff        --                             Saves: Section code; Section
+Housekeeping                                        name; Floor / block; Rooms;
+Profile              Shows: Code / name;            Supervisor; Sort order;
+                     Applies when; Priority order   Active; Inactive from / to
+HKS-P03 Shift Code   --                             HK profiles, shift codes
+Form
+                     Shows: Job; Frequency;         Saves: HK role; Skill level;
+HKS-05 Task Types &  Room types / areas; Minutes    Languages; Home section;
+Credits              per room; Needs room out       Default shift; Inspection
+HKS-P04 Task Type    of service; Done by            right; Max credits override;
+Form                 --                             Agency staff
+                                                    Saves: Code; Name; Start /
+HKS-06 Deep                                         end time; Break minutes;
+Cleaning Rotation                                   Counts as working; Colour
+                                                    Task types, credits matrix,
+HKS-P05 Deep Clean                                  linen rules
+Job Form                                            Saves: Code; Name; Trigger;
+                                                    Checklist (cleaning steps);
+                                                    Inspection checklist; Priority;
+                                                    Active
+                                                    Deep-clean jobs
+
+                                                    Saves: Job name; Frequency
+                                                    (days); Applies to; Minutes;
+                                                    Needs out of service; Done
+                                                    by; Chemicals / equipment;
+                                                    Active
+
+                     Page 7 of 19
+                                                  Screen Inventory & Flows · Housekeeping Setup
+
+Screen               Reads                        Writes                         Sends to
+HKS-07 Public Areas  Shows: Area; Group;          PA areas, PA schedules         HK-15, HM
+& Schedules          Location / floor; Photo
+                     required; Area task;         Saves: Area name; Group;       --
+HKS-P06 Public Area  Frequency; Shift; Standard   Floor / location; Photo        --
+Form                 minutes                      required on completion;        HK-08, HK-09, HM
+                     --                           Active                         --
+HKS-P07 PA Task                                   Saves: Area; Task;             --
+Schedule Form        --                           Frequency type; Times /        --
+                                                  interval; Between; Shift;      HK-23, HK-13, LN (expected
+HKS-08 Inspection    Shows: Checklist; Items;     Minutes; Checklist             consumption), HM
+Checklists & Rules   Pass mark; Area; Item;       Checklists, items, rules,      --
+                     Weight; Critical; Photo on   versions                       --
+HKS-P08 Checklist    fail...
+Form                 --                           Saves: Name; Type; Room        --
+HKS-P09 Checklist                                 types; Task types; Pass
+Item Form            --                           mark (%); Status               HKS-P13
+HKS-P10 Inspection                                Saves: Area; Item text;
+Rule Form            --                           Weight; Critical; Photo on     --
+HKS-09 Room                                       fail; Sort order
+Standards, VIP       Room types (RSS), items      Saves: Rule name; When;
+Amenities &          (LNS), VIP levels            Inspection; Random %;
+Turndown                                          Priority
+HKS-P11 Amenity      --                           Standards, VIP amenities,
+Standard Form                                     turndown rules
+HKS-P12 Turndown     --
+Rule Form                                         Saves: Applies to; Item;
+                     --                           Quantity; Per; Replenish;
+HKS-10 Allocation                                 Prepared by
+Rules                Shows: Status change         Saves: Eligible VIP levels;
+                     reasons; OOO / OOS           Eligible room types; Eligible
+HKS-11               reasons; Room conditions;    rate plans; On guest
+Housekeeping Codes   Refused-service reasons;     request; Window; Amenity;
+                     Log categories; Discrepancy  List generated at
+HKS-P13 Code Form    outcomes                     Saves: Default method;
+                     Shows: List                  Maximum credits per
+                                                  attendant; Block publishing
+                                                  above; Floor travel credit;
+                                                  Maximum floors per
+                                                  attendant; Departures with
+                                                  arrivals first; VIP rooms to
+                                                  skill level; Language
+                                                  matching...
+                                                  Nothing (view only)
+
+                                                  Saves: Code; Description;
+                                                  Needs note; Default for
+                                                  OOO; Active
+
+                     Page 8 of 19
+                                                  Screen Inventory & Flows · Housekeeping Setup
+
+Screen               Reads                        Writes                           Sends to
+HKS-12 Key Register  Shows: Key no.; Type;        Nothing (view only)              HK-22
+                     Opens; Physical / card;
+HKS-P14 Key Form     Holder role; Status          Saves: Key no.; Type;            --
+                     --                           Opens; Physical / card;          HM-04 Room Task
+HKS-13 Attendant     Shows: Task type; Step;      Allowed roles
+Cleaning Steps       Mandatory tick; Count entry
+HKS-P15 Cleaning     --                           Nothing (view only)
+Step Form            --
+HKS-14 Mobile App                                 Saves: Task type; Step text;     --
+Settings             --                           Mandatory tick; Asks for         --
+                                                  count of; Photo
+HKS-15 Guest         --                                                            --
+Service Settings     Shows: Alert                 Saves: Minibar count from
+                                                  app; Laundry pickup from         HK-02-3 Floor plan view
+HKS-16 Floor Plans                                app; Found item from app;        --
+HKS-17                                            Raise work order from app;
+Housekeeping Alerts                               Linen / amenity counts;
+& Escalation                                      Occupancy check times;
+                                                  Start requires scanning
+                                                  room QR / NFC tag; Show
+                                                  guest name to attendants...
+
+                                                  Saves: DND check time;
+                                                  DND welfare check after;
+                                                  Welfare check by; Service
+                                                  later window; Green choice
+                                                  offered; Green choice
+                                                  reward; Reward value;
+                                                  Maximum nights without
+                                                  service
+
+                                                  Saves: Floor; Plan image;
+                                                  Room positions
+
+                                                  Saves: Threshold; Level 1 / 2
+                                                  / 3 recipients; Escalate after;
+                                                  Channel; Active
+
+                     Page 9 of 19
+                                                                                                                             Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+HKS-01 Housekeeping Setup Home
+
+Button / option        What happens                                           Goes to
+Open card              Opens the matching screen (HKS-02 to HKS-17)           HKS-02 Housekeeping Status
+                                                                              Rules, HKS-17 Housekeeping
+Run validation         Runs HKS-X01 Setup validation and lists problems with  Alerts & Escalation
+                       links                                                  HKS-X01 Setup validation
+Settings audit
+Import all from Excel  Produces HKS-O01 Settings audit report                 HKS-O01 Settings audit report
+                                                                              HKS-P16 Import Setup Data
+                       Opens HKS-P16 Import Setup Data
+                                                                              Goes to
+HKS-P16 Import Setup Data                                                     stays on screen
+                                                                              stays on screen
+Button / option        What happens
+                                                                              stays on screen
+Validate               Checks every row; shows errors by row and column
+
+Import                 Imports valid rows; writes the audit log; shows a
+                       summary
+
+Cancel                 Closes without importing
+
+HKS-02 Housekeeping Status Rules
+
+                                                 Page 10 of 19
+                                                               Screen Inventory & Flows · Housekeeping Setup
+
+ Button / option    What happens                                            Goes to
+ Save               Saves; changes to inspection rules go to approval       DA-03, HKS-X02 Setup audit
+                    (DA-03) when the setting is on; audit logged (HKS-X02)  logger
+ Room status codes  Opens FDS-02 Room Status Settings                       FDS-02
+ Cancel             Discards changes                                        stays on screen
+
+HKS-03 Sections
+
+Button / option     What happens                                            Goes to
+Add section         Opens HKS-P01 Section Form                              HKS-P01 Section Form
+Edit                Opens HKS-P01 for the section                           HKS-P01 Section Form
+Rooms not in a      Filter showing unassigned rooms (must be empty for      stays on screen
+section             go-live)
+Close section for   Sets Inactive between dates; rooms hidden from          stays on screen
+season              allocation (rooms must be OOO / OOS)
+Floor plan          Opens HKS-16 Floor Plans                                HKS-16 Floor Plans
+
+HKS-P01 Section Form                                                        Goes to
+                                                                            stays on screen
+Button / option     What happens                                            stays on screen
+
+Save                Saves; credits of the section recalculate
+
+Cancel              Closes without saving
+
+HKS-04 Housekeeping Staff & Shifts
+
+Button / option     What happens                                            Goes to
+Edit profile        Opens HKS-P02 Staff Housekeeping Profile
+                                                                            HKS-P02 Staff Housekeeping
+                                                                            Profile
+
+                                           Page 11 of 19
+                                                         Screen Inventory & Flows · Housekeeping Setup
+
+Button / option    What happens                                                Goes to
+Add shift code                                                                 HKS-P03 Shift Code Form
+Sync from HR       Opens HKS-P03 Shift Code Form                               HR-02
+
+                   Pulls new and left staff from HR & Payroll (HR-02           Goes to
+                   Employee Master)                                            stays on screen
+                                                                               stays on screen
+HKS-P02 Staff Housekeeping Profile
+                                                                               Goes to
+Button / option    What happens                                                stays on screen
+                                                                               stays on screen
+Save               Saves the profile
+
+Cancel             Closes without saving
+
+HKS-P03 Shift Code Form
+
+Button / option    What happens
+
+Save               Saves the shift code
+
+Cancel             Closes without saving
+
+HKS-05 Task Types & Credits
+
+Button / option    What happens                                                Goes to
+Add task type      Opens HKS-P04 Task Type Form                                HKS-P04 Task Type Form
+Edit cell          Edits credits / minutes in place                            stays on screen
+Copy room type     Copies one room type's row to another                       stays on screen
+Save matrix        Saves; changes go to approval when set                      stays on screen
+Preview workload   Shows credits for tomorrow's forecast with these values     stays on screen
+
+HKS-P04 Task Type Form                                                         Goes to
+                                                                               stays on screen
+Button / option    What happens                                                stays on screen
+
+Save               Saves the task type
+
+Cancel             Closes without saving
+
+HKS-06 Deep Cleaning Rotation
+
+Button / option    What happens                                                Goes to
+Add job                                                                        HKS-P05 Deep Clean Job Form
+Generate schedule  Opens HKS-P05 Deep Clean Job Form                           HK-16
+
+                   Spreads first due dates over the cycle so jobs do not fall  Goes to
+                   on the same day (writes HK-16 due dates)                    stays on screen
+                                                                               stays on screen
+HKS-P05 Deep Clean Job Form
+
+Button / option    What happens
+
+Save               Saves the job
+
+Cancel             Closes without saving
+
+                                          Page 12 of 19
+                                                          Screen Inventory & Flows · Housekeeping Setup
+
+HKS-07 Public Areas & Schedules
+
+Button / option  What happens                                          Goes to
+Add area         Opens HKS-P06 Public Area Form                        HKS-P06 Public Area Form
+Add schedule     Opens HKS-P07 PA Task Schedule Form                   HKS-P07 PA Task Schedule
+                                                                       Form
+Preview day      Shows the tasks this schedule will create for a date  stays on screen
+
+HKS-P06 Public Area Form                                               Goes to
+                                                                       stays on screen
+Button / option  What happens                                          stays on screen
+                                                                       stays on screen
+Save             Saves the area
+                                                                       Goes to
+Print QR         Prints the area QR label                              stays on screen
+                                                                       stays on screen
+Cancel           Closes without saving
+
+HKS-P07 PA Task Schedule Form
+
+Button / option  What happens
+
+Save             Saves the schedule
+
+Cancel           Closes without saving
+
+HKS-08 Inspection Checklists & Rules
+
+                                           Page 13 of 19
+                                                            Screen Inventory & Flows · Housekeeping Setup
+
+Button / option     What happens                                                Goes to
+Add checklist       Opens HKS-P08 Checklist Form                                HKS-P08 Checklist Form
+Add item            Opens HKS-P09 Checklist Item Form                           HKS-P09 Checklist Item Form
+Add rule            Opens HKS-P10 Inspection Rule Form                          HKS-P10 Inspection Rule Form
+New version         Copies an active checklist into a new draft; activating it  stays on screen
+                    retires the old one (history keeps old results)
+Print checklist     Prints HKS-O02 Checklist print                              HKS-O02 Checklist print
+
+HKS-P08 Checklist Form
+
+Button / option     What happens                                                Goes to
+                                                                                stays on screen
+Save                Saves the checklist                                         stays on screen
+
+Activate            Makes it active (retires the previous version for the same  stays on screen
+                    room / task types)
+
+Cancel              Closes without saving
+
+HKS-P09 Checklist Item Form
+
+Button / option     What happens                                                Goes to
+                                                                                stays on screen
+Save                Saves the item                                              stays on screen
+
+Cancel              Closes without saving
+
+HKS-P10 Inspection Rule Form
+
+Button / option     What happens                                                Goes to
+                                                                                stays on screen
+Save                Saves the rule                                              stays on screen
+
+Cancel              Closes without saving
+
+HKS-09 Room Standards, VIP Amenities & Turndown
+
+Button / option     What happens                                                Goes to
+Edit standard       Opens HKS-P11 Amenity Standard Form                         HKS-P11 Amenity Standard
+                                                                                Form
+Edit turndown rule  Opens HKS-P12 Turndown Rule Form                            HKS-P12 Turndown Rule Form
+Copy room type      Copies a standard to another room type                      stays on screen
+
+HKS-P11 Amenity Standard Form                                                   Goes to
+                                                                                stays on screen
+Button / option     What happens
+
+Save                Saves the line
+
+                                           Page 14 of 19
+Button / option   What happens                                   Screen Inventory & Flows · Housekeeping Setup
+Cancel            Closes without saving
+                                                                                  Goes to
+HKS-P12 Turndown Rule Form                                                        stays on screen
+
+Button / option   What happens                                                    Goes to
+                                                                                  stays on screen
+Save              Saves the rule                                                  stays on screen
+
+Cancel            Closes without saving                                           Goes to
+                                                                                  stays on screen
+HKS-10 Allocation Rules                                                           stays on screen
+
+Button / option   What happens
+
+Save              Saves the rules; audit logged
+
+Cancel            Discards changes
+
+HKS-11 Housekeeping Codes
+
+Button / option   What happens                                   Goes to
+Add code          Opens HKS-P13 Code Form for the selected list  HKS-P13 Code Form
+Deactivate        Hides the code from new entries                stays on screen
+
+HKS-P13 Code Form                                                Goes to
+                                                                 stays on screen
+Button / option   What happens                                   stays on screen
+
+Save              Saves the code
+
+Cancel            Closes without saving
+
+HKS-12 Key Register
+
+Button / option   What happens                                   Goes to
+Add key           Opens HKS-P14 Key Form                         HKS-P14 Key Form
+Retire            Retires a key (after loss and re-keying)       stays on screen
+
+HKS-P14 Key Form                                                 Goes to
+                                                                 stays on screen
+Button / option   What happens                                   stays on screen
+
+Save              Saves the key
+
+Cancel            Closes without saving
+
+HKS-13 Attendant Cleaning Steps
+
+                                         Page 15 of 19
+                                                                       Screen Inventory & Flows · Housekeeping Setup
+
+Button / option     What happens                                       Goes to
+Add step            Opens HKS-P15 Cleaning Step Form                   HKS-P15 Cleaning Step Form
+Re-order            Drag steps                                         stays on screen
+
+HKS-P15 Cleaning Step Form                                             Goes to
+                                                                       stays on screen
+Button / option     What happens                                       stays on screen
+
+Save                Saves the step                                     Goes to
+                                                                       stays on screen
+Cancel              Closes without saving                              stays on screen
+
+HKS-14 Mobile App Settings                                             Goes to
+                                                                       stays on screen
+Button / option     What happens
+
+Save                Saves settings; app picks them up at next sync
+
+Test on a device    Sends a test task to a chosen device
+
+HKS-15 Guest Service Settings
+
+Button / option     What happens
+
+Save                Saves settings; audit logged
+
+HKS-16 Floor Plans
+
+Button / option     What happens                                       Goes to
+Upload              Uploads the plan                                   stays on screen
+Place rooms         Enters placement mode; Save writes positions       stays on screen
+Remove plan         Removes the plan (floor view falls back to tiles)  stays on screen
+
+HKS-17 Housekeeping Alerts & Escalation
+
+Button / option     What happens                                       Goes to
+Save                Saves alert settings                               stays on screen
+Send test           Sends a test alert to level 1                      stays on screen
+
+                                           Page 16 of 19
+                                                                      Screen Inventory & Flows · Housekeeping Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (17)
+
+Code    Screen              Purpose                                   Opened from         Leads to
+                                                                      Menu: Setup Home    HKS-02, HKS-17,
+HKS-01  Housekeeping        Checklist of every housekeeping                               HKS-X01, HKS-O01,
+        Setup Home          setting with status (Complete,            Menu: Status &      HKS-P16
+                            Warning, Missing) and a card that         Guest Service;      DA-03, HKS-X02,
+HKS-02  Housekeeping        opens each setup screen.                  HKS-01              FDS-02
+        Status Rules
+                            How housekeeping statuses behave:         Menu: Sections &    HKS-P01, HKS-16
+HKS-03 Sections             inspection, pickup, night audit updates,  Staff
+                            no-show rooms, who may set each                               HKS-P02, HKS-P03,
+HKS-04  Housekeeping        status.                                   Menu: Sections &    HR-02, HKS-04-1,
+        Staff & Shifts                                                Staff               HKS-04-2
+                            Housekeeping sections (groups of                              HKS-P04
+HKS-05  Task Types &        rooms one attendant normally cleans)      Menu: Tasks &
+        Credits             and the rooms in each section.            Credits             HKS-P05, HK-16
+
+HKS-06  Deep Cleaning       Housekeeping profile of each staff        Menu: Deep          HKS-P06, HKS-P07,
+        Rotation            member (role, skill, languages, home      Cleaning            HKS-07-1, HKS-07-2
+                            section, mobile login) and the shift                          HKS-P08, HKS-P09,
+HKS-07  Public Areas &      codes used in the duty roster.            Menu: Public Areas  HKS-P10, HKS-O02,
+        Schedules                                                                         HKS-08-1, HKS-08-2
+                            Cleaning task types and the credits       Menu: Inspection    HKS-P11, HKS-P12,
+HKS-08  Inspection          and standard minutes of each task for                         HKS-09-1,
+        Checklists & Rules  each room type; linen-change cycle.       Menu: Room          HKS-09-2, HKS-09-3
+                                                                      Standards           --
+HKS-09  Room Standards,     Periodic deep-cleaning jobs, how often                        HKS-P13
+        VIP Amenities &     they are done and which rooms they        Menu: Tasks &
+        Turndown            cover.                                    Credits             HKS-P14
+                                                                      Menu: Codes &
+HKS-10 Allocation Rules     Public and back-of-house areas, the       Keys                HKS-P15
+                            cleaning tasks in each and how often
+HKS-11  Housekeeping        they are done.                            Menu: Codes &       --
+        Codes                                                         Keys                --
+                            Inspection checklists by room type and
+HKS-12 Key Register         task type, their items and weights, the   Menu: Tasks &
+                            pass mark, and rules saying which         Credits
+HKS-13  Attendant           rooms are inspected.
+        Cleaning Steps                                                Menu: Mobile &
+                            What is placed in each room type          Plans
+HKS-14  Mobile App          (standard set-up), what each VIP level    Menu: Status &
+HKS-15  Settings            receives, and which rooms get             Guest Service
+                            turndown and what amenity.
+        Guest Service
+        Settings            Default rules for automatic room
+                            allocation and the workload limits.
+
+                            Reason codes, room condition codes,
+                            refused-service reasons, OOO / OOS
+                            reasons and log categories used in
+                            housekeeping.
+
+                            Floor master, section and store keys
+                            (physical or key cards) used by
+                            housekeeping staff.
+
+                            The step-by-step cleaning checklist an
+                            attendant sees on the phone for each
+                            task type (separate from the
+                            supervisor's inspection checklist).
+
+                            How the Housekeeping Mobile App
+                            behaves for this hotel.
+
+                            Do not disturb, refused service, service
+                            later and green choice settings.
+
+                            Page 17 of 19
+                                                                         Screen Inventory & Flows · Housekeeping Setup
+
+Code      Screen               Purpose                                   Opened from     Leads to
+HKS-16    Floor Plans                                                    Menu: Mobile &  --
+                               Floor layout images with room             Plans; HKS-03
+HKS-17    Housekeeping         positions for the floor view of the room                  --
+          Alerts & Escalation  status board.                             Menu: Alerts;
+                                                                         HKS-01
+                               Thresholds and recipients for
+                               housekeeping alerts.
+
+Sub-screens - tabs, steps, sections, panels (9)
+
+Code      Sub-screen                  Inside  Purpose
+HKS-04-1  Staff profiles tab          HKS-04  Housekeeping profile per staff member
+
+HKS-04-2 Shift codes tab              HKS-04 Shift codes and times
+
+HKS-07-1 Areas tab                    HKS-07 Area list
+
+HKS-07-2 Schedules tab                HKS-07 Area tasks and frequencies
+
+HKS-08-1 Checklists tab               HKS-08 Checklists and items
+
+HKS-08-2 Inspection rules tab         HKS-08 Which rooms are inspected
+
+HKS-09-1 Room set-up tab              HKS-09 Standard items per room type
+
+HKS-09-2 VIP amenities tab            HKS-09 Amenities by VIP level
+
+HKS-09-3 Turndown tab                 HKS-09 Eligibility and amenity
+
+Pop-up windows (16)
+
+Code      Pop-up                      Opened from        Purpose
+HKS-P16   Import Setup Data           HKS-01             Load setup data from Excel templates.
+                                      HKS-03             Create or edit a section.
+HKS-P01   Section Form                HKS-04             Edit one staff member's housekeeping profile.
+                                      HKS-04             Create or edit a shift code.
+HKS-P02   Staff Housekeeping Profile  HKS-05             Create or edit a task type.
+                                      HKS-06             Create or edit a deep-clean job.
+HKS-P03   Shift Code Form             HKS-07             Create or edit a public area.
+                                      HKS-07             Create or edit an area task schedule.
+HKS-P04   Task Type Form              HKS-08             Create or edit a checklist.
+                                      HKS-08             Create or edit a checklist item.
+HKS-P05   Deep Clean Job Form         HKS-08             Create or edit an inspection rule.
+                                      HKS-09             Edit a room or VIP amenity standard.
+HKS-P06   Public Area Form            HKS-09             Edit turndown eligibility and amenity.
+                                      HKS-11             Create or edit a housekeeping code.
+HKS-P07   PA Task Schedule Form       HKS-12             Create or edit a key.
+                                      HKS-13             Create or edit a cleaning step.
+HKS-P08   Checklist Form
+
+HKS-P09   Checklist Item Form
+
+HKS-P10   Inspection Rule Form
+
+HKS-P11   Amenity Standard Form
+
+HKS-P12   Turndown Rule Form
+
+HKS-P13   Code Form
+
+HKS-P14   Key Form
+
+HKS-P15   Cleaning Step Form
+
+Off-screen processes (3)
+
+Code      Process                Runs when               What it does
+
+HKS-X01 Setup validation         Run validation on       Checks completeness: rooms in sections, credits
+                                 HKS-01; before go-live  and checklists for every room type, staff with
+                                                         sections, inspection right exists
+HKS-X02 Setup audit logger       Every setup change
+                                                         Writes old and new value, user and time; changes
+HKS-X03 Settings publisher       On save                 needing approval wait in DA-03
+
+                                                         Pushes changed settings to HK, the allocation
+                                                         engine and the mobile app (next sync)
+
+                                              Page 18 of 19
+                                               Screen Inventory & Flows · Housekeeping Setup
+
+Outputs and reports (3)
+
+Code     Name                   Content                                      Format / filters
+HKS-O01  Settings audit report                                               PDF / Excel
+                                Every setting with value, last change, who   PDF
+                                changed it                                   PDF labels
+
+HKS-O02 Checklist print         Inspection checklist and cleaning steps for
+                                training and paper fallback
+
+HKS-O03 Area QR labels          QR labels for public areas and rooms
+
+                                Page 19 of 19
+

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviv PMS · Developer panel</title>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="/js/core/boot.js"></script>
+  <link rel="stylesheet" href="/css/aviv/aviv.css">
+  <link rel="stylesheet" href="/css/aviv/legacy.css">
+        <link rel="stylesheet" href="dev-panel.css">
+
+</head>
+<body data-screen="SYS-DEV">
+  <main class="page page-in" data-code="SYS-DEV">
+    <header class="row row--between" style="margin-bottom: var(--sp-5)">
+      <div>
+        <h1>Developer panel</h1>
+        <p class="dev__meta">Admin and General Manager only. Resets, business date, roles, simulated processes. <a href="/">Home</a></p>
+      </div>
+      <button class="btn" type="button" data-action="toggle-theme" aria-pressed="false">Light / Dark</button>
+    </header>
+
+    <div class="grid grid--2">
+      <section class="card" aria-labelledby="bd-h">
+        <h2 class="card__title" id="bd-h">Business date</h2>
+        <p class="dev__meta">Every screen uses this date, not the computer date.</p>
+        <form class="row" id="bd-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="bd-input">Date</label>
+            <input class="field__input num" id="bd-input" type="date" required>
+          </div>
+          <button class="btn btn--primary" type="submit" style="align-self: end">Set business date</button>
+          <button class="btn" type="button" id="bd-today" style="align-self: end">Use today</button>
+        </form>
+        <p class="field__error" id="bd-error" role="alert"></p>
+        <p class="dev__meta" id="bd-current"></p>
+      </section>
+
+      <section class="card" aria-labelledby="data-h">
+        <h2 class="card__title" id="data-h">Demo data</h2>
+        <p class="dev__meta" id="data-size">Reading…</p>
+        <div class="row">
+          <button class="btn btn--danger" type="button" id="reset">Reset demo data</button>
+          <button class="btn" type="button" id="rebuild">Rebuild around the business date</button>
+          <button class="btn" type="button" id="check">Check data</button>
+        </div>
+        <p class="dev__meta" id="data-msg" role="status"></p>
+        <ul class="dev__issues" id="data-issues"></ul>
+        <details class="dev__details">
+          <summary>Records per collection</summary>
+          <table class="dev__counts" id="data-counts"><caption class="visually-hidden">Records per collection</caption><tbody></tbody></table>
+        </details>
+      </section>
+
+      <section class="card" aria-labelledby="role-h">
+        <h2 class="card__title" id="role-h">Role and session</h2>
+        <p class="dev__meta" id="role-now">Reading…</p>
+        <div class="row">
+          <div class="field">
+            <label class="field__label" for="role-select">Try the app as</label>
+            <select class="field__input field__input--select" id="role-select"></select>
+          </div>
+          <button class="btn btn--primary" type="button" id="role-apply" style="align-self: end">Use this role</button>
+        </div>
+        <p class="dev__meta" id="role-msg" role="status"></p>
+        <div class="row">
+          <button class="btn" type="button" id="idle-short">Make the timeout warning appear in 10 s</button>
+          <button class="btn btn--ghost" type="button" id="idle-normal">Normal timeout</button>
+        </div>
+        <p class="dev__meta">The short timeout lasts for this browser tab only. Open any screen and stay still.</p>
+      </section>
+
+      <section class="card" aria-labelledby="bk-h">
+        <h2 class="card__title" id="bk-h">Backup and approvals</h2>
+        <p class="dev__meta" id="bk-info">Reading…</p>
+        <div class="row">
+          <button class="btn" type="button" id="bk-run">Back up now</button>
+          <button class="btn" type="button" id="bk-restore">Restore last backup</button>
+          <button class="btn" type="button" id="ap-escalate">Escalate overdue approvals</button>
+        </div>
+        <p class="dev__meta" id="bk-msg" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="proc-h">
+        <h2 class="card__title" id="proc-h">Simulated processes</h2>
+        <ul class="dev__list" id="proc-list"></ul>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="ev-h" style="margin-top: var(--sp-4)">
+      <div class="row row--between">
+        <h2 class="card__title" id="ev-h">Event log</h2>
+        <button class="btn btn--ghost" type="button" id="ev-test">Fire a test event</button>
+      </div>
+      <ol class="dev__log" id="ev-log" aria-live="polite"></ol>
+    </section>
+  </main>
+  <script type="module" src="dev-panel.js"></script>
+</body>
+</html>

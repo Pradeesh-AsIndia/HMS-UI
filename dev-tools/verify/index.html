@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviv PMS · Verify</title>
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="/js/core/boot.js"></script>
+  <link rel="stylesheet" href="/css/aviv/aviv.css">
+  <link rel="stylesheet" href="/css/aviv/legacy.css">
+        <link rel="stylesheet" href="/dev-tools/report.css">
+
+</head>
+<body data-screen="SYS-VERIFY">
+  <main class="page" data-code="SYS-VERIFY">
+    <header class="row row--between" style="margin-bottom: var(--sp-5)">
+      <div>
+        <h1>Screen verification</h1>
+        <p class="report__meta">
+          <a href="?all=1">all built screens</a> · use <code>?screen=RS-05</code> or <code>?stage=04</code> · <a href="/">Home</a>
+        </p>
+      </div>
+      <button class="btn" type="button" onclick="location.reload()">Run again</button>
+    </header>
+    <div id="report" aria-live="polite"><p class="report__meta">Running…</p></div>
+    <div id="frames" aria-hidden="true" style="position: absolute; left: -99999px; top: 0"></div>
+  </main>
+  <script type="module" src="verify.js"></script>
+</body>
+</html>
