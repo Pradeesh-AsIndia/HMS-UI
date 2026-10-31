@@ -190,6 +190,15 @@ body:has(#zero:target) #t-zero {
   display: flex;
 }
 
+.mc-note {
+  display: block;
+}
+
+.mc-note > .icon {
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
 .mr:not(:has(:is(#cd-all, #cd-dep, #cd-stay, #cd-24):target)) .hv__v[data-v="cd-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
 .mr:has(#cd-all:target) .hv__v[data-v="cd-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
 .mr:has(#cd-dep:target) .hv__v[data-v="cd-dep"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }

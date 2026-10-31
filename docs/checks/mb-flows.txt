@@ -1,0 +1,15 @@
+# MB Part F workflows – checked by: python tools/flow-check.py docs/checks/mb-flows.txt
+F1a Daily check and posting: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-02-room-minibar-status/#p01-new -> /minibar/mb-03-posting-queue/#counted -> #mb-03-2 -> /front-desk/fd-08-guest-folio/#FK-10103
+F1b Count a room: /minibar/mb-02-room-minibar-status/ -> #p01-402 -> /minibar/mb-03-posting-queue/#counted -> #posted-sel
+F1c Refill: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-04-replenishment/ -> #refilled -> /minibar/mb-05-minibar-store-and-cart-stock/#cart-loaded
+F2a Departure check from the desk: /front-desk/fd-14-departures/ -> /minibar/mb-02-room-minibar-status/#cd-dep -> #p01-205 -> /minibar/mb-03-posting-queue/#posted-now
+F2b Guest left before the check: /minibar/mb-03-posting-queue/ -> #mb-03-3 -> #mb-p03-l20261021009 -> /front-desk/fd-08-guest-folio/#FD-P09
+F2c Payment link or write-off: /minibar/mb-03-posting-queue/ -> #mb-p03-l20261021009 -> #link-sent
+F3a Dispute at the desk: /front-desk/fd-08-guest-folio/ -> /minibar/mb-03-posting-queue/#mb-p02-l20261021006 -> /reservation/rs-20-approvals/
+F3b Dispute within the limit: /minibar/mb-03-posting-queue/ -> #mb-03-4 -> #mb-p02-l20261022001 -> #reversed
+F4a Requisition: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-05-minibar-store-and-cart-stock/#low -> #requested -> /housekeeping-setup/coming-next/#ST-02
+F4b Receive issue: /minibar/mb-05-minibar-store-and-cart-stock/ -> #received
+F4c Expiry swap and write-off: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-06-expiry-tracking/ -> #swap -> /minibar/mb-05-minibar-store-and-cart-stock/#p06-ex-cb-0710-0 -> #adjusted
+F4d Monthly count: /minibar/mb-08-minibar-stock-count/ -> /minibar/mb-o03-count-sheet/ -> /minibar/mb-08-minibar-stock-count/ -> #frozen -> #submitted -> /reservation/rs-20-approvals/
+F5 Locks: /minibar/mb-07-locked-and-alcohol-free-rooms/ -> /minibar/mb-02-room-minibar-status/#p04-506 -> /minibar/mb-07-locked-and-alcohol-free-rooms/#saved
+F6 Reports: /minibar/mb-01-minibar-dashboard/ -> /minibar/mb-09-minibar-reports/ -> /minibar/mb-r01-minibar-sales/ -> #exported

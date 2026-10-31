@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minibar voucher · Aviv PMS</title>
+    <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/aviv/aviv.css">
+    <link rel="stylesheet" href="/css/aviv/fd.css">
+    <link rel="stylesheet" href="/css/aviv/fds.css">
+    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
+    <link rel="stylesheet" href="/css/aviv/choices.css">
+    <link rel="stylesheet" href="/css/aviv/laundry.css">
+    <link rel="stylesheet" href="/css/aviv/minibar.css">
+    <link rel="stylesheet" href="/css/aviv/print.css">
+    <link rel="stylesheet" href="mb-o01-minibar-voucher.css">
+    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+  </head>
+  <body data-screen="MB-O01" data-code="MB-O01" data-static="1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar: module navigation (the current screen carries .is-active) -->
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="sidebar__brand">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+            <span class="sidebar__mark">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
+            </span>
+            <span class="sidebar__name">Aviv PMS</span>
+          </a>
+        </div>
+        <nav class="nav" aria-label="Main">
+          <div class="nav__section">
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-06-home-launcher/" data-nav="CM-06" title="Home Launcher">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+                <span class="nav__label">Home Launcher</span>
+              </a>
+            </div>
+          </div>
+          <details class="nav__sub" data-group="setup">
+            <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Reservation Setup</span>
+              </a>
+              <a class="nav__item" href="/front-desk-setup/fds-01-front-desk-setup-home/" data-nav="FDS-01" title="Front Desk Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+                <span class="nav__label">Front Desk Setup</span>
+              </a>
+              <a class="nav__item" href="/housekeeping-setup/hks-01-housekeeping-setup-home/" data-nav="HKS-01" title="Housekeeping Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+                <span class="nav__label">Housekeeping Setup</span>
+              </a>
+              <a class="nav__item" href="/laundry-setup/las-01-laundry-setup-home/" data-nav="LAS-01" title="Laundry Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+                <span class="nav__label">Laundry Setup</span>
+              </a>
+              <a class="nav__item" href="/minibar-setup/mbs-01-minibar-setup-home/" data-nav="MBS-01" title="Minibar Setup Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#minibar"/></svg>
+                <span class="nav__label">Minibar Setup</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="housekeeping">
+            <summary class="nav__item nav__group">Housekeeping<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/housekeeping/hk-01-housekeeping-dashboard/" data-nav="HK-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-02-room-status-board/" data-nav="HK-02" title="Room Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Room Status</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-04-room-allocation/" data-nav="HK-04" title="Allocation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Allocation</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-08-inspection-queue/" data-nav="HK-08" title="Inspection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Inspection</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-10-room-discrepancies/" data-nav="HK-10" title="Discrepancies">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Discrepancies</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-11-out-of-order-out-of-service/" data-nav="HK-11" title="Out of Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
+              <span class="nav__label">Out of Order</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-12-guest-service-status/" data-nav="HK-12" title="Guest Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Guest Service</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-15-public-area-cleaning/" data-nav="HK-15" title="Public Areas">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#map-pin"/></svg>
+              <span class="nav__label">Public Areas</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-16-deep-cleaning-and-projects/" data-nav="HK-16" title="Deep Cleaning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#broom"/></svg>
+              <span class="nav__label">Deep Cleaning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-17-housekeeping-requests/" data-nav="HK-17" title="Requests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Requests</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-18-occupancy-and-staffing-forecast/" data-nav="HK-18" title="Planning">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Planning</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="laundry">
+            <summary class="nav__item nav__group">Laundry<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/laundry/la-01-laundry-dashboard/" data-nav="LA-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-02-guest-laundry-orders/" data-nav="LA-02" title="Guest Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Guest Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-04-production-board/" data-nav="LA-04" title="Production">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Production</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-05-delivery-and-billing/" data-nav="LA-05" title="Delivery">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Delivery</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-06-house-linen-exchange/" data-nav="LA-06" title="House Linen">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+              <span class="nav__label">House Linen</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-08-vendor-laundry-challans/" data-nav="LA-08" title="Vendor Laundry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Vendor Laundry</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-09-uniform-exchange/" data-nav="LA-09" title="Uniforms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Uniforms</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-10-machines-and-run-log/" data-nav="LA-10" title="Machines">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Machines</span>
+            </a>
+            <a class="nav__item" href="/laundry/la-11-laundry-reports/" data-nav="LA-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="minibar" open>
+            <summary class="nav__item nav__group">Minibar<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/minibar/mb-01-minibar-dashboard/" data-nav="MB-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-02-room-minibar-status/" data-nav="MB-02" title="Rooms">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+              <span class="nav__label">Rooms</span>
+            </a>
+            <a class="nav__item is-active" href="/minibar/mb-03-posting-queue/" data-nav="MB-03" aria-current="page" title="Posting Queue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">Posting Queue</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-04-replenishment/" data-nav="MB-04" title="Replenishment">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+              <span class="nav__label">Replenishment</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-05-minibar-store-and-cart-stock/" data-nav="MB-05" title="Minibar Store">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span class="nav__label">Minibar Store</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-06-expiry-tracking/" data-nav="MB-06" title="Expiry">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Expiry</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-07-locked-and-alcohol-free-rooms/" data-nav="MB-07" title="Locks">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Locks</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-08-minibar-stock-count/" data-nav="MB-08" title="Stock Count">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Stock Count</span>
+            </a>
+            <a class="nav__item" href="/minibar/mb-09-minibar-reports/" data-nav="MB-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="front-desk">
+            <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-01-front-desk-home/" data-nav="FD-01" title="Front Desk Home">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Home</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-02-arrivals/" data-nav="FD-02" title="Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Arrivals</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-06-room-board/" data-nav="FD-06" title="Room Board">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door"/></svg>
+                <span class="nav__label">Room Board</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-07-in-house-guests/" data-nav="FD-07" title="In-house Guests">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bed"/></svg>
+                <span class="nav__label">In-house</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-14-departures/" data-nav="FD-14" title="Departures">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+                <span class="nav__label">Departures</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-32-house-status-live/" data-nav="FD-32" title="House Status (Live)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+                <span class="nav__label">House Status</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-20-form-c-form-iii-register/" data-nav="FD-20" title="Form C / Form III Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+                <span class="nav__label">Form III Register</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Log Book</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="guest-services">
+            <summary class="nav__item nav__group">Guest Services<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-11-requests-complaints/" data-nav="FD-11" title="Requests &amp; Complaints">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+                <span class="nav__label">Requests &amp; Complaints</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-12-messages-wake-up-calls/" data-nav="FD-12" title="Messages &amp; Wake-up Calls">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+                <span class="nav__label">Messages &amp; Wake-up</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-28-traces/" data-nav="FD-28" title="Traces">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+                <span class="nav__label">Traces</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-30-concierge-services/" data-nav="FD-30" title="Concierge &amp; Services">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#car"/></svg>
+                <span class="nav__label">Concierge &amp; Services</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-31-loyalty-desk/" data-nav="FD-31" title="Loyalty Desk">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+                <span class="nav__label">Loyalty Desk</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-38-guest-communication/" data-nav="FD-38" title="Guest Communication">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Guest Communication</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-23-lost-found/" data-nav="FD-23" title="Lost &amp; Found">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Lost &amp; Found</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-24-left-luggage/" data-nav="FD-24" title="Left Luggage">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#luggage"/></svg>
+                <span class="nav__label">Left Luggage</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-25-safe-deposit-lockers/" data-nav="FD-25" title="Safe Deposit Lockers">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+                <span class="nav__label">Lockers</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-26-visitor-register/" data-nav="FD-26" title="Visitor Register">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Visitor Register</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cashier">
+            <summary class="nav__item nav__group">Cashier &amp; Billing<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-18-cashier-shift/" data-nav="FD-18" title="Cashier Shift">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+                <span class="nav__label">Cashier Shift</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-36-front-desk-cash-book/" data-nav="FD-36" title="Front Desk Cash Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Cash Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-19-foreign-exchange/" data-nav="FD-19" title="Foreign Exchange">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+                <span class="nav__label">Foreign Exchange</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-16-invoices-credit-notes/" data-nav="FD-16" title="Invoices &amp; Credit Notes">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+                <span class="nav__label">Invoices &amp; Credit Notes</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-17-company-billing-city-ledger-transfer/" data-nav="FD-17" title="Company Billing (City Ledger Transfer)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+                <span class="nav__label">Company Billing</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-33-paymaster-house-accounts/" data-nav="FD-33" title="Paymaster (House Accounts)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+                <span class="nav__label">Paymaster</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-34-folio-history-tracking/" data-nav="FD-34" title="Folio History &amp; Tracking">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+                <span class="nav__label">Folio History</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-35-advance-deposit-ledger/" data-nav="FD-35" title="Advance Deposit Ledger">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#credit-card"/></svg>
+                <span class="nav__label">Advance Deposits</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="night-audit">
+            <summary class="nav__item nav__group">Night Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-21-night-audit-console/" data-nav="FD-21" title="Night Audit Console">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#moon"/></svg>
+                <span class="nav__label">Night Audit Console</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-37-account-posting/" data-nav="FD-37" title="Account Posting">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+                <span class="nav__label">Account Posting</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="fd-reports">
+            <summary class="nav__item nav__group">Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/front-desk/fd-22-front-desk-reports/" data-nav="FD-22" title="Front Desk Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Front Desk Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="reservations">
+            <summary class="nav__item nav__group">Reservations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/reservation/rs-01-reservation-dashboard/" data-nav="RS-01" title="Reservation Dashboard">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+                <span class="nav__label">Dashboard</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-06-reservation-search-list/" data-nav="RS-06" title="Reservation Search / List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+                <span class="nav__label">Reservations</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
+                <span class="nav__label">Availability</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-17-room-calendar-tape-chart/" data-nav="RS-17" title="Room Calendar (Tape Chart)">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+                <span class="nav__label">Room Calendar</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-24-service-view/" data-nav="RS-24" title="Service View">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+                <span class="nav__label">Service View</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-03-enquiry-list/" data-nav="RS-03" title="Enquiry List">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+                <span class="nav__label">Enquiries</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-14-group-reservation/" data-nav="RS-14" title="Group Reservation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">Groups</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-16-waitlist/" data-nav="RS-16" title="Waitlist">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+                <span class="nav__label">Waitlist</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-23-channel-booking-queue/" data-nav="RS-23" title="Channel Booking Queue">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+                <span class="nav__label">Channel Queue</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-20-approvals/" data-nav="RS-20" title="Approvals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+                <span class="nav__label">Approvals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-18-guest-profile/" data-nav="RS-18" title="Guest Profile">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+                <span class="nav__label">Guests</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-19-company-travel-agent-account/" data-nav="RS-19" title="Corporate">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Corporate</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">Reports</span>
+              </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tools">
+            <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+              <a class="nav__item" href="/common/cm-03-address-book/" data-nav="CM-03" title="Address Book">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">Address Book</span>
+              </a>
+              <a class="nav__item" href="/common/cm-04-help-support/" data-nav="CM-04" title="Help &amp; Support">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+                <span class="nav__label">Help &amp; Support</span>
+              </a>
+            </div>
+          </details>
+        </nav>
+      </aside>
+      <div class="app__body">
+        <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
+        <header class="topbar">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+            <span>The Aviv Kochi</span>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+          </button>
+          <div class="topbar__date" title="Business date – the hotel's working date">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+            <time datetime="2026-10-22">Thu 22 Oct 2026</time>
+            <span class="topbar__clock" title="Clock">09:42</span>
+          </div>
+          <div class="topbar__spacer">
+          </div>
+          <form class="topbar__search" role="search" action="/common/cm-02-search/" method="get">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg><input class="topbar__search-input" type="search" name="q" placeholder="Search bookings, guests, rooms…" aria-label="Search bookings, guests and rooms" autocomplete="off">
+          </form>
+          <button class="topbar__new" type="button" popovertarget="pv-new" aria-label="New: reservation, enquiry, walk-in or request">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
+            <span>New</span>
+          </button>
+          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+            <span class="topbar__shift-dot" aria-hidden="true">
+            </span>
+            <span>Open · Counter 1</span>
+          </a>
+          <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
+            <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
+          </button>
+          <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+          </a>
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+            <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+          </button>
+          <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
+            <p class="pv__title">Property</p>
+            <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span>
+                <strong>The Aviv Kochi</strong>
+                <small>Bristow Road, Willingdon Island · 92 rooms</small>
+              </span>
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
+            </a>
+          </div>
+          <div class="pv pv--new" id="pv-new" popover>
+            <p class="pv__title">Create new</p>
+            <a class="pv__item" href="/reservation/rs-05-new-reservation/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg>
+              <span>New Reservation</span>
+            </a>
+            <a class="pv__item" href="/reservation/rs-02-enquiry-entry/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>New Enquiry</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-04-walk-in-check-in/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+              <span>Walk-in</span>
+            </a>
+            <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>New Request</span>
+            </a>
+          </div>
+          <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
+            <p class="pv__title">Notifications</p>
+            <a class="pv__item" href="/reservation/rs-20-approvals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span>
+                <strong>4 approvals waiting</strong>
+                <small>Discounts, refunds, overbooking</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-20-form-c-form-iii-register/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span>
+                <strong>2 Form III reports due in 24 hours</strong>
+                <small>Foreign guests checked in today</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-07-in-house-guests/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span>
+                <strong>1 guest above credit limit</strong>
+                <small>Room 213 · check the folio</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-02-arrivals/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span>
+                <strong>2 guests waiting for a room</strong>
+                <small>Queue · rooms 505 and 217 not ready</small>
+              </span>
+            </a> <a class="pv__item" href="/front-desk/fd-11-requests-complaints/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span>
+                <strong>1 request overdue</strong>
+                <small>Extra pillows · Housekeeping</small>
+              </span>
+            </a>
+          </div>
+          <div class="pv pv--user" id="pv-user" popover>
+            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <a class="pv__item" href="/common/cm-05-my-profile/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
+              <span>My Profile</span>
+            </a> <a class="pv__item" href="/common/cm-05-my-profile/#CM-P12">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span>Change password</span>
+            </a> <a class="pv__item" href="/common/cm-04-help-support/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
+              <span>Help &amp; Support</span>
+            </a> <a class="pv__item" href="/common/cm-01-login/">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-out"/></svg>
+              <span>Log out</span>
+            </a>
+            <p class="pv__note">Close your cashier shift before you log out (FD-X23).</p>
+          </div>
+        </header>
+        <!-- Screen content -->
+        <main class="app__content" id="main" data-code="MB-O01" tabindex="-1">
+          <!-- Page header: breadcrumb, title, screen code and page actions -->
+          <header class="page-header">
+            <div class="page-header__top">
+              <nav class="breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/common/cm-06-home-launcher/">Home</a></li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/minibar/mb-01-minibar-dashboard/">Minibar</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <a href="/minibar/mb-03-posting-queue/">Posting Queue</a>
+                  </li>
+                  <li>
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-right"/></svg>
+                    <span aria-current="page">Minibar voucher</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+            <div class="page-header__row">
+              <div class="page-header__text">
+                <h1 class="page-header__title">Minibar voucher</h1>
+              </div>
+              <span class="code-chip" title="Screen code">MB-O01</span>
+              <div class="page-header__actions"><a class="btn" href="#exported"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"/></svg>PDF</a></div>
+            </div>
+          </header>
+          <div class="paper-bar no-print"><a class="btn" href="/minibar/mb-03-posting-queue/" data-leads-to="MB-03">← Posting Queue</a><span class="fd-muted">Choose a voucher · print with Ctrl+P · PDF</span></div>
+          <div class="mbo"><div class="hb-mks" aria-hidden="true"><i class="pm" id="l20261018004"></i><i class="pm" id="l20261019006"></i><i class="pm" id="l20261019007"></i><i class="pm" id="l20261020003"></i><i class="pm" id="l20261020005"></i><i class="pm" id="l20261020006"></i><i class="pm" id="l20261021002"></i><i class="pm" id="l20261021003"></i><i class="pm" id="l20261021004"></i><i class="pm" id="l20261021005"></i><i class="pm" id="l20261021006"></i><i class="pm" id="l20261020008"></i><i class="pm" id="l20261020009"></i><i class="pm" id="l20261021009"></i><i class="pm" id="l20261022001"></i><i class="pm" id="l20261022002"></i><i class="pm" id="l20261022003"></i><i class="pm" id="l20261022004"></i><i class="pm" id="l20261022005"></i><i class="pm" id="l20261022006"></i><i class="pm" id="l20261022007"></i><i class="pm" id="l20261022008"></i><i class="pm" id="l20261022009"></i><i class="pm" id="l20261022010"></i></div>
+            <nav class="vch-pick no-print" aria-label="Vouchers"><a class="btn btn--sm" href="#l20261018004">310 · 004</a><a class="btn btn--sm" href="#l20261019006">309 · 006</a><a class="btn btn--sm" href="#l20261019007">115 · 007</a><a class="btn btn--sm" href="#l20261020003">408 · 003</a><a class="btn btn--sm" href="#l20261020005">205 · 005</a><a class="btn btn--sm" href="#l20261020006">208 · 006</a><a class="btn btn--sm" href="#l20261021002">303 · 002</a><a class="btn btn--sm" href="#l20261021003">508 · 003</a><a class="btn btn--sm" href="#l20261021004">115 · 004</a><a class="btn btn--sm" href="#l20261021005">114 · 005</a><a class="btn btn--sm" href="#l20261021006">101 · 006</a><a class="btn btn--sm" href="#l20261020008">108 · 008</a><a class="btn btn--sm" href="#l20261020009">512 · 009</a><a class="btn btn--sm" href="#l20261021009">411 · 009</a><a class="btn btn--sm" href="#l20261022001">104 · 001</a><a class="btn btn--sm" href="#l20261022002">207 · 002</a><a class="btn btn--sm" href="#l20261022003">319 · 003</a><a class="btn btn--sm" href="#l20261022004">517 · 004</a><a class="btn btn--sm" href="#l20261022005">504 · 005</a><a class="btn btn--sm" href="#l20261022006">313 · 006</a><a class="btn btn--sm" href="#l20261022007">409 · 007</a><a class="btn btn--sm" href="#l20261022008">211 · 008</a><a class="btn btn--sm" href="#l20261022009">402 · 009</a><a class="btn btn--sm" href="#l20261022010">205 · 010</a></nav>
+            <p class="vch-none no-print"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#info"/></svg>Open a voucher from the posting queue, or choose one above.</p>
+            <article class="paper vch vch--l20261018004" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261018-004</strong><br>Room 310 · Mr Prasad Patel · folio FK-10103<br>Counted 18 Oct 18:39 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹270.00 · GST ₹48.60</td><td><b>₹318.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 18 Oct 19:09 · posting 4860. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261019006" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261019-006</strong><br>Room 309 · Ms Nandini Reddy · folio FK-10061<br>Counted 19 Oct 18:09 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Banana chips 100 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹370.00 · GST ₹66.60</td><td><b>₹436.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 19 Oct 18:39 · posting 4188. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261019007" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261019-007</strong><br>Room 115 · Ms Isha Desai · folio FK-10118<br>Counted 19 Oct 18:46 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2</td><td>₹130.00</td><td>MB</td><td>₹23.40</td><td>₹23.40</td><td>₹306.80</td></tr><tr><td>Fruit juice 200 ml</td><td>2</td><td>₹150.00</td><td>MB</td><td>₹27.00</td><td>₹27.00</td><td>₹354.00</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Mineral water 500 ml</td><td>3 (2 complimentary)</td><td>₹60.00</td><td>MB</td><td>₹5.40</td><td>₹5.40</td><td>₹70.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹780.00 · GST ₹140.40</td><td><b>₹920.40</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 19 Oct 19:16 · posting 4191. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261020003" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261020-003</strong><br>Room 408 · Ms Lakshmi Mathew · folio FK-10161<br>Counted 20 Oct 17:25 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Instant noodles cup</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Sparkling water 330 ml</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹780.00 · GST ₹140.40</td><td><b>₹920.40</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 20 Oct 17:55 · posting 4302. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261020005" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261020-005</strong><br>Room 205 · Ms Anna Schneider · folio FK-10108<br>Counted 20 Oct 18:44 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Sparkling water 330 ml</td><td>2</td><td>₹180.00</td><td>MB</td><td>₹32.40</td><td>₹32.40</td><td>₹424.80</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr><tr><td>Fruit juice 200 ml</td><td>1</td><td>₹150.00</td><td>MB</td><td>₹13.50</td><td>₹13.50</td><td>₹177.00</td></tr><tr><td>Mineral water 500 ml</td><td>3 (2 complimentary)</td><td>₹60.00</td><td>MB</td><td>₹5.40</td><td>₹5.40</td><td>₹70.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹870.00 · GST ₹156.60</td><td><b>₹1,026.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 20 Oct 19:14 · posting 4318. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261020006" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261020-006</strong><br>Room 208 · Ms Elsa Lindberg · folio FK-10033<br>Counted 20 Oct 19:59 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2</td><td>₹130.00</td><td>MB</td><td>₹23.40</td><td>₹23.40</td><td>₹306.80</td></tr><tr><td>Fruit juice 200 ml</td><td>2</td><td>₹150.00</td><td>MB</td><td>₹27.00</td><td>₹27.00</td><td>₹354.00</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹720.00 · GST ₹129.60</td><td><b>₹849.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 20 Oct 20:29 · posting 4331. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021002" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-002</strong><br>Room 303 · Ms Charlotte Fraser · folio FK-10031<br>Counted 21 Oct 11:37 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹410.00 · GST ₹73.80</td><td><b>₹483.80</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 21 Oct 12:07 · posting 4402. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021003" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-003</strong><br>Room 508 · Ms Sindhu Rahman · folio FK-10097<br>Counted 21 Oct 12:41 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹390.00 · GST ₹70.20</td><td><b>₹460.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 21 Oct 13:11 · posting 4122. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021004" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-004</strong><br>Room 115 · Ms Isha Desai · folio FK-10118<br>Counted 21 Oct 15:04 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Sparkling water 330 ml</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Instant noodles cup</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Fruit juice 200 ml</td><td>1</td><td>₹150.00</td><td>MB</td><td>₹13.50</td><td>₹13.50</td><td>₹177.00</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Cookies 75 g</td><td>1</td><td>₹110.00</td><td>MB</td><td>₹9.90</td><td>₹9.90</td><td>₹129.80</td></tr><tr><td>Mineral water 500 ml</td><td>3 (2 complimentary)</td><td>₹60.00</td><td>MB</td><td>₹5.40</td><td>₹5.40</td><td>₹70.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹840.00 · GST ₹151.20</td><td><b>₹991.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 21 Oct 15:34 · posted by Sneha Joseph at the desk. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021005" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-005</strong><br>Room 114 · Mrs Fatima Al Mansoori · folio FK-10050<br>Counted 21 Oct 15:40 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Sparkling water 330 ml</td><td>2</td><td>₹180.00</td><td>MB</td><td>₹32.40</td><td>₹32.40</td><td>₹424.80</td></tr><tr><td>Instant noodles cup</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr><tr><td>Fruit juice 200 ml</td><td>1</td><td>₹150.00</td><td>MB</td><td>₹13.50</td><td>₹13.50</td><td>₹177.00</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹850.00 · GST ₹153.00</td><td><b>₹1,003.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Reversed – 21 Oct 16:10 · voided 16:40 (FD-P11), approved by Meera Pillai. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021006" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-006</strong><br>Room 101 · Mr Rohit Naidu · folio FK-10082<br>Counted 21 Oct 18:28 by Anoop K · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2</td><td>₹130.00</td><td>MB</td><td>₹23.40</td><td>₹23.40</td><td>₹306.80</td></tr><tr><td>Instant noodles cup</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹740.00 · GST ₹133.20</td><td><b>₹873.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 21 Oct 18:58 · posting 4451. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261020008" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261020-008</strong><br>Room 108 · Mr Ethan Anderson · folio FK-10001<br>Counted 20 Oct 10:15 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2</td><td>₹130.00</td><td>MB</td><td>₹23.40</td><td>₹23.40</td><td>₹306.80</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹400.00 · GST ₹72.00</td><td><b>₹472.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Late charge – 20 Oct 11:00 · late charge to the card on file (FD-P09) by Sneha Joseph. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261020009" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261020-009</strong><br>Room 512 · Ms Divya Thomas · folio FK-10155<br>Counted 20 Oct 12:30 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹120.00 · GST ₹21.60</td><td><b>₹141.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Written off – Written off 20 Oct 14:00 by Meera Pillai – below the recovery limit (₹200.00). SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261021009" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261021-009</strong><br>Room 411 · Mr Sanjay Joseph · folio FK-10018<br>Counted 21 Oct 11:30 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Beer can 330 ml</td><td>1</td><td>₹350.00</td><td>BAR</td><td>–</td><td>–</td><td>₹350.00</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹490.00 · GST ₹25.20</td><td><b>₹515.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Failed – Not posted – folio FL-26-10018 closed at check-out 21 Oct 10:50. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022001" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-001</strong><br>Room 104 · Mr Shibu Kurup · folio FK-10058<br>Counted 22 Oct 07:50 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹250.00 · GST ₹45.00</td><td><b>₹295.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Disputed – 22 Oct 08:20 · posting 4502 (MB-X01). SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022002" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-002</strong><br>Room 207 · Mr Amit Chatterjee · folio FK-10104<br>Counted 22 Oct 08:10 by Joby Thomas · Departure check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Fruit juice 200 ml</td><td>1</td><td>₹150.00</td><td>MB</td><td>₹13.50</td><td>₹13.50</td><td>₹177.00</td></tr><tr><td>Cookies 75 g</td><td>1</td><td>₹110.00</td><td>MB</td><td>₹9.90</td><td>₹9.90</td><td>₹129.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹260.00 · GST ₹46.80</td><td><b>₹306.80</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 22 Oct 08:12 · Post now – departure check asked by the front desk (FD-14). SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022003" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-003</strong><br>Room 319 · Ms Remya Kurian · folio FK-10102<br>Counted 22 Oct 08:40 by Joby Thomas · Departure check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Beer can 330 ml</td><td>2</td><td>₹350.00</td><td>BAR</td><td>–</td><td>–</td><td>₹700.00</td></tr><tr><td>Potato chips 52 g</td><td>1</td><td>₹140.00</td><td>MB</td><td>₹12.60</td><td>₹12.60</td><td>₹165.20</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹840.00 · GST ₹25.20</td><td><b>₹865.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 22 Oct 08:41 · Post now – departure check. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022004" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-004</strong><br>Room 517 · Mrs Maya Menon · folio FK-10142<br>Counted 22 Oct 09:05 by Joby Thomas · Departure check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2 (2 complimentary)</td><td>₹130.00</td><td>MB</td><td>₹0.00</td><td>₹0.00</td><td>₹0.00</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1 (1 complimentary)</td><td>₹160.00</td><td>MB</td><td>₹0.00</td><td>₹0.00</td><td>₹0.00</td></tr><tr><td>Miniature spirits 50 ml</td><td>1</td><td>₹450.00</td><td>BAR</td><td>–</td><td>–</td><td>₹450.00</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹450.00 · GST ₹0.00</td><td><b>₹450.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 22 Oct 09:06 · Post now – departure check; suite welcome (CR-02) at ₹0.00. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022005" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-005</strong><br>Room 504 · Dr Claire Dubois · folio FK-10027<br>Counted 22 Oct 09:20 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Sparkling water 330 ml</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹300.00 · GST ₹54.00</td><td><b>₹354.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Pending. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022006" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-006</strong><br>Room 313 · Ms Nandini Joshi · folio FK-10106<br>Counted 22 Oct 09:25 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>2</td><td>₹130.00</td><td>MB</td><td>₹23.40</td><td>₹23.40</td><td>₹306.80</td></tr><tr><td>Mineral water 500 ml</td><td>2 (2 complimentary)</td><td>₹60.00</td><td>MB</td><td>₹0.00</td><td>₹0.00</td><td>₹0.00</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹260.00 · GST ₹46.80</td><td><b>₹306.80</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Pending. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022007" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-007</strong><br>Room 409 · Mr Oliver Hughes · folio FK-10200<br>Counted 22 Oct 09:32 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Beer can 330 ml</td><td>1</td><td>₹350.00</td><td>BAR</td><td>–</td><td>–</td><td>₹350.00</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹510.00 · GST ₹28.80</td><td><b>₹538.80</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Pending. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022008" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-008</strong><br>Room 211 · Mr Marco Rossi · folio FK-10170<br>Counted 22 Oct 09:38 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Fruit juice 200 ml</td><td>1</td><td>₹150.00</td><td>MB</td><td>₹13.50</td><td>₹13.50</td><td>₹177.00</td></tr><tr><td>Banana chips 100 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹270.00 · GST ₹48.60</td><td><b>₹318.60</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Pending. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022009" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-009</strong><br>Room 402 · Mrs Kavita Singh · folio FK-10048<br>Counted 22 Oct 09:42 by Joby Thomas · Daily check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Soft drink can 330 ml</td><td>1</td><td>₹130.00</td><td>MB</td><td>₹11.70</td><td>₹11.70</td><td>₹153.40</td></tr><tr><td>Salted cashew nuts 50 g</td><td>1</td><td>₹160.00</td><td>MB</td><td>₹14.40</td><td>₹14.40</td><td>₹188.80</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹290.00 · GST ₹52.20</td><td><b>₹342.20</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Pending. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article><article class="paper vch vch--l20261022010" data-code="MB-O01">
+              <header class="paper__head"><div><div class="paper__brand">The Aviv Kochi</div><div>Bristow Road, Willingdon Island, Kochi 682 003 · GSTIN 32AACCE1226H1Z9</div></div><div class="paper__meta"><strong>Minibar voucher MBL-20261022-010</strong><br>Room 205 · Ms Anna Schneider · folio FK-10108<br>Counted 22 Oct 09:42 by Joby Thomas · Departure check</div></header>
+              <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Code</th><th>CGST 9 %</th><th>SGST 9 %</th><th>Amount</th></tr></thead><tbody><tr><td>Sparkling water 330 ml</td><td>1</td><td>₹180.00</td><td>MB</td><td>₹16.20</td><td>₹16.20</td><td>₹212.40</td></tr><tr><td>Chocolate bar 40 g</td><td>1</td><td>₹120.00</td><td>MB</td><td>₹10.80</td><td>₹10.80</td><td>₹141.60</td></tr></tbody>
+              <tfoot><tr><td colspan="6">Sub-total ₹300.00 · GST ₹54.00</td><td><b>₹354.00</b></td></tr></tfoot></table>
+              <p class="o3-foot">Status: Posted – 22 Oct 09:42 · Post now – departure check asked by the front desk (FD-14) · posting 4519. SAC 996331 (minibar, code MB); beer and spirits (code BAR) include state excise and carry no GST. Guest copy on request.</p>
+            </article></div>
+          <div class="fd-toast" id="exported" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"/></svg><div class="fd-toast__text">Voucher exported<small>PDF of the chosen voucher created.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

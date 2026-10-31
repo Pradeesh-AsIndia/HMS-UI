@@ -1,0 +1,88 @@
+/* mb-09-minibar-reports.css: Minibar Reports – hero, one filter bar for every report, report cards (Run / PDF-Excel / Schedule → AN-P02). Pattern of HK-21. */
+.rlw {
+  display: grid;
+  gap: 16px;
+}
+
+.rl-prod {
+  background: #fff;
+  color: var(--em-800);
+}
+
+.rl-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.rl-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rl {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "ic main" "ic acts";
+  gap: 10px 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgb(16 24 40 / 0.04);
+}
+
+.rl__ic {
+  grid-area: ic;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--em-50);
+  color: var(--em-700);
+}
+
+.rl__main {
+  grid-area: main;
+  display: grid;
+  gap: 3px;
+}
+
+.rl__k {
+  color: var(--br-700);
+}
+
+.rl__main small {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.rl__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.rl__a {
+  grid-area: acts;
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 1100px) {
+  .rl-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rlw .hkh__k {
+  align-self: center;
+}

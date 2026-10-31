@@ -38,3 +38,10 @@
 .ml--rev { --hk: #718096; }
 .ml--late { --hk: #2b6cb0; }
 .ml--wo { --hk: #4a5568; }
+
+/* icons inside running text stay on the line */
+.law :is(.la-late, .la-ok, .la-warn, .ex-k, .mc-note, .sc-last > span) > .icon {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
