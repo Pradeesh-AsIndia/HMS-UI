@@ -101,6 +101,17 @@ export const NAV = [
     { code: "LA-10", label: "Machines", icon: "gauge", href: "/laundry/la-10-machines-and-run-log/" },
     { code: "LA-11", label: "Reports", icon: "bar-chart", href: "/laundry/la-11-laundry-reports/" },
   ] },
+  { id: "minibar", label: "Minibar", items: [
+    { code: "MB-01", label: "Dashboard", icon: "layout-dashboard", href: "/minibar/mb-01-minibar-dashboard/" },
+    { code: "MB-02", label: "Rooms", icon: "door", href: "/minibar/mb-02-room-minibar-status/" },
+    { code: "MB-03", label: "Posting Queue", icon: "receipt", href: "/minibar/mb-03-posting-queue/" },
+    { code: "MB-04", label: "Replenishment", icon: "refresh", href: "/minibar/mb-04-replenishment/" },
+    { code: "MB-05", label: "Minibar Store", icon: "archive", href: "/minibar/mb-05-minibar-store-and-cart-stock/" },
+    { code: "MB-06", label: "Expiry", icon: "clock", href: "/minibar/mb-06-expiry-tracking/" },
+    { code: "MB-07", label: "Locks", icon: "lock", href: "/minibar/mb-07-locked-and-alcohol-free-rooms/" },
+    { code: "MB-08", label: "Stock Count", icon: "clipboard-list", href: "/minibar/mb-08-minibar-stock-count/" },
+    { code: "MB-09", label: "Reports", icon: "bar-chart", href: "/minibar/mb-09-minibar-reports/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -134,6 +145,7 @@ export function navParent(code) {
   if (main.startsWith("MBS-")) return "MBS-01";
   if (main.startsWith("HK-")) return "HK-01";
   if (main.startsWith("LA-")) return "LA-01";
+  if (main.startsWith("MB-")) return "MB-01";
   return "";
 }
 
