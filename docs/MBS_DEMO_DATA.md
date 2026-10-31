@@ -42,11 +42,11 @@ After-state: **{NEW_VERSION}** (copy of MPV-2026-02, valid from 01 Feb 2027) sen
 
 | Layout | Room types | Rooms without minibar | Lines (item × par, shelf) | Picture |
 |---|---|---|---|---|
-| L-01 Standard | GDLX, PDLX | 101, 201 | Mineral water 500 ml × 2 (Door – top); Soft drink can 330 ml × 2 (Shelf 1); Fruit juice 200 ml × 2 (Shelf 1); Sparkling water 330 ml × 1 (Door – middle); Beer can 330 ml × 2 (Shelf 2); Potato chips 52 g × 1 (Tray); Salted cashew nuts 50 g × 1 (Tray); Banana chips 100 g × 1 (Tray); Chocolate bar 40 g × 1 (Tray); Cookies 75 g × 1 (Tray); Instant noodles cup × 1 (Top of fridge) | Photo taken 12 Oct 2026 – room 305 |
+| L-01 Standard | GDLX, PDLX | 102 (accessible – fridge kept for medicines) | Mineral water 500 ml × 2 (Door – top); Soft drink can 330 ml × 2 (Shelf 1); Fruit juice 200 ml × 2 (Shelf 1); Sparkling water 330 ml × 1 (Door – middle); Beer can 330 ml × 2 (Shelf 2); Potato chips 52 g × 1 (Tray); Salted cashew nuts 50 g × 1 (Tray); Banana chips 100 g × 1 (Tray); Chocolate bar 40 g × 1 (Tray); Cookies 75 g × 1 (Tray); Instant noodles cup × 1 (Top of fridge) | Photo taken 12 Oct 2026 – room 305 |
 | L-02 Suite | DLXS, PRMS | – | Mineral water 500 ml × 4 (Door – top); Soft drink can 330 ml × 3 (Shelf 1); Fruit juice 200 ml × 3 (Shelf 1); Sparkling water 330 ml × 2 (Door – middle); Energy drink 250 ml × 2 (Door – middle); Beer can 330 ml × 3 (Shelf 2); Miniature spirits 50 ml × 4 (Shelf 2); Potato chips 52 g × 2 (Tray); Salted cashew nuts 50 g × 2 (Tray); Banana chips 100 g × 1 (Tray); Chocolate bar 40 g × 2 (Tray); Cookies 75 g × 1 (Tray); Masala peanuts 50 g × 1 (Tray); Instant noodles cup × 2 (Top of fridge) | Photo taken 12 Oct 2026 – suite 517 |
 | L-03 Alcohol-free | GDLX, PDLX, DLXS, PRMS | – | Mineral water 500 ml × 2 (Door – top); Soft drink can 330 ml × 3 (Shelf 1); Fruit juice 200 ml × 3 (Shelf 1); Sparkling water 330 ml × 1 (Door – middle); Potato chips 52 g × 1 (Tray); Salted cashew nuts 50 g × 1 (Tray); Banana chips 100 g × 1 (Tray); Chocolate bar 40 g × 1 (Tray); Cookies 75 g × 1 (Tray); Instant noodles cup × 1 (Top of fridge) | No photo yet |
 
-90 of 92 rooms have a minibar (101 and 201 have none). Alcohol-free (L-03) is used instead of the room type layout when MBS-07 or the front desk sets a room alcohol-free. After-states: L-04 Club floor (PDLX; water 2, soft drink 2, juice 2, chocolate 2) `#added`; L-04 copies `#copied-l-01/02/03`.
+91 of 92 rooms have a minibar (accessible room 102 has none). Alcohol-free (L-03) is used instead of the room type layout when MBS-07 or the front desk sets a room alcohol-free. After-states: L-04 Club floor (PDLX; water 2, soft drink 2, juice 2, chocolate 2) `#added`; L-04 copies `#copied-l-01/02/03`.
 
 ## 4. Complimentary rules (MBS-05)
 
