@@ -1,0 +1,11 @@
+# RTS Part F workflow F1 – checked by: python tools/flow-check.py docs/checks/rts-flows.txt
+F1a Outlet: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-02-outlets/ -> #added
+F1b Items imported and entered: /restaurant-pos-setup/rts-01-pos-setup-home/ -> #rts-p03 -> #imported -> /restaurant-pos-setup/rts-03-menu-and-items/ -> #rts-p01 -> #added
+F1c Modifiers and price levels: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-04-modifier-groups/ -> #added
+F1d Price levels: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-05-price-levels-and-happy-hours/ -> #added
+F1e Tables: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-06-sections-and-tables/ -> #added
+F1f Printers tested: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-07-printers-and-kot-routing/ -> #test-kp-03
+F1g Discounts to the GM: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-08-discounts-and-complimentary/ -> #saved -> /reservation/rs-20-approvals/
+F1h Payments and bills: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-09-payment-modes-per-outlet/ -> #saved
+F1i Bills and preview: /restaurant-pos-setup/rts-01-pos-setup-home/ -> /restaurant-pos-setup/rts-10-bills-numbering-and-day-close/ -> #preview -> #saved
+F1j Validate: /restaurant-pos-setup/rts-01-pos-setup-home/ -> #validated -> /restaurant-pos-setup/rts-03-menu-and-items/

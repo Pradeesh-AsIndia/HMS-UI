@@ -1,0 +1,366 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Restaurant POS Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   RTS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                          Screen Inventory & Flows · Restaurant POS Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Restaurant POS Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Restaurant POS Setup Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance            Main      Sub-scre  Pop-up   Off-screen                     Outputs &  Total
+                             screens   ens       windows  processes                      reports    16
+ Module
+                             10        0         2        3                              1
+ Restaurant POS Setup (RTS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           RTS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   RTS-01-1
+                 in the web app.                                                           RTS-P01
+                                                                                           RTS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  RTS-O01 / RTS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+RTS              Restaurant POS Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                       Page 2 of 10
+                                                                                                                           Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Restaurant POS Setup reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                 When
+                        Charge codes, payment modes, devices                        On change
+Front Desk Setup        Tax classes, HSN / SAC                                      On change
+Restaurant POS Setup    Stations                                                    On change
+                        Menus, prices, tables, routing, rules                       On save
+Tax Setup  Restaurant
+POS Setup                                                      Who uses it
+                                                               POS terminals
+Kitchen Display Setup 
+Restaurant POS Setup
+
+Restaurant POS Setup 
+Restaurant POS
+
+Events and the data they write
+
+Event           Data written
+
+Menu published  Menu version
+
+                                Page 3 of 10
+                                                          Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who       What happens                 Data written     Next
+1     RTS-02                      Outlets                      Outlets          RTS-03
+                        F&B       Menus, modifiers, prices
+2     RTS-03 / 04 / 05  Manager                                Items            RTS-06
+                                  Tables, printers
+3     RTS-06 / 07       F&B                                    Layout, routing  RTS-08
+                        Manager,  Discounts, payments, series
+4     RTS-08 / 09 / 10  Chef                                   Settings         RT go-live
+
+                        F&B
+                        Manager,
+                        Admin
+
+                        F&B
+                        Manager,
+                        Accounts
+
+                                  Page 4 of 10
+                                                                                                                           Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 3
+
+Restaurant POS Setup - screen flow
+
+10 main screens · 0 sub-screens · 2 pop-up windows · 3 off-screen processes · 1 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Menu item
+
+Status    Meaning                            Set by       Can move to
+Active    Sold                               F&B Manager  Inactive, 86'd
+86'd      Not available today                POS / KDS    Active (next day /
+                                                          manual)
+Inactive  Removed from menu                  F&B Manager  Active
+
+Workflows              Screen path
+
+ Workflow              RTS-02  RTS-03  RTS-04  RTS-05  RTS-06  RTS-07  RTS-08  RTS-09 
+ Setting up an outlet  RTS-10  RTS-01
+
+                               Page 5 of 10
+                                               Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen             Reads         Writes                               Sends to
+                   Shows: Cards  Nothing (view only)
+RTS-01 POS Setup   --                                                 RTS-02, RTS-10, RTS-X01,
+Home               --            Saves: File                          RTS-P03
+
+RTS-P03 Menu                                                          --
+Import
+                                 Saves: Outlet name / code;           --
+RTS-02 Outlets                   Type; Hours / meal periods;
+                                 Revenue centre / charge              RTS-P01
+RTS-03 Menu &      --            codes; Liquor licence; Room
+                                 posting allowed; Default             --
+Items                            price level                          --
+                                                                      --
+RTS-P01 Item Form --             Saves: Item code / name /            --
+                                 description; Category /              --
+RTS-04 Modifier    --            sub-category; Outlets /              --
+                                 menus; Veg / non-veg / egg;          --
+Groups                           Allergens; Price per level;          --
+                                 Tax class / HSN-SAC;
+RTS-05 Price Levels --           Station...
+& Happy Hours
+                                 Saves: Fields
+RTS-06 Sections &  --
+                                 Saves: Group; Mandatory /
+Tables                           min / max; Modifiers
+
+RTS-07 Printers &  --            Saves: Price level; Schedule;
+                                 Outlets
+KOT Routing
+                                 Saves: Outlet / section;
+RTS-08 Discounts & --            Table no. / seats / shape;
+Complimentary                    Position
+
+RTS-09 Payment     --            Saves: Printer / device;
+                                 Station routing; Bill printer
+Modes per Outlet                 per terminal
+
+RTS-10 Bills,      --            Saves: Type; Kind; Applies
+                                 to; Role limits; Reason
+Numbering & Day                  required
+
+Close                            Saves: Outlet × mode; Card
+                                 machines / UPI QR; Tips
+                                 allowed
+
+                                 Saves: Invoice series per
+                                 outlet; KOT numbering; Bill
+                                 layout; Service charge;
+                                 Packaging / tray charge;
+                                 Opening float; Card batch
+                                 tolerance; Day close time
+
+                                 Page 6 of 10
+                                                                                                                           Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+RTS-01 POS Setup Home
+
+Button / option    What happens                          Goes to
+Open card          Opens RTS-02 to RTS-10                RTS-02 Outlets, RTS-10 Bills,
+                                                         Numbering & Day Close
+Validate           Runs RTS-X01                          RTS-X01 Setup validation
+Import menu        Opens RTS-P03 Menu Import             RTS-P03 Menu Import
+
+RTS-P03 Menu Import                                      Goes to
+                                                         stays on screen
+Button / option    What happens
+
+Validate / Import  Validates then imports
+
+RTS-02 Outlets
+
+Button / option    What happens                          Goes to
+Add                Adds a row                            stays on screen
+Save               Saves                                 stays on screen
+
+RTS-03 Menu & Items
+
+                                           Page 7 of 10
+Button / option    What happens                         Screen Inventory & Flows · Restaurant POS Setup
+Add item           Opens RTS-P01 Item Form
+Copy to outlet     Copies items to another outlet                          Goes to
+                                                                           RTS-P01 Item Form
+RTS-P01 Item Form                                                          stays on screen
+
+Button / option    What happens                                            Goes to
+                                                                           stays on screen
+Save               Saves the record                                        stays on screen
+
+Cancel             Closes without saving                                   Goes to
+                                                                           stays on screen
+RTS-04 Modifier Groups                                                     stays on screen
+
+Button / option    What happens                                            Goes to
+                                                                           stays on screen
+Add                Adds a row                                              stays on screen
+
+Save               Saves                                                   Goes to
+                                                                           stays on screen
+RTS-05 Price Levels & Happy Hours                                          stays on screen
+
+Button / option    What happens                                            Goes to
+                                                                           stays on screen
+Add                Adds a row                                              stays on screen
+
+Save               Saves                                                   Goes to
+                                                                           stays on screen
+RTS-06 Sections & Tables                                                   stays on screen
+
+Button / option    What happens                                            Goes to
+                                                                           stays on screen
+Add                Adds a row                                              stays on screen
+
+Save               Saves
+
+RTS-07 Printers & KOT Routing
+
+Button / option    What happens
+
+Add                Adds a row
+
+Save               Saves
+
+RTS-08 Discounts & Complimentary
+
+Button / option    What happens
+
+Add                Adds a row
+
+Save               Saves
+
+RTS-09 Payment Modes per Outlet
+
+Button / option    What happens
+
+Add                Adds a row
+
+Save               Saves
+
+RTS-10 Bills, Numbering & Day Close
+
+                                          Page 8 of 10
+Button / option  What happens                     Screen Inventory & Flows · Restaurant POS Setup
+Save             Saves
+Preview bill     Shows sample bill                                   Goes to
+                                                                     stays on screen
+                                                                     stays on screen
+
+                                    Page 9 of 10
+                                                                    Screen Inventory & Flows · Restaurant POS Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (10)
+
+Code     Screen              Purpose                                Opened from         Leads to
+                             Checklist.                             Menu: Setup Home    RTS-02, RTS-10,
+RTS-01 POS Setup Home                                                                   RTS-X01, RTS-P03
+                                                                    Menu: Outlets;      --
+RTS-02 Outlets               Outlets with hours and posting codes.  RTS-01
+                                                                    Menu: Menu &        RTS-P01
+RTS-03 Menu & Items          Categories, menus and items.           Items
+                                                                    Menu: Menu &        --
+RTS-04 Modifier Groups       Choices and add-ons for items.         Items
+                                                                    Menu: Price Levels  --
+RTS-05   Price Levels &      Price levels and their schedules.
+RTS-06   Happy Hours                                                Menu: Tables        --
+RTS-07                       Table layout per outlet.
+RTS-08   Sections & Tables   Where each item's KOT goes.            Menu: Printers &    --
+RTS-09
+RTS-10   Printers & KOT      Discount and comp types with limits.   Routing
+         Routing
+                             Which payment modes each outlet        Menu: Discounts     --
+         Discounts &         accepts.
+         Complimentary       Bill and KOT layouts, invoice series,  Menu: Payments      --
+                             charges, day close.
+         Payment Modes                                              Menu: Bills &       --
+         per Outlet
+                                                                    Numbering; RTS-01
+         Bills, Numbering &
+         Day Close
+
+Pop-up windows (2)
+
+Code     Pop-up                          Opened from       Purpose
+                                         RTS-01            Import menu from Excel.
+RTS-P03  Menu Import                     RTS-03            Create or edit a menu item.
+
+RTS-P01  Item Form
+
+Off-screen processes (3)
+
+Code     Process             Runs when                       What it does
+                                                             Items have price, tax class, station; outlets have
+RTS-X01 Setup validation     On RTS-01                       charge codes, series, printers
+                                                             Pushes menu and price changes to POS terminals
+RTS-X02  Menu publisher      On save                         Old and new values
+RTS-X03  Setup audit logger  Every change
+
+Outputs and reports (1)
+
+Code     Name                Content                                                    Format / filters
+                                                                                        PDF
+RTS-O01 Printed menu export  Menu by outlet with prices
+
+                                           Page 10 of 10
+

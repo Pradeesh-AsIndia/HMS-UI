@@ -1,0 +1,1461 @@
+HOTEL PMS / HMS
+
+Restaurant POS Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Restaurant POS Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   RT
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                           Restaurant POS Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Check / bill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Dine-in order to settlement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 In-room dining . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Void and cancellation control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.5 Outlet day close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    RT-01 POS Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    RT-02 Table Layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    RT-P01 Open Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    RT-P02 Transfer / Merge Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    RT-03 Order Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    RT-P03 Void / Cancel Item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    RT-P04 Discount / Complimentary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    RT-P05 Split Bill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    RT-05 Bill & Settlement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    RT-P06 Re-open Settled Bill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    RT-P07 Void Bill . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    RT-06 Room Service Orders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    RT-07 Takeaway / Counter Order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    RT-08 Table Booking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    RT-09 Open Checks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    RT-10 Day Close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    RT-11 Outlet Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+                                                                                         Page 2 of 30
+                                                                                                                           Restaurant POS Module - Functional Specification
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 29
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 29
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+
+                                                                                         Page 3 of 30
+                                                               Restaurant POS Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Restaurant POS module used in every food and beverage outlet:
+restaurant, bar, in-room dining (room service), pool bar, lounge, cafe and takeaway. It covers shift
+opening, the table layout, order taking with modifiers and course timing, kitchen order tickets (KOT) to
+the kitchen display or printers, table booking, room-service orders, bill printing with GST, splitting and
+merging, discounts and complimentaries with approval, settlement by cash, card, UPI, room posting,
+company credit or staff meal, void and cancellation control, the outlet day close, and outlet reports
+including cover analysis.
+
+Outlets, menus, prices, taxes, printers, tables, discounts and payment modes come from Restaurant
+POS Setup (RTS). Kitchen screens are in the Kitchen Display module (KT). Postings to rooms use the
+Front Desk posting engine (FD-X02).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                           Out of scope (other modules, interfaces only)
+                                                               Kitchen display screens (Kitchen Display - KT)
+ In scope (Restaurant POS Module)                              Menus, prices, tables, printers (Restaurant POS Setup -
+ POS home and outlet / shift selection, cash float             RTS)
+                                                               Recipes and food cost (Cost Control - CC); stock (Stores)
+ Table layout with live table status
+                                                               Banquet functions (Banquets & Events - BQ)
+ Order taking: menu by category, search, modifiers,
+ notes, course, seat, quantity, price; open items              Guest folio and invoices for rooms (Front Desk)
+
+ KOT generation, reprint, cancel KOT with reason; routing
+ to kitchen stations
+
+ Table booking (reservations for tables) and waitlist
+
+ In-room dining orders with room validation and delivery
+ tracking
+
+ Takeaway / counter orders
+
+ Bill: print, reprint control, split by seat / item / amount,
+ merge, transfer table, change covers
+
+ Discounts, complimentary, happy hour, rate override
+ with approval
+
+ Settlement: cash, card, UPI, room posting (in-house
+ guest), company / city ledger, staff meal, multiple
+ tenders, tips
+
+ Void / cancel items and bills with reason and approval
+
+ Outlet day close: shift close, cash count, unsettled bills
+ check, sales summary, posting to accounts
+
+ Outlet reports: sales, items, covers, average check,
+ voids, discounts, waiter performance
+
+1.3 Conventions used in this document
+
+Item         Meaning
+
+Screen code  RT-nn main screens; RT-nn-n sub-screens (tabs, steps, panels); RT-Pnn pop-up windows;
+             RT-Xnn background (off-screen) processes; RT-Rnn reports; RT-Onn outputs (prints, PDFs,
+             messages). Codes are proposed and can be renumbered.
+
+Req.         M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+             automatic (system-filled, read-only).
+
+                      Page 4 of 30
+                                                           Restaurant POS Module - Functional Specification
+
+Item              Meaning
+Field types
+                  Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+Business date     Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+Web app           master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+Shared screens    upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+                  The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+                  The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+                  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                    Typical person           Main use of the module
+                                                 Orders, KOTs, bills (no settlement unless allowed)
+Steward / Waiter        F&B service              Tables, transfers, splits, discounts within limit
+                                                 Settlement, shift close
+Captain                 Senior steward           Bar orders, bar KOT / BOT
+                                                 Room-service orders by phone
+Outlet Cashier          Cashier
+                                                 Approvals, voids, day close, reports
+Bartender               Bar
+                                                 Day-close verification, postings
+Room Service Order      IRD
+                                                 Reports, high approvals
+Taker
+
+Outlet / F&B Manager    Restaurant manager, F&B
+                        manager
+
+Night Auditor / Income  Accounts
+Auditor
+
+GM                      General Manager
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+Kitchen Display (KT)    KOTs go to kitchen stations; ready status comes back to the POS.
+
+Front Desk (FD)         Room postings to the guest folio (FD-X02); in-house guest check; credit limit; city
+                        ledger accounts.
+
+Restaurant POS Setup    Outlets, menus, items, modifiers, prices, taxes, tables, printers, discounts, payment
+(RTS)                   modes.
+
+Cost Control (CC) / Stores Item sales for recipe-based consumption and food cost.
+(ST)
+
+General Ledger (AC) /   Day-close revenue and tax postings; GST invoices.
+Tax (TX)
+
+Guest Relations         Guest profile and preferences shown on room-service orders.
+
+                                             Page 5 of 30
+                                                              Restaurant POS Module - Functional Specification
+
+2. Screen Inventory
+
+The Restaurant POS Module has 10 main screens, 0 sub-screens, 7 pop-up windows, 6 background
+processes and 14 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type            Purpose                                        Opened from
+RT-01   POS Home              Home                                                           Menu
+RT-02                                         Choose outlet and shift, enter the opening     RT-01, RT-03
+RT-P01  Table Layout          Board           float, see outlet status.                      RT-02, RT-08
+RT-P02                                                                                       RT-02
+RT-03   Open Table            Pop-up          Floor plan of tables with live status; start   RT-02, RT-06, RT-09
+RT-P03  Transfer / Merge      Pop-up          or continue an order.                          RT-03
+RT-P04  Tables                                                                               RT-03
+RT-P05  Order Entry           Form            Start a check.                                 RT-03
+RT-05                                                                                        RT-03, RT-07, RT-09
+RT-P06  Void / Cancel Item    Pop-up          Move a check to another table or merge         RT-05
+RT-P07                                        checks.                                        RT-05
+RT-06   Discount /            Pop-up                                                         RT-01
+RT-07   Complimentary                         Take the order: items, modifiers, notes,       RT-01
+RT-08   Split Bill            Pop-up          seats and courses; send KOTs.                  RT-02
+RT-09   Bill & Settlement     Form                                                           RT-01
+RT-10                                         Cancel items with reason; after KOT needs      RT-01
+RT-11   Re-open Settled Bill  Pop-up          approval.                                      Menu
+
+        Void Bill             Pop-up          Apply a discount or complimentary within
+                                              limits.
+        Room Service Orders   List / Form
+                                              Split a check.
+        Takeaway / Counter    Form
+        Order                                 Print the bill and settle it with one or more
+        Table Booking         Calendar /      payment modes.
+                              List
+        Open Checks           List            Re-open a settled bill (same business date)
+                                              with reason and approval.
+        Day Close             Wizard
+                                              Void a whole bill; the number is kept and
+        Outlet Reports        Report          marked void.
+                              library
+                                              In-room dining orders by phone with
+                                              delivery tracking.
+
+                                              Quick orders without a table (counter,
+                                              cafe, takeaway, delivery partner).
+
+                                              Table reservations and waitlist.
+
+                                              All open checks and unsettled bills of the
+                                              outlet.
+
+                                              Close the shift and the outlet's business
+                                              day.
+
+                                              Outlet reports.
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when             What it does
+RT-X01  KOT router            Send KOT
+                                                    Sends each line to its kitchen station (KDS) and / or
+                                                    printer by RTS routing; prints when KDS is offline
+
+RT-X02  Room posting          Settle to room        Validates in-house guest and credit; posts to folio with
+                                                    outlet charge code via FD-X02
+
+RT-X03  Price engine          Line added            Applies price level, happy hour, modifiers, discounts
+                                                    and GST rules
+
+RT-X04  Offline sync          Connection change     Queues orders locally and syncs; blocks room posting
+                                                    while offline
+
+RT-X05  Not-billed KOT        Day close / every 30  Lists KOTs without bills for audit
+        monitor               min
+
+RT-X06  Day-close poster      Outlet day close      Sends revenue, tax, discounts, payment summary to
+                                                    GL; item sales to Cost Control
+
+                                                Page 6 of 30
+                                                                       Restaurant POS Module - Functional Specification
+
+2.2 Outputs and reports
+
+Code    Name                     Content                                       Format / filters
+RT-O01  KOT / BOT                                                              Kitchen printer / KDS
+                                 Items by station with table, steward, notes,
+                                 time                                          Print / e-bill
+                                                                               Print / PDF
+RT-O02  Bill (GST invoice)       Items, tax, total, GSTIN, QR for UPI          Print
+                                                                               Report: Date range · PDF /
+RT-O03  Shift report             Sales and cash by mode                        Excel
+                                                                               Report: Period
+RT-O04  Room service tray slip Order and delivery
+                                                                               Report: Period
+RT-R01  Outlet sales summary Sales by outlet, meal period, category, mode
+                                                                               Report: Period
+RT-R02  Item sales (menu         Quantity, revenue, contribution by item
+        engineering)                                                           Report: Period
+RT-R03  Covers and average       Covers, average check by meal period
+        check                                                                  Report: Date
+RT-R04  Voids and cancellations  KOT cancels, void bills with reason and       Report: Date
+                                 approver                                      Report: Period
+RT-R05  Discounts and            By reason, approver                           Report: Period
+        complimentary                                                          Report: Month
+RT-R06  Not-billed KOTs          KOTs without bills
+RT-R07  Room postings            Outlet charges posted to rooms
+RT-R08  Steward performance      Sales, covers, upsell
+RT-R09  Room service timing      Order to delivery minutes
+RT-R10  GST outlet sales         Bills with tax for returns
+        register
+
+                                 Page 7 of 30
+                                                                                                                           Restaurant POS Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Restaurant POS Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                       Figure 1. Restaurant POS Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+POS Home       RT-01   Outlet and shift; RT-02 tables
+
+Tables         RT-02   Table layout
+
+Order          RT-03   Order taking
+
+Bills          RT-05   Bill and settlement
+
+Room Service   RT-06   In-room dining orders
+
+Takeaway       RT-07   Counter orders
+
+Table Booking  RT-08   Reservations and waitlist
+
+Open Checks    RT-09   All open orders and bills
+
+Day Close      RT-10   Shift and outlet close
+
+Reports        RT-11   Outlet reports
+
+3.2 Global elements on every screen
+
+· POS top bar: outlet name, business date, shift, user, printer status, online / offline indicator.
+· Touch-first layout for tablets and POS terminals (1024 px and above); also works on a phone for
+
+   stewards (order taking).
+· Offline mode: orders and KOTs continue on the local terminal and printers; sync when back online
+
+   (settlement to room needs online check).
+· Quick search of menu items by name or code; item pictures optional.
+
+                             Page 8 of 30
+                                                              Restaurant POS Module - Functional Specification
+
+4. Workflows
+
+4.1 Check / bill
+
+                                      Figure 2. Check / bill
+
+Status        Meaning                                         Set by             Can move to
+Open          Table opened, ordering                          Steward
+Bill printed  Bill given to guest                             Steward / cashier  Bill printed, Void
+
+Settled       Paid / posted                                   Cashier            Settled, Open (add
+                                                                                 items with reprint
+Re-opened     Back to open                                    Manager            control)
+Void          Cancelled whole bill                            Manager
+                                                                                 Re-opened (same
+                                                                                 day, approval)
+
+                                                                                 Bill printed
+
+                                                                                 --
+
+4.2 Dine-in order to settlement
+
+                                                                     Figure 3. Dine-in order to settlement
+
+1. The steward opens a table (RT-P01) with covers and guest type; in-house guests are validated by
+     room number.
+
+2. Items are added with modifiers and notes (RT-03); Send KOT routes lines to kitchen stations (RT-X01).
+3. The kitchen prepares on the display (KT) and marks ready; the steward serves.
+4. The bill is printed (RT-05) with GST; discounts within limit or with approval.
+5. The cashier settles by cash, card, UPI, room posting or company account; room postings reach the
+
+     guest folio at once.
+6. The table is cleared and becomes free.
+
+Screen path: RT-02  RT-P01  RT-03  KT-02  RT-05  RT-X02  FD-08
+
+                                                                                         Page 9 of 30
+                                                                                                                           Restaurant POS Module - Functional Specification
+
+4.3 In-room dining
+
+1. The order taker validates the room and takes the order with requested time (RT-06).
+2. KOT goes to the kitchen; promised time shown to the guest.
+3. The server delivers; the guest signs; the charge posts to the room.
+4. A tray clearance reminder is created for housekeeping / room service.
+
+Screen path: RT-06  KT-02  RT-X02  FD-08
+
+4.4 Void and cancellation control
+
+1. Before KOT, stewards can remove items freely.
+2. After KOT, cancellation needs a reason and manager PIN; the kitchen gets a cancellation KOT;
+
+     prepared food is recorded as wastage.
+3. Settled bills can be re-opened only on the same business date with approval; whole bills can be
+
+     voided only with approval.
+4. All voids, cancels and re-opens appear in the income audit reports.
+
+Screen path: RT-P03 / RT-P06 / RT-P07  RT-R04
+
+4.5 Outlet day close
+
+                                                                             Figure 4. Outlet day close
+
+1. At the end of the shift the cashier settles or transfers all open checks; KOTs without bills are
+     explained.
+
+2. Cash is counted by denomination and compared with expected cash; card batch totals are entered.
+3. The shift report is printed and cash handed over.
+4. The outlet day is closed; revenue and tax summaries post to the General Ledger and item sales go to
+
+     Cost Control.
+
+Screen path: RT-09  RT-10  RT-X06  AC / CC
+
+                                                                                        Page 10 of 30
+                                                          Restaurant POS Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+RT-01 POS Home
+
+Type             Home
+
+Purpose          Choose outlet and shift, enter the opening float, see outlet status.
+
+Used by          All POS users
+
+Opened from      Menu: POS Home
+
+Leads to         RT-02, RT-06, RT-07, RT-09, RT-10
+
+Field                  Type      Req  Rules / validation                                    Default / source
+                                 .
+Outlet                 Dropdown  M    Outlets the user can use (RTS-02)                     Last used
+Shift                  Display   A    Current shift; opening requires float                 --
+Opening float          Currency  C    Cashier role on shift open                            From RTS
+Outlet status          Display   A    Open tables, open checks, covers so far,              --
+                                      sales so far
+Messages               Display   A    86'd items (not available), specials of the day       --
+
+Buttons and options (action flow)
+
+Button / option  RT-01 POS Home: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Open shift           What happens                                                           RT-02
+Tables               Records float; opens RT-02 Table Layout                                RT-02
+Room service         Opens RT-02 Table Layout                                               RT-06
+Takeaway             Opens RT-06 Room Service Orders                                        RT-07
+Open checks          Opens RT-07 Takeaway Order                                             RT-09
+Day close            Opens RT-09 Open Checks                                                RT-10
+                     Opens RT-10 Day Close
+
+                                      Page 11 of 30
+                                                                    Restaurant POS Module - Functional Specification
+
+Data flow of this screen
+
+Reads               Shows: Shift; Outlet status; Messages
+
+Writes              Saves: Outlet; Opening float
+
+Sends to            RT-02, RT-06, RT-07, RT-09, RT-10
+
+RT-02 Table Layout
+
+Type                Board
+
+Purpose             Floor plan of tables with live status; start or continue an order.
+
+Used by             Steward, Captain, Cashier
+
+Opened from         Menu: Tables; RT-01, RT-03
+
+Leads to            RT-P01, RT-03, RT-P02, RT-08
+
+Layout              Sections (indoor, outdoor, bar) as tabs; tables as shapes coloured by status; timer since order;
+                    covers.
+
+Field                      Type     Req        Rules / validation                           Default / source
+                           Display  .                                                       --
+Table                      Display  A          Number, seats, section                       --
+Status                     Display  A          Free, Seated, Ordered, Food served, Bill     --
+                                               printed, Paid - to clear, Reserved, Blocked
+Covers / steward /                  A          --
+time
+
+Buttons and options (action flow)
+
+                    RT-02 Table Layout: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option            What happens                                                            Goes to
+Tap free table             Opens RT-P01 Open Table                                                 RT-P01
+Tap occupied table         Opens RT-03 Order Entry for the check                                   RT-03
+Transfer table             Opens RT-P02 Transfer / Merge Tables                                    RT-P02
+Reserve / block            Opens RT-08 Table Booking for the table                                 RT-08
+
+                                                  Page 12 of 30
+                                                                    Restaurant POS Module - Functional Specification
+
+Sub-screens and pop-ups
+
+Code        Name                        Type    Purpose
+                                        Pop-up  Start a check for a table
+RT-P01      Open Table                  Pop-up  Move or merge checks
+
+RT-P02      Transfer / Merge Tables
+
+Data flow of this screen
+
+Reads             Shows: Table; Status; Covers / steward / time
+
+Writes            Nothing (view only)
+
+Sends to          RT-P01, RT-03, RT-P02, RT-08
+
+RT-P01 Open Table
+
+Type              Pop-up
+Purpose           Start a check.
+Used by           Steward, Captain
+Part of           RT-02 Table Layout
+Opened from       RT-02, RT-08
+
+Field                   Type         Req  Rules / validation                              Default / source
+                                     .
+Covers                  Number       M    1-seats × 2                                     2
+Steward                 Lookup       M    --                                              Current user
+Guest type              Radio        M    Walk-in, In-house guest, Table booking, Staff,  Walk-in
+                                          Complimentary
+Room no.                Lookup       C    For in-house guests (validated live; shows      --
+                                          guest name, credit allowed)
+Booking                 Lookup       C    From RT-08                                      --
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                      Goes to
+                                                                                          RT-03
+Open                    Creates the check; opens RT-03 Order Entry
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Covers; Steward; Guest type; Room no.; Booking
+
+Sends to          --
+
+RT-P02 Transfer / Merge Tables
+
+Type              Pop-up
+Purpose           Move a check to another table or merge checks.
+Used by           Captain, Cashier
+Part of           RT-02 Table Layout
+Opened from       RT-02
+
+Field                   Type         Req  Rules / validation                              Default / source
+                                     .
+From / to table         Lookup       M    --                                              --
+Action                  Radio        M    Transfer, Merge, Move selected items            Transfer
+Reason                  Text         O    --                                              --
+
+                                                Page 13 of 30
+                                                                Restaurant POS Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                      Goes to
+                                                                                          --
+Apply                   Moves or merges; logged
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: From / to table; Action; Reason
+
+Sends to          --
+
+RT-03 Order Entry
+
+Type              Form
+
+Purpose           Take the order: items, modifiers, notes, seats and courses; send KOTs.
+
+Used by           Steward, Captain, Bartender
+
+Opened from       RT-02, RT-06, RT-09
+
+Leads to          RT-X01, RT-P03, RT-P04, RT-05, RT-P05, RT-02
+
+Layout            Left: categories and item buttons (search on top). Right: the check with lines grouped by course;
+                  action buttons at the bottom (Send KOT, Hold, Bill, More).
+
+Check header            Type      Req  Rules / validation                                 Default / source
+                                  .
+ Field                                 Outlet prefix + number                             Generated
+                                  A    From RT-P01                                        --
+Check no.               Auto
+                        Display   A
+Table / covers /
+steward / guest type
+/ room
+
+Item line               Type      Req  Rules / validation                                 Default / source
+                                  .                                                       --
+ Field                  Button /       Available items of the outlet's active menu
+ Item                   search    M    for the time (breakfast / lunch / dinner /         1
+                                       all-day)                                           --
+ Quantity               Number    M
+ Modifiers                             Decimal for weight-based items                     --
+                        Multi-selec C                                                     --
+ Note to kitchen        t              Mandatory groups (e.g. cooking level, spice        Item default
+ Seat                                  level, choice of side) and optional add-ons        Price list
+ Course                 Text      O    with price                                         --
+ Price
+ Open item              Number    O    Allergy, no onion, Jain
+
+                        Dropdown O     For split by seat
+
+                        Currency A     Starter, Main, Dessert, Beverage; fire later
+
+                        Text +    C    From price level (normal, happy hour, room
+                                       service)
+                        Currency
+                                       Only with permission; needs name, price, tax
+                                       class
+
+                                                 Page 14 of 30
+Totals                 Type             Req  Rules / validation       Restaurant POS Module - Functional Specification
+                                        .    --
+ Field                                                                                                Default / source
+                                        A                                                             Calculated
+Sub-total / discounts  Display
+/ service charge
+(optional, guest's
+choice) / GST / total
+
+Buttons and options (action flow)
+
+Button / option       RT-03 Order Entry: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Send KOT                                                                                            RT-X01
+                           What happens
+Hold / fire course         Sends new lines as KOT to kitchen stations (KT) and printers             --
+Cancel item                (RT-X01); lines locked                                                   RT-P03
+Discount                   Holds a course; Fire sends it later                                      RT-P04
+Print bill                 Opens RT-P03 Void / Cancel Item                                          RT-05
+Split / merge              Opens RT-P04 Discount / Complimentary                                    RT-P05
+Reprint KOT                Opens RT-05 Bill & Settlement and prints the bill                        --
+Back to tables             Opens RT-P05 Split Bill                                                  RT-02
+                           Reprints with "Duplicate" mark (logged)
+                           Returns to RT-02
+
+Sub-screens and pop-ups
+
+Code      Name                          Type    Purpose
+                                        Pop-up  Cancel an item before or after KOT
+RT-P03    Void / Cancel Item            Pop-up  Apply a discount or comp
+                                        Pop-up  Split by seat, item or amount
+RT-P04    Discount / Complimentary
+
+RT-P05    Split Bill
+
+Data flow of this screen
+
+Reads               Menu, prices, modifiers (RTS), room / guest (FD)
+
+Writes              Check, lines, KOTs
+
+Sends to            Kitchen Display (KT-02), printers, RT-05
+
+                                                Page 15 of 30
+                                                                    Restaurant POS Module - Functional Specification
+
+RT-P03 Void / Cancel Item
+
+Type              Pop-up
+Purpose           Cancel items with reason; after KOT needs approval.
+Used by           Steward (before KOT), Captain / Manager (after KOT)
+Part of           RT-03 Order Entry
+Opened from       RT-03
+
+Field                 Type         Req  Rules / validation                            Default / source
+                                   .                                                  --
+Lines                 Multi-selec  M    --                                            Line quantity
+                      t                                                               --
+Quantity              Number       M    --                                            --
+Reason                Dropdown     M    Guest changed mind, Wrong order, Kitchen      --
+                                        delay, Quality complaint, Out of stock
+Prepared already      Radio        C    After KOT: Yes (wastage), No                       Goes to
+Approver PIN                            After KOT                                          --
+                      PIN          C
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Confirm               Cancels lines; cancellation KOT sent to the kitchen; wastage
+                      recorded for cost control when prepared
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Lines; Quantity; Reason; Prepared already; Approver PIN
+
+Sends to          --
+
+RT-P04 Discount / Complimentary
+
+Type              Pop-up
+Purpose           Apply a discount or complimentary within limits.
+Used by           Captain, Outlet Manager
+Part of           RT-03 Order Entry
+Opened from       RT-03
+
+Field                 Type         Req  Rules / validation                            Default / source
+Type                  Radio        .                                                  --
+                                   M    Discount %, Discount amount,
+Applies to            Radio             Complimentary (100%), Staff / house use,      Whole bill
+Value                 Number       M    Loyalty / member discount                     --
+Reason / authorised   Dropdown     C    Whole bill, Selected items, Category (food /  --
+by                    / Lookup     M    beverage)
+                                        Within role limit; above needs approver PIN        Goes to
+                                        or remote approval (DA-03)                         --
+                                        Discount reasons (RTS)
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Apply                 Recalculates tax on the discounted value; logged with approver
+
+                                        Page 16 of 30
+                                                                     Restaurant POS Module - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Type; Applies to; Value; Reason / authorised by
+
+Sends to         --
+
+RT-P05 Split Bill
+
+Type             Pop-up
+Purpose          Split a check.
+Used by          Captain, Cashier
+Part of          RT-03 Order Entry
+Opened from      RT-03
+
+Field                  Type         Req  Rules / validation                          Default / source
+Method                 Radio        .                                                By item
+                                         By seat, By item (drag items), Equal parts  --
+                                    M    (n), By amount
+                                         Resulting checks                                 Goes to
+Parts                  Display      A                                                     --
+
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Apply                  Creates separate checks under the same table
+
+Data flow of this screen
+
+Reads            Shows: Parts
+
+Writes           Saves: Method
+
+Sends to         --
+
+RT-05 Bill & Settlement
+
+Type             Form
+
+Purpose          Print the bill and settle it with one or more payment modes.
+
+Used by          Outlet Cashier, Captain (where allowed)
+
+Opened from      Menu: Bills; RT-03, RT-07, RT-09
+
+Leads to         RT-O02, FD-X02, RT-P06, RT-P07
+
+Bill                   Type         Req  Rules / validation                          Default / source
+                                    .                                                Generated
+ Field                                   GST invoice series per outlet (RTS)         Calculated
+                                    A    --
+Bill no.               Auto                                                          --
+                       Display      A                                                --
+Items / modifiers /
+discounts / service    Text         O    For B2B bill; GSTIN validated
+charge / CGST / SGST   Display
+/ round-off / total                 A    Reprints marked Duplicate; count shown
+
+Customer GSTIN /
+name
+
+Reprint count
+
+                                         Page 17 of 30
+                                                                Restaurant POS Module - Functional Specification
+
+Settlement lines     Type       Req  Rules / validation                                  Default / source
+                     Dropdown   .                                                        --
+ Field                          M    Cash, Card (machine), UPI (QR), Room
+ Mode                Currency        posting, Company / city ledger, Staff meal,         Balance
+                     Text       M    Complimentary (house), Voucher / gift card,         --
+ Amount              Lookup     C    Foreign currency                                    --
+ Card / UPI ref      Lookup     C                                                        --
+ Room no. / guest    Currency        Sum must equal total (change for cash)              --
+ Company account                C
+ Tip                                 Approval code / UTR
+                                O
+                                     In-house, posting allowed, credit limit check;
+                                     guest signature on bill
+
+                                     City ledger accounts allowed for outlet
+                                     charges
+
+                                     Card / UPI tips recorded for distribution
+
+Buttons and options (action flow)
+
+                 RT-05 Bill & Settlement: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                    Goes to
+Print bill           Prints / sends bill (RT-O02)                                                    RT-O02
+Settle               Settles; room postings go to the folio (FD-X02) with outlet charge              FD-X02
+                     code; table becomes Paid - to clear
+Send e-bill          Sends the bill by WhatsApp / email                                              --
+Re-open bill         Opens RT-P06 Re-open Settled Bill                                               RT-P06
+Void bill            Opens RT-P07 Void Bill                                                          RT-P07
+
+Sub-screens and pop-ups
+
+Code      Name                  Type             Purpose
+                                Pop-up           Re-open a settled bill with approval
+RT-P06    Re-open Settled Bill  Pop-up           Void a whole bill with approval
+
+RT-P07    Void Bill
+
+Data flow of this screen
+
+Reads            Check, payment modes (RTS), folio and credit (FD), accounts
+
+Writes           Bill, settlement, room posting
+
+Sends to         Folio (FD-08), day close, GL
+
+                                                 Page 18 of 30
+                                                             Restaurant POS Module - Functional Specification
+
+RT-P06 Re-open Settled Bill
+
+Type             Pop-up
+Purpose          Re-open a settled bill (same business date) with reason and approval.
+Used by          Outlet Manager
+Part of          RT-05 Bill & Settlement
+Opened from      RT-05
+
+Field                Type      Req  Rules / validation                                  Default / source
+Bill                 Display   .                                                        --
+Reason               Dropdown  A    --                                                  --
+Approver PIN         PIN       M    Wrong mode, Wrong room, Guest dispute,              --
+                                    Discount missed
+                               M    Manager
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                       Goes to
+                                                                                        --
+Re-open              Reverses settlement (room posting reversed on folio) and re-opens
+                     the check; logged
+
+Data flow of this screen
+
+Reads            Shows: Bill
+
+Writes           Saves: Reason; Approver PIN
+
+Sends to         --
+
+RT-P07 Void Bill
+
+Type             Pop-up
+Purpose          Void a whole bill; the number is kept and marked void.
+Used by          Outlet Manager
+Part of          RT-05 Bill & Settlement
+Opened from      RT-05
+
+Field                Type      Req  Rules / validation                                  Default / source
+                               .                                                        --
+Bill                 Display   A    --                                                  --
+Reason               Dropdown  M    --                                                  --
+Approver PIN         PIN       M    --
+                                                                                             Goes to
+Buttons and options (action flow)                                                            --
+
+Button / option      What happens
+
+Void                 Bill marked void; shown in void report; KOT items recorded as
+                     wastage if prepared
+
+Data flow of this screen
+
+Reads            Shows: Bill
+
+Writes           Saves: Reason; Approver PIN
+
+Sends to         --
+
+                                              Page 19 of 30
+                                                              Restaurant POS Module - Functional Specification
+
+RT-06 Room Service Orders
+
+Type             List / Form
+
+Purpose          In-room dining orders by phone with delivery tracking.
+
+Used by          Room Service Order Taker, Captain
+
+Opened from      Menu: Room Service; RT-01
+
+Leads to         RT-03
+
+New order               Type      Req  Rules / validation                             Default / source
+                                  .                                                   --
+ Field                  Lookup    M    In-house; shows guest name, VIP,               --
+                                       preferences, allergies, posting allowed
+ Room no.               Text /    M    --
+                        Number
+ Caller / covers        As RT-03  M    Room-service menu and price level; tray        --
+
+ Items / modifiers /    Radio          charge
+ notes                  Display
+ Requested time                   M    ASAP, Scheduled (breakfast door-knob order) ASAP
+ Promised time
+                                  A    Kitchen time + delivery minutes                Calculated
+
+Tracking                Type      Req  Rules / validation                             Default / source
+                        Display   .                                                   --
+ Field                                 Ordered, In kitchen, Ready, Out for delivery,
+                                  A    Delivered, Tray to clear, Tray cleared
+ Status
+
+Buttons and options (action flow)
+
+                 RT-06 Room Service Orders: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                          Goes to
+Send KOT                As RT-03                                                              RT-03
+Assign delivery         Assigns a server; status Out for delivery                             --
+Delivered               Records time; bill signed and posted to the room (or paid)            --
+Tray clearance          Creates a tray pick-up reminder after N minutes (RTS)                 --
+
+Data flow of this screen
+
+Reads            Shows: Promised time; Status
+
+Writes           Saves: Room no.; Caller / covers; Items / modifiers / notes; Requested time
+
+Sends to         RT-03
+
+                                               Page 20 of 30
+                                                                   Restaurant POS Module - Functional Specification
+
+RT-07 Takeaway / Counter Order
+
+Type             Form
+Purpose          Quick orders without a table (counter, cafe, takeaway, delivery partner).
+Used by          Cashier
+Opened from      Menu: Takeaway; RT-01
+Leads to         RT-05
+
+Field                   Type    Req  Rules / validation                                     Default / source
+                        Text    .    --
+Customer name /                                                                             --
+phone                           O
+Order type                                                                                  Takeaway
+Items                   Radio   M    Takeaway, Counter, Delivery partner                    --
+Token no.                            Packaging charge where set                             --
+                        As RT-03 M   Shown on kitchen display
+
+                        Auto    A
+
+Buttons and options (action flow)
+
+             RT-07 Takeaway / Counter Order: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                        Goes to
+Send KOT and settle     Sends KOT; opens RT-05 for payment                                  RT-05
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Customer name / phone; Order type; Items
+
+Sends to         RT-05
+
+RT-08 Table Booking
+
+Type             Calendar / List
+Purpose          Table reservations and waitlist.
+Used by          Captain, Outlet Manager, Front Desk (for guests)
+Opened from      Menu: Table Booking; RT-02
+Leads to         RT-P01
+
+Field                   Type    Req  Rules / validation                                     Default / source
+                                .    Outlet hours and capacity                              --
+Date / time / covers    Date /
+                        Time /  M                                                           --
+Guest name / phone /    Number                                                              --
+room                    Text /  M    --                                                     --
+Table / section         Lookup
+preference              Lookup  O    --
+Occasion / notes
+                        Text    O    Birthday, anniversary, allergy
+
+                                         Page 21 of 30
+                                                                      Restaurant POS Module - Functional Specification
+
+Field                  Type      Req  Rules / validation                   Default / source
+Status                 Dropdown  .                                         Booked
+                                      Booked, Confirmed, Seated, No-show,
+                                 A    Cancelled, Waitlist
+
+Buttons and options (action flow)
+
+                  RT-08 Table Booking: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                               Goes to
+New booking            Saves; confirmation message to guest (optional)                            --
+Seat                   Opens RT-P01 Open Table for the booking                                    RT-P01
+No-show / cancel       Updates status                                                             --
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Date / time / covers; Guest name / phone / room; Table / section preference; Occasion /
+                  notes
+
+Sends to          RT-P01
+
+RT-09 Open Checks
+
+Type              List
+Purpose           All open checks and unsettled bills of the outlet.
+Used by           Cashier, Outlet Manager
+Opened from       Menu: Open Checks; RT-01
+Leads to          RT-03, RT-05
+
+Field                  Type      Req  Rules / validation                   Default / source
+                                 .    --                                   --
+Check / table /        Display
+steward / opened at /            A
+amount / status
+
+Buttons and options (action flow)
+
+                  RT-09 Open Checks: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                    Page 22 of 30
+                                                                 Restaurant POS Module - Functional Specification
+
+Button / option      What happens                                                                Goes to
+Open                 Opens RT-03 Order Entry                                                     RT-03
+Settle               Opens RT-05 Bill & Settlement                                               RT-05
+
+Data flow of this screen
+
+Reads            Shows: Check / table / steward / opened at / amount / status
+
+Writes           Nothing (view only)
+
+Sends to         RT-03, RT-05
+
+RT-10 Day Close
+
+Type             Wizard
+
+Purpose          Close the shift and the outlet's business day.
+
+Used by          Outlet Cashier, Outlet Manager, Income Auditor
+
+Opened from      Menu: Day Close; RT-01
+
+Leads to         RT-O03, FD-P58
+
+Step 1 - Checks      Type        Req     Rules / validation                                      Default / source
+                     Display     .                                                               --
+ Field               Display     A       Must be zero (settle, transfer to next shift            --
+                                         with approval, or void)
+ Open checks                     A       KOTs without a bill flagged (control)                   Default / source
+                                                                                                 --
+ Unsent KOTs /                                                                                   --
+ not-billed KOTs                                                                                 --
+
+Step 2 - Cash count                                                                              Default / source
+                                                                                                 --
+Field                Type        Req     Rules / validation
+                                 .                                                               --
+Denominations        Grid        M       Count of notes and coins
+Expected cash        Display     A       Float + cash sales - paid-outs
+Difference           Display     A       Reason required if non-zero
+
+Step 3 - Summary     Type        Req     Rules / validation
+                                 .       --
+ Field
+                                 A
+Sales by mode /      Display
+category / covers /  Currency    M       Entered from the terminal settlement slip;
+discounts / voids
+                                         must match card sales
+Card machine batch
+total
+
+Buttons and options (action flow)
+
+                     RT-10 Day Close: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                     Page 23 of 30
+                                                                  Restaurant POS Module - Functional Specification
+
+Button / option       What happens                                                          Goes to
+Close shift                                                                                 RT-O03, FD-P58
+                      Closes the cashier shift; prints RT-O03 shift report; cash handed to
+Close outlet day      finance (FD-P58 style slip)                                           --
+
+                      Locks the business date for the outlet; revenue and tax summary
+                      sent to General Ledger (AC) and item sales to Cost Control
+
+Data flow of this screen
+
+Reads             Shows: Open checks; Unsent KOTs / not-billed KOTs; Expected cash; Difference; Sales by mode /
+                  category / covers / discounts / voids
+
+Writes            Saves: Denominations; Card machine batch total
+
+Sends to          RT-O03, FD-P58
+
+RT-11 Outlet Reports
+
+Type              Report library
+Purpose           Outlet reports.
+Used by           Outlet Manager, F&B Manager, GM, Accounts
+Opened from       Menu: Reports
+
+Item                  What it shows / does
+Reports               RT-R01 to RT-R10
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                          Goes to
+                                                                                            --
+Run                   Shows the report
+
+Data flow of this screen
+
+Reads             Shows: Reports
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+                                        Page 24 of 30
+                                                              Restaurant POS Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                           Figure 5. Restaurant POS Module data flow with other modules
+
+From                 To                Data passed                                        When
+Restaurant POS       Restaurant POS    Outlets, menus, prices, taxes, tables, printers,   On change
+Setup                                  discounts, modes
+Front Desk           Restaurant POS    In-house guests, posting allowed, credit, company  Live
+                                       accounts
+Restaurant POS       Kitchen Display   KOTs, cancellations, course fires                  On send
+Kitchen Display      Restaurant POS    Ready / served status                              Live
+Restaurant POS       Front Desk        Room postings to folio                             On settle
+Restaurant POS       General Ledger /  Revenue, tax, payments, discounts summary          Day close
+                     Tax
+Restaurant POS       Cost Control      Item sales, wastage                                Day close
+
+Event                   Data written                          Who uses it
+KOT sent / cancelled    KOT, lines                            Kitchen, audit
+Bill settled            Bill, settlement lines, room posting  Folio, GL
+Day closed              Outlet day summary                    GL, Cost Control, reports
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Check / CheckLine / KOT
+
+Order records.
+
+Field                      Type        Notes
+                                       --
+check_no / outlet_id /     --
+                                       --
+table_id / covers /                    item_id, qty, modifiers (json), note, seat, course, price, discount, tax,
+                                       status, kot_id
+steward_id / guest_type /              kot_no, station_id, lines, sent_at, cancelled, printed
+
+room_id
+
+status / opened_at /       enum /
+closed_at                  datetime
+
+CheckLine                  record
+
+KOT                        record
+
+                                       Page 25 of 30
+Bill / Settlement / OutletDay                                           Restaurant POS Module - Functional Specification
+
+Billing records.  Type         Notes
+ Field                         bill_no (invoice series), check_id, subtotal, discount, service_charge,
+                               cgst, sgst, round_off, total, gstin, reprints, status
+Bill              record       bill_id, mode, amount, ref, room_id, folio_posting_id, account_id, tip
+                               outlet_id, business_date, shifts, cash_count, card_batch, status,
+Settlement        record       gl_posting_ref
+OutletDay         record
+
+                               Page 26 of 30
+                                                              Restaurant POS Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Only items on the outlet's active menu for the current time can be ordered; 86'd items cannot be ordered.
+BR-02  Every item reaches the kitchen only through a KOT; KOTs are numbered and cannot be deleted.
+BR-03  Cancellation after KOT needs reason and approval; reprints are marked Duplicate and counted.
+BR-04  Bills are GST invoices in the outlet's series; restaurant service in a hotel follows the GST rate set in RTS / TX
+       (to confirm with the hotel's tax adviser); service charge is optional for the guest and shown separately.
+BR-05  Room posting only for in-house guests with posting allowed and within credit limit; the guest signs the bill.
+BR-06  Discounts and complimentary within the role's limit; above needs approval; tax is calculated after discount.
+BR-07  Settled bills can be re-opened only on the same business date with approval.
+BR-08  Day close is blocked while checks are open or the card batch does not match card sales (difference needs
+       approval).
+BR-09  Every action is in the audit log; income audit reports list voids, cancels, re-opens and discounts.
+
+8. Notifications and Messages
+
+Trigger                                  Who is notified      Channel
+Order ready (from kitchen)               Steward              POS / handheld
+Discount / void approval needed          Outlet Manager       PIN prompt / mobile
+                                                              approval
+Room posting failed (guest checked out)  Cashier, Front desk  In-app
+Not-billed KOTs at day close             Income Auditor       In-app
+
+                                         Page 27 of 30
+                                                                   Restaurant POS Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                    Steward Captain             Cashier   Bartender  Outlet  Auditor  GM
+                                                                           Mgr
+Open table, order, KOT                                                                  --       --
+Cancel item before KOT /   / --   / L                     / --      / --                --        
+after KOT                                                                      / 
+Discount / complimentary                                                                --        
+Print bill                --     L                    L            --          L        --       --
+Settle                                                                                  --       --
+Re-open / void bill                                                                      R        
+Day close                                                                                        --
+Reports                   --     O                                 O                              
+
+                          --     --                   --           --          
+
+                          --     --                                --          
+
+                          --     --                   R            --          
+
+10. Reports
+
+Code    Report            Content                                      Filters / format    Used by
+RT-R01                    Sales by outlet, meal period, category,      Date range · PDF /
+RT-R02  Outlet sales      mode                                         Excel               F&B Manager,
+RT-R03  summary           Quantity, revenue, contribution by item      Period              GM
+RT-R04
+RT-R05  Item sales (menu  Covers, average check by meal period         Period              F&B Manager,
+RT-R06  engineering)                                                                       Cost Controller
+RT-R07                    KOT cancels, void bills with reason and
+        Covers and        approver                                                         F&B Manager
+        average check     By reason, approver
+                                                                       Period              Income Auditor,
+        Voids and         KOTs without bills                           Period              GM
+        cancellations     Outlet charges posted to rooms
+                                                                                           GM
+        Discounts and
+        complimentary                                                  Date                Income Auditor
+                                                                       Date
+        Not-billed KOTs                                                                    Front Office,
+                                                                       Period              Accounts
+        Room postings
+                                                                                           Outlet Manager
+RT-R08  Steward           Sales, covers, upsell
+RT-R09  performance       Order to delivery minutes                    Period              F&B Manager
+RT-R10                    Bills with tax for returns
+        Room service                                                   Month               Accounts
+        timing
+
+        GST outlet sales
+        register
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+              under 10 seconds for one year of data.
+
+              Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+                                 Page 28 of 30
+                                                         Restaurant POS Module - Functional Specification
+
+Area            Requirement
+Security
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+Audit           only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+Usability       Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+Availability
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+Multi-property  column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+Integrations
+ready           99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+POS speed       outages.
+Hardware
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Item add under 200 ms; KOT reaches the kitchen in under 2 seconds.
+
+                Thermal printers (80 mm), cash drawer, card machines, tablets / handhelds for stewards.
+
+12. Open Points to Confirm with the Hotel
+
+1. List of outlets, timings and seating; which outlets serve alcohol.
+2. Menus and prices; meal-period menus; happy hours.
+3. GST rate applied on F&B (depends on room tariff rules - confirm with tax adviser); service charge
+
+     policy.
+4. Kitchen stations and printers; is a kitchen display wanted at every station?
+5. Discount limits by role and complimentary policy.
+6. Card machines and UPI provider.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                        Where it comes from          How it is covered here
+                            Presentation slide 12 (RT    RT-03, RT-06, RT-05, RT-X02, RT-10, RT-R03
+Table and in-room dining    module)
+orders with KOT, bill                                    RT-02, RT-03, RT-08, RT-06, RT-05, RT-09
+settlement, post to         Presentation slide 12
+room, outlet day close                                   RT-X02
+and cover analysis          Presentation slides 4 and 6  RTS links
+                            FDS-08, FDS-12               RT module
+Key screens: tables         eGlobe, Clock POS, Petpooja
+layout, take order / KOT,   references
+table booking, room
+service orders, bill &
+settle, post bill to room,
+check detail
+
+Outlet charges reach the
+folio in real time
+
+Charge codes by outlet;
+payment modes
+
+Restaurant POS features
+in India: KOT, table
+management, GST bills,
+room posting
+
+13.1 Research sources
+
+                            Page 29 of 30
+                                                                                                                          Restaurant POS Module - Functional Specification
+
+· Clock PMS - Restaurant POS - https://www.clock-software.com/products/restaurant-pos
+· eGlobe Solutions - Cloud POS - https://eglobe-solutions.com/cloud-pos.html
+
+                                                                                        Page 30 of 30
+
