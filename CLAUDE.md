@@ -123,3 +123,5 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - **Kitchen Display Setup build (user 2026-11-01)** – HTML + CSS only, `docs/KTS_BUILD_INSTRUCTIONS.md` / `docs/KTS_BUILD_TRACKER.md`; pages in `kitchen-display-setup/kts-NN-name/`; sidebar item "Kitchen Display Setup" (opens KTS-01).
 
 - **Kitchen Display Module build (user 2026-11-01)** – HTML + CSS only, follow `docs/KT_BUILD_INSTRUCTIONS.md` and `docs/KT_BUILD_TRACKER.md` (demo `docs/KT_DEMO_DATA.md`, spec `docs/spec-text/kt_*.txt`). Pages in `kitchen-display/kt-NN-name/`; Kitchen sidebar group; KOT HOT-261022-0NN = POS check 46NN − 4560.
+
+- **Banquets & Events Setup build (user 2026-11-01)** – HTML + CSS only, `docs/BQS_BUILD_INSTRUCTIONS.md` / `docs/BQS_BUILD_TRACKER.md` (demo `docs/BQS_DEMO_DATA.md`); pages in `banquets-and-events-setup/bqs-NN-name/`; sidebar item "Banquets Setup" (opens BQS-01), section strip on every page; shared styles `css/aviv/banquets.css`.

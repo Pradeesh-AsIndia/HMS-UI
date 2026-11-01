@@ -1,0 +1,390 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+Screen Inventory
+& Flows
+Banquets & Events Setup
+Screen flow · Action flow · Workflows · Data flow
+The Fern Kochi, Series by Marriott
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+Version:
+1.0 · 28 October 2026
+Module code:
+BQS
+Module group:
+Department
+Application:
+Hotel PMS web application
+
+Screen Inventory & Flows · Banquets & Events Setup
+Purpose
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Banquets & Events Setup, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Banquets & Events Setup Functional Specification and the GM
+approval document, and uses the same codes.
+Count at a glance
+ Module
+Main
+screens
+Sub-scre
+ens
+Pop-up
+windows
+Off-screen
+processes
+Outputs &
+reports
+Total
+Banquets & Events Setup
+(BQS)
+7
+0
+0
+2
+1
+10
+How to read this document
+ Type
+What it means
+Code example
+Main screen
+A full page opened from the menu or another screen. Has its own address
+in the web app.
+BQS-01
+Sub-screen
+A tab, step, section or panel inside a main screen. Does not open on its
+own.
+BQS-01-1
+Pop-up window
+A small window over the current screen for one task (enter, confirm,
+choose, warn). Closes back to the screen.
+BQS-P01
+Off-screen
+process
+Work the system does by itself with no screen: calculations, automatic
+jobs, alerts, connections to other systems.
+BQS-X01
+Output / report
+Documents, messages and reports the system produces (print, PDF,
+Excel, WhatsApp, email).
+BQS-O01 /
+BQS-R01
+Code prefix
+Module
+BQS
+Banquets & Events Setup
+Contents
+ 1. Data flow between this module and the others
+ 2. End-to-end workflow, screen by screen
+ 3. Screen flow, status flows and workflows (diagrams)
+ 4. Data flow by screen (reads, writes, sends to)
+ 5. Action flow: every button on every screen and where it goes
+ 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+Page 2 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 1
+Data flow between the modules
+What the Banquets & Events Setup reads from other modules, what it writes, and who uses it.
+From → To
+Data passed
+When
+Cost Control Setup →
+Banquets & Events Setup
+Recipes for dishes
+On change
+Tax Setup → Banquets &
+Events Setup
+Tax classes
+On change
+Banquets & Events Setup
+→ Banquets & Events
+All settings
+On save
+Events and the data they write
+ Event
+Data written
+Who uses it
+Rates approved
+Rate version
+BQ pricing
+Page 3 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 2
+End-to-end workflow
+The normal day of work in this module, screen by screen.
+Step
+Screen
+Who
+What happens
+Data written
+Next
+1
+BQS-01 / 02
+Banquet
+Manager
+Venues, sessions, rates
+Masters
+BQS-03
+2
+BQS-03 / 04
+Manager +
+Chef
+Packages, extras
+Masters
+BQS-05
+3
+BQS-05 / 06 / 07
+Manager,
+GM,
+Accounts
+Policies, templates, codes
+Settings
+BQ go-live
+Page 4 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 3
+Banquets & Events Setup – screen flow
+7 main screens · 0 sub-screens · 0 pop-up windows · 2 off-screen processes · 1 outputs and reports
+ Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+Rate / package version
+Status
+Meaning
+Set by
+Can move to
+Draft
+Being prepared
+Banquet Manager
+Pending approval
+Pending
+approval
+Waiting
+System
+Active, Draft
+Active
+In use
+GM
+Expired
+Expired
+Past valid-to
+System
+—
+Workflows
+ Workflow
+Screen path
+Setting up banquets
+BQS-01 → BQS-02 → BQS-03 → BQS-04 → BQS-05 → BQS-06 → BQS-07
+Page 5 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 4
+Data flow by screen
+What each screen reads, what it writes and where the data goes next.
+Screen
+Reads
+Writes
+Sends to
+BQS-01 Venues &
+Set-ups
+—
+Saves: Venue; Area (sq ft) /
+floor; Capacities;
+Combinable with; Set-up /
+breakdown buffer; Photos /
+floor plan
+—
+BQS-02 Sessions &
+Rental Rates
+—
+Saves: Session; Rental rate;
+Rental waived above
+—
+BQS-03 Menus &
+Packages
+—
+Saves: Package; Per-plate
+price; Choice rules; Dish list;
+Minimum pax
+—
+BQS-04 Extras &
+Vendor Charges
+—
+Saves: Extra; Rate / unit;
+In-house or vendor; Outside
+vendor fee
+—
+BQS-05 Policies
+—
+Saves: Payment schedule;
+Definite requires; Option
+period; Guarantee cut-off;
+Over-set; Bill on;
+Cancellation slabs; Music
+cut-off
+—
+BQS-06 Templates
+—
+Saves: Proposal template;
+Contract template; BEO
+sections and recipients
+—
+BQS-07 Codes &
+Numbering
+—
+Saves: Event types; Lost
+reasons; Event / BEO /
+invoice numbering; Charge
+codes / tax class
+—
+Page 6 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 5
+Action flow by screen
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+BQS-01 Venues & Set-ups
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+BQS-02 Sessions & Rental Rates
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+BQS-03 Menus & Packages
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+BQS-04 Extras & Vendor Charges
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+BQS-05 Policies
+ Button / option
+What happens
+Goes to
+Save
+Saves; approval required
+stays on screen
+BQS-06 Templates
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+BQS-07 Codes & Numbering
+ Button / option
+What happens
+Goes to
+Add
+Adds a row
+stays on screen
+Save
+Saves
+stays on screen
+Page 7 of 8
+
+Screen Inventory & Flows · Banquets & Events Setup
+SECTION 6
+Full lists
+Main screens (7)
+ Code
+Screen
+Purpose
+Opened from
+Leads to
+BQS-01
+Venues & Set-ups
+Venues with capacities by set-up style.
+Menu: Venues
+—
+BQS-02
+Sessions & Rental
+Rates
+Sessions and venue rental.
+Menu: Sessions &
+Rates
+—
+BQS-03
+Menus & Packages
+Banquet menus and packages.
+Menu: Menus &
+Packages
+—
+BQS-04
+Extras & Vendor
+Charges
+Extras sold and outside vendor rules.
+Menu: Extras
+—
+BQS-05
+Policies
+Payment schedule, guarantee and
+cancellation.
+Menu: Policies
+—
+BQS-06
+Templates
+Proposal, contract and BEO templates.
+Menu: Templates
+—
+BQS-07
+Codes &
+Numbering
+Event types, lost reasons, numbering
+and tax.
+Menu: Codes &
+Numbering
+—
+Off-screen processes (2)
+ Code
+Process
+Runs when
+What it does
+BQS-X01
+Setup validation
+On save
+Venues have capacities; packages have prices and
+dishes; policies set
+BQS-X02
+Setup audit logger
+Every change
+Old and new values
+Outputs and reports (1)
+ Code
+Name
+Content
+Format / filters
+BQS-O01
+Banquet kit
+Venues, capacities, packages and prices for sales
+PDF
+Page 8 of 8

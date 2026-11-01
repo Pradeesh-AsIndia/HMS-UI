@@ -1,0 +1,8 @@
+# BQS F1 – python tools/flow-check.py docs/checks/bqs-flows.txt
+F1a Venues: /banquets-and-events-setup/bqs-01-venues-and-set-ups/ -> #added
+F1b Rates: /banquets-and-events-setup/bqs-01-venues-and-set-ups/ -> /banquets-and-events-setup/bqs-02-sessions-and-rental-rates/ -> #approve-1
+F1c Packages: /banquets-and-events-setup/bqs-02-sessions-and-rental-rates/ -> /banquets-and-events-setup/bqs-03-menus-and-packages/ -> #pk-9
+F1d Extras: /banquets-and-events-setup/bqs-03-menus-and-packages/ -> /banquets-and-events-setup/bqs-04-extras-and-vendor-charges/ -> #added
+F1e Policies: /banquets-and-events-setup/bqs-04-extras-and-vendor-charges/ -> /banquets-and-events-setup/bqs-05-policies/ -> #saved
+F1f Templates and codes: /banquets-and-events-setup/bqs-05-policies/ -> /banquets-and-events-setup/bqs-06-templates/ -> /banquets-and-events-setup/bqs-07-codes-and-numbering/ -> #added
+F1g Kit: /banquets-and-events-setup/bqs-07-codes-and-numbering/ -> /banquets-and-events-setup/bqs-o01-banquet-kit/

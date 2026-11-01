@@ -1,0 +1,2091 @@
+HOTEL PMS / HMS
+Banquets & Events Module
+Functional Specification
+Screens, fields, options, screen flow, action flow, workflows and data flow — Phase 1
+The Fern Kochi, Series by Marriott
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+Document:
+Banquets & Events Module – Functional Specification
+Version:
+1.0 (cross-checked with earlier project documents)
+Date:
+28 October 2026
+Module code:
+BQ
+Module group:
+Department
+Application:
+Web-based Hotel Property Management System
+Status:
+For review by product owner and hotel GM
+
+Banquets & Events Module – Functional Specification
+Contents
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+1. Introduction
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+1.1 Purpose
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+1.2 Scope of phase 1
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 4
+1.3 Conventions used in this document
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 5
+1.4 Users and roles
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 5
+1.5 Related modules
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+2. Screen Inventory
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 6
+2.1 Background (off-screen) processes
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 7
+2.2 Outputs and reports
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+3. Screen Flow
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+3.1 Main menu of the module
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 8
+3.2 Global elements on every screen
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+4. Workflows
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+4.1 Event
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 9
+4.2 Enquiry to definite booking
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+4.3 BEO and event day
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+4.4 Billing
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 10
+4.5 Cancellation
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11
+5. Screen Specifications
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 11
+BQ-01 Banquet Dashboard
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 12
+BQ-02 Enquiries
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 13
+BQ-P01 Enquiry Entry
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 14
+BQ-P02 Proposal
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 14
+BQ-03 Venue Diary
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 15
+BQ-P03 Venue Block
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 16
+BQ-04 Event Bookings
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 16
+BQ-05 Event Booking
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 19
+BQ-P04 Advance Receipt
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20
+BQ-P05 Cancellation
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 20
+BQ-06 Banquet Event Orders
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22
+BQ-07 Event-day Sheet
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 22
+BQ-08 Banquet Billing
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 23
+BQ-09 Banquet Reports
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24
+6. Data Flow and Data Model
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24
+6.1 Data flow
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 24
+6.2 Main data entities
+Page 2 of 28
+
+Banquets & Events Module – Functional Specification
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26
+7. Business Rules
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 26
+8. Notifications and Messages
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 27
+9. Roles and Permissions
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 27
+10. Reports
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 27
+11. Non-functional Requirements
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 28
+12. Open Points to Confirm with the Hotel
+ .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 28
+13. Cross-check with Project Documents and Research
+  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . 28
+13.1 Research sources
+Page 3 of 28
+
+Banquets & Events Module – Functional Specification
+1. Introduction
+1.1 Purpose
+This document specifies the Banquets & Events module: banquet enquiries and proposals, event
+bookings with function space, menus and packages, the venue calendar with tentative and definite
+holds, contracts and advance payments, the banquet event order (BEO / function prospectus) sent to
+every department, guaranteed numbers, changes after confirmation, event-day operations, banquet
+billing with GST, cancellations, and banquet analysis. Room blocks for wedding or conference guests
+are linked to Reservation groups.
+Venues, set-up styles, menus, packages, rental rates, policies and templates come from Banquets &
+Events Setup (BQS).
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+1.2 Scope of phase 1
+ In scope (Banquets & Events Module)
+Out of scope (other modules, interfaces only)
+Banquet dashboard
+Guest room bookings for the event (Reservation groups –
+linked)
+Enquiries with follow-ups and lost reasons
+Kitchen production (Kitchen Display KT-06 uses the BEO)
+Proposal / quotation with venue, menu, packages, extras;
+sent by email / WhatsApp
+Settings (BQS)
+Event booking: event, client (company / individual),
+dates, functions (multiple per event), venue, set-up,
+timings, pax (expected / guaranteed / set), menu,
+beverages, extras (decor, AV, stage, DJ), room block link
+Accounts receivable follow-up of transferred bills
+(Receivables)
+Venue calendar (diary) with tentative, first option,
+definite, blocked; conflict checks
+Contract and terms; advance payment schedule and
+receipts
+Banquet event order (BEO) with department instructions;
+versioning and change notices
+Guaranteed numbers cut-off and final count
+Event-day sheet; actual pax; extras added
+Banquet billing (master bill, split, advance adjustment,
+GST invoice), transfer to city ledger
+Cancellation with charges as per policy
+Banquet reports and analysis
+1.3 Conventions used in this document
+ Item
+Meaning
+Screen code
+BQ-nn main screens; BQ-nn-n sub-screens (tabs, steps, panels); BQ-Pnn pop-up windows;
+BQ-Xnn background (off-screen) processes; BQ-Rnn reports; BQ-Onn outputs (prints, PDFs,
+messages). Codes are proposed and can be renumbered.
+Req.
+M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+automatic (system-filled, read-only).
+Field types
+Text, Number, Currency (₹, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+Business date
+The hotel's working date set by the night audit. All “today” checks use the business date, not
+the computer clock.
+Page 4 of 28
+
+Banquets & Events Module – Functional Specification
+Item
+Meaning
+Web app
+The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+and above; screens marked Mobile also work on a phone (360 px and above).
+Shared screens
+CM-nn codes are common screens of the whole system (login, global search, notifications,
+profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+specified.
+1.4 Users and roles
+ Role
+Typical person
+Main use of the module
+Banquet Sales
+Executive
+Sales / events
+Enquiries, proposals, bookings, BEOs
+Banquet / Catering
+Manager
+Head of banquets
+Approvals, pricing, contracts, BEO sign-off
+Banquet Operations
+Manager / Captain
+Operations
+Event-day sheet, set-up, actual pax
+Executive Chef
+Kitchen
+Menu confirmation, production
+Front Office /
+Reservations
+Rooms
+Room blocks for events
+Accounts
+Accountant
+Advances, invoices, city ledger
+GM
+General Manager
+Discounts and contracts above limits; reports
+The full permission matrix is in section 9.
+1.5 Related modules
+ Module
+What is shared
+Reservation (RS)
+Room blocks for event guests (RS-14 Group Reservation) linked to the event.
+Kitchen Display (KT)
+Banquet production list (KT-06) from BEO menus.
+Engineering (MT),
+Housekeeping (HK)
+BEO instructions for AV, power, set-up, cleaning.
+Front Desk / Accounts
+Advance receipts, invoice, city ledger transfer (FD-17 / FN).
+Banquets & Events Setup
+(BQS)
+Venues, set-ups, menus, packages, rental rates, policies, templates.
+Page 5 of 28
+
+Banquets & Events Module – Functional Specification
+2. Screen Inventory
+The Banquets & Events Module has 9 main screens, 6 sub-screens, 5 pop-up windows, 5 background
+processes and 13 reports and outputs. The table lists each screen, its type and where it is opened from.
+ Code
+Screen
+Type
+Purpose
+Opened from
+BQ-01
+Banquet Dashboard
+Dashboar
+d
+Pipeline and today's events.
+Menu
+BQ-02
+Enquiries
+List
+Banquet enquiries with follow-ups.
+Menu
+BQ-P01
+Enquiry Entry
+Pop-up
+Record a banquet enquiry.
+BQ-01, BQ-02
+BQ-P02
+Proposal
+Pop-up
+Build and send a quotation.
+BQ-02
+BQ-03
+Venue Diary
+Calendar
+Calendar of venues by session with holds
+and events; conflict checks.
+BQ-01, BQ-P01
+BQ-P03
+Venue Block
+Pop-up
+Block a venue for maintenance or internal
+use.
+BQ-03
+BQ-04
+Event Bookings
+List
+All events with status, value and
+payments.
+Menu
+BQ-05
+Event Booking
+Form
+The event with its functions, contract,
+payments, room block and documents.
+BQ-01, BQ-02,
+BQ-03, BQ-04
+BQ-05-1
+Functions tab
+Tab
+Functions of the event
+BQ-05
+BQ-05-2
+Menus & extras tab
+Tab
+Menus and extras
+BQ-05
+BQ-05-3
+Charges & payments
+tab
+Tab
+Charges, schedule, receipts
+BQ-05
+BQ-05-4
+Rooms tab
+Tab
+Linked room block
+BQ-05
+BQ-05-5
+Contract & documents
+tab
+Tab
+Terms and files
+BQ-05
+BQ-05-6
+Changes log tab
+Tab
+Every change after Definite
+BQ-05
+BQ-P04
+Advance Receipt
+Pop-up
+Record an advance for an event.
+BQ-05
+BQ-P05
+Cancellation
+Pop-up
+Cancel an event and calculate charges.
+BQ-05
+BQ-06
+Banquet Event Orders
+List / Form
+BEO per function: everything every
+department must do, with versions and
+change notices.
+BQ-05
+BQ-07
+Event-day Sheet
+Form
+(Mobile)
+On the day: set-up check, actual pax,
+extras, incidents.
+Menu
+BQ-08
+Banquet Billing
+Form
+Final bill for the event with advance
+adjustment and settlement or transfer to
+city ledger.
+BQ-07
+BQ-09
+Banquet Reports
+Report
+library
+Banquet analysis.
+Menu
+2.1 Background (off-screen) processes
+ Code
+Process
+Runs when
+What it does
+BQ-X01
+Venue conflict
+checker
+Save / status change
+Prevents double booking of a venue incl. set-up and
+breakdown times and combined halls
+BQ-X02
+Option expiry
+Daily
+Releases expired tentative holds; reminds owner 2
+days before
+BQ-X03
+Payment schedule
+reminder
+Daily
+Reminds owner and client before / after due dates
+BQ-X04
+Guarantee cut-off
+Daily
+Asks for guaranteed pax N days before (BQS); locks
+guaranteed number after cut-off
+Page 6 of 28
+
+Banquets & Events Module – Functional Specification
+Code
+Process
+Runs when
+What it does
+BQ-X05
+BEO distributor
+Issue / revise
+Sends BEO and change notices to departments; tracks
+acknowledgements
+2.2 Outputs and reports
+ Code
+Name
+Content
+Format / filters
+BQ-O01
+Proposal / quotation
+Venue, menu, prices, terms
+PDF / email / WhatsApp
+BQ-O02
+Contract
+Event details, charges, schedule, terms,
+signatures
+PDF
+BQ-O03
+Banquet event order
+(BEO)
+Department instructions
+Print / PDF
+BQ-O04
+BEO change notice
+Changes since last version
+In-app / email
+BQ-O05
+Banquet GST invoice
+Final bill
+PDF / e-invoice
+BQ-R01
+Banquet revenue
+By month, event type, venue; F&B vs rental vs
+extras
+Report: Period
+BQ-R02
+Pipeline and conversion
+Enquiries → proposals → definite; lost reasons
+Report: Period
+BQ-R03
+Venue utilisation
+Sessions sold per venue
+Report: Period
+BQ-R04
+Covers and average
+spend
+Pax and per-head revenue
+Report: Period
+BQ-R05
+Advances and
+outstanding
+Received, due, overdue
+Report: Date
+BQ-R06
+Events this week / BEO
+status
+Issued, acknowledged
+Report: Week
+BQ-R07
+Cancellations
+Charges, refunds
+Report: Period
+BQ-R08
+Sales executive
+performance
+Bookings, value
+Report: Period
+Page 7 of 28
+
+Banquets & Events Module – Functional Specification
+3. Screen Flow
+The diagram shows how the main screens of the Banquets & Events Module connect. The sidebar menu
+is on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+ Figure 1. Banquets & Events Module screen flow
+3.1 Main menu of the module
+ Menu item
+Screen
+Sub-items
+Dashboard
+BQ-01
+Pipeline, today's events, payments due
+Enquiries
+BQ-02
+Enquiry list; BQ-P01
+Diary
+BQ-03
+Venue calendar
+Bookings
+BQ-04
+Events; BQ-05 booking
+BEO
+BQ-06
+Banquet event orders
+Event Day
+BQ-07
+Event-day sheet
+Billing
+BQ-08
+Banquet billing
+Reports
+BQ-09
+Analysis
+3.2 Global elements on every screen
+ Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+user menu (CM-05 My Profile, log out).
+ Breadcrumb showing where the user is (module › screen › record).
+ Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+paging of 50.
+ Unsaved changes guard: leaving a form with unsaved changes asks “Discard changes?”.
+ Session timeout after the configured idle time, with a 60-second warning.
+ Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+ Event status chip: Enquiry, Proposal sent, Tentative, First option, Definite, Completed, Billed, Lost,
+Cancelled.
+Page 8 of 28
+
+Banquets & Events Module – Functional Specification
+4. Workflows
+4.1 Event
+ Figure 2. Event
+Status
+Meaning
+Set by
+Can move to
+Enquiry
+Request recorded
+Sales
+Proposal sent, Lost
+Proposal sent
+Quotation sent
+Sales
+Tentative, Lost
+Tentative /
+Option
+Venue held until option date
+Sales
+Definite, Released,
+Lost
+Definite
+Contract and advance received
+Banquet Manager
+Completed,
+Cancelled
+Completed
+Event done
+Operations
+Billed
+Billed
+Invoice issued
+Accounts
+—
+Lost / Cancelled
+No business / cancelled with charges
+Sales / Manager
+—
+4.2 Enquiry to definite booking
+ Figure 3. Enquiry to definite booking
+1. The sales executive records the enquiry (BQ-P01) and checks the venue diary (BQ-03).
+Page 9 of 28
+
+Banquets & Events Module – Functional Specification
+2. A proposal with venue, package and extras is sent (BQ-P02); follow-ups are reminded.
+3. On acceptance the event is created as Tentative with an option date (BQ-05); BQ-X01 holds the
+venue.
+4. The contract is sent and signed; the first advance is received (BQ-P04); the event becomes Definite.
+5. Rooms for guests are blocked through a linked Reservation group (RS-14).
+Screen path: BQ-P01 → BQ-03 → BQ-P02 → BQ-05 → BQ-P04 → RS-14
+4.3 BEO and event day
+1. Menus are confirmed with the chef; the BEO per function is issued to all departments (BQ-06);
+department heads acknowledge.
+2. Guaranteed pax are fixed at the cut-off (BQ-X04); changes after issue create new BEO versions with
+change notices.
+3. The kitchen production list (KT-06) is built from the BEO.
+4. On the day the operations manager checks set-up, counts actual pax and records extras signed by the
+client (BQ-07).
+Screen path: BQ-06 → BQ-X05 → KT-06 → BQ-07
+4.4 Billing
+1. After the function, billing takes the higher of guaranteed and actual pax, adds extras, and adjusts
+advances (BQ-08).
+2. The GST invoice is generated; companies with credit are transferred to the city ledger; others settle.
+3. Overpaid advances are refunded through Accounts.
+Screen path: BQ-07 → BQ-08 → FN
+4.5 Cancellation
+1. The client cancels; BQ-P05 calculates the charge from the policy by days before the event.
+2. Waivers need approval; venues and room blocks are released; charge invoiced and refund processed.
+Screen path: BQ-05 → BQ-P05 → DA-03 → FN
+Page 10 of 28
+
+Banquets & Events Module – Functional Specification
+5. Screen Specifications
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+BQ-01 Banquet Dashboard
+ Type
+Dashboard
+Purpose
+Pipeline and today's events.
+Used by
+Banquet Manager, Sales, GM
+Opened from
+Menu: Dashboard
+Leads to
+BQ-05, BQ-P01, BQ-03
+Item
+What it shows / does
+Pipeline
+Enquiries, proposals, tentative, definite by month (value and covers)
+Today / this week
+Events with venue, time, pax, BEO status
+Options expiring
+Tentative holds ending in 3 days
+Payments due
+Advances due / overdue
+Guarantees due
+Events needing final numbers
+Venue occupancy
+% of venue-sessions sold this month
+Buttons and options (action flow)
+ BQ-01 Banquet Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Open event
+Opens BQ-05 Event Booking
+BQ-05
+New enquiry
+Opens BQ-P01 Enquiry Entry
+BQ-P01
+Diary
+Opens BQ-03 Venue Diary
+BQ-03
+Data flow of this screen
+ Reads
+Shows: Pipeline; Today / this week; Options expiring; Payments due; Guarantees due; Venue
+occupancy
+Writes
+Nothing (view only)
+Sends to
+BQ-05, BQ-P01, BQ-03
+Page 11 of 28
+
+Banquets & Events Module – Functional Specification
+BQ-02 Enquiries
+ Type
+List
+Purpose
+Banquet enquiries with follow-ups.
+Used by
+Banquet Sales Executive, Banquet Manager
+Opened from
+Menu: Enquiries
+Leads to
+BQ-P01, BQ-P02, BQ-05
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Enquiry no. / date /
+client / event type /
+date wanted / pax /
+budget / owner /
+status / follow-up
+date
+Display
+A
+—
+—
+Buttons and options (action flow)
+ BQ-02 Enquiries: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+New enquiry
+Opens BQ-P01 Enquiry Entry
+BQ-P01
+Create proposal
+Opens BQ-P02 Proposal
+BQ-P02
+Convert to booking
+Opens BQ-05 Event Booking pre-filled
+BQ-05
+Mark lost
+Records lost reason (price, date not available, venue, competitor)
+—
+Sub-screens and pop-ups
+ Code
+Name
+Type
+Purpose
+BQ-P01
+Enquiry Entry
+Pop-up
+Record an enquiry
+BQ-P02
+Proposal
+Pop-up
+Build and send a quotation
+Data flow of this screen
+ Reads
+Shows: Enquiry no. / date / client / event type / date wanted / pax / budget / owner / status /
+follow-up date
+Writes
+Nothing (view only)
+Sends to
+BQ-P01, BQ-P02, BQ-05
+Page 12 of 28
+
+Banquets & Events Module – Functional Specification
+BQ-P01 Enquiry Entry
+ Type
+Pop-up
+Purpose
+Record a banquet enquiry.
+Used by
+Banquet Sales Executive
+Part of
+BQ-02 Enquiries
+Opened from
+BQ-01, BQ-02
+Leads to
+BQ-03
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Client type
+Radio
+M
+Company, Individual, Agency
+Individual
+Client / contact /
+phone / email
+Lookup /
+Text
+M
+Company accounts from RS-19 or new
+—
+Event type
+Dropdown
+M
+Wedding, Reception, Engagement, Birthday,
+Conference, Seminar, Product launch,
+Get-together, Exhibition, Social
+—
+Preferred dates /
+alternate dates
+Date
+M
+—
+—
+Expected pax /
+budget per head
+Number /
+Currency
+M
+—
+—
+Venue preference /
+set-up
+Lookup
+O
+BQS venues
+—
+Rooms needed
+Toggle +
+Number
+O
+Creates a link to a Reservation group
+—
+Source
+Dropdown
+M
+Walk-in, Phone, Website, Agent, Repeat
+client, Referral
+—
+Follow-up date /
+owner
+Date /
+Lookup
+M
+—
++2 days
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Save
+Saves the enquiry; follow-up reminder set
+—
+Check availability
+Opens BQ-03 Venue Diary for the dates
+BQ-03
+Data flow of this screen
+ Reads
+—
+Writes
+Saves: Client type; Client / contact / phone / email; Event type; Preferred dates / alternate dates;
+Expected pax / budget per head; Venue preference / set-up; Rooms needed; Source…
+Sends to
+BQ-03
+Page 13 of 28
+
+Banquets & Events Module – Functional Specification
+BQ-P02 Proposal
+ Type
+Pop-up
+Purpose
+Build and send a quotation.
+Used by
+Banquet Sales Executive
+Part of
+BQ-02 Enquiries
+Opened from
+BQ-02
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Venue / session /
+set-up
+Lookup
+M
+Availability checked
+—
+Package or menu
+Lookup
+M
+BQS packages (veg / non-veg, per plate) or à
+la carte menu
+—
+Pax
+Number
+M
+—
+—
+Rental / per-plate
+price
+Currency
+A
+From BQS; discount within limit
+—
+Extras
+Grid
+O
+Decor, stage, DJ, AV (projector, mic),
+photography, valet, flowers, cake
+—
+Taxes
+Display
+A
+GST on banquet services per Tax Setup (to
+confirm)
+—
+Validity
+Date
+M
+—
++7 days
+Template
+Dropdown
+M
+BQS proposal template
+—
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Save and send
+Generates BQ-O01 Proposal PDF; sends by email / WhatsApp; status
+Proposal sent
+BQ-O01
+Data flow of this screen
+ Reads
+Shows: Taxes
+Writes
+Saves: Venue / session / set-up; Package or menu; Pax; Extras; Validity; Template
+Sends to
+—
+BQ-03 Venue Diary
+ Type
+Calendar
+Purpose
+Calendar of venues by session with holds and events; conflict checks.
+Used by
+Banquet Sales, Banquet Manager, GM (view)
+Opened from
+Menu: Diary; BQ-01, BQ-P01
+Leads to
+BQ-05, BQ-P03
+Layout
+Rows = venues (and combinable halls); columns = days; cells split by session (breakfast, lunch,
+hi-tea, dinner) coloured by status.
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Venue / date /
+session
+Display
+A
+—
+—
+Status
+Display
+A
+Free, Tentative, First option, Second option,
+Definite, Set-up / breakdown block,
+Maintenance block
+—
+Event / pax / owner
+Display
+A
+—
+—
+Page 14 of 28
+
+Banquets & Events Module – Functional Specification
+Buttons and options (action flow)
+ BQ-03 Venue Diary: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Click free cell
+Opens BQ-05 Event Booking with venue, date and session
+BQ-05
+Click event
+Opens BQ-05 for the event
+BQ-05
+Block venue
+Opens BQ-P03 Venue Block
+BQ-P03
+Sub-screens and pop-ups
+ Code
+Name
+Type
+Purpose
+BQ-P03
+Venue Block
+Pop-up
+Block a venue for maintenance or internal use
+Data flow of this screen
+ Reads
+Shows: Venue / date / session; Status; Event / pax / owner
+Writes
+Nothing (view only)
+Sends to
+BQ-05, BQ-P03
+BQ-P03 Venue Block
+ Type
+Pop-up
+Purpose
+Block a venue for maintenance or internal use.
+Used by
+Banquet Manager
+Part of
+BQ-03 Venue Diary
+Opened from
+BQ-03
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Venue / from / to
+Lookup /
+Date-time
+M
+No definite event in the period
+—
+Reason
+Dropdown
+M
+Maintenance, Renovation, Internal event,
+Hold for VIP
+—
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Save
+Saves the record
+—
+Cancel
+Closes without saving
+—
+Page 15 of 28
+
+Banquets & Events Module – Functional Specification
+Data flow of this screen
+ Reads
+—
+Writes
+Saves: Venue / from / to; Reason
+Sends to
+—
+BQ-04 Event Bookings
+ Type
+List
+Purpose
+All events with status, value and payments.
+Used by
+Banquet Sales, Banquet Manager, Accounts
+Opened from
+Menu: Bookings
+Leads to
+BQ-05
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Event no. / name /
+client / dates /
+venues / pax / value /
+advance received /
+status
+Display
+A
+—
+—
+Buttons and options (action flow)
+ BQ-04 Event Bookings: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Open
+Opens BQ-05 Event Booking
+BQ-05
+New
+Opens BQ-05 Event Booking
+BQ-05
+Data flow of this screen
+ Reads
+Shows: Event no. / name / client / dates / venues / pax / value / advance received / status
+Writes
+Nothing (view only)
+Sends to
+BQ-05
+BQ-05 Event Booking
+ Type
+Form
+Purpose
+The event with its functions, contract, payments, room block and documents.
+Used by
+Banquet Sales Executive, Banquet Manager
+Opened from
+BQ-01, BQ-02, BQ-03, BQ-04
+Leads to
+BQ-P04, BQ-06, RS-14, BQ-O02, BQ-P05, BQ-05-1, BQ-05-2, BQ-05-3, BQ-05-4, BQ-05-5, BQ-05-6
+Layout
+Header (event, client, status); tabs: Functions, Menus & extras, Charges & payments, Rooms,
+Contract & documents, Changes log.
+Page 16 of 28
+
+Banquets & Events Module – Functional Specification
+Header
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Event no.
+Auto
+A
+EVT-YYYY-nnnn
+Generated
+Event name / type
+Text /
+Dropdown
+M
+e.g. “Arun & Meera Wedding Reception”
+—
+Client / billing
+account
+Lookup
+M
+Individual or company (city ledger account if
+credit allowed)
+—
+Contact persons
+Grid
+M
+Name, phone, role (bride's father, HR
+manager)
+—
+Status
+Dropdown
+M
+Tentative, First option, Second option,
+Definite, Completed, Billed, Cancelled, Lost
+Tentative
+Option expiry
+Date
+C
+Required for Tentative / options
++7 days
+Sales owner
+Lookup
+M
+—
+Current user
+Functions (one line per function) – tab BQ-05-1
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Function
+Text
+M
+e.g. Haldi, Lunch, Reception dinner,
+Conference day 1
+—
+Date / start / end
+Date /
+Time
+M
+Venue free (conflict check incl. set-up and
+breakdown time)
+—
+Venue / set-up style
+Lookup
+M
+Venue capacity for the set-up (theatre,
+classroom, U-shape, banquet rounds,
+cocktail, cluster)
+—
+Expected /
+guaranteed / set pax
+Number
+M
+Guaranteed fixed by cut-off; set =
+guaranteed + over-set %
+—
+Menus & extras – tab BQ-05-2
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Menu / package
+Lookup
+M
+Per function
+—
+Menu selections
+Grid
+C
+Dishes chosen within package rules (e.g. 2
+starters, 3 mains)
+—
+Beverages
+Lookup
+O
+Soft beverage / bar package; liquor only with
+licence and permit
+—
+Extras
+Grid
+O
+Item, quantity, rate, supplier (in-house /
+outside vendor)
+—
+Charges & payments – tab BQ-05-3
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Charges
+Display
+A
+Per-plate × guaranteed (or actual if higher),
+rental, extras, discounts, tax
+Calculated
+Discount
+Number
+C
+Within role limit; above needs approval
+—
+Payment schedule
+Grid
+M
+% or amount with due dates (e.g. 25% on
+booking, 50% 30 days before, balance 7 days
+before)
+From BQS
+Receipts
+Display
+A
+Advances received (receipt no., mode, date)
+—
+Page 17 of 28
+
+Banquets & Events Module – Functional Specification
+Rooms – tab BQ-05-4
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Room block
+Display /
+Link
+O
+Linked Reservation group (RS-14) with rooms
+and rates
+—
+Contract & documents – tab BQ-05-5
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Terms
+Display
+A
+From BQS policy (cancellation, minimum
+guarantee, outside vendors, music time limit,
+damages)
+—
+Signed contract
+File
+C
+Required to make Definite (setting)
+—
+Documents
+File
+O
+Floor plans, ID of client, licences (liquor
+permit, music licence)
+—
+Buttons and options (action flow)
+ BQ-05 Event Booking: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Save
+Saves; holds venue as per status; conflict check
+—
+Make definite
+Checks signed contract and first advance; status Definite; diary
+updated
+—
+Record advance
+Opens BQ-P04 Advance Receipt
+BQ-P04
+Create BEO
+Opens BQ-06 Banquet Event Orders for the event (generates BEO per
+function)
+BQ-06
+Room block
+Opens RS-14 Group Reservation linked to the event
+RS-14
+Send contract
+Generates BQ-O02 Contract PDF and sends for e-signature / print
+BQ-O02
+Cancel event
+Opens BQ-P05 Cancellation
+BQ-P05
+Page 18 of 28
+
+Banquets & Events Module – Functional Specification
+Sub-screens and pop-ups
+ Code
+Name
+Type
+Purpose
+BQ-05-1
+Functions tab
+Tab
+Functions of the event
+BQ-05-2
+Menus & extras tab
+Tab
+Menus and extras
+BQ-05-3
+Charges & payments tab
+Tab
+Charges, schedule, receipts
+BQ-05-4
+Rooms tab
+Tab
+Linked room block
+BQ-05-5
+Contract & documents tab
+Tab
+Terms and files
+BQ-05-6
+Changes log tab
+Tab
+Every change after Definite
+BQ-P04
+Advance Receipt
+Pop-up
+Record an advance payment
+BQ-P05
+Cancellation
+Pop-up
+Cancel an event with charges
+Data flow of this screen
+ Reads
+Venues, menus, packages, rates, policies (BQS), accounts (RS-19)
+Writes
+Event, functions, menus, charges, payments, documents
+Sends to
+BQ-03, BQ-06, RS-14, FN
+BQ-P04 Advance Receipt
+ Type
+Pop-up
+Purpose
+Record an advance for an event.
+Used by
+Banquet Sales, Accounts / Cashier
+Part of
+BQ-05 Event Booking
+Opened from
+BQ-05
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Amount / mode /
+reference
+Currency /
+Dropdown
+/ Text
+M
+Cash, card, UPI, bank transfer, cheque
+—
+Receipt
+Auto
+A
+Advance receipt with GST on advance as
+applicable (FD-O16 format)
+—
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Save
+Records the receipt; advance ledger updated (FD-35 / FN); receipt
+sent to client
+FD-35
+Data flow of this screen
+ Reads
+—
+Writes
+Saves: Amount / mode / reference
+Sends to
+—
+Page 19 of 28
+
+Banquets & Events Module – Functional Specification
+BQ-P05 Cancellation
+ Type
+Pop-up
+Purpose
+Cancel an event and calculate charges.
+Used by
+Banquet Manager
+Part of
+BQ-05 Event Booking
+Opened from
+BQ-05
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Reason
+Dropdown
+M
+Client cancelled, Date changed (moved),
+Non-payment, Hotel cancelled
+—
+Cancellation charge
+Display
+A
+From BQS policy by days before event
+—
+Waive / reduce
+Currency
+C
+Approval needed
+—
+Refund
+Display
+A
+Advance − charge
+—
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Cancel event
+Releases venues and room block; charge invoiced; refund request to
+Accounts
+—
+Data flow of this screen
+ Reads
+Shows: Cancellation charge; Refund
+Writes
+Saves: Reason; Waive / reduce
+Sends to
+—
+BQ-06 Banquet Event Orders
+ Type
+List / Form
+Purpose
+BEO per function: everything every department must do, with versions and change notices.
+Used by
+Banquet Manager, Sales; read by all departments
+Opened from
+Menu: BEO; BQ-05
+Leads to
+KT-06, BQ-O04, BQ-O03
+BEO header
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+BEO no. / version
+Auto
+A
+BEO-EVTnnnn-01, version 1, 2…
+—
+Event / function /
+date / time / venue /
+set-up
+Display
+A
+From booking
+—
+Contact on the day
+Display
+A
+—
+—
+Pax: expected /
+guaranteed / set
+Display
+A
+—
+—
+Department sections
+ Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Kitchen
+Text
+M
+Menu with quantities, service style (buffet /
+plated), timings, special meals (Jain, vegan,
+child), allergies
+—
+Page 20 of 28
+
+Banquets & Events Module – Functional Specification
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+F&B service
+Text
+M
+Staff count, service timings, beverage
+service, cake cutting
+—
+Housekeeping
+Text
+O
+Venue cleaning, washrooms, linen colours,
+flowers
+—
+Engineering / AV
+Text
+O
+Power load, generator back-up, projector,
+mics, lights, AC timings
+—
+Front office /
+security
+Text
+O
+Signage, guest list, parking, valet, VIP
+arrivals, crowd control
+—
+Billing
+Text
+M
+Bill to, extras approved on the day, payment
+terms
+—
+Outside vendors
+Text
+O
+Decorator, DJ, photographer: entry times,
+contact
+—
+Buttons and options (action flow)
+ BQ-06 Banquet Event Orders: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Issue BEO
+Status Issued; sent to department heads (in-app + email); kitchen
+production updated (KT-06)
+KT-06
+Revise
+New version; changes highlighted; change notice sent (BQ-O04)
+BQ-O04
+Acknowledge
+Each department head acknowledges
+—
+Print
+Prints BQ-O03 BEO
+BQ-O03
+Data flow of this screen
+ Reads
+Shows: Event / function / date / time / venue / set-up; Contact on the day; Pax: expected /
+guaranteed / set
+Writes
+Saves: Kitchen; F&B service; Housekeeping; Engineering / AV; Front office / security; Billing;
+Outside vendors
+Sends to
+KT-06, BQ-O04, BQ-O03
+Page 21 of 28
+
+Banquets & Events Module – Functional Specification
+BQ-07 Event-day Sheet
+ Type
+Form (Mobile)
+Purpose
+On the day: set-up check, actual pax, extras, incidents.
+Used by
+Banquet Operations Manager, Captain
+Opened from
+Menu: Event Day
+Leads to
+BQ-08
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Set-up checklist
+Checkbox
+M
+Set-up as per BEO, AV tested, washrooms
+ready, signage
+—
+Actual pax (by count
+/ plates)
+Number
+M
+Billing uses higher of actual and guaranteed
+—
+Extras added
+Grid
+O
+Item, quantity, approved by client signature
+—
+Incidents
+Text
+O
+Damage, complaint, accident
+—
+Client sign-off
+Signature
+O
+—
+—
+Buttons and options (action flow)
+ BQ-07 Event-day Sheet: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Close function
+Sends actual pax and extras to billing (BQ-08); status Completed
+BQ-08
+Data flow of this screen
+ Reads
+—
+Writes
+Saves: Set-up checklist; Actual pax (by count / plates); Extras added; Incidents; Client sign-off
+Sends to
+BQ-08
+BQ-08 Banquet Billing
+ Type
+Form
+Purpose
+Final bill for the event with advance adjustment and settlement or transfer to city ledger.
+Used by
+Banquet Manager, Accounts / Cashier
+Opened from
+Menu: Billing; BQ-07
+Leads to
+BQ-O05, FD-X22, FD-17
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+Lines
+Display
+A
+Per function: pax billed, per-plate, rental,
+beverages, extras, discounts
+—
+Tax
+Display
+A
+GST per Tax Setup (CGST / SGST / IGST for
+out-of-state companies)
+—
+Advances adjusted
+Display
+A
+Receipts and GST on advance adjusted
+—
+Balance
+Display
+A
+—
+—
+Bill to
+Radio
+M
+Client (pay now), Company (city ledger
+transfer), Split
+Client
+Page 22 of 28
+
+Banquets & Events Module – Functional Specification
+Field
+Type
+Req
+.
+Rules / validation
+Default / source
+GSTIN / place of
+supply
+Text /
+Dropdown
+C
+B2B invoice; e-invoice when the hotel's
+turnover requires (IRN / QR)
+—
+Buttons and options (action flow)
+ BQ-08 Banquet Billing: opened from (left) and leads to (right). Dashed = pop-up.
+Button / option
+What happens
+Goes to
+Generate invoice
+Creates the GST invoice (BQ-O05) in the banquet series; e-invoice via
+FD-X22 when applicable
+BQ-O05, FD-X22
+Settle
+Opens payment entry (cash, card, UPI, bank)
+—
+Transfer to city
+ledger
+Sends the balance to Receivables (FN) as with FD-17
+FD-17
+Credit note
+For corrections after invoicing (approval)
+—
+Data flow of this screen
+ Reads
+Shows: Lines; Tax; Advances adjusted; Balance
+Writes
+Saves: Bill to; GSTIN / place of supply
+Sends to
+BQ-O05, FD-X22, FD-17
+BQ-09 Banquet Reports
+ Type
+Report library
+Purpose
+Banquet analysis.
+Used by
+Banquet Manager, GM, Accounts
+Opened from
+Menu: Reports
+Item
+What it shows / does
+Reports
+BQ-R01 to BQ-R08
+Buttons and options (action flow)
+ Button / option
+What happens
+Goes to
+Run
+Shows the report
+—
+Data flow of this screen
+ Reads
+Shows: Reports
+Writes
+Nothing (view only)
+Sends to
+—
+Page 23 of 28
+
+Banquets & Events Module – Functional Specification
+6. Data Flow and Data Model
+6.1 Data flow
+ Figure 4. Banquets & Events Module data flow with other modules
+From
+To
+Data passed
+When
+Banquets &
+Events Setup
+Banquets & Events
+Venues, menus, packages, rates, policies, templates
+On change
+Reservation
+Banquets & Events
+Company accounts; group room blocks
+Live
+Banquets &
+Events
+Kitchen Display
+BEO menus and pax
+On issue
+Banquets &
+Events
+Departments (HK,
+MT, F&B, FO,
+Security)
+BEOs and change notices
+On issue
+Banquets &
+Events
+Accounts /
+Receivables
+Advances, invoices, city ledger transfers, refunds
+On payment /
+billing
+Banquets &
+Events
+General Ledger /
+Tax
+Banquet revenue and GST
+On invoice
+Event
+Data written
+Who uses it
+Event made definite
+Event, contract, advance
+Diary, departments
+BEO issued / revised
+BEO version
+Departments, kitchen
+Function completed
+Actual pax, extras
+Billing
+Invoice generated
+Invoice
+GL, Tax, Receivables
+6.2 Main data entities
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+Event / Function
+Banquet booking.
+ Field
+Type
+Notes
+event_no / name / type /
+client_id / account_id /
+status / option_date /
+owner_id
+—
+—
+Function
+record
+event_id, name, date, start, end, venue_id, setup, pax_expected,
+pax_guaranteed, pax_set, pax_actual, menu_id, selections,
+beverages
+Page 24 of 28
+
+Banquets & Events Module – Functional Specification
+BEO / Charge / PaymentSchedule / Receipt / Invoice
+Related records.
+ Field
+Type
+Notes
+BEO
+record
+function_id, version, sections (json), issued_at, acknowledgements
+Charge
+record
+function_id, type, qty, rate, discount, tax
+PaymentSchedule
+record
+event_id, due_date, amount, status
+Receipt
+record
+event_id, amount, mode, ref, gst_on_advance
+Invoice
+record
+event_id, no, lines, tax, total, irn, status
+Page 25 of 28
+
+Banquets & Events Module – Functional Specification
+7. Business Rules
+ No.
+Rule
+BR-01
+A venue session can have only one Definite event; options are ranked (first, second) and released at option
+date.
+BR-02
+Definite needs a signed contract and the first advance (settings).
+BR-03
+Venue capacity depends on set-up style; pax above capacity is blocked.
+BR-04
+Guaranteed pax fixed at cut-off; bill on the higher of guaranteed and actual.
+BR-05
+Changes after BEO issue create a new version and a change notice; kitchen changes within 24 hours need
+chef approval.
+BR-06
+Discounts and cancellation waivers within role limits; above need approval.
+BR-07
+Liquor service only with valid licence / occasional permit recorded on the event.
+BR-08
+Invoices follow GST rules (place of supply, B2B GSTIN, e-invoice when applicable).
+8. Notifications and Messages
+ Trigger
+Who is notified
+Channel
+Follow-up due
+Sales owner
+In-app
+Option expiring / released
+Sales owner
+In-app
+Payment due / overdue
+Sales owner, client
+In-app, email /
+WhatsApp
+BEO issued / revised
+Department heads
+In-app, email
+Guarantee cut-off
+Sales owner, client
+In-app, email
+Page 26 of 28
+
+Banquets & Events Module – Functional Specification
+9. Roles and Permissions
+✓ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, — = not allowed. Roles and permissions are configurable; this is the proposed default.
+ Action
+Sales
+Banquet
+Mgr
+Ops /
+Captain
+Chef
+Accounts
+GM
+Enquiries and proposals
+ ✓
+ ✓
+ —
+ —
+ —
+ R
+Tentative / definite
+ ✓ / —
+ ✓
+ —
+ —
+ —
+ ✓
+Discount
+ L
+ L
+ —
+ —
+ —
+ ✓
+BEO issue / revise
+ ✓
+ ✓
+ R
+ R
+ R
+ R
+Event-day sheet
+ —
+ ✓
+ ✓
+ —
+ —
+ —
+Advances, invoices
+ R
+ ✓
+ —
+ —
+ ✓
+ R
+Cancellation waiver
+ —
+ L
+ —
+ —
+ —
+ ✓
+Reports
+ O
+ ✓
+ —
+ —
+ ✓
+ ✓
+10. Reports
+ Code
+Report
+Content
+Filters / format
+Used by
+BQ-R01
+Banquet revenue
+By month, event type, venue; F&B vs rental
+vs extras
+Period
+GM, Banquet
+Manager
+BQ-R02
+Pipeline and
+conversion
+Enquiries → proposals → definite; lost
+reasons
+Period
+Banquet
+Manager
+BQ-R03
+Venue utilisation
+Sessions sold per venue
+Period
+GM
+BQ-R04
+Covers and
+average spend
+Pax and per-head revenue
+Period
+Banquet
+Manager
+BQ-R05
+Advances and
+outstanding
+Received, due, overdue
+Date
+Accounts
+BQ-R06
+Events this week /
+BEO status
+Issued, acknowledged
+Week
+Operations
+BQ-R07
+Cancellations
+Charges, refunds
+Period
+GM
+BQ-R08
+Sales executive
+performance
+Bookings, value
+Period
+Banquet
+Manager
+11. Non-functional Requirements
+ Area
+Requirement
+Platform
+Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+screens; screens marked Mobile work on Android and iOS phones as an installable web app
+(PWA).
+Performance
+Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+under 10 seconds for one year of data.
+Live updates
+Status changes made by one user appear on every other open screen within 5 seconds, without
+refreshing.
+Offline
+Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+their time and sent when the connection returns; conflicts are shown to the supervisor.
+Concurrency
+Version check on every save; clear message when someone else changed the record first.
+Security
+Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+only; photos and documents stored encrypted; guest names shown only to roles that need them.
+Audit
+Every create, change, status change, approval, print and export is written to the audit log with
+user, time, device, old and new values; kept at least 8 years; cannot be edited.
+Page 27 of 28
+
+Banquets & Events Module – Functional Specification
+Area
+Requirement
+Usability
+Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+Availability
+99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+outages.
+Multi-property
+One login can see several hotels by permission; masters can be shared across properties or kept
+per property (setting).
+Integrations
+ready
+APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+call logged with status and retry.
+12. Open Points to Confirm with the Hotel
+1. Banquet venues, capacities by set-up and combinable halls.
+2. Packages and per-plate prices; rental rates.
+3. Advance schedule, guarantee cut-off and cancellation policy.
+4. Outside vendors allowed (decorators, DJs, caterers?) and charges.
+5. Liquor licence / permits for banquets.
+13. Cross-check with Project Documents and
+Research
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+ Item
+Where it comes from
+How it is covered here
+Banquet enquiry, event
+booking and calendar,
+function sheet (BEO) and
+banquet billing
+Presentation slide 12 (BQ
+module)
+BQ-P01, BQ-05, BQ-03, BQ-06, BQ-08
+Key screens incl. pending
+banquet bookings and
+banquet analysis
+Presentation slide 12
+BQ-04, BQ-09
+Pending banquet
+bookings checked at
+night audit
+Front Desk FD-21-7 step
+BQ-X02 / BQ-04 feed
+Group room blocks
+Reservation RS-14
+BQ-05-4
+BEO fields: event order
+no., expected /
+guaranteed / set pax,
+folio, package, rental,
+service times
+Oracle hospitality BEO report
+fields
+BQ-06
+13.1 Research sources
+ Oracle – Fields in the Banquet Event Order report –
+https://docs.oracle.com/cd/G30562_01/books/Hospitality/c-Fields-in-the-Banquet-Event-Order-Report-nc1064141.html
+ SetupMyHotel – Banquet function plan / BEO sample – https://setupmyhotel.com/hotel-formats/food-and-beverage-forma
+ts/banquet-function-plan-event-order-form-fp-beo-sample/
+ Oracle OPERA Cloud – BEO 2 column –
+https://docs.oracle.com/en/industries/hospitality/opera-cloud/23.1/ocsuh/t_banquet_event_order_2_column.htm
+Page 28 of 28
