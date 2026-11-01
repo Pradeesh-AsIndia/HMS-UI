@@ -1,0 +1,206 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Kitchen Display Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   KTS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                           Screen Inventory & Flows · Kitchen Display Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Kitchen Display Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Kitchen Display Setup Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance             Main      Sub-scre  Pop-up   Off-screen                    Outputs &  Total
+                              screens   ens       windows  processes                     reports    4
+ Module
+                              3         0         0        1                             0
+ Kitchen Display Setup (KTS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           KTS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   KTS-01-1
+                 in the web app.                                                           KTS-P01
+                                                                                           KTS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  KTS-O01 / KTS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+KTS              Kitchen Display Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                        Page 2 of 8
+                                                                                                                            Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Kitchen Display Setup reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                     When
+                        Items and outlets                               On change
+Restaurant POS Setup                                                    On save
+Kitchen Display Setup   Stations, routing, timers
+                                                   Who uses it
+Kitchen Display Setup                              KT-X01
+Kitchen Display
+
+Events and the data they write
+
+Event          Data written
+
+Routing saved  Routing
+
+                                Page 3 of 8
+                                                          Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen  Who           What happens                  Data written  Next
+1     KTS-01  Chef / Admin  Stations                      Stations      KTS-02
+2     KTS-02  Chef          Routing                       Rules         KTS-03
+3     KTS-03  Chef          Timers                        Settings      KT go-live
+
+                            Page 4 of 8
+                                                                                                                            Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 3
+
+Kitchen Display Setup - screen flow
+
+3 main screens · 0 sub-screens · 0 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Station
+
+Status    Meaning                            Set by          Can move to
+Active    In use                             Executive Chef  Inactive
+Inactive  Not used                           Executive Chef  Active
+
+Workflows            Screen path
+                     KTS-01  KTS-02  KTS-03
+ Workflow
+
+ Setting up kitchen
+ screens
+
+                     Page 5 of 8
+                                       Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen             Reads  Writes                                      Sends to
+KTS-01 Stations &  --                                                 --
+Screens                   Saves: Station; Screen
+                   --     device; Bump bar; Backup                    --
+KTS-02 Routing            printer; Outlets served
+Rules              --                                                 --
+                          Saves: Outlet; Category /
+KTS-03 Timers &           item; Station; Also show at
+Rules                     expo
+
+                          Saves: Amber after
+                          (minutes); Red after
+                          (minutes); Target by course;
+                          Bump mode; Recall window
+                          (hours); Expo required; Alert
+                          sous chef when red
+
+                          Page 6 of 8
+                                            Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+KTS-01 Stations & Screens
+
+Button / option  What happens               Goes to
+                                            stays on screen
+Add              Adds a row                 stays on screen
+
+Save             Saves
+
+KTS-02 Routing Rules
+
+Button / option  What happens               Goes to
+                                            stays on screen
+Add              Adds a row                 stays on screen
+
+Save             Saves
+
+KTS-03 Timers & Rules
+
+Button / option  What happens               Goes to
+                                            stays on screen
+Save             Saves
+
+                               Page 7 of 8
+                                                               Screen Inventory & Flows · Kitchen Display Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (3)
+
+Code    Screen             Purpose                             Opened from     Leads to
+                           Kitchen stations and the screens /  Menu: Stations  --
+KTS-01 Stations & Screens  printers at each.
+                           Which items go to which station.    Menu: Routing   --
+KTS-02  Routing Rules      Colours, targets and bump rules.    Menu: Timers &  --
+KTS-03  Timers & Rules                                         Rules
+
+Off-screen processes (1)
+
+Code    Process            Runs when               What it does
+                                                   Every active menu item has a station
+KTS-X01 Routing check      On save
+
+                                      Page 8 of 8
+

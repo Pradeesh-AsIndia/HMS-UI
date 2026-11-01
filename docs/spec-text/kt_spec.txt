@@ -1,0 +1,760 @@
+HOTEL PMS / HMS
+
+Kitchen Display Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Kitchen Display Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   KT
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                           Kitchen Display Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Ticket item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 From KOT to the pass . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    KT-01 KDS Sign-in & Station . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    KT-02 Station Display . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    KT-P01 Item Availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    KT-03 Expo / Pass Display . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    KT-04 All-day Count . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    KT-05 Item Availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    KT-06 Banquet Production List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    KT-07 Recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    KT-08 Kitchen Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+                                                                                         Page 2 of 18
+                                                                                                                           Kitchen Display Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                             Kitchen Display Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Kitchen Display module (KDS): screens in each kitchen station and the
+pass (expo) that replace paper KOTs. Orders from the Restaurant POS (RT), room service and banquets
+appear as tickets with items, modifiers, notes, allergens, course and timers; cooks bump items when
+ready; the pass sees complete orders; item availability (86) is set from the kitchen; and kitchen
+performance is reported.
+
+Stations, routing, colour timers and bump rules come from Kitchen Display Setup (KTS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                         Out of scope (other modules, interfaces only)
+
+ In scope (Kitchen Display Module)                           Recipes and costing (Cost Control); menus (RTS); stock
+ Station display: tickets by time with items, modifiers,     (Stores)
+ notes, allergens, course, timers
+ Bump item / bump ticket; recall; start cooking
+ Course hold and fire from the POS
+ Expo / pass display: complete orders, ready to serve, call
+ steward
+ All-day count (items to prepare across tickets)
+ Item availability (86 / un-86) and low stock count
+ Cancellation and modification tickets
+ Banquet production list for the day from BEOs
+ Kitchen performance report (ticket times)
+ Printer fallback when a screen is offline
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     KT-nn main screens; KT-nn-n sub-screens (tabs, steps, panels); KT-Pnn pop-up windows; KT-Xnn
+                background (off-screen) processes; KT-Rnn reports; KT-Onn outputs (prints, PDFs, messages).
+                Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role            Typical person                               Main use of the module
+                                                             Station screen; bump items
+Cook / Commis   Station cook
+
+                                Page 4 of 18
+                                                               Kitchen Display Module - Functional Specification
+
+Role                   Typical person        Main use of the module
+                                             Station screen, 86 items, recall
+Chef de Partie / Sous  Station head
+Chef                                         Expo screen
+                                             All screens, reports, settings
+Expediter              Pass                  Sees ready alerts on POS / handheld
+
+Executive Chef         Head of kitchen
+
+Steward                Service
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                 What is shared
+
+Restaurant POS (RT)    Sends KOTs, cancellations and course fires; receives ready status and 86 items.
+
+Banquets & Events (BQ) Banquet event orders feed the production list.
+
+Kitchen Display Setup  Stations, routing, timers, bump rules.
+(KTS)
+
+Cost Control (CC)      Wastage from cancelled prepared items.
+
+                                             Page 5 of 18
+                                                               Kitchen Display Module - Functional Specification
+
+2. Screen Inventory
+
+The Kitchen Display Module has 8 main screens, 0 sub-screens, 1 pop-up windows, 4 background
+processes and 4 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                 Type            Purpose                                       Opened from
+KT-01   KDS Sign-in & Station  Home
+KT-02   Station Display        Board           Choose the station shown on this screen.      KT-01
+KT-P01  Item Availability      Pop-up                                                        KT-02, KT-05
+                                               Tickets for this station in time order.       KT-01
+KT-03   Expo / Pass Display    Board
+                                               Mark an item not available (86) or set the    Menu
+KT-04   All-day Count          Board           count left.                                   Menu
+                                                                                             Menu
+KT-05   Item Availability      List            Complete view of each order across            KT-02
+KT-06   Banquet Production     List            stations; call service when everything is     Menu
+        List                                   ready.
+KT-07   Recall                 List
+KT-08   Kitchen Performance    Report          Total quantity of each item still to prepare
+                                               across open tickets.
+
+                                               All items marked not available or limited.
+
+                                               Dishes and quantities to prepare today for
+                                               banquet functions, from BEOs.
+
+                                               Recently bumped tickets to bring back.
+
+                                               Ticket times by station, item and meal
+                                               period.
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when                What it does
+KT-X01  Ticket receiver        KOT from POS / BEO
+                                                        Splits KOT lines to stations by routing; shows
+                                                        cancellations / modifications
+
+KT-X02  Timer and colour       Every second             Colours tickets by waiting time; alerts sous chef when
+                                                        red
+
+KT-X03  Printer fallback       Screen offline           Prints the KOT on the station's backup printer
+
+KT-X04  Ready notifier         Bump / expo ready        Notifies the steward or room service
+
+2.2 Outputs and reports
+
+Code    Name                   Content                                      Format / filters
+KT-O01  Production sheet       Banquet production list                      Print
+                                                                            Report: Period
+KT-R01  Kitchen ticket times   Average, 90th percentile, late % by station  Report: Period
+
+KT-R02  Re-fires and           By reason and station                        Report: Period
+        cancellations
+
+KT-R03  86 log                 Items unavailable and duration
+
+                                               Page 6 of 18
+                                                                                                                           Kitchen Display Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Kitchen Display Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                            Figure 1. Kitchen Display Module screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Station             KT-02   Station display
+
+Expo                KT-03   Pass display
+
+All-day             KT-04   All-day item counts
+
+Availability        KT-05   86 items
+
+Banquet Production  KT-06   Production list from BEOs
+
+Recall              KT-07   Bumped tickets
+
+Reports             KT-08   Kitchen performance
+
+3.2 Global elements on every screen
+
+· Large-font dark-on-light ticket cards readable at 2 metres; touch or bump-bar input.
+· Station name and clock on top; connection indicator; printer fallback when offline.
+· Ticket colours by waiting time from KTS (e.g. white < 8 min, amber 8-15, red > 15).
+· Allergen and VIP / rush flags in red on the ticket.
+
+                             Page 7 of 18
+                                                       Kitchen Display Module - Functional Specification
+
+4. Workflows
+
+4.1 Ticket item
+
+                                Figure 2. Ticket item
+
+Status     Meaning                                     Set by     Can move to
+New        Received at station                         KT-X01     Cooking, Cancelled
+Cooking    Started                                     Cook       Ready
+Ready      Bumped                                      Cook       Served, Re-fire
+Served     Collected at pass                           Expediter  --
+Re-fire    Sent back                                   Expediter  Cooking
+Cancelled  Cancelled from POS                          POS        --
+
+4.2 From KOT to the pass
+
+                                                                         Figure 3. From KOT to the pass
+
+1. The steward sends a KOT from the POS; KT-X01 splits it to the right stations.
+2. Each station sees its items with modifiers, notes and allergens; timers colour the ticket.
+3. Cooks start and bump items; bumped tickets go to the expo.
+4. The expediter sees the whole order; when complete, Ready calls the steward.
+5. Cancellations appear struck through; prepared cancellations are logged as wastage.
+
+Screen path: RT-03  KT-X01  KT-02  KT-03  KT-X04  RT
+
+                                Page 8 of 18
+                                                                    Kitchen Display Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+KT-01 KDS Sign-in & Station
+
+Type             Home
+Purpose          Choose the station shown on this screen.
+Used by          Kitchen staff
+Leads to         KT-02, KT-03
+
+Field                    Type      Req  Rules / validation                              Default / source
+Station                  Dropdown  .                                                    Device default
+                                        Stations from KTS (Hot kitchen, Tandoor,
+                                   M    Chinese, Cold / pantry, Bakery / dessert, Bar,
+                                        Expo)
+
+Buttons and options (action flow)
+
+                 KT-01 KDS Sign-in & Station: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                   Goes to
+Open station             Opens KT-02 Station Display or KT-03 Expo                      KT-02, KT-03
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Station
+
+Sends to         KT-02, KT-03
+
+KT-02 Station Display
+
+Type             Board
+
+Purpose          Tickets for this station in time order.
+
+Used by          Cook, Chef de Partie
+
+Opened from      Menu: Station; KT-01
+
+Leads to         KT-07, KT-P01
+
+Ticket card              Type      Req  Rules / validation                              Default / source
+                                   .    KOT no., table or room, outlet, steward         --
+ Field                                                                                  --
+                                   A
+Ticket / table / outlet  Display
+/ steward                Display   A    Dine-in, Room service, Takeaway, Banquet
+
+Order type
+
+                                        Page 9 of 18
+                                                                          Kitchen Display Module - Functional Specification
+
+Field             Type           Req   Rules / validation                                    Default / source
+Items             Display        .                                                           --
+Timer             Display        A     Quantity, item, modifiers, notes; allergens           --
+Flags             Display              highlighted; course                                   --
+                                 A     Minutes since sent; colour by KTS thresholds
+                                 A     Rush, VIP, Re-fire, Modified, Cancelled
+                                       (strike-through)
+
+Buttons and options (action flow)
+
+                  KT-02 Station Display: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option   What happens                                                                      Goes to
+Tap item          Marks item started / ready                                                        --
+Bump ticket       Marks all items ready; ticket moves to Expo and disappears from the               --
+                  station
+Recall            Opens KT-07 Recall                                                                KT-07
+86 item           Opens KT-P01 Item Availability                                                    KT-P01
+
+Sub-screens and pop-ups
+
+Code        Name                       Type    Purpose
+                                       Pop-up  Mark an item not available or set a count
+KT-P01      Item Availability
+
+Data flow of this screen
+
+Reads             Shows: Ticket / table / outlet / steward; Order type; Items; Timer; Flags
+
+Writes            Nothing (view only)
+
+Sends to          KT-07, KT-P01
+
+KT-P01 Item Availability
+
+Type              Pop-up
+Purpose           Mark an item not available (86) or set the count left.
+Used by           Chef de Partie, Sous Chef
+Part of           KT-02 Station Display
+Opened from       KT-02, KT-05
+
+Field             Type           Req   Rules / validation                                    Default / source
+                                 .
+Item              Lookup         M     Items of the station                                  --
+Status            Radio          M     Available, Not available (86), Limited count          --
+Count left        Number         C     For limited                                           --
+Until             Dropdown       O     End of meal period, End of day, Manual                End of day
+
+Buttons and options (action flow)
+
+                                               Page 10 of 18
+                                                         Kitchen Display Module - Functional Specification
+
+Button / option       What happens                                                       Goes to
+Save                  Updates POS menus immediately (RT shows item greyed / count)       --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Item; Status; Count left; Until
+
+Sends to         --
+
+KT-03 Expo / Pass Display
+
+Type             Board
+Purpose          Complete view of each order across stations; call service when everything is ready.
+Used by          Expediter, Sous Chef
+Opened from      Menu: Expo; KT-01
+
+Field                 Type          Req  Rules / validation                              Default / source
+Order card            Display       .                                                    --
+                                         Table / room, all items with station and
+                                    A    status (waiting, cooking, ready), timer
+
+Buttons and options (action flow)
+
+                 KT-03 Expo / Pass Display: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                       Goes to
+Ready - call steward  Sends a ready alert to the steward's POS / handheld; room-service  --
+                      orders go to Ready for delivery
+Served                Closes the order on the display                                    --
+Re-fire               Sends an item back to its station with Re-fire flag                --
+
+Data flow of this screen
+
+Reads            Shows: Order card
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                         Page 11 of 18
+                                                                       Kitchen Display Module - Functional Specification
+
+KT-04 All-day Count
+
+Type                Board
+Purpose             Total quantity of each item still to prepare across open tickets.
+Used by             Chef de Partie
+Opened from         Menu: All-day
+
+Field                   Type     Req     Rules / validation                            Default / source
+                        Display  .       --                                            --
+Item / quantity
+waiting / quantity               A                                                          Goes to
+cooking                                                                                     --
+
+Buttons and options (action flow)
+
+Button / option         What happens
+
+Filter station          Shows a station's items
+
+Data flow of this screen
+
+Reads               Shows: Item / quantity waiting / quantity cooking
+
+Writes              Nothing (view only)
+
+Sends to            --
+
+KT-05 Item Availability
+
+Type                List
+Purpose             All items marked not available or limited.
+Used by             Sous Chef, Executive Chef
+Opened from         Menu: Availability
+Leads to            KT-P01
+
+Field                   Type     Req     Rules / validation                            Default / source
+                                 .       --                                            --
+Item / status / count   Display
+/ since / by                     A
+
+Buttons and options (action flow)
+
+                    KT-05 Item Availability: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                    Goes to
+Change                  Opens KT-P01 Item Availability                                                  KT-P01
+
+Data flow of this screen
+
+Reads               Shows: Item / status / count / since / by
+
+Writes              Nothing (view only)
+
+Sends to            KT-P01
+
+                                                 Page 12 of 18
+                                                         Kitchen Display Module - Functional Specification
+
+KT-06 Banquet Production List
+
+Type             List
+Purpose          Dishes and quantities to prepare today for banquet functions, from BEOs.
+Used by          Executive Chef, Banquet Chef
+Opened from      Menu: Banquet Production
+
+Field                Type       Req  Rules / validation                                       Default / source
+                     Display    .    From BQ-05 BEO                                           --
+Function / time /
+venue / guaranteed              A                                                             --
+covers                                                                                        Planned
+Menu items /         Display    A    Covers × portion; allergen notes; special
+quantity to prepare                  meals (Jain, vegan, child)
+Status               Dropdown O
+                                     Planned, In preparation, Ready, Dispatched
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                             Goes to
+                                                                                              --
+Print                Prints the production sheet                                              --
+
+Mark dispatched      Records dispatch time to the venue
+
+Data flow of this screen
+
+Reads            Shows: Function / time / venue / guaranteed covers; Menu items / quantity to prepare
+
+Writes           Saves: Status
+
+Sends to         --
+
+KT-07 Recall
+
+Type             List
+Purpose          Recently bumped tickets to bring back.
+Used by          Cook
+Opened from      Menu: Recall; KT-02
+
+Field                Type       Req  Rules / validation                                       Default / source
+Ticket / bumped at   Display    .    Last 2 hours                                             --
+
+                                A
+
+Buttons and options (action flow)
+
+Button / option      KT-07 Recall: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Recall                What happens                                                            --
+                      Returns the ticket to the station
+
+                                     Page 13 of 18
+                                                                 Kitchen Display Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Ticket / bumped at
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+KT-08 Kitchen Performance
+
+Type             Report
+Purpose          Ticket times by station, item and meal period.
+Used by          Executive Chef, F&B Manager
+Opened from      Menu: Reports
+
+Field                    Type         Req  Rules / validation             Default / source
+                                      .    --                             Today
+Period / outlet /        Filters                                          --
+station                  Display      O
+                         Display                                          --
+Average and 90th                      A    Sent to bump; target from KTS
+percentile ticket
+time                                  A    --
+
+Late tickets / re-fires
+/ cancellations after
+start
+
+Buttons and options (action flow)
+
+Button / option          What happens                                     Goes to
+                                                                          --
+Export                   Excel / PDF
+
+Data flow of this screen
+
+Reads            Shows: Average and 90th percentile ticket time; Late tickets / re-fires / cancellations after start
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                               Page 14 of 18
+                                                               Kitchen Display Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 4. Kitchen Display Module data flow with other modules
+
+From              To               Data passed                                   When
+Restaurant POS    Kitchen Display  KOTs, cancellations, fires                    On send
+Banquets &        Kitchen Display  BEO menus and covers                          On BEO final
+Events
+Kitchen Display   Restaurant POS   Ready status, 86 items                        Live
+Kitchen Display   Cost Control     Wastage of cancelled prepared items           On cancel
+
+Event             Data written                                 Who uses it
+Item bumped       Times                                        Ready alert, performance
+Item 86           Availability                                 POS menus
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+KDSTicket / KDSItem / Availability
+
+Kitchen records.
+
+Field             Type              Notes
+                                    kot_id, station_id, received_at, bumped_at, flags
+KDSTicket         record            ticket_id, line_id, status, started_at, ready_at, refire_count
+                                    item_id, status, count, until, by
+KDSItem           record
+
+Availability      record
+
+                                    Page 15 of 18
+                                  Kitchen Display Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every KOT line goes to exactly one station (and its backup printer when offline).
+BR-02  Allergen notes are always shown in red and cannot be hidden.
+BR-03  An 86'd item cannot be ordered at the POS until made available.
+BR-04  Ticket times are measured from sent to bump; reports use these times.
+
+8. Notifications and Messages
+
+Trigger            Who is notified                                                        Channel
+Order ready        Steward / room service                                                 POS / handheld
+Ticket red (late)  Sous chef                                                              KDS alert
+Screen offline     Executive Chef, IT                                                     In-app
+
+                   Page 16 of 18
+                                                               Kitchen Display Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                  Cook                   CDP / Sous            Expediter         Exec. Chef
+Station display, bump
+Expo                                                                             --                 
+86 items                            --                                                              
+Banquet production                  --                                           --                 
+Reports                              R                                           --                 
+                                    --                      R                    --                 
+
+10. Reports
+
+Code    Report          Content                                      Filters / format  Used by
+KT-R01                  Average, 90th percentile, late % by station  Period            Executive Chef
+KT-R02  Kitchen ticket
+KT-R03  times           By reason and station                        Period            Executive Chef
+
+        Re-fires and    Items unavailable and duration               Period            Executive Chef,
+        cancellations                                                                  F&B Manager
+
+        86 log
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Display         Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                21-32 inch touch screens or monitors with bump bars; heat and grease resistant mounts.
+
+                                        Page 17 of 18
+                                                       Kitchen Display Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Kitchen stations and number of screens; bar display or printer; ticket time targets.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                        Where it comes from        How it is covered here
+                            Presentation slide 12 (KT  KT-02, KT-03, KT-05
+Kitchen display of live     module)
+KOTs by station,                                       KT-02, KT-P01 / KT-05
+preparation status and      Presentation slide 12
+item availability
+
+Key screens: kitchen
+display, item availability
+
+13.1 Research sources
+
+· Clock PMS - Restaurant POS (KDS) - https://www.clock-software.com/products/restaurant-pos
+
+                            Page 18 of 18
+
