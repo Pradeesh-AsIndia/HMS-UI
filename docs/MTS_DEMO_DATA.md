@@ -68,7 +68,7 @@ Escalation: Level 1 Shift Engineer at 80 %; Level 2 Chief Engineer at 100 %; Lev
 | EMP-3008 | Renjith R | HVAC technician | HVAC, Kitchen equipment | M | 300 | Yes · phone 38 | Active |
 | EMP-3009 | Sooraj S | HVAC technician | HVAC, Laundry equipment | E | 300 | Yes · phone 39 | Active |
 | EMP-3010 | Jose Antony | Carpenter | Carpentry, Civil / painting | G | 250 | Yes · phone 40 | Active |
-| EMP-3011 | Mani K | Painter / mason | Civil / painting | G | 230 | Yes · phone 41 | Active |
+| EMP-3011 | Suresh K | Multi-skill technician | Civil / painting, Laundry equipment, Carpentry | G | 260 | Yes · phone 41 | Active |
 | EMP-3012 | Nikhil Das | IT / TV technician | IT / TV / Wi-Fi | G | 320 | none | Active |
 | EMP-3013 | Shaji V | Plumber | Plumbing | E | 260 | Removed 30 Sep | Inactive |
 
