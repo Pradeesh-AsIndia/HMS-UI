@@ -138,6 +138,20 @@ export const NAV = [
     { code: "LF-08", label: "Safe Log", icon: "lock", href: "/lost-and-found/lf-08-valuables-safe-log/" },
     { code: "LF-09", label: "Reports", icon: "file-text", href: "/lost-and-found/lf-09-lost-and-found-reports/" },
   ] },
+  { id: "engineering", label: "Lost & Found", items: [
+    { code: "MT-01", label: "Dashboard", icon: "layout-dashboard", href: "/engineering-and-maintenance/mt-01-engineering-dashboard/" },
+    { code: "MT-02", label: "Work Queue", icon: "columns", href: "/engineering-and-maintenance/mt-02-work-queue/" },
+    { code: "MT-14", label: "My Jobs", icon: "smartphone", href: "/engineering-and-maintenance/mt-14-technician-my-jobs/" },
+    { code: "MT-04", label: "Work Orders", icon: "clipboard-list", href: "/engineering-and-maintenance/mt-04-work-orders/" },
+    { code: "MT-05", label: "Preventive", icon: "calendar", href: "/engineering-and-maintenance/mt-05-preventive-maintenance-calendar/" },
+    { code: "MT-06", label: "Room PM", icon: "bed", href: "/engineering-and-maintenance/mt-06-guest-room-pm/" },
+    { code: "MT-07", label: "Assets", icon: "wrench", href: "/engineering-and-maintenance/mt-07-asset-register/" },
+    { code: "MT-09", label: "Meters", icon: "gauge", href: "/engineering-and-maintenance/mt-09-utility-meter-readings/" },
+    { code: "MT-10", label: "Contracts", icon: "briefcase", href: "/engineering-and-maintenance/mt-10-contractors-and-amc/" },
+    { code: "MT-11", label: "Compliance", icon: "shield-check", href: "/engineering-and-maintenance/mt-11-statutory-compliance-register/" },
+    { code: "MT-12", label: "Shift Log", icon: "book-open", href: "/engineering-and-maintenance/mt-12-engineering-shift-log/" },
+    { code: "MT-13", label: "Reports", icon: "file-text", href: "/engineering-and-maintenance/mt-13-engineering-reports/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -161,7 +175,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|MTS|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -177,6 +191,7 @@ export function navParent(code) {
   if (main.startsWith("MB-")) return "MB-01";
   if (main.startsWith("LN-")) return "LN-01";
   if (main.startsWith("LF-")) return "LF-01";
+  if (main.startsWith("MT-")) return "MT-01";
   return "";
 }
 

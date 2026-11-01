@@ -1,0 +1,13 @@
+# MT Part F workflows – checked by: python tools/flow-check.py docs/checks/mt-flows.txt
+F1a Housekeeping raises, queue and assign: /housekeeping/hk-11-out-of-order-out-of-service/ -> /engineering-and-maintenance/mt-03-work-order-detail/ -> #mt-p02 -> #assigned
+F1b New work order on the queue: /engineering-and-maintenance/mt-01-engineering-dashboard/ -> /engineering-and-maintenance/mt-02-work-queue/#mt-p01 -> #added
+F1c Assign from the board: /engineering-and-maintenance/mt-02-work-queue/ -> #p02-2234 -> #assigned-2234
+F1d Technician on the phone: /engineering-and-maintenance/mt-14-technician-my-jobs/ -> #start-2214 -> #done-2214
+F1e Complete, verify, return the room: /engineering-and-maintenance/mt-04-work-orders/ -> /engineering-and-maintenance/mt-03-work-order-detail/wo-2216.html -> #verified -> /housekeeping/hk-11-out-of-order-out-of-service/#hk-p11
+F2a PM generated and done: /engineering-and-maintenance/mt-01-engineering-dashboard/ -> /engineering-and-maintenance/mt-05-preventive-maintenance-calendar/ -> #generated -> #p05-1023-01 -> #done-1023-01
+F2b Room PM: /engineering-and-maintenance/mt-05-preventive-maintenance-calendar/ -> /engineering-and-maintenance/mt-06-guest-room-pm/ -> #planned -> #p06-311 -> #pmdone-311
+F2c PM compliance report: /engineering-and-maintenance/mt-13-engineering-reports/ -> /engineering-and-maintenance/mt-r04-pm-compliance/
+F3a Parts and contractor: /engineering-and-maintenance/mt-03-work-order-detail/ -> #mt-p03 -> #parts -> #mt-p04 -> #contractor -> /reservation/rs-20-approvals/
+F3b Contractor visit: /engineering-and-maintenance/mt-01-engineering-dashboard/ -> /engineering-and-maintenance/mt-10-contractors-and-amc/ -> #p07-amc-2026-01 -> #visit-amc-2026-01
+F4a Meter readings: /engineering-and-maintenance/mt-01-engineering-dashboard/ -> /engineering-and-maintenance/mt-09-utility-meter-readings/ -> #saved
+F4b Compliance renewal: /engineering-and-maintenance/mt-01-engineering-dashboard/ -> /engineering-and-maintenance/mt-11-statutory-compliance-register/ -> #rn-cmp-02 -> #renewed-cmp-02

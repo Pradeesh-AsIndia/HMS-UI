@@ -18,7 +18,7 @@ _cache = {}
 
 def page(path):
     if path not in _cache:
-        f = ROOT / path.strip("/") / "index.html"
+        f = ROOT / path.strip("/") if path.endswith(".html") else ROOT / path.strip("/") / "index.html"
         _cache[path] = f.read_text(encoding="utf-8") if f.exists() else None
     return _cache[path]
 
