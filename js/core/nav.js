@@ -153,6 +153,18 @@ export const NAV = [
     { code: "MT-12", label: "Shift Log", icon: "book-open", href: "/engineering-and-maintenance/mt-12-engineering-shift-log/" },
     { code: "MT-13", label: "Reports", icon: "file-text", href: "/engineering-and-maintenance/mt-13-engineering-reports/" },
   ] },
+  { id: "restaurant", label: "Lost & Found", items: [
+    { code: "RT-01", label: "POS Home", icon: "home", href: "/restaurant-pos/rt-01-pos-home/" },
+    { code: "RT-02", label: "Tables", icon: "layout-dashboard", href: "/restaurant-pos/rt-02-table-layout/" },
+    { code: "RT-03", label: "Order", icon: "utensils", href: "/restaurant-pos/rt-03-order-entry/" },
+    { code: "RT-05", label: "Bills", icon: "receipt", href: "/restaurant-pos/rt-05-bill-and-settlement/" },
+    { code: "RT-06", label: "Room Service", icon: "bell-ring", href: "/restaurant-pos/rt-06-room-service-orders/" },
+    { code: "RT-07", label: "Takeaway", icon: "package", href: "/restaurant-pos/rt-07-takeaway-counter-order/" },
+    { code: "RT-08", label: "Table Booking", icon: "calendar", href: "/restaurant-pos/rt-08-table-booking/" },
+    { code: "RT-09", label: "Open Checks", icon: "clipboard-list", href: "/restaurant-pos/rt-09-open-checks/" },
+    { code: "RT-10", label: "Day Close", icon: "lock", href: "/restaurant-pos/rt-10-day-close/" },
+    { code: "RT-11", label: "Reports", icon: "file-text", href: "/restaurant-pos/rt-11-outlet-reports/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -176,7 +188,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|RTS|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -194,6 +206,7 @@ export function navParent(code) {
   if (main.startsWith("LN-")) return "LN-01";
   if (main.startsWith("LF-")) return "LF-01";
   if (main.startsWith("MT-")) return "MT-01";
+  if (main.startsWith("RT-")) return "RT-01";
   return "";
 }
 

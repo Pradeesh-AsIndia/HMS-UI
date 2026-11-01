@@ -362,6 +362,52 @@
             </a>
             </div>
           </details>
+          <details class="nav__sub" data-group="restaurant">
+            <summary class="nav__item nav__group">Restaurant<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/restaurant-pos/rt-01-pos-home/" data-nav="RT-01" title="POS Home">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+              <span class="nav__label">POS Home</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-02-table-layout/" data-nav="RT-02" title="Tables">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Tables</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-03-order-entry/" data-nav="RT-03" title="Order">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+              <span class="nav__label">Order</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-05-bill-and-settlement/" data-nav="RT-05" title="Bills">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">Bills</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-06-room-service-orders/" data-nav="RT-06" title="Room Service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Room Service</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-07-takeaway-counter-order/" data-nav="RT-07" title="Takeaway">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Takeaway</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-08-table-booking/" data-nav="RT-08" title="Table Booking">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Table Booking</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-09-open-checks/" data-nav="RT-09" title="Open Checks">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Open Checks</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-10-day-close/" data-nav="RT-10" title="Day Close">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Day Close</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-11-outlet-reports/" data-nav="RT-11" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
           <details class="nav__sub" data-group="front-desk">
             <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
@@ -650,6 +696,10 @@
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
               <span>New Request</span>
             </a>
+            <a class="pv__item" href="/restaurant-pos/rt-06-room-service-orders/#new">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span>Room Service Order</span>
+            </a>
             <a class="pv__item" href="/engineering-and-maintenance/mt-02-work-queue/#mt-p01">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wrench"/></svg>
               <span>Work Order</span>
@@ -763,11 +813,11 @@ Chapati · 0</textarea><span class="field__hint">One per line: name · price</sp
               <div class="md-f"><label class="sw" for="mm-3"><input id="mm-3" type="checkbox" role="switch" name="mandatory_3"><span class="sw__track"></span>Mandatory</label>
                 <label class="field__label" for="mn-3">Min</label><input class="field__input num mt-in-n" id="mn-3" name="min_3" type="number" min="0" max="5" value="0" required>
                 <label class="field__label" for="mx-3">Max</label><input class="field__input num mt-in-n" id="mx-3" name="max_3" type="number" min="1" max="5" value="3" required></div>
-              <table class="dt__table dt--hug" data-nosort><caption class="sr-only">Modifiers of Add-ons</caption><thead><tr><th scope="col">Modifier</th><th scope="col">Price ₹</th></tr></thead><tbody><tr><td class="dt__td"><label class="sr-only" for="md-3-0">Modifier 1 of Add-ons</label><input class="field__input" id="md-3-0" name="mod_3" value="Extra prawns" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-0">Price of Extra prawns</label><input class="field__input num mt-in-n" id="mp-3-0" name="price_3" type="number" min="0" value="250"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-3-1">Modifier 2 of Add-ons</label><input class="field__input" id="md-3-1" name="mod_3" value="Extra cheese" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-1">Price of Extra cheese</label><input class="field__input num mt-in-n" id="mp-3-1" name="price_3" type="number" min="0" value="60"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-3-2">Modifier 3 of Add-ons</label><input class="field__input" id="md-3-2" name="mod_3" value="Fried egg" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-2">Price of Fried egg</label><input class="field__input num mt-in-n" id="mp-3-2" name="price_3" type="number" min="0" value="40"></td></tr></tbody></table></section><section class="lf-card md"><div class="md-h"><h3 class="lf-card__t">Egg style <small>used by 0 items</small></h3><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span></div>
+              <table class="dt__table dt--hug" data-nosort><caption class="sr-only">Modifiers of Add-ons</caption><thead><tr><th scope="col">Modifier</th><th scope="col">Price ₹</th></tr></thead><tbody><tr><td class="dt__td"><label class="sr-only" for="md-3-0">Modifier 1 of Add-ons</label><input class="field__input" id="md-3-0" name="mod_3" value="Extra prawns" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-0">Price of Extra prawns</label><input class="field__input num mt-in-n" id="mp-3-0" name="price_3" type="number" min="0" value="250"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-3-1">Modifier 2 of Add-ons</label><input class="field__input" id="md-3-1" name="mod_3" value="Extra cheese" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-1">Price of Extra cheese</label><input class="field__input num mt-in-n" id="mp-3-1" name="price_3" type="number" min="0" value="60"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-3-2">Modifier 3 of Add-ons</label><input class="field__input" id="md-3-2" name="mod_3" value="Fried egg" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-3-2">Price of Fried egg</label><input class="field__input num mt-in-n" id="mp-3-2" name="price_3" type="number" min="0" value="40"></td></tr></tbody></table></section><section class="lf-card md"><div class="md-h"><h3 class="lf-card__t">Egg style <small>used by 2 items</small></h3><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span></div>
               <div class="md-f"><label class="sw" for="mm-4"><input id="mm-4" type="checkbox" role="switch" name="mandatory_4" checked><span class="sw__track"></span>Mandatory</label>
                 <label class="field__label" for="mn-4">Min</label><input class="field__input num mt-in-n" id="mn-4" name="min_4" type="number" min="0" max="5" value="1" required>
                 <label class="field__label" for="mx-4">Max</label><input class="field__input num mt-in-n" id="mx-4" name="max_4" type="number" min="1" max="5" value="1" required></div>
-              <table class="dt__table dt--hug" data-nosort><caption class="sr-only">Modifiers of Egg style</caption><thead><tr><th scope="col">Modifier</th><th scope="col">Price ₹</th></tr></thead><tbody><tr><td class="dt__td"><label class="sr-only" for="md-4-0">Modifier 1 of Egg style</label><input class="field__input" id="md-4-0" name="mod_4" value="Fried" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-0">Price of Fried</label><input class="field__input num mt-in-n" id="mp-4-0" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-1">Modifier 2 of Egg style</label><input class="field__input" id="md-4-1" name="mod_4" value="Omelette" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-1">Price of Omelette</label><input class="field__input num mt-in-n" id="mp-4-1" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-2">Modifier 3 of Egg style</label><input class="field__input" id="md-4-2" name="mod_4" value="Scrambled" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-2">Price of Scrambled</label><input class="field__input num mt-in-n" id="mp-4-2" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-3">Modifier 4 of Egg style</label><input class="field__input" id="md-4-3" name="mod_4" value="Poached" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-3">Price of Poached</label><input class="field__input num mt-in-n" id="mp-4-3" name="price_4" type="number" min="0" value="0"></td></tr></tbody></table></section><section class="lf-card md"><div class="md-h"><h3 class="lf-card__t">Milk choice <small>used by 2 items</small></h3><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span></div>
+              <table class="dt__table dt--hug" data-nosort><caption class="sr-only">Modifiers of Egg style</caption><thead><tr><th scope="col">Modifier</th><th scope="col">Price ₹</th></tr></thead><tbody><tr><td class="dt__td"><label class="sr-only" for="md-4-0">Modifier 1 of Egg style</label><input class="field__input" id="md-4-0" name="mod_4" value="Fried" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-0">Price of Fried</label><input class="field__input num mt-in-n" id="mp-4-0" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-1">Modifier 2 of Egg style</label><input class="field__input" id="md-4-1" name="mod_4" value="Omelette" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-1">Price of Omelette</label><input class="field__input num mt-in-n" id="mp-4-1" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-2">Modifier 3 of Egg style</label><input class="field__input" id="md-4-2" name="mod_4" value="Scrambled" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-2">Price of Scrambled</label><input class="field__input num mt-in-n" id="mp-4-2" name="price_4" type="number" min="0" value="0"></td></tr><tr><td class="dt__td"><label class="sr-only" for="md-4-3">Modifier 4 of Egg style</label><input class="field__input" id="md-4-3" name="mod_4" value="Poached" maxlength="30"></td><td class="dt__td"><label class="sr-only" for="mp-4-3">Price of Poached</label><input class="field__input num mt-in-n" id="mp-4-3" name="price_4" type="number" min="0" value="0"></td></tr></tbody></table></section><section class="lf-card md"><div class="md-h"><h3 class="lf-card__t">Milk choice <small>used by 3 items</small></h3><span class="pill pill--ready"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>Active</span></div>
               <div class="md-f"><label class="sw" for="mm-5"><input id="mm-5" type="checkbox" role="switch" name="mandatory_5"><span class="sw__track"></span>Mandatory</label>
                 <label class="field__label" for="mn-5">Min</label><input class="field__input num mt-in-n" id="mn-5" name="min_5" type="number" min="0" max="5" value="0" required>
                 <label class="field__label" for="mx-5">Max</label><input class="field__input num mt-in-n" id="mx-5" name="max_5" type="number" min="1" max="5" value="1" required></div>

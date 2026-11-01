@@ -1,0 +1,13 @@
+# RT Part F workflows – checked by: python tools/flow-check.py docs/checks/rt-flows.txt
+F1a Open a table and order: /restaurant-pos/rt-02-table-layout/ -> #p01-t1 -> /restaurant-pos/rt-03-order-entry/check-4610.html#opened -> #add-mn-097 -> #sent
+F1b KOT and kitchen: /restaurant-pos/rt-03-order-entry/ -> #sent -> /housekeeping-setup/coming-next/#KT-02
+F1c Print bill and settle to the room: /restaurant-pos/rt-03-order-entry/ -> /restaurant-pos/rt-05-bill-and-settlement/check-4609.html -> #settled -> /front-desk/fd-08-guest-folio/
+F1d Discount: /restaurant-pos/rt-03-order-entry/ -> #rt-p04 -> #discounted
+F2a Room service: /restaurant-pos/rt-06-room-service-orders/ -> #new -> #ordered
+F2b Deliver and post: /restaurant-pos/rt-06-room-service-orders/ -> #dlv-4606 -> /front-desk/fd-08-guest-folio/
+F2c Tray: /restaurant-pos/rt-06-room-service-orders/ -> #tray-4598
+F3a Cancel after KOT: /restaurant-pos/rt-03-order-entry/ -> #rt-p03 -> #voided
+F3b Re-open and void: /restaurant-pos/rt-05-bill-and-settlement/check-4605.html -> #rt-p06 -> #reopened
+F3c Void report: /restaurant-pos/rt-11-outlet-reports/ -> /restaurant-pos/rt-r04-voids-and-cancellations/
+F4a Day close: /restaurant-pos/rt-09-open-checks/ -> /restaurant-pos/rt-10-day-close/ -> #st-2 -> #st-3 -> #closed -> /restaurant-pos/rt-o03-shift-report/
+F4b Close outlet day: /restaurant-pos/rt-10-day-close/ -> #dayclosed

@@ -16,6 +16,11 @@ F&B Manager Farhan Ali, Chef Arun Prakash, Outlet Manager Kiran Pillai, Accounts
 
 | Code | Item | Category | Outlets | Diet | Price | Tax | Station | Status |
 |---|---|---|---|---|---|---|---|---|
+| MN-095 | Breakfast buffet (non-resident) | Breakfast | TRV | V | ₹799 | F | Hot kitchen | Active |
+| MN-096 | Masala omelette | Breakfast | TRV, IRD | E | ₹220 | F | Hot kitchen | Active |
+| MN-097 | Idli and vada | Breakfast | TRV, IRD | V | ₹240 | F | Hot kitchen | Active |
+| MN-098 | Puttu and kadala curry | Breakfast | TRV, IRD | V | ₹260 | F | Hot kitchen | Active |
+| MN-099 | Continental breakfast | Breakfast | IRD | V | ₹650 | F | Cold kitchen / pastry | Active |
 | MN-101 | Tomato rasam soup | Soups | TRV, IRD | V | ₹320 | F | Hot kitchen | Active |
 | MN-102 | Kozhi clear soup | Soups | TRV, IRD | N | ₹360 | F | Hot kitchen | Active |
 | MN-110 | Kerala beef fry | Starters | TRV, BAR, IRD | N | ₹520 | F | Hot kitchen | Active |
@@ -61,7 +66,7 @@ F&B Manager Farhan Ali, Chef Arun Prakash, Outlet Manager Kiran Pillai, Accounts
 ## Price levels
 
 - Normal: Menu price · TRV, SFG, BAR, PCF · always
-- Room service: +10 % on Normal · IRD · always
+- Room service: +10 % on Normal · IRD · Every day 11:00–06:30
 - Happy hour: −30 % on liquor · BAR · Mon–Fri 17:00–19:00
 - Staff: −50 % on food · TRV · Every day 15:00–17:00
 - Member: −10 % on Normal · TRV, SFG, BAR · always
