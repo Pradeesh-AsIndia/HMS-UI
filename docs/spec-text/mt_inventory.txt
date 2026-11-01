@@ -1,0 +1,596 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Engineering & Maintenance Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   MT
+Module group:  Department
+Application:   Hotel PMS web application
+                                                   Screen Inventory & Flows · Engineering & Maintenance Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Engineering & Maintenance Module, with the screen flow, action flow, workflows and data
+flow between them. It is built from the Engineering & Maintenance Module Functional Specification and
+the GM approval document, and uses the same codes.
+
+Count at a glance           Main     Sub-scre      Pop-up   Off-screen                   Outputs &  Total
+                            screens  ens           windows  processes                    reports    44
+ Module
+                            14       4             7        7                            12
+ Engineering & Maintenance
+ Module (MT)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           MT-01
+Main screen      A full page opened from the menu or another screen. Has its own address   MT-01-1
+                 in the web app.                                                           MT-P01
+                                                                                           MT-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  MT-O01 / MT-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+MT               Engineering & Maintenance Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                     Page 2 of 17
+                                                                                                       Screen Inventory & Flows · Engineering & Maintenance Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Engineering & Maintenance Module reads from other modules, what it writes, and who uses
+it.
+
+From  To                Data passed                                                      When
+                        Guest complaints / requests                                      On save
+Front Desk              Work orders from rooms and areas                                 On submit
+Engineering &           Categories, assets, PM, SLAs, meters                             On change
+Maintenance             OOO need, completion for return to service                       On status
+                        Request status for guests                                        On status
+Housekeeping / Mobile   Parts issue requests                                             On request
+App  Engineering &      Contractor jobs, service orders, bills                           On send / visit
+Maintenance             Work orders, PM, utilities                                       Daily
+
+Engineering Setup                                                   Who uses it
+Engineering &                                                       Requester, FD-11, HK
+Maintenance                                                         Asset history, PM compliance
+                                                                    Utility reports
+Engineering &
+Maintenance 
+Housekeeping
+
+Engineering &
+Maintenance  Front
+Desk
+
+Engineering &
+Maintenance  Stores
+
+Engineering &
+Maintenance  Purchase
+/ Accounts
+
+Engineering &
+Maintenance  Analytics
+& Reports
+
+Events and the data they write
+
+Event                Data written
+
+Work order raised /  WO, timeline, cost
+completed / closed
+
+PM job done          PM record, readings
+
+Readings saved       Meter readings
+
+                                          Page 3 of 17
+Event               Data written  Screen Inventory & Flows · Engineering & Maintenance Module
+Compliance renewed  Certificate
+                                                             Who uses it
+                                                             Compliance report
+
+                                  Page 4 of 17
+                                      Screen Inventory & Flows · Engineering & Maintenance Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen             Who          What happens             Data written          Next
+1                        Requester    Raises job               Work order            MT-02
+      FD-P20 / HK-P08 /
+2     MT-P01             Shift        Assigns                  Assignment            MT-14
+                         Engineer     Works, parts, completes
+      MT-02 / MT-P02
+                         Technician
+3     MT-14                                                    Times, parts,         MT-03
+                                                               action
+4     MT-03              Requester /  Verifies, closes         Verification          FD-11 /
+                         supervisor   PM and room PM                                 HK-P11
+5     MT-05 / MT-06                   Meter readings           PM records            MT-R04
+                         Chief        Contracts, compliance
+6     MT-09              Engineer                              Readings              MT-R06
+
+7     MT-10 / MT-11      Shift                                 Visits, certificates  MT-R08 /
+                         Engineer                                                    R09
+
+                         Chief
+                         Engineer
+
+                                      Page 5 of 17
+                                                                                                       Screen Inventory & Flows · Engineering & Maintenance Module
+SECTION 3
+
+Engineering & Maintenance Module - screen flow
+
+14 main screens · 4 sub-screens · 7 pop-up windows · 7 off-screen processes · 12 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Work order lifecycle
+
+Status       Meaning                                        Set by          Can move to
+New          Raised, not assigned                           Requester       Assigned, Cancelled
+Assigned     Technician assigned                            Shift Engineer  In progress, On hold
+In progress  Work started                                   Technician      Completed, On hold
+On hold      Waiting parts / guest / contractor / approval  Technician /    In progress
+                                                            supervisor
+Completed    Work done                                      Technician      Verified, In progress
+                                                                            (rework)
+Verified     Requester / supervisor confirmed               Requester       Closed
+Closed       Closed; cost final                             System / Chief  Reopened (7 days)
+                                                            Engineer
+Cancelled    Not needed / duplicate                         Supervisor      --
+
+             Page 6 of 17
+                                      Screen Inventory & Flows · Engineering & Maintenance Module
+
+Workflows
+
+Workflow                 Screen path
+
+Guest room complaint to  FD-P20 / HK-P08 / HM-P02  MT-P01  MT-02  MT-P02  MT-14  MT-03  HK-P11
+fix
+
+Preventive maintenance MTS  MT-X02  MT-05  MT-P05  MT-06  MT-R04
+
+Parts and contractor jobs MT-P03  ST-04; MT-P04  DA-03  PR; MT-P07  FN
+
+Utilities and compliance MT-09  MT-X05; MT-X06  MT-11
+
+Guest room complaint to fix
+
+                                      Page 7 of 17
+                                                      Screen Inventory & Flows · Engineering & Maintenance Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                           Writes                          Sends to
+MT-01 Engineering     Shows: Open work orders;        Nothing (view only)             MT-02, MT-04, MT-05,
+Dashboard             Guest complaints open;                                          MT-09, MT-11, MT-P01,
+                      Rooms out of order; PM due      Nothing (view only)             HK-11
+MT-02 Work Queue      / overdue; Technicians on
+                      duty; Utilities today;          Saves: Location type; Room      MT-03, MT-P02, MT-P01
+MT-P01 New Work       Compliance due                  / area / asset; Category /
+Order                 Shows: WO no. / title;          trade; Problem code;            --
+                      Location; Priority / SLA;       Description; Priority; Source;
+MT-P02 Assign         Technician; Source              Guest request link...           --
+Technician            --                              Saves: Technician; Note         Requester, HK-11, FD-11,
+MT-03 Work Order                                                                      ST, MT-08 history
+Detail                --                              Work order, timeline, parts,    --
+                                                      labour, cost                    --
+MT-P03 Parts Issue    Locations, assets, SLAs                                         MT-03, MT-P01
+                      (MTS), requests (FD), store     Saves: Item; Quantity;
+MT-P04 Contractor     items                           Returned unused                 MT-P03, MT-P01
+Job                   --                              Saves: Contractor; Estimate;    MT-X02, MT-P05
+MT-04 Work Orders                                     Expected visit
+                      Shows: Under AMC                Nothing (view only)             --
+MT-14 Technician -                                                                    HK-P10, MT-P06
+My Jobs               Shows: WO no. / created;        Nothing (view only)             --
+MT-05 Preventive      Location / problem; Priority /                                  MT-08, MTS-P02, MT-O02
+Maintenance           SLA result; Status /            Nothing (view only)
+Calendar              technician; Cost                                                MT-P01, MT-08-1, MT-08-2,
+MT-P05 PM Job         Shows: Job card                 Saves: Checklist; Readings;     MT-08-3, MT-08-4
+                                                      Fault found; Parts / hours
+MT-06 Guest Room      Shows: PM job; Due date /       Saves: Planned date
+PM                    window; Assigned to; Status
+MT-P06 Room PM                                        Saves: Items; Fixes done;
+Checklist             Shows: Asset / task             Faults needing work order
+MT-07 Asset Register                                  Nothing (view only)
+                      Shows: Room; Checklist
+MT-08 Asset Detail                                    Nothing (view only)
+                      --
+
+                      Shows: Asset no. / name /
+                      category; Location; Make /
+                      model / serial; Install date /
+                      warranty until / AMC until;
+                      Condition; Cost / book value
+                      Shows: Header; PM plan
+                      (MT-08-1); History
+                      (MT-08-2); Readings
+                      (MT-08-3); Documents
+                      (MT-08-4)
+
+                      Page 8 of 17
+                                                 Screen Inventory & Flows · Engineering & Maintenance Module
+
+Screen               Reads                       Writes                         Sends to
+MT-09 Utility Meter                                                             --
+Readings             Shows: Abnormal             Saves: Date / shift; Meter
+                     consumption; Occupied       lines; Diesel received /       MT-P07, MT-03
+MT-10 Contractors &  rooms; Per occupied room    consumed
+AMC
+                     Shows: Contract / job;      Nothing (view only)
+MT-P07 Contractor    Vendor; Visits due / done;
+Visit                Job status / cost           Saves: Contract / vendor;      --
+
+                     --
+
+                                                 Visit date / technician name;
+
+                                                 Work done / service report;
+
+                                                 Next visit
+
+MT-11 Statutory      Shows: Item; Authority;     Nothing (view only)            --
+Compliance Register  Valid until / next due;
+                     Document; Owner             Nothing (view only)            --
+MT-12 Engineering    Shows: Entry; Handover
+Shift Log                                        Nothing (view only)            --
+                     Shows: Reports
+MT-13 Engineering
+Reports
+
+                                                 Page 9 of 17
+                                                                                                       Screen Inventory & Flows · Engineering & Maintenance Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+MT-01 Engineering Dashboard
+
+Button / option     What happens                                              Goes to
+Tile click          Opens MT-02, MT-04, MT-05, MT-09 or MT-11 filtered
+                                                                              MT-02 Work Queue, MT-04
+New work order      Opens MT-P01 New Work Order                               Work Orders, MT-05
+Rooms out of order  Opens HK-11 Out of Order / Out of Service                 Preventive Maintenance
+                                                                              Calendar, MT-09 Utility Meter
+                                                                              Readings, MT-11 Statutory
+                                                                              Compliance Register
+
+                                                                              MT-P01 New Work Order
+
+                                                                              HK-11
+
+MT-02 Work Queue
+
+Button / option     What happens                                              Goes to
+Drag card           Changes status or assigns to a technician (drop on a      stays on screen
+                    name)
+Open                Opens MT-03 Work Order Detail                             MT-03 Work Order Detail
+Assign              Opens MT-P02 Assign Technician                            MT-P02 Assign Technician
+New work order      Opens MT-P01 New Work Order                               MT-P01 New Work Order
+
+                                                               Page 10 of 17
+                                           Screen Inventory & Flows · Engineering & Maintenance Module
+
+MT-P01 New Work Order
+
+Button / option     What happens                                                Goes to
+                                                                                HK-P10, FD-09
+Save                Creates the work order (New); SLA starts; alerts the shift
+                    engineer; if room not usable, Housekeeping is asked to      stays on screen
+                    set OOO (HK-P10) and Front Desk to move the guest
+                    (FD-09)
+
+Cancel              Closes without saving
+
+MT-P02 Assign Technician
+
+Button / option     What happens                                                Goes to
+                                                                                stays on screen
+Assign              Status Assigned; push to the technician's phone
+
+MT-03 Work Order Detail
+
+Button / option     What happens                                                Goes to
+Assign              Opens MT-P02 Assign Technician                              MT-P02 Assign Technician
+Issue parts         Opens MT-P03 Parts Issue                                    MT-P03 Parts Issue
+Put on hold         Sets On hold with reason; SLA paused for allowed            stays on screen
+                    reasons
+Send to contractor  Opens MT-P04 Contractor Job                                 MT-P04 Contractor Job
+Complete            Requires action taken; status Completed; requester          stays on screen
+                    notified to verify
+Verify / close      Status Verified then Closed; OOO room can now be            HK-P11
+                    returned (HK-P11)
+Reopen              Reopens a closed order within 7 days (reason)               stays on screen
+Print job card      Prints MT-O01 Job card                                      MT-O01 Job card
+
+MT-P03 Parts Issue
+
+Button / option     What happens                                                Goes to
+                                                                                ST-04
+Request issue       Creates a store issue request (ST-04) against the work
+                    order; cost charged to the job and department
+
+MT-P04 Contractor Job
+
+Button / option     What happens                                                Goes to
+                                                                                DA-03
+Send                Records the contractor job; approval (DA-03) above limit;
+                    purchase / service order raised in Purchase when
+                    chargeable
+
+                                           Page 11 of 17
+                                                  Screen Inventory & Flows · Engineering & Maintenance Module
+
+MT-04 Work Orders
+
+Button / option    What happens                                            Goes to
+Open               Opens MT-03 Work Order Detail                           MT-03 Work Order Detail
+New                Opens MT-P01 New Work Order                             MT-P01 New Work Order
+Export             Excel / PDF                                             stays on screen
+
+MT-14 Technician - My Jobs
+
+Button / option    What happens                                            Goes to
+Accept             Status In progress at first Start                       stays on screen
+Start / pause      Records time; pause asks reason                         stays on screen
+Add photo / parts  Adds after photos, opens MT-P03 Parts Issue             MT-P03 Parts Issue
+Complete           Action taken, root cause, photos; status Completed      stays on screen
+Raise new job      Opens MT-P01 New Work Order (found another fault)       MT-P01 New Work Order
+
+MT-05 Preventive Maintenance Calendar
+
+ Button / option   What happens                                            Goes to
+ Generate jobs     Runs MT-X02 for the next period                         MT-X02 PM job generator
+ Open PM job       Opens MT-P05 PM Job                                     MT-P05 PM Job
+ Reschedule        Moves within the window (outside needs reason)          stays on screen
+
+MT-P05 PM Job      What happens                                            Goes to
+                                                                           MT-P01 New Work Order
+ Button / option   Records completion; next due date set; fault creates a
+ Complete          work order (MT-P01)
+
+                            Page 12 of 17
+                               Screen Inventory & Flows · Engineering & Maintenance Module
+
+MT-06 Guest Room PM
+
+Button / option  What happens                                       Goes to
+Plan                                                                HK-P10
+                 Plans rooms on low-occupancy dates and sets OOS    MT-P06 Room PM Checklist
+Do room PM       (HK-P10)
+                                                                    Goes to
+                 Opens MT-P06 Room PM Checklist                     HK-P11
+
+MT-P06 Room PM Checklist
+
+Button / option  What happens
+
+Complete         Records room PM; next due = +frequency; OOS ended
+                 (HK-P11)
+
+MT-07 Asset Register
+
+Button / option  What happens                                       Goes to
+Open asset       Opens MT-08 Asset Detail                           MT-08 Asset Detail
+Add asset        Opens MTS-P02 Asset Form in Engineering Setup      MTS-P02
+Print QR labels  Prints MT-O02 asset QR labels                      MT-O02 Asset QR label
+
+                               Page 13 of 17
+                                                   Screen Inventory & Flows · Engineering & Maintenance Module
+
+MT-08 Asset Detail
+
+Button / option     What happens                                              Goes to
+New work order      Opens MT-P01 New Work Order for the asset                 MT-P01 New Work Order
+Change condition    Updates condition with note                               stays on screen
+
+MT-09 Utility Meter Readings
+
+Button / option     What happens                                              Goes to
+Save                Saves readings; abnormal values alert the Chief Engineer  stays on screen
+Upload bill         Attaches the monthly utility bill for cost per unit       stays on screen
+
+MT-10 Contractors & AMC
+
+Button / option     What happens                                              Goes to
+Record visit        Opens MT-P07 Contractor Visit                             MT-P07 Contractor Visit
+Open job            Opens MT-03 Work Order Detail                             MT-03 Work Order Detail
+
+MT-P07 Contractor Visit
+
+                              Page 14 of 17
+                                                 Screen Inventory & Flows · Engineering & Maintenance Module
+
+Button / option  What happens                                           Goes to
+Save             Records the visit; links the vendor bill for Accounts  stays on screen
+
+MT-11 Statutory Compliance Register
+
+Button / option  What happens                                           Goes to
+Renew            Records renewal with new certificate and date          stays on screen
+Upload document  Attaches file                                          stays on screen
+
+MT-12 Engineering Shift Log                                             Goes to
+                                                                        stays on screen
+Button / option  What happens                                           stays on screen
+
+New entry        Adds an entry                                          Goes to
+                                                                        stays on screen
+Acknowledge      Incoming engineer acknowledges
+handover
+
+MT-13 Engineering Reports
+
+Button / option  What happens
+
+Run              Shows the report
+
+                                     Page 15 of 17
+                                           Screen Inventory & Flows · Engineering & Maintenance Module
+
+SECTION 6
+
+Full lists
+
+Main screens (14)
+
+Code     Screen             Purpose                                  Opened from         Leads to
+                            Engineering position now.                Menu: Dashboard     MT-02, MT-04,
+MT-01    Engineering                                                                     MT-05, MT-09,
+         Dashboard          Open jobs as cards by status and         Menu: Work Queue;   MT-11, MT-P01,
+                            trade; assign by drag and drop.          MT-01               HK-11
+MT-02    Work Queue         One work order from creation to          MT-02, MT-04,       MT-03, MT-P02,
+MT-03    Work Order Detail  closure: details, assignment, work       MT-10               MT-P01
+                            done, parts, labour, cost, photos,                           MT-P02, MT-P03,
+MT-04    Work Orders        verification.                            Menu: Work Orders;  MT-P04, HK-P11,
+MT-14                       All work orders with filters and SLA     MT-01               MT-O01
+MT-05    Technician - My    results.                                 Menu: Work Queue
+         Jobs               The technician's job list on the phone.  Menu: Preventive;   MT-03, MT-P01
+MT-06    Preventive                                                  MT-01
+         Maintenance        Planned maintenance jobs for assets      Menu: Preventive    MT-P03, MT-P01
+         Calendar           by week and month, generated from
+         Guest Room PM      PM schedules.                            Menu: Assets        MT-X02, MT-P05
+                            Room-by-room preventive
+MT-07    Asset Register     maintenance rotation (e.g. every room    MT-07               HK-P10, MT-P06
+                            every 90 days) coordinated with
+MT-08    Asset Detail       housekeeping.                            Menu: Meters;       MT-08, MTS-P02,
+                            All equipment and building assets with   MT-01               MT-O02
+MT-09    Utility Meter      location, condition, warranty, AMC and   Menu: Contracts
+MT-10    Readings           cost.                                    Menu: Compliance;   MT-P01, MT-08-1,
+MT-11                       One asset with documents, PM plan,       MT-01               MT-08-2, MT-08-3,
+MT-12    Contractors & AMC  work order history, downtime and cost.   Menu: Shift Log     MT-08-4
+MT-13                                                                Menu: Reports       --
+         Statutory          Daily (or shift) readings of utility
+         Compliance         meters and consumption per occupied                          MT-P07, MT-03
+         Register           room.
+         Engineering Shift  Contractor jobs and AMC visits with                          --
+         Log                status and cost.
+         Engineering        Licences, inspections and certificates                       --
+         Reports            with due dates.
+                                                                                         --
+                            Shift events, readings summary and
+                            handover.
+                            All engineering reports.
+
+Sub-screens - tabs, steps, sections, panels (4)
+
+Code     Sub-screen         Inside  Purpose
+
+MT-08-1  PM plan tab        MT-08   Schedules
+
+MT-08-2  History tab        MT-08   Work and cost history
+
+MT-08-3  Readings tab       MT-08   Readings
+
+MT-08-4  Documents tab      MT-08   Files
+
+Pop-up windows (7)
+
+                                    Page 16 of 17
+                                                   Screen Inventory & Flows · Engineering & Maintenance Module
+
+Code    Pop-up                 Opened from             Purpose
+MT-P01  New Work Order         MT-01, MT-02,           Create a work order (same fields as HK-P08 and
+                               MT-04, MT-14,           HM-P02 from housekeeping).
+MT-P02  Assign Technician      MT-08
+MT-P03  Parts Issue            MT-02, MT-03            Assign or reassign a work order.
+MT-P04  Contractor Job         MT-03, MT-14            Request and record spare parts used on a job.
+MT-P05  PM Job                 MT-03                   Send a job to an outside contractor.
+MT-P06  Room PM Checklist      MT-05                   Do and record a PM job with its checklist and readings.
+MT-P07  Contractor Visit       MT-06                   Room PM checklist.
+                               MT-10                   Record a contractor or AMC visit.
+
+Off-screen processes (7)
+
+Code    Process                Runs when                     What it does
+                                                             Tracks response and completion against MTS SLA by
+MT-X01  SLA timer & escalation Every minute                  priority; escalates to supervisor, Chief Engineer,
+                                                             Duty Manager
+MT-X02  PM job generator       Weekly / on demand            Creates PM jobs from schedules (calendar or
+MT-X03                                                       run-hours) and room PM rotation
+MT-X04  Requester notifier     Status change                 Tells the requester (and the guest's request in
+MT-X05                                                       FD-11) when assigned, completed, delayed
+MT-X06  OOO coordinator        Work order with room          Asks housekeeping to set OOO; when completed,
+MT-X07                         not usable / completed        prompts return to service (HK-P11)
+        Utility anomaly check  On readings                   Compares with 7-day average and threshold
+        Compliance and         Daily                         Reminds before due dates (60 / 30 / 7 days)
+        warranty reminders
+        BMS / IoT connector    Alarm event                   Creates work orders from building system alarms
+        (optional)
+
+Outputs and reports (12)
+
+Code    Name                   Content                                           Format / filters
+MT-O01  Job card               Work order details for technicians / contractors  Print / PDF
+                                                                                 Label
+MT-O02  Asset QR label         Asset no. and QR                                  Print
+                                                                                 Period · PDF / Excel
+MT-O03  PM checklist sheet     PM tasks for paper fallback                       Date
+
+MT-R01  Work orders summary Count by trade, source, priority; SLA met %          Period
+                                                                                 Period
+MT-R02  Open and overdue work Ageing                                             Period, asset
+        orders                                                                   Period
+                                                                                 Period
+MT-R03  Guest room complaints By problem and room; repeat faults                 Period
+                                                                                 Date
+MT-R04  PM compliance          Planned vs done on time %
+
+MT-R05  Asset history and cost Work orders, downtime, cost per asset
+
+MT-R06  Utilities consumption  Per day, per occupied room, cost
+
+MT-R07  Technician productivity Jobs, hours, first-time fix
+
+MT-R08  Contractor and AMC     Visits, jobs, cost
+
+MT-R09  Compliance status      Items valid, due, expired
+
+                                             Page 17 of 17
+

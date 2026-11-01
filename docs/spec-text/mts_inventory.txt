@@ -1,0 +1,386 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Engineering Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   MTS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                       Screen Inventory & Flows · Engineering Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Engineering Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Engineering Setup Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance         Main      Sub-scre  Pop-up   Off-screen                        Outputs &  Total
+                          screens   ens       windows  processes                         reports    19
+ Module
+                          12        0         3        2                                 2
+ Engineering Setup (MTS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           MTS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           MTS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  MTS-P01
+                 own.
+                                                                                           MTS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 MTS-O01 /
+                                                                                           MTS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+MTS              Engineering Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                    Page 2 of 11
+                                                                                                                                 Screen Inventory & Flows · Engineering Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Engineering Setup reads from other modules, what it writes, and who uses it.
+
+From  To               Data passed                                                  When
+                       Staff                                                        Daily
+HR & Payroll           Vendors                                                      On change
+Engineering Setup      Rooms                                                        On change
+                       All settings                                                 On save
+Purchase  Engineering
+Setup                  Problem categories for HK-P08 / HM-P02                       On save
+
+Reservation Setup                                              Who uses it
+Engineering Setup                                              MT
+
+Engineering Setup 
+Engineering &
+Maintenance
+
+Engineering Setup 
+Housekeeping
+
+Events and the data they write
+
+Event          Data written
+
+Setting saved  Audit line
+
+                                Page 3 of 11
+                                                          Screen Inventory & Flows · Engineering Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who       What happens                     Data written  Next
+1     MTS-02 / 03                 Categories, SLA                  Masters       MTS-04
+                        Chief     Technicians, locations           Masters       MTS-06
+2     MTS-04 / 05       Engineer  Assets, PM                       Masters       MTS-09
+                                  Meters, AMC, compliance, limits  Masters       MT go-live
+3     MTS-06 / 07 / 08  Chief
+                        Engineer
+4     MTS-09 - 12
+                        Chief
+                        Engineer
+
+                        Chief
+                        Engineer
+
+                                  Page 4 of 11
+                                                                                                                                 Screen Inventory & Flows · Engineering Setup
+
+SECTION 3
+
+Engineering Setup - screen flow
+
+12 main screens · 0 sub-screens · 3 pop-up windows · 2 off-screen processes · 2 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Asset / contract record
+
+Status    Meaning                                   Set by          Can move to
+Active    In use / valid                            Chief Engineer  Inactive, Expired
+Expired   Contract or warranty ended                System          Active (renewed)
+Inactive  Disposed / not used                       Chief Engineer  --
+
+Workflows                Screen path
+
+ Workflow                MTS-02  MTS-03  MTS-04  MTS-05  MTS-06  MTS-07  MTS-08  MTS-09 
+ Setting up engineering  MTS-10  MTS-11  MTS-12  MTS-01
+
+                                      Page 5 of 11
+                                      Screen Inventory & Flows · Engineering Setup
+
+Setting up engineering
+
+                        Page 6 of 11
+                                                      Screen Inventory & Flows · Engineering Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads              Writes                          Sends to
+                     Shows: Cards                                       MTS-02, MTS-12, MTS-X01,
+MTS-01 Engineering                      Nothing (view only)             MTS-P03
+Setup Home           --                                                 --
+                     --                 Saves: Template; File           MTS-P01
+MTS-P03 Import                                                          --
+                                        Saves: Category / trade;        --
+MTS-02 Categories &                     Problem code; Default           --
+Problem Codes                           priority; Guest-facing          --
+                                                                        MTS-P02
+MTS-P01 Problem      --                 Saves: Category / code /
+                                        description / default priority  --
+Code Form                               / guest-facing                  --
+
+MTS-03 SLA &         --                 Saves: Priority rows; SLA       --
+                                        pause reasons; Escalation       --
+Escalation                              levels; Auto-verify after
+                                                                        --
+MTS-04 Technicians Shows: Mobile login  Saves: Staff; Trades / skills;
+                                        Default shift; Labour rate      --
+MTS-05 Locations     --                 per hour                        --
+
+MTS-06 Assets        --                 Saves: Location; Type; Floor
+
+MTS-P02 Asset Form --                   Saves: Asset no.; Name /
+                                        category; Location; Make /
+MTS-07 PM            --                 model / serial / capacity;
+                                        Install date / warranty until;
+Schedules                               AMC contract; Fixed asset
+                                        link; Critical
+MTS-08 Guest Room --
+PM                                      Saves: Fields
+
+MTS-09 Utility       --                 Saves: Schedule; Assets /
+                                        category; Frequency;
+Meters                                  Window (± days); Checklist;
+                                        Done by
+MTS-10 Contractors --
+& AMC                                   Saves: Rotation (days);
+                                        Hours per room; Checklist
+MTS-11 Compliance --
+Items                                   Saves: Meter; Unit;
+                                        Multiplying factor; Abnormal
+MTS-12 Limits &      --                 threshold (%); Tariff / cost
+                                        per unit
+Alerts
+                                        Saves: Contract; Vendor;
+                                        Covered assets; Visit
+                                        frequency; Response time;
+                                        Contract value / document
+
+                                        Saves: Item; Authority;
+                                        Frequency / validity;
+                                        Reminder days; Owner
+
+                                        Saves: Contractor job limit
+                                        without approval; Parts
+                                        value per job without
+                                        approval; Alert recipients
+
+                                        Page 7 of 11
+                                                                                                                                 Screen Inventory & Flows · Engineering Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+MTS-01 Engineering Setup Home
+
+Button / option     What happens                          Goes to
+Open card           Opens MTS-02 to MTS-12                MTS-02 Categories & Problem
+                                                          Codes, MTS-12 Limits & Alerts
+Validate            Runs MTS-X01                          MTS-X01 Setup validation
+Import assets       Opens MTS-P03 Import                  MTS-P03 Import
+
+MTS-P03 Import      What happens                          Goes to
+                    Validates rows then imports           stays on screen
+ Button / option
+ Validate / Import
+
+MTS-02 Categories & Problem Codes
+
+Button / option     What happens                          Goes to
+Add problem         Opens MTS-P01 Problem Code Form       MTS-P01 Problem Code Form
+
+MTS-P01 Problem Code Form                                 Goes to
+                                                          stays on screen
+Button / option     What happens
+                                                          Goes to
+Save                Saves                                 stays on screen
+
+MTS-03 SLA & Escalation
+
+Button / option     What happens
+
+Save                Saves; approval required when set
+
+MTS-04 Technicians
+
+                                            Page 8 of 11
+Button / option   What happens                    Screen Inventory & Flows · Engineering Setup
+Add               Adds a row                                    Goes to
+Save              Saves                                         stays on screen
+                                                                stays on screen
+MTS-05 Locations  What happens
+                  Adds a row                                    Goes to
+ Button / option  Saves                                         stays on screen
+ Add                                                            stays on screen
+ Save
+                                                                Goes to
+MTS-06 Assets                                                   MTS-P02 Asset Form
+
+Button / option   What happens                                  Goes to
+Add asset         Opens MTS-P02 Asset Form                      stays on screen
+
+MTS-P02 Asset Form                                              Goes to
+                                                                stays on screen
+Button / option   What happens                                  stays on screen
+
+Save              Saves; prints QR                              Goes to
+                                                                stays on screen
+MTS-07 PM Schedules
+                                                                Goes to
+Button / option   What happens                                  stays on screen
+                                                                stays on screen
+Add               Adds a row
+                                                                Goes to
+Save              Saves                                         stays on screen
+                                                                stays on screen
+MTS-08 Guest Room PM
+                                                                Goes to
+Button / option   What happens                                  stays on screen
+                                                                stays on screen
+Save              Saves
+
+MTS-09 Utility Meters
+
+Button / option   What happens
+
+Add               Adds a row
+
+Save              Saves
+
+MTS-10 Contractors & AMC
+
+Button / option   What happens
+
+Add               Adds a row
+
+Save              Saves
+
+MTS-11 Compliance Items
+
+Button / option   What happens
+
+Add               Adds a row
+
+Save              Saves
+
+                                    Page 9 of 11
+MTS-12 Limits & Alerts                        Screen Inventory & Flows · Engineering Setup
+
+Button / option  What happens                               Goes to
+Save             Saves                                      stays on screen
+
+                               Page 10 of 11
+                                                                      Screen Inventory & Flows · Engineering Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (12)
+
+Code     Screen               Purpose                                 Opened from         Leads to
+                              Checklist.                              Menu: Setup Home    MTS-02, MTS-12,
+MTS-01   Engineering Setup                                                                MTS-X01, MTS-P03
+         Home                 Trades and problem codes with default   Menu: Categories &  MTS-P01
+                              priority.                               Problems; MTS-01
+MTS-02   Categories &         Response and completion targets by      Menu: SLA &         --
+         Problem Codes        priority and escalation levels.         Escalation
+                              Engineering staff profile.              Menu: Technicians   --
+MTS-03 SLA & Escalation       Public, back-of-house and plant         Menu: Locations     --
+                              locations (rooms from RSS).
+MTS-04   Technicians          Asset categories and the asset master.  Menu: Assets        MTS-P02
+MTS-05   Locations            Planned maintenance schedules and       Menu: PM            --
+                              checklists.                             Schedules
+MTS-06   Assets               Room PM checklist and rotation.         Menu: PM            --
+MTS-07   PM Schedules                                                 Schedules
+                                                                      Menu: Meters        --
+MTS-08 Guest Room PM                                                  Menu: Contractors   --
+                                                                      & AMC
+MTS-09   Utility Meters       Meters, units, thresholds and tariffs.  Menu: Compliance    --
+MTS-10   Contractors & AMC    Contractors and annual maintenance      Menu: Limits &      --
+                              contracts.                              Alerts; MTS-01
+MTS-11   Compliance Items     Statutory items and reminders.
+MTS-12   Limits & Alerts      Approval limits and alerts.
+
+Pop-up windows (3)
+
+Code     Pop-up                 Opened from         Purpose
+                                MTS-01              Import from Excel templates.
+MTS-P03  Import                 MTS-02              Create or edit a problem code.
+                                MTS-06              Create or edit an asset.
+MTS-P01  Problem Code Form
+
+MTS-P02  Asset Form
+
+Off-screen processes (2)
+
+Code     Process                Runs when           What it does
+
+MTS-X01 Setup validation        On MTS-01           Critical assets have PM; categories have problem
+                                                    codes; technicians have logins
+MTS-X02 Setup audit logger      Every change
+                                                    Old and new values
+
+Outputs and reports (2)
+
+Code     Name                   Content                               Format / filters
+                                                                      PDF
+MTS-O01  Asset and location QR  Labels
+         labels                                                       PDF / Excel
+
+MTS-O02 PM plan for the year    Schedules by month
+
+                                              Page 11 of 11
+

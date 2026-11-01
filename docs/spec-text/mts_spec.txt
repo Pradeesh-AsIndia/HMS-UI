@@ -1,0 +1,1046 @@
+HOTEL PMS / HMS
+
+Engineering Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Engineering Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   MTS (setup for MT)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                   Engineering Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Asset / contract record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up engineering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MTS-01 Engineering Setup Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MTS-P03 Import . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    MTS-02 Categories & Problem Codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    MTS-P01 Problem Code Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MTS-03 SLA & Escalation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    MTS-04 Technicians . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MTS-05 Locations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    MTS-06 Assets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    MTS-P02 Asset Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    MTS-07 PM Schedules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    MTS-08 Guest Room PM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    MTS-09 Utility Meters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    MTS-10 Contractors & AMC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    MTS-11 Compliance Items . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    MTS-12 Limits & Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+                                                                                         Page 2 of 22
+                                                                                                                                   Engineering Setup - Functional Specification
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 21
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 22
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+                                                                                         Page 3 of 22
+                                                              Engineering Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Engineering Setup module: trades and categories, problem codes with
+default priority, SLA by priority, technicians and shifts, locations (public and back-of-house areas),
+asset categories and the asset master, PM schedules and checklists, guest room PM checklist and
+rotation, utility meters and thresholds, contractors and AMC contracts, compliance items, cost rates
+and alerts used by Engineering & Maintenance (MT).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                          Out of scope (other modules, interfaces only)
+                                                              Vendor master and contracts accounting (Purchase /
+ In scope (Engineering Setup)                                 Accounts)
+ Setup home                                                   Store items for spares (Stores)
+
+ Trades / categories and problem codes with default           Rooms and floors (RSS / FDS)
+ priority
+ SLA targets by priority (response and completion) and
+ escalation
+ Technicians: trade, skills, shift, labour cost rate, mobile
+ login
+ Locations: public areas, back-of-house areas, plant
+ rooms (rooms come from RSS)
+ Asset categories and asset master (import)
+ PM schedules (calendar / run-hours) with checklists and
+ readings ranges
+ Guest room PM checklist and rotation days
+ Utility meters, units, thresholds, tariffs
+ Contractors and AMC contracts with visit schedules
+ Compliance items with authorities and reminder days
+ Cost rates, approval limits, alerts
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     MTS-nn main screens; MTS-nn-n sub-screens (tabs, steps, panels); MTS-Pnn pop-up windows;
+                MTS-Xnn background (off-screen) processes; MTS-Rnn reports; MTS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+                         Page 4 of 22
+                                                           Engineering Setup - Functional Specification
+
+1.4 Users and roles
+
+Role                 Typical person              Main use of the module
+                                                 All engineering settings
+Chief Engineer       Head of engineering         Approves SLA and limits
+                                                 Import, users, alerts
+GM                   General Manager
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module               What is shared
+
+Engineering &        Uses all settings.
+Maintenance (MT)
+
+Housekeeping Setup   Public areas list shared (HKS-07); problem categories shown on HK-P08.
+(HKS)
+
+Purchase / Accounts  Vendors, fixed asset link.
+
+                                             Page 5 of 22
+                                                                        Engineering Setup - Functional Specification
+
+2. Screen Inventory
+
+The Engineering Setup has 12 main screens, 0 sub-screens, 3 pop-up windows, 2 background
+processes and 2 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                 Type          Purpose                                    Opened from
+MTS-01   Engineering Setup      Setup hub     Checklist.                                 Menu
+         Home
+MTS-P03  Import                 Pop-up        Import from Excel templates.               MTS-01
+MTS-02   Categories & Problem   Setup list    Trades and problem codes with default      MTS-01
+         Codes                                priority.
+MTS-P01  Problem Code Form      Pop-up        Create or edit a problem code.             MTS-02
+MTS-03   SLA & Escalation       Setup         Response and completion targets by         Menu
+                                form          priority and escalation levels.
+MTS-04   Technicians            Setup list    Engineering staff profile.                 Menu
+MTS-05   Locations              Setup list    Public, back-of-house and plant locations  Menu
+                                              (rooms from RSS).
+MTS-06   Assets                 Setup list    Asset categories and the asset master.     Menu
+MTS-P02  Asset Form             Pop-up        Create or edit an asset.                   MTS-06
+MTS-07   PM Schedules           Setup list    Planned maintenance schedules and          Menu
+                                              checklists.
+MTS-08   Guest Room PM          Setup         Room PM checklist and rotation.            Menu
+                                form
+MTS-09   Utility Meters         Setup list    Meters, units, thresholds and tariffs.     Menu
+MTS-10   Contractors & AMC      Setup list    Contractors and annual maintenance         Menu
+                                              contracts.
+MTS-11   Compliance Items       Setup list    Statutory items and reminders.             Menu
+MTS-12   Limits & Alerts        Setup         Approval limits and alerts.                MTS-01
+                                form
+
+2.1 Background (off-screen) processes
+
+Code     Process                Runs when                 What it does
+
+MTS-X01 Setup validation        On MTS-01                 Critical assets have PM; categories have problem
+                                                          codes; technicians have logins
+
+MTS-X02 Setup audit logger      Every change              Old and new values
+
+2.2 Outputs and reports
+
+Code     Name                   Content                                       Format / filters
+                                                                              PDF
+MTS-O01  Asset and location QR  Labels
+         labels                                                               PDF / Excel
+
+MTS-O02 PM plan for the year    Schedules by month
+
+                                              Page 6 of 22
+                                                                                                                                   Engineering Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Engineering Setup connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                              Figure 1. Engineering Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item          Screen     Sub-items
+
+Setup Home         MTS-01     Checklist
+
+Categories & Problems MTS-02  Trades, problem codes
+
+SLA & Escalation   MTS-03     Targets and escalation
+
+Technicians        MTS-04     Technicians and rates
+
+Locations          MTS-05     Areas and plant rooms
+
+Assets             MTS-06     Asset categories and master
+
+PM Schedules       MTS-07     Schedules and checklists; MTS-08 room PM
+
+Meters             MTS-09     Meters and thresholds
+
+Contractors & AMC  MTS-10     Contracts
+
+Compliance         MTS-11     Compliance items
+
+Limits & Alerts    MTS-12     Cost rates, limits, alerts
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                              Page 7 of 22
+                                                                Engineering Setup - Functional Specification
+
+4. Workflows
+
+4.1 Asset / contract record
+
+                             Figure 2. Asset / contract record
+
+Status    Meaning                                               Set by          Can move to
+Active    In use / valid                                        Chief Engineer  Inactive, Expired
+Expired   Contract or warranty ended                            System          Active (renewed)
+Inactive  Disposed / not used                                   Chief Engineer  --
+
+4.2 Setting up engineering
+
+                                                                        Figure 3. Setting up engineering
+
+1. Categories and problem codes are entered (MTS-02); SLA targets and escalation approved (MTS-03).
+2. Technicians get profiles and logins (MTS-04); locations are created (MTS-05).
+3. Assets are imported (MTS-06) with QR labels; PM schedules created for critical assets (MTS-07); room
+
+     PM rotation set (MTS-08).
+4. Meters, contracts and compliance items are entered (MTS-09 to MTS-11); limits and alerts set
+
+     (MTS-12).
+5. Validation passes; PM jobs are generated for the first month.
+
+Screen path: MTS-02  MTS-03  MTS-04  MTS-05  MTS-06  MTS-07  MTS-08  MTS-09  MTS-10  MTS-11 
+MTS-12  MTS-01
+
+                                      Page 8 of 22
+                                                             Engineering Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+MTS-01 Engineering Setup Home
+
+Type              Setup hub
+Purpose           Checklist.
+Used by           Chief Engineer, Administrator
+Opened from       Menu: Setup Home
+Leads to          MTS-02, MTS-12, MTS-X01, MTS-P03
+
+Item              What it shows / does
+Cards
+                  Categories, problem codes, SLA, technicians with logins, locations, assets imported,
+                  PM schedules for critical assets, room PM, meters, contracts, compliance items
+
+Buttons and options (action flow)
+
+             MTS-01 Engineering Setup Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option   What happens                               Goes to
+Open card         Opens MTS-02 to MTS-12                     MTS-02, MTS-12
+Validate          Runs MTS-X01                               MTS-X01
+Import assets     Opens MTS-P03 Import                       MTS-P03
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Import assets, PM schedules, meters from Excel
+MTS-P03   Import
+
+Data flow of this screen
+
+Reads             Shows: Cards
+
+Writes            Nothing (view only)
+
+Sends to          MTS-02, MTS-12, MTS-X01, MTS-P03
+
+                                               Page 9 of 22
+                                                                    Engineering Setup - Functional Specification
+
+MTS-P03 Import
+
+Type               Pop-up
+Purpose            Import from Excel templates.
+Used by            Administrator
+Part of            MTS-01 Engineering Setup Home
+Opened from        MTS-01
+
+Field                  Type      Req      Rules / validation                              Default / source
+                                 .
+Template               Dropdown           Assets, PM schedules, Meters, Problem codes     --
+File                   File      M        .xlsx                                           --
+
+                                 M
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                       Goes to
+                                                                                          --
+Validate / Import      Validates rows then imports
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Template; File
+
+Sends to           --
+
+MTS-02 Categories & Problem Codes
+
+Type               Setup list
+Purpose            Trades and problem codes with default priority.
+Used by            Chief Engineer
+Opened from        Menu: Categories & Problems; MTS-01
+Leads to           MTS-P01
+
+Field                  Type      Req      Rules / validation                              Default / source
+Category / trade       Text      .                                                        --
+                                 M        Electrical, Plumbing, HVAC, Carpentry, Civil /
+Problem code           Text               painting, IT / TV / Wi-Fi, Kitchen equipment,   --
+                                 M        Laundry equipment, Lifts, Fire & safety, Pest
+Default priority       Dropdown           control                                         Normal
+Guest-facing           Toggle    M                                                        On
+                                 O        e.g. AC not cooling, AC noisy, Tap leaking,
+                                          WC flush not working, No hot water, Light
+                                          fused, TV no signal, Wi-Fi not working, Door
+                                          lock battery, Safe not opening, Curtain track
+                                          broken, Seepage
+
+                                          Emergency, High, Normal, Low
+
+                                          Shown to front desk / housekeeping pickers
+
+Buttons and options (action flow)
+
+          MTS-02 Categories & Problem Codes: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                         Page 10 of 22
+                                                             Engineering Setup - Functional Specification
+
+Button / option        What happens                                                      Goes to
+Add problem            Opens MTS-P01 Problem Code Form                                   MTS-P01
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Create or edit a problem code
+MTS-P01   Problem Code Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Category / trade; Problem code; Default priority; Guest-facing
+
+Sends to         MTS-P01
+
+MTS-P01 Problem Code Form
+
+Type             Pop-up
+Purpose          Create or edit a problem code.
+Used by          Chief Engineer
+Part of          MTS-02 Categories & Problem Codes
+Opened from      MTS-02
+
+Field                  Type   Req     Rules / validation                                 Default / source
+                              .       --                                                 --
+Category / code /      Mixed
+description / default         M                                                               Goes to
+priority /                                                                                    --
+guest-facing
+
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Category / code / description / default priority / guest-facing
+
+Sends to         --
+
+MTS-03 SLA & Escalation
+
+Type             Setup form
+Purpose          Response and completion targets by priority and escalation levels.
+Used by          Chief Engineer (edit), GM (approve)
+Opened from      Menu: SLA & Escalation
+
+Field                  Type   Req     Rules / validation                                 Default / source
+Priority rows          Grid   .
+                                      Response minutes and completion hours per          Emergency 15 / 2;
+                              M       priority                                           High 30 / 4; Normal
+                                                                                         120 / 24; Low 1440 /
+SLA pause reasons      Multi-selec M  Guest asked to wait, DND, Waiting parts            168
+                       t              (optional)
+                                                                                         Guest asked to wait,
+                                                                                         DND
+
+                                              Page 11 of 22
+                                                                   Engineering Setup - Functional Specification
+
+Field                  Type         Req        Rules / validation                      Default / source
+Escalation levels      Grid         .
+Auto-verify after                   M          Level 1 Shift Engineer at 80% of time; Level 2 --
+                       Number                  Chief Engineer at 100%; Level 3 Duty
+                       (hours)      M          Manager at 150%
+
+                                               Non-guest jobs                          24
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                               Goes to
+                                                                                                  --
+Save                   Saves; approval required when set
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Priority rows; SLA pause reasons; Escalation levels; Auto-verify after
+
+Sends to           --
+
+MTS-04 Technicians
+
+Type               Setup list
+Purpose            Engineering staff profile.
+Used by            Chief Engineer
+Opened from        Menu: Technicians
+
+Field                  Type         Req        Rules / validation                      Default / source
+                                    .
+Staff                  Lookup       M          From HR                                 --
+Trades / skills        Multi-selec  M          --                                      --
+                       t
+Default shift          Dropdown     M          Shift codes                             --
+Labour rate per hour   Currency     O          For job cost                            --
+Mobile login           Display      A          --                                      --
+
+Buttons and options (action flow)                                                           Goes to
+                                                                                            --
+Button / option        What happens                                                         --
+
+Add                    Adds a row
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              Shows: Mobile login
+
+Writes             Saves: Staff; Trades / skills; Default shift; Labour rate per hour
+
+Sends to           --
+
+                                               Page 12 of 22
+                                                                      Engineering Setup - Functional Specification
+
+MTS-05 Locations
+
+Type             Setup list
+Purpose          Public, back-of-house and plant locations (rooms from RSS).
+Used by          Chief Engineer
+Opened from      Menu: Locations
+
+Field                  Type        Req  Rules / validation                            Default / source
+Location               Text        .
+                                   M    Lobby, restaurant, kitchen, laundry, plant    --
+Type                   Dropdown
+Floor                  Dropdown    M    room, DG room, pump room, STP, terrace, lift
+QR                     Auto        O
+                                   A    machine room, car park, staff areas
+
+                                        Public, Back of house, Plant                  --
+
+                                        --                                            --
+
+                                        Label for scanning                            --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                       Goes to
+                                                                                          --
+Add                    Adds a row                                                         --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Location; Type; Floor
+
+Sends to         --
+
+MTS-06 Assets
+
+Type             Setup list
+
+Purpose          Asset categories and the asset master.
+
+Used by          Chief Engineer
+
+Opened from      Menu: Assets
+
+Leads to         MTS-P02
+
+Field                  Type        Req  Rules / validation                            Default / source
+                       Text        .
+Asset no.              Text /      M    Unique                                        --
+Name / category        Dropdown    M
+                                        Categories: DG set, Transformer, Panel, UPS, --
+Location               Lookup      M    Chiller / VRV outdoor, AHU / FCU, Split AC,
+Make / model / serial  Text        O    Pump, Boiler / heat pump, Lift, Fire pump /
+/ capacity             Date        O    sprinkler, Fire alarm panel, STP, WTP, Kitchen
+Install date /         Lookup      O    equipment, Laundry machine, Cold room, TV,
+warranty until         Lookup      O    Door lock, Safe
+AMC contract           Toggle      O
+Fixed asset link                        Location or room                              --
+Critical
+                                        --                                            --
+
+                                        --                                            --
+
+                                        MTS-10                                        --
+
+                                        Accounts fixed asset no.                      --
+
+                                        Critical assets must have PM                  --
+
+                                               Page 13 of 22
+                                                                        Engineering Setup - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option      MTS-06 Assets: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Add asset               What happens                                                           MTS-P02
+                        Opens MTS-P02 Asset Form
+
+Sub-screens and pop-ups
+
+Code      Name                  Type       Purpose
+                                Pop-up     Create or edit an asset
+MTS-P02   Asset Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Asset no.; Name / category; Location; Make / model / serial / capacity; Install date /
+                 warranty until; AMC contract; Fixed asset link; Critical
+
+Sends to         MTS-P02
+
+MTS-P02 Asset Form
+
+Type             Pop-up
+Purpose          Create or edit an asset.
+Used by          Chief Engineer
+Part of          MTS-06 Assets
+Opened from      MTS-06
+
+Field                 Type      Req        Rules / validation                                  Default / source
+Fields                Form      .          As in MTS-06 plus documents                         --
+
+                                M                                                                   Goes to
+                                                                                                    --
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Save                  Saves; prints QR
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Fields
+
+Sends to         --
+
+                                           Page 14 of 22
+                                                                  Engineering Setup - Functional Specification
+
+MTS-07 PM Schedules
+
+Type               Setup list
+
+Purpose            Planned maintenance schedules and checklists.
+
+Used by            Chief Engineer
+
+Opened from        Menu: PM Schedules
+
+Field                  Type        Req  Rules / validation                            Default / source
+Schedule               Text        .
+                                        e.g. DG weekly run, DG monthly service, AHU --
+Assets / category                  M    filter clean, Chiller quarterly, Lift monthly
+Frequency                               (AMC), Fire extinguisher check, Water tank
+Window (� days)                         cleaning, Pump check
+Checklist
+Done by                Multi-selec M    --                                            --
+                       t
+                                        Daily, Weekly, Monthly, Quarterly,            --
+                       Dropdown M       Half-yearly, Yearly, Every N run-hours        3
+                                                                                      --
+                       Number      M    --                                            In-house
+
+                       Grid        M    Item, type (pass / fail / reading), normal
+                                        range
+                       Radio       M
+                                        In-house, AMC contractor
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                       Goes to
+                                                                                          --
+Add                    Adds a row                                                         --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Schedule; Assets / category; Frequency; Window (� days); Checklist; Done by
+
+Sends to           --
+
+MTS-08 Guest Room PM
+
+Type               Setup form
+
+Purpose            Room PM checklist and rotation.
+
+Used by            Chief Engineer, Executive Housekeeper
+
+Opened from        Menu: PM Schedules
+
+Field                  Type        Req  Rules / validation                            Default / source
+                                   .
+Rotation (days)        Number      M    Every room once in N days                     90
+Hours per room         Number      M                                                  2
+Checklist              Grid        M    OOS hours                                     --
+
+                                        Lights and switches, AC and thermostat, TV
+                                        and channels, Wi-Fi, Phone, Door lock and
+                                        closer, Peephole, Safe, Minibar fridge, Taps
+                                        and shower, WC flush, Drain, Sealant and
+                                        grout, Exhaust fan, Water heater, Curtains,
+                                        Furniture, Smoke detector, Sprinkler head
+                                        clear
+
+Buttons and options (action flow)
+
+                                            Page 15 of 22
+                                                                    Engineering Setup - Functional Specification
+
+Button / option         What happens                                                         Goes to
+Save                    Saves                                                                --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Rotation (days); Hours per room; Checklist
+
+Sends to         --
+
+MTS-09 Utility Meters
+
+Type             Setup list
+Purpose          Meters, units, thresholds and tariffs.
+Used by          Chief Engineer
+Opened from      Menu: Meters
+
+Field                   Type        Req  Rules / validation                              Default / source
+                        Text        .                                                    --
+Meter                               M    KSEB main HT / LT, sub-meters (kitchen,
+                        Dropdown         laundry, rooms block), DG kWh, DG run           --
+Unit                    Number      M    hours, Water inlet, Borewell, LPG, Diesel tank  1
+Multiplying factor      Number      O    kWh, kVAh, hours, kL, kg, litres                20
+Abnormal threshold                  M    CT ratio
+(%)                                      Over 7-day average
+Tariff / cost per unit
+                        Currency O       --                                              --
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                         Goes to
+                                                                                             --
+Add                     Adds a row                                                           --
+
+Save                    Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Meter; Unit; Multiplying factor; Abnormal threshold (%); Tariff / cost per unit
+
+Sends to         --
+
+MTS-10 Contractors & AMC
+
+Type             Setup list
+Purpose          Contractors and annual maintenance contracts.
+Used by          Chief Engineer
+Opened from      Menu: Contractors & AMC
+
+Field                   Type        Req  Rules / validation                              Default / source
+Contract                Text        .
+                                    M    Lift AMC, DG AMC, AC / VRV AMC, Fire system --
+Vendor                  Lookup           AMC, Pest control, Water treatment, Kitchen
+Period                  Date        M    equipment AMC, CCTV
+                        range       M
+                                         Vendor master (Purchase)                        --
+
+                                         --                                              --
+
+                                             Page 16 of 22
+                                                                     Engineering Setup - Functional Specification
+
+Field                 Type         Req  Rules / validation                              Default / source
+                                   .
+Covered assets        Multi-selec  M    --                                              --
+                      t
+Visit frequency       Dropdown     M    Monthly, Quarterly, On call                     --
+Response time         Text         O    As per contract                                 --
+Contract value /      Currency /   O    --                                              --
+document              File
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Add                   Adds a row                                                        --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Contract; Vendor; Covered assets; Visit frequency; Response time; Contract value /
+                  document
+
+Sends to          --
+
+MTS-11 Compliance Items
+
+Type              Setup list
+Purpose           Statutory items and reminders.
+Used by           Chief Engineer
+Opened from       Menu: Compliance
+
+Field                 Type         Req  Rules / validation                              Default / source
+Item                  Text         .                                                    --
+                                   M    Fire NOC, Lift licence, Electrical inspection,
+Authority             Text              PCB consent to operate (air / water), STP       --
+Frequency / validity  Text         M    analysis, Water potability test, Fire drill,    --
+Reminder days         Number       M    Extinguisher refill, Legal metrology, Pest      60, 30, 7
+                      list         M    control certificate                             Chief Engineer
+Owner                 Lookup            --
+                                        --                                                   Goes to
+                                        --                                                   --
+                                                                                             --
+                                   M    --
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Add                   Adds a row
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Item; Authority; Frequency / validity; Reminder days; Owner
+
+Sends to          --
+
+                                                  Page 17 of 22
+MTS-12 Limits & Alerts                                         Engineering Setup - Functional Specification
+
+Type             Setup form                                                             Default / source
+Purpose          Approval limits and alerts.                                            25,000
+Used by          Chief Engineer, GM                                                     10,000
+Opened from      Menu: Limits & Alerts; MTS-01                                          --
+
+Field                 Type      Req  Rules / validation
+                      Currency  .    --
+Contractor job limit  Currency
+without approval      Grid      M
+Parts value per job
+without approval                M    --
+Alert recipients
+                                M    Per alert type
+
+Buttons and options (action flow)
+
+                 MTS-12 Limits & Alerts: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                  Goes to
+Save                  Saves                                                                         --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Contractor job limit without approval; Parts value per job without approval; Alert
+                 recipients
+
+Sends to         --
+
+                                                Page 18 of 22
+                                                        Engineering Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                      Figure 4. Engineering Setup data flow with other modules
+
+From                  To                 Data passed                                          When
+                      Engineering Setup  Staff                                                Daily
+HR & Payroll          Engineering Setup  Vendors                                              On change
+                      Engineering Setup  Rooms                                                On change
+Purchase
+                      Engineering &      All settings                                         On save
+Reservation           Maintenance        Problem categories for HK-P08 / HM-P02
+Setup                                                                                         On save
+                      Housekeeping
+Engineering
+Setup
+
+Engineering
+Setup
+
+Event                 Data written                      Who uses it
+Setting saved         Audit line                        MT
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Category / Problem / SLA / Technician / Location / Asset / PMSchedule /
+RoomPMSetting / Meter / Contract / ComplianceItem
+
+Engineering masters.
+
+Field                 Type               Notes
+
+Problem               record             category, code, description, priority, guest_facing
+
+SLA                   record             priority, response_min, complete_hours, pause_reasons, escalation
+
+                                         (json)
+
+Technician            record             employee_id, trades, shift, rate
+
+Asset                 record             asset_no, name, category, location, make, model, serial, capacity,
+                                         install, warranty, contract_id, fa_link, critical
+
+PMSchedule            record             name, assets, frequency, window, checklist (json), done_by
+
+Meter                 record             name, unit, factor, threshold, tariff
+
+Contract              record             name, vendor, period, assets, visits, response, value, file
+
+ComplianceItem        record             item, authority, frequency, reminders, owner
+
+                                         Page 19 of 22
+7. Business Rules                                           Engineering Setup - Functional Specification
+
+No.    Rule                                                                            Channel
+BR-01  Critical assets must have at least one PM schedule.                             Approvals inbox
+BR-02  SLA changes need GM approval.
+BR-03  Masters in use are deactivated, not deleted.
+
+8. Notifications and Messages
+
+Trigger                       Who is notified
+SLA change awaiting approval  GM
+
+                              Page 20 of 22
+                                                            Engineering Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                   Chief Eng.          GM                    Admin
+All engineering masters
+SLA and limits                                                 R                     
+Import                                                    Approve                    
+                                                                                     
+                                                               --
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Equipment list, AMC contracts and licences; meters; SLA targets; technicians by trade.
+
+                                             Page 21 of 22
+                                         Engineering Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item              Where it comes from    How it is covered here
+Work orders, PM   Presentation slide 11  MT uses MTS
+
+Request types to  FDS-17                 Problem codes map to request types
+Engineering
+
+13.1 Research sources
+
+� Oxmaint - Hotel engineering preventive maintenance program -
+
+    https://oxmaint.com/blog/post/hotel-engineering-preventive-maintenance-program
+
+                          Page 22 of 22
+

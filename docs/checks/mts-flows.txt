@@ -1,0 +1,13 @@
+# MTS Part F workflow F1 – checked by: python tools/flow-check.py docs/checks/mts-flows.txt
+F1a Problems and SLA: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-02-categories-and-problem-codes/ -> #mts-p01 -> #added
+F1b SLA to the GM: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-03-sla-and-escalation/ -> #saved -> /reservation/rs-20-approvals/
+F1c Technicians and locations: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-04-technicians/ -> #added
+F1d Locations with QR: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-05-locations/ -> #added
+F1e Assets imported with QR: /engineering-setup/mts-01-engineering-setup-home/ -> #mts-p03 -> #imported
+F1f Asset form and labels: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-06-assets/ -> #mts-p02 -> #added -> /engineering-setup/mts-o01-asset-and-location-qr-labels/
+F1g PM for critical assets and room PM: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-07-pm-schedules/ -> #added -> /engineering-setup/mts-08-guest-room-pm/ -> #saved
+F1h Meters, contracts, compliance, limits: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-09-utility-meters/ -> #added
+F1i Contracts: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-10-contractors-and-amc/ -> #added
+F1j Compliance: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-11-compliance-items/ -> #added
+F1k Limits: /engineering-setup/mts-01-engineering-setup-home/ -> /engineering-setup/mts-12-limits-and-alerts/ -> #saved
+F1l Validate and plan: /engineering-setup/mts-01-engineering-setup-home/ -> #validated -> /engineering-setup/mts-07-pm-schedules/ -> /engineering-setup/mts-o02-pm-plan-for-the-year/
