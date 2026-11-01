@@ -1,0 +1,71 @@
+/* ln-03-pantry-par-issue.css: one issue form per floor pantry chosen by :target tabs (floor 3 default – the lowest), issue all floors list. */
+.pq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.pq-tabs__t {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pi-f,
+.pi-all {
+  display: none;
+}
+
+.pi:not(:has(:is(#f1, #f2, #f3, #f4, #f5, #all-floors):target)) .pi-f--f3,
+.pi:has(#f1:target) .pi-f--f1,
+.pi:has(#f2:target) .pi-f--f2,
+.pi:has(#f3:target) .pi-f--f3,
+.pi:has(#f4:target) .pi-f--f4,
+.pi:has(#f5:target) .pi-f--f5,
+.pi:has(#all-floors:target) .pi-all {
+  display: block;
+}
+
+.pi:not(:has(:is(#f1, #f2, #f3, #f4, #f5, #all-floors):target)) .pq-tabs__t[data-t="f3"],
+.pi:has(#f1:target) .pq-tabs__t[data-t="f1"],
+.pi:has(#f2:target) .pq-tabs__t[data-t="f2"],
+.pi:has(#f3:target) .pq-tabs__t[data-t="f3"],
+.pi:has(#f4:target) .pq-tabs__t[data-t="f4"],
+.pi:has(#f5:target) .pq-tabs__t[data-t="f5"] {
+  background: var(--em-700);
+  color: #fff;
+}
+
+.pi-sig {
+  margin-top: 12px;
+}
+
+.pi-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.rp-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rp-acts .fd-muted {
+  margin-right: auto;
+  font-size: 12.5px;
+}

@@ -1,0 +1,57 @@
+/* ln-10-uniform-room.css: pending requests, uniform room stock, employees with entitlement / issued / replacement due, LN-P05 per employee. */
+.ur-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 16px;
+}
+
+.ur-req {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ur-req li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ur-req small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ur-stock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+}
+
+.ur-stock li {
+  display: grid;
+}
+
+.ur-stock b {
+  font-size: 18px;
+}
+
+body:has(#saved:target) #t-saved { display: flex; animation: av-rise 320ms var(--ease); }
+#ln-p05:has(#p05-emp-2008:target) .pc--emp-2008 { display: flex; }
+#ln-p05:has(#p05-emp-2009:target) .pc--emp-2009 { display: flex; }
+#ln-p05:has(#p05-emp-2010:target) .pc--emp-2010 { display: flex; }
+#ln-p05:has(#p05-emp-2011:target) .pc--emp-2011 { display: flex; }
+#ln-p05:has(#p05-emp-2016:target) .pc--emp-2016 { display: flex; }
+#ln-p05:has(#p05-emp-2020:target) .pc--emp-2020 { display: flex; }
+#ln-p05:has(#p05-emp-3020:target) .pc--emp-3020 { display: flex; }
+#ln-p05:has(#p05-emp-3063:target) .pc--emp-3063 { display: flex; }
+#ln-p05:has(#p05-emp-3104:target) .pc--emp-3104 { display: flex; }
+#ln-p05:has(#p05-emp-3112:target) .pc--emp-3112 { display: flex; }
+#ln-p05:has(#p05-emp-3088:target) .pc--emp-3088 { display: flex; }

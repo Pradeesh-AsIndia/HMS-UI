@@ -105,3 +105,5 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - **Minibar Module build (user 2026-10-31)** – HTML + CSS only, follow `docs/MB_BUILD_INSTRUCTIONS.md` and `docs/MB_BUILD_TRACKER.md` (demo story `docs/MB_DEMO_DATA.md`, spec text `docs/spec-text/mb_*.txt`). Pages in `minibar/mb-NN-name/`, Minibar sidebar group on every page; styles `css/aviv/minibar.css` + `laundry.css` patterns.
 
 - **Linen & Amenities Setup build (user 2026-10-31)** – HTML + CSS only, follow `docs/LNS_BUILD_INSTRUCTIONS.md` and `docs/LNS_BUILD_TRACKER.md` (demo `docs/LNS_DEMO_DATA.md`, spec `docs/spec-text/lns_*.txt`). Pages in `linen-and-amenities-setup/lns-NN-name/`; sidebar item "Linen Setup" in the Setup group. Item codes LN-101… follow HKS-09; uniform codes follow LA-09.
+
+- **Linen & Amenities Module build (user 2026-11-01)** – HTML + CSS only, follow `docs/LN_BUILD_INSTRUCTIONS.md` and `docs/LN_BUILD_TRACKER.md` (demo `docs/LN_DEMO_DATA.md`, spec `docs/spec-text/ln_*.txt`). Pages in `linen-and-amenities/ln-NN-name/`; Linen sidebar group; styles `css/aviv/laundry.css` + `css/aviv/linen.css`.

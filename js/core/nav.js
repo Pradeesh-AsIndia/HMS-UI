@@ -113,6 +113,19 @@ export const NAV = [
     { code: "MB-08", label: "Stock Count", icon: "clipboard-list", href: "/minibar/mb-08-minibar-stock-count/" },
     { code: "MB-09", label: "Reports", icon: "bar-chart", href: "/minibar/mb-09-minibar-reports/" },
   ] },
+  { id: "linen", label: "Linen", items: [
+    { code: "LN-01", label: "Dashboard", icon: "layout-dashboard", href: "/linen-and-amenities/ln-01-linen-and-amenities-dashboard/" },
+    { code: "LN-02", label: "Stock", icon: "layers", href: "/linen-and-amenities/ln-02-stock-by-location/" },
+    { code: "LN-03", label: "Pantry Issue", icon: "send", href: "/linen-and-amenities/ln-03-pantry-par-issue/" },
+    { code: "LN-04", label: "Amenities", icon: "gift", href: "/linen-and-amenities/ln-04-amenity-issues/" },
+    { code: "LN-05", label: "Discard", icon: "file-minus", href: "/linen-and-amenities/ln-05-linen-discard/" },
+    { code: "LN-06", label: "Counts", icon: "clipboard-list", href: "/linen-and-amenities/ln-06-physical-count/" },
+    { code: "LN-07", label: "Par & Reorder", icon: "gauge", href: "/linen-and-amenities/ln-07-par-monitor-and-reorder/" },
+    { code: "LN-08", label: "Requisitions", icon: "inbox", href: "/linen-and-amenities/ln-08-store-requisitions/" },
+    { code: "LN-09", label: "Consumption", icon: "bar-chart", href: "/linen-and-amenities/ln-09-amenity-consumption/" },
+    { code: "LN-10", label: "Uniform Room", icon: "id-card", href: "/linen-and-amenities/ln-10-uniform-room/" },
+    { code: "LN-11", label: "Reports", icon: "file-text", href: "/linen-and-amenities/ln-11-linen-and-amenities-reports/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -136,7 +149,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|LNS|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -148,6 +161,7 @@ export function navParent(code) {
   if (main.startsWith("HK-")) return "HK-01";
   if (main.startsWith("LA-")) return "LA-01";
   if (main.startsWith("MB-")) return "MB-01";
+  if (main.startsWith("LN-")) return "LN-01";
   return "";
 }
 

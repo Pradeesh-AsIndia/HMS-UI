@@ -1,0 +1,13 @@
+# LN Part F workflows – checked by: python tools/flow-check.py docs/checks/ln-flows.txt
+F1a Pantry top-up: /linen-and-amenities/ln-01-linen-and-amenities-dashboard/ -> /linen-and-amenities/ln-03-pantry-par-issue/ -> #f3 -> /linen-and-amenities/ln-o01-pantry-issue-slip/#f3
+F1b All floors: /linen-and-amenities/ln-03-pantry-par-issue/ -> #all-floors -> /linen-and-amenities/ln-o01-pantry-issue-slip/#all
+F1c Stock after the issue: /linen-and-amenities/ln-03-pantry-par-issue/ -> /linen-and-amenities/ln-02-stock-by-location/ -> #p01-ln-101 -> #exported
+F1d Transfer: /linen-and-amenities/ln-02-stock-by-location/ -> #p03-ln-101 -> #transferred
+F2a Discard from the laundry: /laundry/la-06-house-linen-exchange/ -> /linen-and-amenities/ln-05-linen-discard/#p04-new -> #submitted
+F2b Approve: /linen-and-amenities/ln-05-linen-discard/ -> #approved-034 -> /linen-and-amenities/ln-o03-discard-note/#d034
+F3a Count: /linen-and-amenities/ln-01-linen-and-amenities-dashboard/ -> /linen-and-amenities/ln-06-physical-count/ -> /linen-and-amenities/ln-o02-count-sheet/ -> /linen-and-amenities/ln-06-physical-count/ -> #started -> #submitted
+F3b Reorder: /linen-and-amenities/ln-01-linen-and-amenities-dashboard/ -> /linen-and-amenities/ln-07-par-monitor-and-reorder/ -> /housekeeping-setup/coming-next/#PR-02
+VIP amenities: /housekeeping/hk-23-vip-and-special-preparations/ -> /linen-and-amenities/ln-04-amenity-issues/#p02-512 -> /housekeeping/hk-23-vip-and-special-preparations/#amen-issued
+Requisitions: /linen-and-amenities/ln-01-linen-and-amenities-dashboard/ -> /linen-and-amenities/ln-08-store-requisitions/ -> #received-0423
+Uniforms: /laundry/la-09-uniform-exchange/ -> /linen-and-amenities/ln-10-uniform-room/ -> #p05-emp-3063 -> #saved
+Reports: /linen-and-amenities/ln-01-linen-and-amenities-dashboard/ -> /linen-and-amenities/ln-11-linen-and-amenities-reports/ -> /linen-and-amenities/ln-r01-linen-inventory-and-par/ -> #exported
