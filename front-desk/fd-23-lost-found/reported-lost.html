@@ -462,6 +462,44 @@
             </a>
             </div>
           </details>
+          <details class="nav__sub" data-group="lostfound">
+            <summary class="nav__item nav__group">Lost &amp; Found<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/lost-and-found/lf-01-lost-and-found-dashboard/" data-nav="LF-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-02-found-items-register/" data-nav="LF-02" title="Found Items">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span class="nav__label">Found Items</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-04-lost-reports/" data-nav="LF-04" title="Lost Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Lost Reports</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-05-matching/" data-nav="LF-05" title="Matching">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#link"/></svg>
+              <span class="nav__label">Matching</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-06-storage-and-locations/" data-nav="LF-06" title="Storage">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Storage</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-07-disposal/" data-nav="LF-07" title="Disposal">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-minus"/></svg>
+              <span class="nav__label">Disposal</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-08-valuables-safe-log/" data-nav="LF-08" title="Safe Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Safe Log</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-09-lost-and-found-reports/" data-nav="LF-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
           <details class="nav__sub" data-group="tools">
             <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
@@ -545,6 +583,10 @@
             <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
               <span>New Request</span>
+            </a>
+            <a class="pv__item" href="/lost-and-found/lf-02-found-items-register/#lf-p01">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span>Found Item</span>
             </a>
           </div>
           <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
@@ -699,6 +741,12 @@
               </div>
             </div>
           </header>
+          <div class="fd-banner fd-banner--info" data-code="FD-23-lf">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+            <div class="fd-banner__t">
+              <strong>Front desk view of the Lost &amp; Found register</strong>The same items and lost reports are kept by housekeeping in the Lost &amp; Found module – full register, matching, storage, disposal and the valuables safe log. <a class="fd-link" href="/lost-and-found/lf-02-found-items-register/" data-leads-to="LF-02">Found items</a> · <a class="fd-link" href="/lost-and-found/lf-04-lost-reports/" data-leads-to="LF-04">Lost reports</a> · <a class="fd-link" href="/lost-and-found/lf-05-matching/" data-leads-to="LF-05">Matching</a>
+            </div>
+          </div>
           <section class="arr-deck" data-code="FD-23-deck" aria-label="Lost and found views and filters">
             <nav class="ltabs" aria-label="Sections">
               <div class="ltabs__list">
@@ -732,12 +780,12 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="dt__td nw"><strong>LF-2026-0011</strong><span class="fd-sub">reported 22 Oct 09:15</span></td>
+                    <td class="dt__td nw"><strong>LR-2026-0028</strong><span class="fd-sub">reported 22 Oct 09:15</span></td>
                     <td class="dt__td">
                       <strong>Valuable</strong>
                       <span class="fd-sub">Black leather wallet, left in the room at check-out</span>
                       <a class="fd-flag fd-flag--group" id="m-0011" href="/front-desk/fd-23-lost-found/#m-0007" title="A found item matches this report">
-                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>Possible match LF-2026-0007</a>
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>Possible match LF-2026-0107</a>
                     </td>
                     <td class="dt__td">Room 411</td>
                     <td class="dt__td">Mr Sanjay Joseph<span class="fd-sub">FK-10018</span>
@@ -759,7 +807,7 @@
                     </td>
                   </tr>
                   <tr>
-                    <td class="dt__td nw"><strong>LF-2026-0012</strong><span class="fd-sub">reported 22 Oct 09:25</span></td>
+                    <td class="dt__td nw"><strong>LR-2026-0029</strong><span class="fd-sub">reported 22 Oct 09:25</span></td>
                     <td class="dt__td"><strong>Valuable</strong><span class="fd-sub">Silver jhumka earring, one piece</span></td>
                     <td class="dt__td">Pool area</td>
                     <td class="dt__td">Mrs Isha Naidu<span class="fd-sub">FK-10123</span>
@@ -860,7 +908,7 @@
               <div class="modal__head">
                 <div>
                   <h2 class="modal__title" id="FD-P40-t">Lost / found item entry</h2>
-                  <p class="modal__desc">A new item gets the next number LF-2026-0013 and a possible match with a lost report is shown.</p>
+                  <p class="modal__desc">A new item gets the next number LF-2026-0113 and a possible match with a lost report is shown.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
                   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
@@ -1028,7 +1076,7 @@
           <div class="fd-toast" id="entered" role="status" aria-live="polite">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
             <div class="fd-toast__text">
-              Report saved – LF-2026-0013<small>The guest's report is listed and compared with the found items.</small>
+              Report saved – LF-2026-0113<small>The guest's report is listed and compared with the found items.</small>
             </div>
             <a class="fd-toast__x" href="#main" aria-label="Dismiss">
               <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>

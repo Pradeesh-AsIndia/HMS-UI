@@ -1,0 +1,133 @@
+/* lf-05-matching.css: one card per open lost report with its suggested found items, score ring, reasons, Confirm match / Not a match after-states. */
+.mtw {
+  gap: 14px;
+}
+
+.mt-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mt-r {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.mt-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mt-s {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.3fr) 110px minmax(200px, 1.4fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mt-s--weak {
+  opacity: 0.7;
+}
+
+.mt-score {
+  display: grid;
+  justify-items: start;
+}
+
+.mt-score b {
+  font-size: 20px;
+  color: var(--em-700);
+}
+
+.mt-score small {
+  color: var(--ink-3);
+  font-size: 11.5px;
+}
+
+.mt-score::after {
+  display: block;
+  width: 90px;
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--em-600) calc(var(--p) * 1%), var(--line) 0);
+  content: "";
+}
+
+.mt-why {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.mt-why li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mt-a {
+  display: flex;
+  gap: 6px;
+}
+
+.mt-a form {
+  margin: 0;
+}
+
+.mt-hidden {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.mt-none {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.mt--new {
+  display: none;
+}
+
+.mtw:has(#r-0030:target) .mt--new {
+  display: grid;
+  box-shadow: 0 0 0 2px var(--em-600);
+}
+.mtw:has(#nm-0028-0107:target) #s-0028-0107 { opacity: 0.55; }
+.mtw:has(#nm-0028-0107:target) #s-0028-0107 > :is(.mt-a, .mt-why) { display: none; }
+.mtw:has(#nm-0028-0107:target) #s-0028-0107 > .mt-hidden { display: inline-flex; }
+.mtw:has(#nm-0028-0107:target) #t-nm-0028-0107 { display: flex; animation: av-rise 320ms var(--ease); }
+.mtw:has(#nm-0028-0108:target) #s-0028-0108 { opacity: 0.55; }
+.mtw:has(#nm-0028-0108:target) #s-0028-0108 > :is(.mt-a, .mt-why) { display: none; }
+.mtw:has(#nm-0028-0108:target) #s-0028-0108 > .mt-hidden { display: inline-flex; }
+.mtw:has(#nm-0028-0108:target) #t-nm-0028-0108 { display: flex; animation: av-rise 320ms var(--ease); }
+.mtw:has(#nm-0026-0110:target) #s-0026-0110 { opacity: 0.55; }
+.mtw:has(#nm-0026-0110:target) #s-0026-0110 > :is(.mt-a, .mt-why) { display: none; }
+.mtw:has(#nm-0026-0110:target) #s-0026-0110 > .mt-hidden { display: inline-flex; }
+.mtw:has(#nm-0026-0110:target) #t-nm-0026-0110 { display: flex; animation: av-rise 320ms var(--ease); }
+.mtw:has(#nm-0030-0105:target) #s-0030-0105 { opacity: 0.55; }
+.mtw:has(#nm-0030-0105:target) #s-0030-0105 > :is(.mt-a, .mt-why) { display: none; }
+.mtw:has(#nm-0030-0105:target) #s-0030-0105 > .mt-hidden { display: inline-flex; }
+.mtw:has(#nm-0030-0105:target) #t-nm-0030-0105 { display: flex; animation: av-rise 320ms var(--ease); }

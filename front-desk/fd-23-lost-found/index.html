@@ -463,6 +463,44 @@
             </a>
             </div>
           </details>
+          <details class="nav__sub" data-group="lostfound">
+            <summary class="nav__item nav__group">Lost &amp; Found<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/lost-and-found/lf-01-lost-and-found-dashboard/" data-nav="LF-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-02-found-items-register/" data-nav="LF-02" title="Found Items">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span class="nav__label">Found Items</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-04-lost-reports/" data-nav="LF-04" title="Lost Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-square"/></svg>
+              <span class="nav__label">Lost Reports</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-05-matching/" data-nav="LF-05" title="Matching">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#link"/></svg>
+              <span class="nav__label">Matching</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-06-storage-and-locations/" data-nav="LF-06" title="Storage">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Storage</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-07-disposal/" data-nav="LF-07" title="Disposal">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-minus"/></svg>
+              <span class="nav__label">Disposal</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-08-valuables-safe-log/" data-nav="LF-08" title="Safe Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Safe Log</span>
+            </a>
+            <a class="nav__item" href="/lost-and-found/lf-09-lost-and-found-reports/" data-nav="LF-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
           <details class="nav__sub" data-group="tools">
             <summary class="nav__item nav__group">Tools<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
@@ -546,6 +584,10 @@
             <a class="pv__item" href="/front-desk/fd-11-requests-complaints/#FD-P20">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
               <span>New Request</span>
+            </a>
+            <a class="pv__item" href="/lost-and-found/lf-02-found-items-register/#lf-p01">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span>Found Item</span>
             </a>
           </div>
           <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
@@ -696,6 +738,12 @@
               </div>
             </div>
           </header>
+          <div class="fd-banner fd-banner--info" data-code="FD-23-lf">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+            <div class="fd-banner__t">
+              <strong>Front desk view of the Lost &amp; Found register</strong>The same items and lost reports are kept by housekeeping in the Lost &amp; Found module – full register, matching, storage, disposal and the valuables safe log. <a class="fd-link" href="/lost-and-found/lf-02-found-items-register/" data-leads-to="LF-02">Found items</a> · <a class="fd-link" href="/lost-and-found/lf-04-lost-reports/" data-leads-to="LF-04">Lost reports</a> · <a class="fd-link" href="/lost-and-found/lf-05-matching/" data-leads-to="LF-05">Matching</a>
+            </div>
+          </div>
           <section class="st-tiles" data-n="4" data-code="FD-23-kpis" aria-label="Summary">
             <div class="st-tile" title="Valuables in the safe">
               <span class="st-tile__ic">
@@ -725,7 +773,7 @@
                 <b class="st-tile__n">4</b>
               </span>
             </div>
-            <div class="st-tile st-tile--warn" title="LF-2026-0010 – medicines, 25 Oct">
+            <div class="st-tile st-tile--warn" title="LF-2026-0110 – medicines, 25 Oct">
               <span class="st-tile__ic">
                 <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#timer"/></svg>
               </span>
@@ -769,7 +817,7 @@
                 </thead>
                 <tbody>
                   <tr style="--k0:1;--k1:3;--k2:3;--k3:3;--k4:2;--k5:1;--k6:2">
-                    <td class="dt__td nw"><strong>LF-2026-0005</strong><span class="fd-sub">20 Oct 12:15</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0105</strong><span class="fd-sub">20 Oct 12:15</span></td>
                     <td class="dt__td"><strong>General</strong><span class="fd-sub">Prescription spectacles, black frame</span></td>
                     <td class="dt__td">Room 108</td>
                     <td class="dt__td">Mr Ethan Anderson<span class="fd-sub">FK-10001</span></td>
@@ -792,7 +840,7 @@
                     </td>
                   </tr>
                   <tr style="--k0:2;--k1:4;--k2:6;--k3:4;--k4:3;--k5:1;--k6:2">
-                    <td class="dt__td nw"><strong>LF-2026-0006</strong><span class="fd-sub">20 Oct 15:00</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0106</strong><span class="fd-sub">20 Oct 15:00</span></td>
                     <td class="dt__td"><strong>General</strong><span class="fd-sub">Reading glasses, tortoiseshell frame</span></td>
                     <td class="dt__td">Travancore Restaurant</td>
                     <td class="dt__td"><span class="fd-muted">Not known</span></td>
@@ -804,7 +852,7 @@
                     </td>
                     <td class="dt__td nw">
                       <div class="fo-act">
-                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0006">Return / ship / dispose</a>
+                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0106">Return / ship / dispose</a>
                         <a class="btn btn--ghost" href="/front-desk/fd-o11-lost-found-tag-claim-slip/#0006" data-leads-to="FD-O11" aria-label="Print tag / claim slip (FD-O11)" title="Print tag / claim slip (FD-O11)">
                           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>
                         </a>
@@ -812,12 +860,12 @@
                     </td>
                   </tr>
                   <tr style="--k0:3;--k1:6;--k2:4;--k3:5;--k4:1;--k5:4;--k6:1">
-                    <td class="dt__td nw"><strong>LF-2026-0007</strong><span class="fd-sub">21 Oct 11:40</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0107</strong><span class="fd-sub">21 Oct 11:40</span></td>
                     <td class="dt__td">
                       <strong>Valuable</strong>
                       <span class="fd-sub">Black leather wallet (Hidesign) with cash and cards</span>
                       <a class="fd-flag fd-flag--group" id="m-0007" href="/front-desk/fd-23-lost-found/reported-lost.html#m-0011" title="A guest reported this item lost">
-                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>Possible match LF-2026-0011</a>
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>Possible match LR-2026-0028</a>
                     </td>
                     <td class="dt__td">Room 411</td>
                     <td class="dt__td">Mr Sanjay Joseph<span class="fd-sub">FK-10018</span></td>
@@ -829,7 +877,7 @@
                     </td>
                     <td class="dt__td nw">
                       <div class="fo-act">
-                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0007">Return / ship / dispose</a>
+                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0107">Return / ship / dispose</a>
                         <a class="btn btn--ghost" href="/front-desk/fd-38-guest-communication/#FD-P56" data-leads-to="FD-P56" aria-label="Contact the guest (FD-P56)" title="Contact the guest (FD-P56)">
                           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
                         </a>
@@ -840,7 +888,7 @@
                     </td>
                   </tr>
                   <tr style="--k0:4;--k1:2;--k2:2;--k3:1;--k4:2;--k5:2;--k6:2">
-                    <td class="dt__td nw"><strong>LF-2026-0008</strong><span class="fd-sub">21 Oct 12:10</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0108</strong><span class="fd-sub">21 Oct 12:10</span></td>
                     <td class="dt__td"><strong>General</strong><span class="fd-sub">Phone charger with cable (white)</span></td>
                     <td class="dt__td">Room 102</td>
                     <td class="dt__td">Mr Ajay Reddy<span class="fd-sub">FK-10047</span></td>
@@ -852,7 +900,7 @@
                     </td>
                     <td class="dt__td nw">
                       <div class="fo-act">
-                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0008">Return / ship / dispose</a>
+                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0108">Return / ship / dispose</a>
                         <a class="btn btn--ghost" href="/front-desk/fd-38-guest-communication/#FD-P56" data-leads-to="FD-P56" aria-label="Contact the guest (FD-P56)" title="Contact the guest (FD-P56)">
                           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
                         </a>
@@ -863,7 +911,7 @@
                     </td>
                   </tr>
                   <tr style="--k0:5;--k1:1;--k2:1;--k3:4;--k4:4;--k5:3;--k6:2">
-                    <td class="dt__td nw"><strong>LF-2026-0009</strong><span class="fd-sub">22 Oct 08:30</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0109</strong><span class="fd-sub">22 Oct 08:30</span></td>
                     <td class="dt__td"><strong>General</strong><span class="fd-sub">Blue umbrella with a wooden handle</span></td>
                     <td class="dt__td">Lobby – near the lifts</td>
                     <td class="dt__td"><span class="fd-muted">Not known</span></td>
@@ -875,7 +923,7 @@
                     </td>
                     <td class="dt__td nw">
                       <div class="fo-act">
-                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0009">Return / ship / dispose</a>
+                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0109">Return / ship / dispose</a>
                         <a class="btn btn--ghost" href="/front-desk/fd-o11-lost-found-tag-claim-slip/#0009" data-leads-to="FD-O11" aria-label="Print tag / claim slip (FD-O11)" title="Print tag / claim slip (FD-O11)">
                           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#printer"/></svg>
                         </a>
@@ -883,7 +931,7 @@
                     </td>
                   </tr>
                   <tr style="--k0:6;--k1:5;--k2:5;--k3:2;--k4:2;--k5:5;--k6:2">
-                    <td class="dt__td nw"><strong>LF-2026-0010</strong><span class="fd-sub">22 Oct 09:05</span></td>
+                    <td class="dt__td nw"><strong>LF-2026-0110</strong><span class="fd-sub">22 Oct 09:05</span></td>
                     <td class="dt__td"><strong>Perishable</strong><span class="fd-sub">Medicine strips in a pharmacy cover</span></td>
                     <td class="dt__td">Room 512</td>
                     <td class="dt__td">Ms Divya Thomas<span class="fd-sub">FK-10155</span></td>
@@ -895,7 +943,7 @@
                     </td>
                     <td class="dt__td nw">
                       <div class="fo-act">
-                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0010">Return / ship / dispose</a>
+                        <a class="btn btn--primary" href="#FD-P41-LF-2026-0110">Return / ship / dispose</a>
                         <a class="btn btn--ghost" href="/front-desk/fd-38-guest-communication/#FD-P56" data-leads-to="FD-P56" aria-label="Contact the guest (FD-P56)" title="Contact the guest (FD-P56)">
                           <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
                         </a>
@@ -985,7 +1033,7 @@
               <div class="modal__head">
                 <div>
                   <h2 class="modal__title" id="FD-P40-t">Lost / found item entry</h2>
-                  <p class="modal__desc">A new item gets the next number LF-2026-0013 and a possible match with a lost report is shown.</p>
+                  <p class="modal__desc">A new item gets the next number LF-2026-0113 and a possible match with a lost report is shown.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
                   <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>
@@ -1155,7 +1203,7 @@
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0005" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-t">Return / ship / dispose – LF-2026-0005</h2>
+                  <h2 class="modal__title" id="FD-P41-t">Return / ship / dispose – LF-2026-0105</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1167,7 +1215,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0005 · Prescription spectacles, black frame · General · stored in Housekeeping store
+                      LF-2026-0105 · Prescription spectacles, black frame · General · stored in Housekeeping store
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1248,12 +1296,12 @@
               </div>
             </form>
           </div>
-          <div class="modal modal--lg" id="FD-P41-LF-2026-0006" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0006-t">
+          <div class="modal modal--lg" id="FD-P41-LF-2026-0106" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0106-t">
             <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0006" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-LF-2026-0006-t">Return / ship / dispose – LF-2026-0006</h2>
+                  <h2 class="modal__title" id="FD-P41-LF-2026-0106-t">Return / ship / dispose – LF-2026-0106</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1265,7 +1313,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0006 · Reading glasses, tortoiseshell frame · General · stored in Housekeeping store
+                      LF-2026-0106 · Reading glasses, tortoiseshell frame · General · stored in Housekeeping store
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1346,12 +1394,12 @@
               </div>
             </form>
           </div>
-          <div class="modal modal--lg" id="FD-P41-LF-2026-0007" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0007-t">
+          <div class="modal modal--lg" id="FD-P41-LF-2026-0107" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0107-t">
             <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0007" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-LF-2026-0007-t">Return / ship / dispose – LF-2026-0007</h2>
+                  <h2 class="modal__title" id="FD-P41-LF-2026-0107-t">Return / ship / dispose – LF-2026-0107</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1363,7 +1411,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0007 · Black leather wallet (Hidesign) with cash and cards · Valuable · stored in Front office safe
+                      LF-2026-0107 · Black leather wallet (Hidesign) with cash and cards · Valuable · stored in Front office safe
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1444,12 +1492,12 @@
               </div>
             </form>
           </div>
-          <div class="modal modal--lg" id="FD-P41-LF-2026-0008" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0008-t">
+          <div class="modal modal--lg" id="FD-P41-LF-2026-0108" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0108-t">
             <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0008" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-LF-2026-0008-t">Return / ship / dispose – LF-2026-0008</h2>
+                  <h2 class="modal__title" id="FD-P41-LF-2026-0108-t">Return / ship / dispose – LF-2026-0108</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1461,7 +1509,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0008 · Phone charger with cable (white) · General · stored in Housekeeping store
+                      LF-2026-0108 · Phone charger with cable (white) · General · stored in Housekeeping store
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1542,12 +1590,12 @@
               </div>
             </form>
           </div>
-          <div class="modal modal--lg" id="FD-P41-LF-2026-0009" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0009-t">
+          <div class="modal modal--lg" id="FD-P41-LF-2026-0109" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0109-t">
             <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0009" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-LF-2026-0009-t">Return / ship / dispose – LF-2026-0009</h2>
+                  <h2 class="modal__title" id="FD-P41-LF-2026-0109-t">Return / ship / dispose – LF-2026-0109</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1559,7 +1607,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0009 · Blue umbrella with a wooden handle · General · stored in Housekeeping store
+                      LF-2026-0109 · Blue umbrella with a wooden handle · General · stored in Housekeeping store
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1640,12 +1688,12 @@
               </div>
             </form>
           </div>
-          <div class="modal modal--lg" id="FD-P41-LF-2026-0010" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0010-t">
+          <div class="modal modal--lg" id="FD-P41-LF-2026-0110" data-code="FD-P41" role="dialog" aria-modal="true" aria-labelledby="FD-P41-LF-2026-0110-t">
             <a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a>
             <form class="modal__box" action="/front-desk/fd-23-lost-found/closed.html#closed-0010" method="get">
               <div class="modal__head">
                 <div>
-                  <h2 class="modal__title" id="FD-P41-LF-2026-0010-t">Return / ship / dispose – LF-2026-0010</h2>
+                  <h2 class="modal__title" id="FD-P41-LF-2026-0110-t">Return / ship / dispose – LF-2026-0110</h2>
                   <p class="modal__desc">Closes the item; the register keeps who collected, shipped or disposed it.</p>
                 </div>
                 <a class="modal__close" href="#main" aria-label="Close">
@@ -1657,7 +1705,7 @@
                   <div class="field">
                     <span class="field__label">Item</span>
                     <div class="fd-display">
-                      LF-2026-0010 · Medicine strips in a pharmacy cover · Perishable · stored in Housekeeping store
+                      LF-2026-0110 · Medicine strips in a pharmacy cover · Perishable · stored in Housekeeping store
                     </div>
                   </div>
                   <fieldset class="field fd-fieldset">
@@ -1741,7 +1789,7 @@
           <div class="fd-toast" id="entered" role="status" aria-live="polite">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg>
             <div class="fd-toast__text">
-              Item saved – LF-2026-0013<small>The tag is ready to print and the item is listed in Found items. A matching lost report would be shown as a chip.</small>
+              Item saved – LF-2026-0113<small>The tag is ready to print and the item is listed in Found items. A matching lost report would be shown as a chip.</small>
             </div>
             <a class="fd-toast__x" href="#main" aria-label="Dismiss">
               <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg>

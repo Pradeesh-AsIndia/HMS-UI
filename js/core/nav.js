@@ -127,6 +127,16 @@ export const NAV = [
     { code: "LN-10", label: "Uniform Room", icon: "id-card", href: "/linen-and-amenities/ln-10-uniform-room/" },
     { code: "LN-11", label: "Reports", icon: "file-text", href: "/linen-and-amenities/ln-11-linen-and-amenities-reports/" },
   ] },
+  { id: "lostfound", label: "Lost & Found", items: [
+    { code: "LF-01", label: "Dashboard", icon: "layout-dashboard", href: "/lost-and-found/lf-01-lost-and-found-dashboard/" },
+    { code: "LF-02", label: "Found Items", icon: "archive", href: "/lost-and-found/lf-02-found-items-register/" },
+    { code: "LF-04", label: "Lost Reports", icon: "message-square", href: "/lost-and-found/lf-04-lost-reports/" },
+    { code: "LF-05", label: "Matching", icon: "link", href: "/lost-and-found/lf-05-matching/" },
+    { code: "LF-06", label: "Storage", icon: "layers", href: "/lost-and-found/lf-06-storage-and-locations/" },
+    { code: "LF-07", label: "Disposal", icon: "file-minus", href: "/lost-and-found/lf-07-disposal/" },
+    { code: "LF-08", label: "Safe Log", icon: "lock", href: "/lost-and-found/lf-08-valuables-safe-log/" },
+    { code: "LF-09", label: "Reports", icon: "file-text", href: "/lost-and-found/lf-09-lost-and-found-reports/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -150,7 +160,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|LFS|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -164,6 +174,7 @@ export function navParent(code) {
   if (main.startsWith("LA-")) return "LA-01";
   if (main.startsWith("MB-")) return "MB-01";
   if (main.startsWith("LN-")) return "LN-01";
+  if (main.startsWith("LF-")) return "LF-01";
   return "";
 }
 

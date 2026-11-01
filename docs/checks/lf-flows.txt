@@ -1,0 +1,10 @@
+# LF Part F workflows – checked by: python tools/flow-check.py docs/checks/lf-flows.txt
+F1a Found item recorded: /lost-and-found/lf-01-lost-and-found-dashboard/ -> /lost-and-found/lf-02-found-items-register/#lf-p01 -> #added -> /lost-and-found/lf-o01-item-tag/#t0113
+F1b Valuable to the safe: /lost-and-found/lf-01-lost-and-found-dashboard/ -> /lost-and-found/lf-08-valuables-safe-log/#lf-p07 -> #added
+F1c Contact and release: /lost-and-found/lf-02-found-items-register/ -> /lost-and-found/lf-03-item-detail/ -> #lf-p06 -> #contacted -> #lf-p03 -> #released -> /lost-and-found/lf-o02-claim-release-slip/#c0107
+F1d From housekeeping and front desk: /housekeeping/hk-03-room-detail/ -> /lost-and-found/lf-02-found-items-register/#lf-p01
+F2a Lost report and match: /lost-and-found/lf-04-lost-reports/ -> #lf-p02 -> #added -> /lost-and-found/lf-05-matching/#r-0030
+F2b Confirm match to release: /lost-and-found/lf-04-lost-reports/ -> /lost-and-found/lf-05-matching/#r-0028 -> /lost-and-found/lf-03-item-detail/#lf-p06-matched -> #contacted -> #lf-p03 -> #released
+F2c Not found: /lost-and-found/lf-01-lost-and-found-dashboard/ -> /lost-and-found/lf-04-lost-reports/#v-open -> #v-notfound
+F3a Disposal request and approval: /lost-and-found/lf-01-lost-and-found-dashboard/ -> /lost-and-found/lf-07-disposal/ -> #lf-p04 -> #requested -> #ap-0049
+F3b Record disposal and certificate: /lost-and-found/lf-07-disposal/ -> #rec-0063 -> #recorded-0063 -> /lost-and-found/lf-o03-disposal-certificate/#c0010

@@ -1,6 +1,6 @@
 # LFS demo data – Lost & Found Setup (2026-11-01)
 
-Custodian **Sunita Rao** (Executive Housekeeper); Security Manager Anil Das; Front Office Manager Meera Pillai; GM Vikram Nair; System Administrator Rahul Menon. Items on Front Desk FD-23: LF-2026-0005 … 0010 (next number LF-2026-0013). Source: `../live screens_ARCHIVE/lfs-builders-2026-11-01/`.
+Custodian **Sunita Rao** (Executive Housekeeper); Security Manager Anil Das; Front Office Manager Meera Pillai; GM Vikram Nair; System Administrator Rahul Menon. Items on Front Desk FD-23: LF-2026-0105 … 0010 (next number LF-2026-0113). Source: `../live screens_ARCHIVE/lfs-builders-2026-11-01/`.
 
 ## Categories
 
@@ -62,17 +62,18 @@ General items: description match · valuables: description and photo ID · third
 | Blue Dart | https://www.bluedart.com/tracking |
 | DTDC | https://www.dtdc.in/tracking.asp |
 | India Post Speed Post | https://www.indiapost.gov.in/ |
+| DHL Express (international) | https://www.dhl.com/in-en/home/tracking.html |
 
 ## Templates and numbering
 
-Templates: Item found; Ready to collect; Courier options & payment link; Shipped (tracking); Not found – each in email, WhatsApp and SMS. Item numbers LF-YYYY-nnnn (next LF-2026-0013), lost reports LR-YYYY-nnnn (next LR-2026-0004), tag: standard label 50 × 25 mm with QR.
+Templates: Item found; Ready to collect; Courier options & payment link; Shipped (tracking); Not found – each in email, WhatsApp and SMS. Item numbers LF-YYYY-nnnn (next LF-2026-0113), lost reports LR-YYYY-nnnn (next LR-2026-0030), tag: standard label 50 × 25 mm with QR.
 
 ## After-states
 
 - LFS-02 `#added` – Keys & key cards (Valuable, 90 days, Valuables safe, Destroy).
 - LFS-03 `#added` – Bulky items cage (Shelf).
 - LFS-04 `#added` – Hand to embassy / consulate (Passport / ID, GM).
-- LFS-05 / LFS-06 `#saved`; LFS-06 `#preview` – WhatsApp ‘Item found’ for LF-2026-0007 (Mr Sanjay Joseph, room 411, FK-10018) and tag LF-2026-0013.
+- LFS-05 / LFS-06 `#saved`; LFS-06 `#preview` – WhatsApp ‘Item found’ for LF-2026-0107 (Mr Sanjay Joseph, room 411, FK-10018) and tag LF-2026-0113.
 
 ## Audit log (LFS-X01)
 
