@@ -1,0 +1,709 @@
+HOTEL PMS / HMS
+
+Lost & Found Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Lost & Found Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LFS (setup for LF)
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                 Lost & Found Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Category / location record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up lost & found . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    LFS-01 Lost & Found Setup Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    LFS-02 Categories & Retention . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    LFS-P01 Category Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    LFS-03 Storage Locations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LFS-P02 Location Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LFS-04 Disposal Methods & Recipients . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LFS-05 Verification & Courier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LFS-06 Templates & Numbering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 2 of 18
+                                                                                                                                 Lost & Found Setup - Functional Specification
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                                       Lost & Found Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Lost & Found Setup module: item categories with value class and retention
+period, storage locations and the valuables safe, disposal methods, verification rules, courier settings,
+message templates and numbering. It replaces the lost & found part of Front Desk Setup FDS-24
+(which now links here); luggage and locker settings stay in FDS-24.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                     Out of scope (other modules, interfaces only)
+                                                         Luggage and locker settings (FDS-24)
+ In scope (Lost & Found Setup)                           Payment gateway (Super Admin integrations)
+ Setup home
+
+ Categories with value class, retention period, default
+ storage and disposal method
+
+ Storage locations (bins by month, shelves, safe,
+ perishables)
+
+ Disposal methods and recipients (charities, police
+ station)
+
+ Verification rules by value class
+
+ Courier settings and charges
+
+ Message templates (found, ready to collect, courier
+ options, shipped, not found)
+
+ Numbering and tag layout
+
+1.3 Conventions used in this document
+
+Item              Meaning
+
+Screen code       LFS-nn main screens; LFS-nn-n sub-screens (tabs, steps, panels); LFS-Pnn pop-up windows;
+                  LFS-Xnn background (off-screen) processes; LFS-Rnn reports; LFS-Onn outputs (prints, PDFs,
+                  messages). Codes are proposed and can be renumbered.
+
+Req.              M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                  automatic (system-filled, read-only).
+
+Field types       Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                  master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                  upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date     The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+Web app           The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role              Typical person                         Main use of the module
+                                                         All settings
+Executive Housekeeper Custodian                          Safe, disposal recipients
+                                                         Templates, courier
+Security Manager  Security                               Numbering, tags
+
+Front Office Manager Front office
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+                                                         Page 4 of 18
+                                                                Lost & Found Setup - Functional Specification
+
+1.5 Related modules
+
+Module               What is shared
+
+Lost & Found (LF)    Uses all settings.
+
+Front Desk Setup     Links here for lost & found; keeps luggage and lockers.
+(FDS-24)
+
+Guest Communication  Templates sent by email / WhatsApp / SMS.
+
+                                         Page 5 of 18
+                                                                         Lost & Found Setup - Functional Specification
+
+2. Screen Inventory
+
+The Lost & Found Setup has 6 main screens, 0 sub-screens, 2 pop-up windows, 1 background processes
+and 1 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                  Type          Purpose                                   Opened from
+LFS-01   Lost & Found Setup      Setup hub     Checklist.                                Menu
+         Home
+LFS-02   Categories &            Setup list    Item categories with value class and      LFS-01
+         Retention                             retention.
+LFS-P01  Category Form           Pop-up        Create or edit a category.                LFS-02
+LFS-03   Storage Locations       Setup list    Where items are kept.                     Menu
+LFS-P02  Location Form           Pop-up        Create or edit a location.                LFS-03
+LFS-04   Disposal Methods &      Setup list    How items are disposed of and to whom.    Menu
+         Recipients
+LFS-05   Verification & Courier  Setup         Owner verification and courier settings.  Menu
+                                 form          Messages, numbering and tag layout.
+LFS-06   Templates &                                                                     LFS-01
+         Numbering               Setup
+                                 form
+
+2.1 Background (off-screen) processes
+
+Code     Process                 Runs when                 What it does
+
+LFS-X01 Setup audit logger       Every change              Old and new values
+
+2.2 Outputs and reports
+
+Code     Name                    Content                                       Format / filters
+                                                                               PDF
+LFS-O01 Retention policy sheet Categories and retention for staff training
+
+                                               Page 6 of 18
+                                                                                                                                 Lost & Found Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Lost & Found Setup connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                               Figure 1. Lost & Found Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item    Screen            Sub-items
+
+Setup Home   LFS-01            Checklist
+
+Categories   LFS-02            Categories and retention
+
+Locations    LFS-03            Storage locations
+
+Disposal     LFS-04            Methods and recipients
+
+Verification & Courier LFS-05  Rules and courier
+
+Templates &  LFS-06            Messages, numbering, tags
+Numbering
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                               Page 7 of 18
+                                                Lost & Found Setup - Functional Specification
+
+4. Workflows
+
+4.1 Category / location record
+
+          Figure 2. Category / location record
+
+Status    Meaning                               Set by                            Can move to
+Active    In use                                                                  Inactive
+                                                Executive
+Inactive  Not used for new items                Housekeeper                       Active
+
+                                                Executive
+                                                Housekeeper
+
+4.2 Setting up lost & found
+
+1. Categories with value class and retention are created (LFS-02).
+2. Locations including the safe are created (LFS-03).
+3. Disposal methods, verification and courier rules are set (LFS-04, LFS-05).
+4. Templates and numbering are set (LFS-06); FDS-24 is linked to these settings.
+
+Screen path: LFS-02  LFS-03  LFS-04  LFS-05  LFS-06
+
+                                  Page 8 of 18
+                                                                  Lost & Found Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LFS-01 Lost & Found Setup Home
+
+Type             Setup hub
+Purpose          Checklist.
+Used by          Executive Housekeeper
+Opened from      Menu: Setup Home
+Leads to         LFS-02, LFS-06
+
+Item             What it shows / does
+Cards            Categories, locations (safe defined), disposal methods, verification, courier, templates
+
+Buttons and options (action flow)
+
+             LFS-01 Lost & Found Setup Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                         Goes to
+Open card        Opens LFS-02 to LFS-06                                               LFS-02, LFS-06
+
+Data flow of this screen
+
+Reads            Shows: Cards
+
+Writes           Nothing (view only)
+
+Sends to         LFS-02, LFS-06
+
+LFS-02 Categories & Retention
+
+Type             Setup list
+Purpose          Item categories with value class and retention.
+Used by          Executive Housekeeper
+Opened from      Menu: Categories; LFS-01
+Leads to         LFS-P01
+
+Field            Type            Req    Rules / validation                            Default / source
+Category         Text            .
+                                 M      Electronics, Mobile phone, Jewellery, Watch,  --
+Value class      Dropdown               Cash, Cards / documents, Passport / ID,
+Retention        Number +        M      Clothing, Bag / luggage, Spectacles,          --
+                 unit            M      Medicines, Toys, Perishable, Other            Perishable 24 h,
+                                        Valuable, General, Perishable                 General 90 d,
+                                        Hours or days                                 Valuable 180 d
+
+                                         Page 9 of 18
+                                                                Lost & Found Setup - Functional Specification
+
+Field                 Type       Req  Rules / validation                        Default / source
+Default storage       Lookup     .                                              Valuable  Safe
+Default disposal      Dropdown   M    Location                                  --
+Witness required      Toggle     M    Donate, Destroy, Hand to police, Give to  Off
+                                      finder, Return to hotel stock
+                                 O    For cash and jewellery
+
+Buttons and options (action flow)
+
+             LFS-02 Categories & Retention: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                              Goes to
+Add category          Opens LFS-P01 Category Form                               LFS-P01
+
+Sub-screens and pop-ups
+
+Code      Name                   Type            Purpose
+                                 Pop-up          Create or edit a category
+LFS-P01   Category Form
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Category; Value class; Retention; Default storage; Default disposal; Witness required
+
+Sends to          LFS-P01
+
+LFS-P01 Category Form
+
+Type              Pop-up
+Purpose           Create or edit a category.
+Used by           Executive Housekeeper
+Part of           LFS-02 Categories & Retention
+Opened from       LFS-02
+
+Field                 Type       Req  Rules / validation                        Default / source
+Fields                Form       .    As in LFS-02                              --
+
+                                 M                                                   Goes to
+                                                                                     --
+Buttons and options (action flow)                                                    --
+
+Button / option       What happens
+
+Save                  Saves
+
+Cancel                Closes
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Fields
+
+Sends to          --
+
+                                                 Page 10 of 18
+                                                                         Lost & Found Setup - Functional Specification
+
+LFS-03 Storage Locations
+
+Type             Setup list
+Purpose          Where items are kept.
+Used by          Executive Housekeeper, Security
+Opened from      Menu: Locations
+Leads to         LFS-P02
+
+Field                Type    Req             Rules / validation                             Default / source
+Location             Text    .                                                              --
+                                             Store room bins by month (Jan-Dec),
+Type                         M               Valuables safe, Perishables shelf, Front desk  --
+Access roles                                 hold (48 h)                                    --
+Two-person access    Dropdown M              Bin, Safe, Shelf, Desk hold                    On for safe
+                                             --
+                     Multi-selec M
+                     t                       For the safe
+
+                     Toggle  O
+
+Buttons and options (action flow)
+
+                 LFS-03 Storage Locations: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                     Goes to
+Add location         Opens LFS-P02 Location Form                                                      LFS-P02
+
+Sub-screens and pop-ups
+
+Code      Name                      Type          Purpose
+                                    Pop-up        Create or edit a location
+LFS-P02   Location Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Location; Type; Access roles; Two-person access
+
+Sends to         LFS-P02
+
+LFS-P02 Location Form
+
+Type             Pop-up
+Purpose          Create or edit a location.
+Used by          Executive Housekeeper
+Part of          LFS-03 Storage Locations
+Opened from      LFS-03
+
+Field                Type    Req             Rules / validation                             Default / source
+Fields               Form    .               As in LFS-03                                   --
+
+                             M
+
+Buttons and options (action flow)
+
+                                             Page 11 of 18
+                                                                         Lost & Found Setup - Functional Specification
+
+Button / option      What happens                                               Goes to
+Save                 Saves                                                      --
+Cancel               Closes                                                     --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Fields
+
+Sends to         --
+
+LFS-04 Disposal Methods & Recipients
+
+Type             Setup list
+Purpose          How items are disposed of and to whom.
+Used by          Executive Housekeeper, Security
+Opened from      Menu: Disposal
+
+Field                Type        Req  Rules / validation                        Default / source
+Method               Text        .                                              --
+Allowed categories                    Donate, Destroy, Hand to police, Give to  --
+Recipient                        M    finder, Return to hotel stock             --
+Approval                              e.g. no donation for IDs or medicines     Executive
+                     Multi-selec M                                              Housekeeper
+                     t                Charity name, police station
+                                      Executive Housekeeper, GM                      Goes to
+                     Text        C                                                   --
+
+                     Dropdown M
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add method           Adds a row
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Method; Allowed categories; Recipient; Approval
+
+Sends to         --
+
+LFS-05 Verification & Courier
+
+Type             Setup form
+Purpose          Owner verification and courier settings.
+Used by          Front Office Manager, Executive Housekeeper
+Opened from      Menu: Verification & Courier
+
+Field                Type        Req  Rules / validation                        Default / source
+                                 .    Description match, ID, Both               Description match
+Verification for     Radio                                                      Both
+general items                    M                                              On
+Verification for     Radio                                                      48
+valuables                        M    Both
+Third-party release  Toggle
+Front desk hold      Number      M    With authorisation letter and ID
+                     (hours)
+                                 M    --
+
+                                            Page 12 of 18
+                                                        Lost & Found Setup - Functional Specification
+
+Field                 Type      Req  Rules / validation                             Default / source
+Courier partners      List      .                                                   --
+Courier charge        Radio     O    Name, tracking URL                             Guest pays
+Handling fee          Currency  M    Guest pays (payment link), Hotel pays, Case    0
+                                     by case
+                                O    --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                  Goes to
+                                                                                    --
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Verification for general items; Verification for valuables; Third-party release; Front desk
+                  hold; Courier partners; Courier charge; Handling fee
+
+Sends to          --
+
+LFS-06 Templates & Numbering
+
+Type              Setup form
+Purpose           Messages, numbering and tag layout.
+Used by           Front Office Manager, Administrator
+Opened from       Menu: Templates & Numbering; LFS-01
+
+Field                 Type      Req  Rules / validation                             Default / source
+Templates             Text per  .                                                   Standard
+                      template  M    Item found, Ready to collect, Courier options
+Item number format                   & payment link, Shipped (tracking), Not        LF-YYYY-nnnn
+Lost report number    Text      M    found; email / WhatsApp / SMS versions;        LR-YYYY-nnnn
+format                Text      M    placeholders {guest}, {item}, {date}           Standard label
+Tag layout            Template       --
+                                     --
+
+                                M    --
+
+Buttons and options (action flow)
+
+             LFS-06 Templates & Numbering: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                  Goes to
+Save                  Saves                                                         --
+Preview               Shows a sample message and tag                                --
+
+                                         Page 13 of 18
+                                         Lost & Found Setup - Functional Specification
+
+Data flow of this screen
+
+Reads     --
+
+Writes    Saves: Templates; Item number format; Lost report number format; Tag layout
+
+Sends to  --
+
+                          Page 14 of 18
+                                                       Lost & Found Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                Figure 3. Lost & Found Setup data flow with other modules
+
+From            To            Data passed                                          When
+                Lost & Found  Categories, retention, locations, rules, templates   On save
+Lost & Found
+Setup           Front Desk Setup Lost & found settings link (FDS-24)               On save
+
+Lost & Found
+Setup
+
+Event           Data written                                          Who uses it
+Setting saved   Audit line                                            LF
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+LFCategory / LFLocation / DisposalMethod / LFSettings
+
+Masters.
+
+Field           Type          Notes
+
+LFCategory      record        name, value_class, retention, default_location, default_disposal,
+                              witness
+
+LFLocation      record        name, type, access_roles, two_person
+
+DisposalMethod  record        name, categories, recipient, approval
+
+LFSettings      record        verification, third_party, hold_hours, couriers, charge_rule, fee,
+                              templates, numbering
+
+                              Page 15 of 18
+7. Business Rules                                                   Lost & Found Setup - Functional Specification
+
+No.      Rule                                                                                   Channel
+BR-01    Valuable categories must default to the safe.                                          --
+BR-02    IDs and medicines cannot use Donate as a disposal method.
+BR-03    Settings in use are deactivated, not deleted.
+
+8. Notifications and Messages
+
+Trigger            Who is notified
+--                 --
+
+                   Page 16 of 18
+                                                          Lost & Found Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                    Exec. HK        Security        FO Mgr          Admin
+Categories and retention
+Locations and safe                                     R               R               
+Disposal                                                              --               
+Verification and courier                                              --               
+Templates and numbering                               --                               
+                                       R              --                               
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                          Page 17 of 18
+                                                   Lost & Found Setup - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Retention periods; disposal partners; courier partner and charges; custodian.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from       How it is covered here
+                         FDS-24, FDS-P18, FDS-P19  Moved here; FDS-24 links
+Lost & found categories
+and retention, storage   Roommaster SOP            LFS-02, LFS-04, LFS-05
+locations
+
+Retention by category,
+verification, shipping,
+disposal
+
+13.1 Research sources
+
+� Roommaster - Hotel Lost and Found Procedure - https://www.roommaster.com/blog/hotel-lost-found-procedure
+
+                         Page 18 of 18
+

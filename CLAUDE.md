@@ -107,3 +107,5 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - **Linen & Amenities Setup build (user 2026-10-31)** – HTML + CSS only, follow `docs/LNS_BUILD_INSTRUCTIONS.md` and `docs/LNS_BUILD_TRACKER.md` (demo `docs/LNS_DEMO_DATA.md`, spec `docs/spec-text/lns_*.txt`). Pages in `linen-and-amenities-setup/lns-NN-name/`; sidebar item "Linen Setup" in the Setup group. Item codes LN-101… follow HKS-09; uniform codes follow LA-09.
 
 - **Linen & Amenities Module build (user 2026-11-01)** – HTML + CSS only, follow `docs/LN_BUILD_INSTRUCTIONS.md` and `docs/LN_BUILD_TRACKER.md` (demo `docs/LN_DEMO_DATA.md`, spec `docs/spec-text/ln_*.txt`). Pages in `linen-and-amenities/ln-NN-name/`; Linen sidebar group; styles `css/aviv/laundry.css` + `css/aviv/linen.css`.
+
+- **Lost & Found Setup build (user 2026-11-01)** – HTML + CSS only, follow `docs/LFS_BUILD_INSTRUCTIONS.md` and `docs/LFS_BUILD_TRACKER.md` (demo `docs/LFS_DEMO_DATA.md`, spec `docs/spec-text/lfs_*.txt`). Pages in `lost-and-found-setup/lfs-NN-name/`; sidebar item "Lost & Found Setup" in the Setup group; FDS-24 links here for lost & found (luggage and lockers stay in FDS-24).

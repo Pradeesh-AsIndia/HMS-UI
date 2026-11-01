@@ -1,0 +1,1320 @@
+HOTEL PMS / HMS
+
+Lost & Found Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Lost & Found Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LF
+Module group:  Housekeeping
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                               Lost & Found Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Found item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Found item to return . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.3 Guest reports a lost item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Retention and disposal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LF-01 Lost & Found Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LF-02 Found Items Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LF-P01 Found Item Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LF-03 Item Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    LF-P03 Claim & Release . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LF-P05 Move Item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LF-P06 Contact Guest . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LF-04 Lost Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LF-P02 Lost Report Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LF-05 Matching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    LF-06 Storage & Locations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    LF-07 Disposal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    LF-P04 Disposal Request . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    LF-08 Valuables Safe Log . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    LF-P07 Safe Access Entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    LF-09 Lost & Found Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+                                                                                         Page 2 of 28
+                                                                                                                               Lost & Found Module - Functional Specification
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 28
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 28
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+                                                                                         Page 3 of 28
+                                                              Lost & Found Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Lost & Found module, owned by housekeeping: the found-item register
+with photos and tags, storage with chain of custody, lost reports from guests, matching of lost reports
+to found items, claim verification, return in person or by courier, retention monitoring and disposal with
+approval, the valuables safe log, and reports.
+
+The Front Desk screen FD-23 Lost & Found shows the same records for guests at the desk (FD-P40,
+FD-P41); this module is the full housekeeping register behind it. Categories, retention periods, storage
+locations and disposal methods come from Lost & Found Setup (LFS), which replaces the lost & found
+part of FDS-24.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                          Out of scope (other modules, interfaces only)
+
+ In scope (Lost & Found Module)                               Categories, retention, locations, messages (Lost & Found
+ Lost & found dashboard                                       Setup - LFS)
+
+ Found item register with category, description, where        Courier charge billing (posted through Front Desk folio or
+ found, finder, photos, tag and value class                   payment link)
+ Item detail with chain of custody (every handover and
+ movement)                                                    Police reporting format beyond the handover record
+ Lost reports from guests (phone, email, desk) and
+ enquiries
+ Matching lost reports with found items (suggested
+ matches)
+ Claim verification and release (in person, third party with
+ authorisation, courier)
+ Storage locations (store room bins, valuables safe) and
+ moves
+ Valuables safe access log
+ Retention monitoring and disposal (donate, destroy,
+ hand to police, give to finder) with approval
+ Perishables handling
+ Guest messages (item found, ready to collect, shipped)
+ Reports
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    LF-nn main screens; LF-nn-n sub-screens (tabs, steps, panels); LF-Pnn pop-up windows; LF-Xnn
+               background (off-screen) processes; LF-Rnn reports; LF-Onn outputs (prints, PDFs, messages).
+               Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+                        Page 4 of 28
+                                                                Lost & Found Module - Functional Specification
+
+Item                Meaning
+Web app
+                    The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+Shared screens      and above; screens marked Mobile also work on a phone (360 px and above).
+
+                    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                    profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                    specified.
+
+1.4 Users and roles
+
+Role                 Typical person            Main use of the module
+                                               Records found items (mobile)
+Finder (any staff)   Room attendant, PA
+                     attendant, F&B, security  Receives, tags, stores, moves items
+
+Floor Supervisor /   Housekeeping control      Custodian; approves release of valuables and disposal
+Housekeeping Desk    desk                      Lost reports, guest enquiries, returns at the desk (FD-23)
+                                               Valuables safe, police handover, witness for disposal
+Executive Housekeeper Head of housekeeping     Approves disposal of valuables, exceptions
+
+Front Desk Agent     Receptionist
+
+Security Manager     Security
+
+Duty Manager / GM    Management
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module               What is shared
+
+Front Desk (FD)      FD-23 Lost & Found, FD-P40 entry, FD-P41 return / ship / dispose, FD-X16 retention
+                     monitor, FD-O11 tag, FD-R14 register use the same records.
+
+Housekeeping Mobile  HM-P05 found item from rooms and areas.
+App (HM)
+
+Front Desk Setup (FDS) FDS-24 links to LFS for categories and locations.
+
+Guest Communication  Messages to the guest (email / WhatsApp).
+
+Reservation / Front Desk Guest and stay details to identify the owner.
+
+                                             Page 5 of 28
+                                                                  Lost & Found Module - Functional Specification
+
+2. Screen Inventory
+
+The Lost & Found Module has 9 main screens, 3 sub-screens, 7 pop-up windows, 4 background
+processes and 9 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                Type           Purpose                                     Opened from
+LF-01    Lost & Found          Dashboar       Position of lost and found today.           Menu
+         Dashboard             d
+LF-02    Found Items Register  List           Every found item with status and location.  LF-01
+LF-P01   Found Item Entry      Pop-up         Record a found item (same as FD-P40 and     LF-01, LF-02
+                                              HM-P05).
+LF-03    Item Detail           View           One item with photos, chain of custody,     LF-02
+                                              linked guest, contacts and the outcome.
+LF-03-1  Custody tab           Tab            Chain of custody                            LF-03
+LF-03-2  Contacts tab          Tab            Messages and calls                          LF-03
+LF-03-3  Claim tab             Tab            Release details                             LF-03
+LF-P03   Claim & Release       Pop-up         Verify the owner and release the item in    LF-03
+                                              person, to a third party, or by courier.
+LF-P05   Move Item             Pop-up         Move an item to another location.           LF-03, LF-06
+LF-P06   Contact Guest         Pop-up         Tell the guest an item was found.           LF-03, LF-05
+LF-04    Lost Reports          List           Items guests say they lost, by phone,       LF-01
+                                              email or at the desk.
+LF-P02   Lost Report Entry     Pop-up         Record a guest's lost report.               LF-01, LF-04
+LF-05    Matching              List           Suggested matches between lost reports      LF-01, LF-04
+                                              and found items.
+LF-06    Storage & Locations   List           Items by storage location (bins by month,   Menu
+                                              valuables safe, perishables shelf).
+LF-07    Disposal              List           Items past retention and their disposal.    LF-01
+LF-P04   Disposal Request      Pop-up         Request disposal of items past retention.   LF-03, LF-07
+LF-08    Valuables Safe Log    List           Every opening of the lost & found           Menu
+                                              valuables safe.
+LF-P07   Safe Access Entry     Pop-up         Record an opening of the safe.              LF-08
+LF-09    Lost & Found Reports  Report         All reports.                                Menu
+                               library
+
+2.1 Background (off-screen) processes
+
+Code     Process               Runs when             What it does
+LF-X01   Matching engine
+                               Found item or lost    Suggests matches by category, dates, location and
+                               report saved          keywords
+
+LF-X02   Retention monitor     Night audit (same as  Marks items due for disposal; perishables after 24-72
+                               FD-X16)               h; alerts custodian
+
+LF-X03   Guest identifier      Item found in a room  Links the guest who stayed in the room at that time or
+                                                     the last departure
+
+LF-X04   Message sender        Contact guest         Sends the LFS template by email / WhatsApp / SMS
+
+2.2 Outputs and reports
+
+Code     Name                  Content                                           Format / filters
+LF-O01   Item tag              Item no., date, category, location, barcode       Label
+                                                                                 Print / PDF
+LF-O02   Claim / release slip  Item, claimant, verification, signature           PDF
+
+LF-O03   Disposal certificate  Items, method, witness, recipient
+
+                                              Page 6 of 28
+                                              Lost & Found Module - Functional Specification
+
+Code    Name                    Content                                 Format / filters
+LF-O04  Guest message           Found / ready / shipped                 Email / WhatsApp
+LF-R01  Lost & found register   All items with status                   Report: Period � PDF / Excel
+LF-R02  Returned and shipped    Items returned, method, time to return  Report: Period
+LF-R03  Disposal register       Items disposed, method, witness         Report: Period
+LF-R04  Lost reports and match  Reports, matched %, not found           Report: Period
+        rate
+LF-R05  Safe access log         Openings and purpose                    Report: Period
+
+                                Page 7 of 28
+                                                                                                                               Lost & Found Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Lost & Found Module connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                      Figure 1. Lost & Found Module screen flow
+
+3.1 Main menu of the module
+
+Menu item     Screen  Sub-items
+
+Dashboard     LF-01   Items in store, matches, due for disposal
+
+Found Items   LF-02   Register; LF-03 detail
+
+Lost Reports  LF-04   Guest lost reports
+
+Matching      LF-05   Suggested matches
+
+Storage       LF-06   Locations and moves
+
+Disposal      LF-07   Items past retention
+
+Safe Log      LF-08   Valuables safe access
+
+Reports       LF-09   Report library
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 8 of 28
+                                                                                  Lost & Found Module - Functional Specification
+
+4. Workflows
+
+4.1 Found item
+
+Status                                                      Figure 2. Found item  Set by       Can move to
+              Meaning                                                             Finder       In storage
+Found - with  Recorded on the phone; not yet received
+finder                                                                            Custodian    Matched, Guest
+              Tagged and stored                                                                contacted, Due for
+In storage                                                                                     disposal
+                                                                                               Guest contacted
+Matched       Linked to a lost report                                             Desk         Ready to collect, To
+              Guest informed                                                      Desk         ship
+Guest         At front desk (48 h hold)                                                        Returned, In storage
+contacted     Released to owner                                                   Desk
+              Retention ended                                                                  --
+Ready to      Closed                                                              Desk
+collect                                                                                        Disposed, Handed to
+                                                                                  LF-X02       police
+Returned /                                                                                     --
+Shipped                                                                           Executive
+                                                                                  Housekeeper
+Due for
+disposal
+
+Disposed /
+Handed to
+police
+
+                                         Page 9 of 28
+                                         Lost & Found Module - Functional Specification
+
+4.2 Found item to return
+
+                                                                         Figure 3. Found item to return
+
+1. The finder records the item on the phone with a photo (HM-P05) or at the desk (FD-P40 / LF-P01).
+2. The item is handed to the housekeeping desk at once; valuables go to the safe with a witness and
+
+     safe log entry.
+3. LF-X03 links the guest who stayed in the room; LF-X01 checks open lost reports.
+4. The guest is contacted within 24 hours (LF-P06).
+5. The owner is verified and the item released in person, to an authorised third party, or by courier after
+
+     the courier charge is paid (LF-P03).
+
+Screen path: HM-P05 / LF-P01  LF-03  LF-P07  LF-P06  LF-P03
+
+4.3 Guest reports a lost item
+
+1. The guest calls or emails; the desk records a lost report (LF-P02).
+2. Suggested matches appear (LF-05); a confirmed match moves to guest contact and release.
+3. If nothing is found, the report is closed as Not found after the LFS period and the guest is told.
+
+Screen path: LF-P02  LF-05  LF-P06  LF-P03
+
+4.4 Retention and disposal
+
+1. At night audit LF-X02 marks items past retention as Due for disposal; perishables are discarded after
+     24-72 hours.
+
+2. The desk requests disposal (LF-P04) with method and witness; the Executive Housekeeper (and GM
+     for valuables) approves.
+
+3. Disposal is recorded with receipt; passports and IDs are handed to the police or the issuing authority.
+
+Screen path: LF-X02  LF-07  LF-P04  LF-O03
+
+                          Page 10 of 28
+                                                                 Lost & Found Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LF-01 Lost & Found Dashboard
+
+Type         Dashboard
+
+Purpose      Position of lost and found today.
+
+Used by      Executive Housekeeper, Housekeeping Desk, Front Desk (view)
+
+Opened from  Menu: Dashboard
+
+Leads to     LF-02, LF-04, LF-05, LF-07, LF-P01, LF-P02
+
+Tiles                        What it shows / does
+                             Items recorded today; valuables not yet in the safe (red)
+ Item                        Items by category and location
+ Found today                 Reports without a match
+ In storage                  Matches waiting for review
+ Open lost reports           Items with guests contacted
+ Suggested matches           Items past retention
+ Ready to collect / to ship  Items to discard within 24-72 h
+ Due for disposal
+ Perishables
+
+Buttons and options (action flow)
+
+             LF-01 Lost & Found Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                        Goes to
+Tile click          Opens LF-02, LF-04, LF-05 or LF-07 filtered                         LF-02, LF-04,
+                                                                                        LF-05, LF-07
+Record found item   Opens LF-P01 Found Item Entry                                       LF-P01
+Record lost report  Opens LF-P02 Lost Report Entry
+                                                                                        LF-P02
+
+                                   Page 11 of 28
+                                                                           Lost & Found Module - Functional Specification
+
+Data flow of this screen
+
+Reads         Shows: Found today; In storage; Open lost reports; Suggested matches; Ready to collect / to
+              ship; Due for disposal; Perishables
+
+Writes        Nothing (view only)
+
+Sends to      LF-02, LF-04, LF-05, LF-07, LF-P01, LF-P02
+
+LF-02 Found Items Register
+
+Type          List
+
+Purpose       Every found item with status and location.
+
+Used by       Housekeeping Desk, Executive Housekeeper, Front Desk Agent
+
+Opened from   Menu: Found Items; LF-01
+
+Leads to      LF-P01, LF-03, LF-O01
+
+Filters                  Type         Req  Rules / validation                            Default / source
+                                      .                                                  Last 30 days
+ Field                   Date         O    --                                            All
+ Date found              range                                                           Open
+ Category                Multi-selec  O    LFS categories
+ Status                  t                                                               --
+                         Multi-selec  O    Found - with finder, In storage, Matched,
+ Where found             t                 Guest contacted, Ready to collect, Returned,
+                                           Shipped, Disposed, Handed to police
+                         Text         O    Room / area
+
+Columns                        What it shows / does
+                               LF-YYYY-nnnn (tag)
+ Item                          Thumbnail
+ Item no.
+ Photo                         Guest of the room at the time, reservation
+ Category / description        Storage location / safe
+ Where / when found /          Date from category
+ finder
+ Guest (if linked)
+ Location
+ Retention until
+ Status
+
+Buttons and options (action flow)
+
+              LF-02 Found Items Register: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                      Page 12 of 28
+                                                                    Lost & Found Module - Functional Specification
+
+Button / option   What happens                                                             Goes to
+New item          Opens LF-P01 Found Item Entry                                            LF-P01
+Open              Opens LF-03 Item Detail                                                  LF-03
+Print tags        Prints LF-O01 tags                                                       LF-O01
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Record a found item
+LF-P01    Found Item Entry
+
+Data flow of this screen
+
+Reads             Shows: Item no.; Photo; Category / description; Where / when found / finder; Guest (if linked);
+                  Location; Retention until; Status
+
+Writes            Nothing (view only)
+
+Sends to          LF-P01, LF-03, LF-O01
+
+LF-P01 Found Item Entry
+
+Type              Pop-up
+
+Purpose           Record a found item (same as FD-P40 and HM-P05).
+
+Used by           Any staff with permission
+
+Part of           LF-02 Found Items Register
+
+Opened from       LF-01, LF-02
+
+Field             Type          Req          Rules / validation                            Default / source
+                  Auto          .                                                          Generated
+Item no.          Date-time     A            LF-YYYY-nnnn                                  Now
+Date-time found   Radio +       M                                                          --
+Where found       Lookup        M            Not in the future                             Calculated
+                  Display       A                                                          --
+Linked stay       Dropdown      M            Room (with room number), Public area, F&B
+                                             outlet, Banquet, Vehicle, Other               From category
+Category          Display       A                                                          --
+                  Text area     M            Guest in the room at that time or last        --
+Value class       Photo         M            checked-out guest (suggested)                 Current user
+                  Lookup        M                                                          --
+Description       Lookup        M            Electronics, Mobile phone, Jewellery, Watch,  --
+                                             Cash, Cards / documents, Passport / ID,       By category
+Photos                                       Clothing, Bag / luggage, Spectacles,          Item no.
+Found by                                     Medicines, Toys, Perishable food / drink,
+Received by                                  Other
+(custodian)
+Witness (cash /                              Valuable / General / Perishable from
+jewellery)                                   category; can be raised to Valuable
+Storage location
+Tag no.                                      Brand, colour, size, marks; for cash: amount
+                                             by denomination counted with witness
+
+                                             At least one; valuables front and back
+
+                                             Staff
+
+                                             Housekeeping desk / security
+
+                  Lookup        C            Required for cash and jewellery
+
+                  Dropdown M                 From LFS; valuables only to the safe
+                                             Printed tag attached
+                  Scan /        M
+
+                  Auto
+
+Buttons and options (action flow)
+
+                                               Page 13 of 28
+                                                                 Lost & Found Module - Functional Specification
+
+Button / option         What happens                                                        Goes to
+Save                                                                                        LF-O01, LF-X01
+                        Creates the item; prints tag LF-O01; valuables alert the Executive
+Cancel                  Housekeeper and security; if a matching lost report exists, LF-X01  --
+                        suggests a match
+
+                        Closes without saving
+
+Data flow of this screen
+
+Reads            Shows: Linked stay; Value class
+
+Writes           Saves: Date-time found; Where found; Category; Description; Photos; Found by; Received by
+                 (custodian); Witness (cash / jewellery)...
+
+Sends to         --
+
+LF-03 Item Detail
+
+Type             View
+
+Purpose          One item with photos, chain of custody, linked guest, contacts and the outcome.
+
+Used by          Housekeeping Desk, Executive Housekeeper, Front Desk Agent
+
+Opened from      LF-02
+
+Leads to         LF-P06, LF-P05, LF-P03, LF-P04, LF-O01, LF-03-1, LF-03-2, LF-03-3
+
+Header                  What it shows / does
+                        Item no., category, description, photos, value class, status
+ Item                   Where, when, by whom
+ Item                   Current location, retention until
+ Found                  Guest and reservation (if identified)
+ Storage
+ Linked guest
+
+Tabs                    What it shows / does
+                        Every handover and move: from, to, time, signatures
+ Item                   Messages and calls to the guest with outcome
+ Custody (LF-03-1)      Verification and release details
+ Contacts (LF-03-2)
+ Claim (LF-03-3)
+
+                                                  Page 14 of 28
+                                                             Lost & Found Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option      LF-03 Item Detail: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Contact guest             What happens                                                             LF-P06
+Move                      Opens LF-P06 Contact Guest                                               LF-P05
+Release / ship            Opens LF-P05 Move Item                                                   LF-P03
+Dispose                   Opens LF-P03 Claim & Release                                             LF-P04
+Print tag                 Opens LF-P04 Disposal Request                                            LF-O01
+                          Prints LF-O01
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Tab     Chain of custody
+LF-03-1   Custody tab                 Tab     Messages and calls
+                                      Tab     Release details
+LF-03-2   Contacts tab                Pop-up  Verify the owner and release or ship
+                                      Pop-up  Move to another location
+LF-03-3   Claim tab                   Pop-up  Message or call the guest
+
+LF-P03    Claim & Release
+
+LF-P05    Move Item
+
+LF-P06    Contact Guest
+
+Data flow of this screen
+
+Reads            Shows: Item; Found; Storage; Linked guest; Custody (LF-03-1); Contacts (LF-03-2); Claim
+                 (LF-03-3)
+
+Writes           Nothing (view only)
+
+Sends to         LF-P06, LF-P05, LF-P03, LF-P04, LF-O01, LF-03-1, LF-03-2, LF-03-3
+
+                                              Page 15 of 28
+                                                                      Lost & Found Module - Functional Specification
+
+LF-P03 Claim & Release
+
+Type             Pop-up
+
+Purpose          Verify the owner and release the item in person, to a third party, or by courier.
+
+Used by          Housekeeping Desk, Front Desk Agent, Executive Housekeeper (valuables)
+
+Part of          LF-03 Item Detail
+
+Opened from      LF-03
+
+Field                   Type        Req  Rules / validation                              Default / source
+Claimant                Text /      .    Guest profile or name                           Linked guest
+Verification            Lookup                                                           --
+                        Checklist   M
+Release method                                                                           In person
+Authorisation letter    Radio       M    Description matches (colour, brand,             --
+Courier details         File                                                             --
+                        Text             contents); ID checked (type and last 4
+Packing photos                                                                           --
+Signature               Photo            digits); stay verified; for valuables both      --
+Approval                Signature                                                        --
+                        Display          description and ID
+
+                                    M    In person, Third party (authorisation letter +
+
+                                         ID), Courier
+
+                                    C    For third party
+
+                                    C    Address, courier name, AWB no., charges,
+
+                                         paid by (guest payment link / folio / prepaid
+
+                                         label)
+
+                                    C    For courier, before sealing
+
+                                    C    For in-person / third party
+
+                                    A    Valuables need Executive Housekeeper
+
+                                         approval
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                     Goes to
+                                                                                         LF-O02
+Release                 Status Returned / Shipped; claim slip LF-O02 printed / emailed;
+                        custody closed                                                   --
+                                                                                         --
+Send payment link       Sends the courier charge link (payment gateway) before shipping
+
+Cancel                  Closes without change
+
+Data flow of this screen
+
+Reads            Shows: Approval
+
+Writes           Saves: Claimant; Verification; Release method; Authorisation letter; Courier details; Packing
+                 photos; Signature
+
+Sends to         --
+
+LF-P05 Move Item
+
+Type             Pop-up
+Purpose          Move an item to another location.
+Used by          Housekeeping Desk
+Part of          LF-03 Item Detail
+Opened from      LF-03, LF-06
+
+Field                   Type        Req  Rules / validation                              Default / source
+To location             Dropdown    .    LFS locations                                   --
+
+                                    M
+
+                                                 Page 16 of 28
+                                                           Lost & Found Module - Functional Specification
+
+Field                Type       Req       Rules / validation                            Default / source
+Reason               Dropdown   .                                                       --
+Signature            Signature  M         Storage, To front desk for collection (48 h   --
+                                          hold), Back to store, To safe
+                                M         Person receiving                                   Goes to
+                                                                                             --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Save                 Adds a custody line
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: To location; Reason; Signature
+
+Sends to         --
+
+LF-P06 Contact Guest
+
+Type             Pop-up
+Purpose          Tell the guest an item was found.
+Used by          Front Desk Agent, Housekeeping Desk
+Part of          LF-03 Item Detail
+Opened from      LF-03, LF-05
+
+Field                Type       Req       Rules / validation                            Default / source
+Channel              Radio      .                                                       Email
+Template             Dropdown   M         Email, WhatsApp, SMS, Phone call              Item found
+Outcome (call)       Dropdown   C         LFS templates (item found, ready to collect,  --
+                                          courier options)
+                                C         Reached, No answer, Wrong number, Will             Goes to
+                                          collect, Wants courier, Not mine                   --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Send / Save          Sends the message or logs the call; status Guest contacted
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Channel; Template; Outcome (call)
+
+Sends to         --
+
+                                          Page 17 of 28
+                                                             Lost & Found Module - Functional Specification
+
+LF-04 Lost Reports
+
+Type             List
+Purpose          Items guests say they lost, by phone, email or at the desk.
+Used by          Front Desk Agent, Housekeeping Desk
+Opened from      Menu: Lost Reports; LF-01
+Leads to         LF-P02, LF-05
+
+Field                Type       Req   Rules / validation                          Default / source
+                                .
+Report no. / date    Display    A     LR-YYYY-nnnn                                --
+Guest / contact      Display    A     --                                          --
+Item / where lost /  Display    A     --                                          --
+when
+Status               Display    A     Open, Matched, Returned, Not found, Closed  --
+
+Buttons and options (action flow)
+
+Button / option      LF-04 Lost Reports: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+New report                 What happens                                                             LF-P02
+Find matches               Opens LF-P02 Lost Report Entry                                           LF-05
+                           Opens LF-05 Matching for the report
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Record a guest's lost report
+LF-P02    Lost Report Entry
+
+Data flow of this screen
+
+Reads            Shows: Report no. / date; Guest / contact; Item / where lost / when; Status
+
+Writes           Nothing (view only)
+
+Sends to         LF-P02, LF-05
+
+LF-P02 Lost Report Entry
+
+Type             Pop-up
+Purpose          Record a guest's lost report.
+Used by          Front Desk Agent, Housekeeping Desk
+Part of          LF-04 Lost Reports
+Opened from      LF-01, LF-04
+
+Field                Type       Req   Rules / validation                          Default / source
+Guest                           .     Guest profile or name and contact           --
+                     Lookup /
+                     Text       M
+
+                                              Page 18 of 28
+                                                            Lost & Found Module - Functional Specification
+
+Field                Type      Req  Rules / validation                                          Default / source
+                               .    Reservation                                                 --
+Stay                 Lookup    O    --                                                          --
+Item category /      Dropdown  M    --                                                          --
+description          / Text         Email, WhatsApp, Phone                                      Email
+Where / when lost    Text /    O
+                     Date
+Contact preference   Radio     M
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                               Goes to
+                                                                                                LF-X01
+Save                 Saves; LF-X01 searches found items and shows suggestions
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Guest; Stay; Item category / description; Where / when lost; Contact preference
+
+Sends to         --
+
+LF-05 Matching
+
+Type             List
+Purpose          Suggested matches between lost reports and found items.
+Used by          Housekeeping Desk, Front Desk Agent
+Opened from      Menu: Matching; LF-01, LF-04
+Leads to         LF-P06
+
+Field                Type      Req  Rules / validation                                          Default / source
+                               .
+Lost report          Display        --                                                          --
+Suggested items      Display   A    Score by category, date, room / area, colour                --
+                                    and brand words
+                               A
+
+Buttons and options (action flow)
+
+Button / option      LF-05 Matching: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Confirm match           What happens                                                            LF-P06
+Not a match             Links report and item; status Matched; opens LF-P06 Contact Guest       --
+                        Hides the suggestion
+
+                                    Page 19 of 28
+                                                                         Lost & Found Module - Functional Specification
+
+Data flow of this screen
+
+Reads              Shows: Lost report; Suggested items
+
+Writes             Nothing (view only)
+
+Sends to           LF-P06
+
+LF-06 Storage & Locations
+
+Type               List
+Purpose            Items by storage location (bins by month, valuables safe, perishables shelf).
+Used by            Housekeeping Desk, Executive Housekeeper
+Opened from        Menu: Storage
+Leads to           LF-P05
+
+Field                    Type     Req      Rules / validation                             Default / source
+                                  .
+Location                 Display           Bin / shelf / safe                             --
+Items                    Display  A        Count and list                                 --
+
+                                  A
+
+Buttons and options (action flow)
+
+                 LF-06 Storage & Locations: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                             Goes to
+Move                     Opens LF-P05 Move Item                                                   LF-P05
+Audit location           Prints the location list for a quarterly audit                           --
+
+Data flow of this screen
+
+Reads              Shows: Location; Items
+
+Writes             Nothing (view only)
+
+Sends to           LF-P05
+
+LF-07 Disposal
+
+Type               List
+
+Purpose            Items past retention and their disposal.
+
+Used by            Executive Housekeeper, Security, Duty Manager / GM
+
+Opened from        Menu: Disposal; LF-01
+
+Leads to           LF-P04
+
+Field                    Type     Req      Rules / validation                             Default / source
+Item / category /        Display  .        --                                             --
+retention ended          Display                                                          --
+Proposed method                   A
+                         Display                                                          --
+Status                            A        From category: Donate, Destroy, Hand to
+
+                                           police, Give to finder (where policy allows),
+
+                                           Return to stock (hotel property)
+
+                                  A        Due, Pending approval, Approved, Disposed
+
+                                           Page 20 of 28
+                                                              Lost & Found Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option       LF-07 Disposal: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Request disposal         What happens                                                            LF-P04
+Approve                  Opens LF-P04 Disposal Request                                           --
+Record disposal          Approves (Executive Housekeeper; valuables also GM)                     --
+                         Records date, method, witness, receipt (charity / police)
+
+Sub-screens and pop-ups
+
+Code       Name                        Type    Purpose
+                                       Pop-up  Request disposal of items
+LF-P04     Disposal Request
+
+Data flow of this screen
+
+Reads             Shows: Item / category / retention ended; Proposed method; Status
+
+Writes            Nothing (view only)
+
+Sends to          LF-P04
+
+LF-P04 Disposal Request
+
+Type              Pop-up
+Purpose           Request disposal of items past retention.
+Used by           Housekeeping Desk
+Part of           LF-07 Disposal
+Opened from       LF-03, LF-07
+
+Field                 Type         Req    Rules / validation                                     Default / source
+Items                              .                                                             --
+Method                Multi-selec  M      Items past retention                                   From category
+Recipient             t                                                                          --
+Witness               Dropdown     M      Donate, Destroy, Hand to police, Give to               --
+                                          finder, Return to hotel stock
+                      Text         C      Charity / police station name                               Goes to
+                                          Security / manager                                          --
+                      Lookup       M
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Submit                Sends for approval
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Items; Method; Recipient; Witness
+
+Sends to          --
+
+                                               Page 21 of 28
+LF-08 Valuables Safe Log                                            Lost & Found Module - Functional Specification
+
+Type             List                                                                            Default / source
+Purpose          Every opening of the lost & found valuables safe.                               --
+Used by          Security, Executive Housekeeper
+Opened from      Menu: Safe Log
+Leads to         LF-P07
+
+Field                  Type         Req   Rules / validation
+                                    .     --
+Date-time / opened     Display
+by / witness /                      A
+purpose / items in or
+out
+
+Buttons and options (action flow)
+
+                 LF-08 Valuables Safe Log: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                   Goes to
+New entry              Opens LF-P07 Safe Access Entry                                                 LF-P07
+
+Sub-screens and pop-ups
+
+Code      Name                        Type        Purpose
+                                      Pop-up      Record an opening of the safe
+LF-P07    Safe Access Entry
+
+Data flow of this screen
+
+Reads            Shows: Date-time / opened by / witness / purpose / items in or out
+
+Writes           Nothing (view only)
+
+Sends to         LF-P07
+
+LF-P07 Safe Access Entry
+
+Type             Pop-up
+Purpose          Record an opening of the safe.
+Used by          Security, Executive Housekeeper
+Part of          LF-08 Valuables Safe Log
+Opened from      LF-08
+
+Field                  Type         Req   Rules / validation                         Default / source
+                                    .                                                --
+Opened by / witness    Lookup       M     Two different people                       --
+Purpose                Dropdown     M     Store item, Release item, Audit, Disposal  --
+Items                  Multi-selec  O     --
+                       t                                                                  Goes to
+                                                                                          --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Records the entry
+
+                                              Page 22 of 28
+Data flow of this screen                                     Lost & Found Module - Functional Specification
+
+Reads            --                                                                            Goes to
+                                                                                                 --
+Writes           Saves: Opened by / witness; Purpose; Items
+
+Sends to         --
+
+LF-09 Lost & Found Reports
+
+Type             Report library
+Purpose          All reports.
+Used by          Executive Housekeeper, Security, GM
+Opened from      Menu: Reports
+
+Item                 What it shows / does
+Reports              LF-R01 to LF-R05
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Run                  Shows the report
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                       Page 23 of 28
+                                                                  Lost & Found Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                            Figure 4. Lost & Found Module data flow with other modules
+
+From             To                      Data passed                                        When
+Housekeeping     Lost & Found            Found items with photos                            On save
+Mobile App
+Front Desk       Lost & Found            Lost reports, desk returns (FD-23)                 On save
+Front Desk /     Lost & Found            Guest and stay of the room                         On lookup
+Reservation
+Lost & Found     Lost & Found            Categories, retention, locations, templates        On change
+Setup
+Lost & Found     Guest                   Found / ready / shipped messages                   On contact
+                 Communication
+Lost & Found                             Courier charges (folio or payment link); alert on  On release /
+                 Front Desk              arrival of a guest with a found item               check-in
+
+Event            Data written                                                Who uses it
+Item found       Register line, custody line                                 Matching, desk alert
+Guest contacted  Contact log                                                 Item detail
+Item released    Claim, custody close                                        Reports
+Item disposed    Disposal record                                             Reports, audit
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+FoundItem                   Type         Notes
+                            str          LF-YYYY-nnnn
+One found item.             datetime /   --
+ Field                      enum / FK /
+ item_no                    str          Linked stay
+ found_at / where_type /    FK           --
+ room_id / area             FK / enum /
+                            str / file   --
+ reservation_id / guest_id  FK           --
+ category_id / value_class
+ / description / photos     FK / date /
+                            enum
+ finder_id / custodian_id
+ / witness_id
+ location_id /
+ retention_until / status
+
+                                              Page 24 of 28
+                                                   Lost & Found Module - Functional Specification
+
+Custody / LostReport / Claim / Disposal / SafeLog
+
+Related records.
+
+Field             Type    Notes
+
+Custody           record  item_id, from, to, at, signature
+
+LostReport        record  no, guest, stay, category, description, where, when, contact_pref,
+                          status, matched_item
+
+Claim             record  item_id, claimant, verification (json), method, courier (json),
+                          approved_by, released_at
+
+Disposal          record  items, method, recipient, witness, approved_by, at, receipt
+
+SafeLog           record  at, opened_by, witness, purpose, items
+
+                          Page 25 of 28
+                                               Lost & Found Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every found item gets a unique number and tag before it leaves the place it was found; photo required.
+BR-02
+       Valuables (cash, jewellery, electronics, documents) go to the safe the same shift with a witness; every safe
+BR-03  opening is logged with two people.
+BR-04
+       Cash is counted with a witness and recorded by denomination.
+BR-05
+       Release needs verification: description match, or ID, or both for valuables; third parties need written
+BR-06  authorisation.
+
+BR-07  Courier charges are paid by the guest before shipping (payment link or folio), unless management waives
+BR-08  them.
+BR-09
+       Retention by category from LFS (perishables 24-72 h, general 90 days, valuables 180 days); after that
+       items are disposed only with approval and a witness.
+
+       Passports, government IDs and medicines are never donated; IDs go to the police / issuing authority.
+
+       When a guest with a found item checks in again, the front desk sees an alert.
+
+       Records are never deleted; every change and custody move is logged.
+
+8. Notifications and Messages
+
+Trigger                         Who is notified                  Channel
+Valuable found                  Executive Housekeeper, Security  In-app, mobile
+Item found linked to a guest    Front desk                       In-app
+Suggested match                 Housekeeping desk                In-app
+Item found / ready / shipped    Guest                            Email / WhatsApp
+Due for disposal                Executive Housekeeper            In-app
+Guest with found item arriving  Front desk                       Arrival alert
+
+                                Page 26 of 28
+                                                                     Lost & Found Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       Finder     HK Desk    Exec. HK          Front Desk  Security   GM
+Record found item
+Store, move, tag                                                                                   --
+Lost reports, contact guest         --                                      --                     --
+Release general item                --                                                  --         --
+Release valuable                    --                                                  --         --
+Safe access                         --         --                           --          --         
+Disposal request / approve          --         --                           --                     --
+Reports                             --       / --       /                   --          R          
+                                    --         R                            R                      
+
+10. Reports
+
+Code    Report               Content                                 Filters / format       Used by
+LF-R01                       All items with status                   Period � PDF /
+        Lost & found                                                 Excel                  Executive
+        register             Items returned, method, time to return                         Housekeeper,
+                             Items disposed, method, witness         Period                 Security
+LF-R02  Returned and         Reports, matched %, not found
+LF-R03  shipped              Openings and purpose                    Period                 Executive
+LF-R04                                                               Period                 Housekeeper
+LF-R05  Disposal register
+                                                                                            GM, Security
+        Lost reports and
+        match rate                                                                          FO Manager
+
+        Safe access log                                              Period                 Security
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+                their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                                        Page 27 of 28
+                                                              Lost & Found Module - Functional Specification
+
+Area          Requirement
+
+Integrations  APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+ready         call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Retention periods by category (proposed: perishables 24-72 h, general 90 days, valuables 180 days).
+2. Disposal methods allowed and partner charity.
+3. Who is the custodian: housekeeping desk or security?
+4. Courier partner and who pays.
+5. Is "give to finder" allowed?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from                How it is covered here
+                           Presentation slide 11 (LF module)  LF-02, LF-P03, LF-07
+Found-item register with
+photo, guest claims,       Front Desk FD-23, FD-P40,          Same records; LF owns the register
+returns and disposal       FD-P41, FD-X16, FD-O11, FD-R14     Moved to LFS
+
+Lost & found at the front  Front Desk Setup FDS-24
+desk
+                           SetupMyHotel housekeeping          HM-P05, LF-P01, BR-08, LF statuses
+Lost & found categories,   checklist
+retention, storage
+locations                  Roommaster lost & found SOP;       LF workflows, BR-01 to BR-06
+                           Checklist.com SOP
+Entry from mobile with
+photo, serial number,
+link to reservation, FO
+alert on return, audit,
+disposition statuses
+
+Procedure: log before
+moving, tag, safe for
+valuables, contact within
+24 h, verify, ship,
+dispose with log;
+retention by category
+
+13.1 Research sources
+
+� Roommaster - Hotel Lost and Found Procedure - https://www.roommaster.com/blog/hotel-lost-found-procedure
+� Checklist.com - Lost and Found SOP - https://checklist.com/hotel/front-office/lost-and-found
+� Dusit - Lost & Found Policy - https://www.dusit.com/lost-and-found-policy/
+
+                           Page 28 of 28
+

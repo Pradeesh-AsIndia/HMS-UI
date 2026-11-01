@@ -1,0 +1,478 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Lost & Found Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   LF
+Module group:  Housekeeping
+Application:   Hotel PMS web application
+                                                         Screen Inventory & Flows · Lost & Found Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Lost & Found Module, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Lost & Found Module Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main       Sub-scre  Pop-up   Off-screen                      Outputs &  Total
+                           screens    ens       windows  processes                       reports    32
+ Module
+                           9          3         7        4                               9
+ Lost & Found Module (LF)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           LF-01
+Main screen      A full page opened from the menu or another screen. Has its own address   LF-01-1
+                 in the web app.                                                           LF-P01
+                                                                                           LF-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  LF-O01 / LF-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+LF               Lost & Found Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 14
+                                                                                                                             Screen Inventory & Flows · Lost & Found Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Lost & Found Module reads from other modules, what it writes, and who uses it.
+
+From  To                  Data passed                                                     When
+                          Found items with photos                                         On save
+Housekeeping Mobile                                                                       On save
+App  Lost & Found         Lost reports, desk returns (FD-23)                              On lookup
+                                                                                          On change
+Front Desk  Lost &        Guest and stay of the room                                      On contact
+Found                                                                                     On release / check-in
+                          Categories, retention, locations, templates
+Front Desk / Reservation
+ Lost & Found             Found / ready / shipped messages
+
+Lost & Found Setup        Courier charges (folio or payment link); alert on arrival of a
+Lost & Found              guest with a found item
+
+Lost & Found  Guest
+Communication
+
+Lost & Found  Front
+Desk
+
+Events and the data they write
+
+Event            Data written                               Who uses it
+                                                            Matching, desk alert
+Item found       Register line, custody line                Item detail
+                                                            Reports
+Guest contacted  Contact log                                Reports, audit
+
+Item released    Claim, custody close
+
+Item disposed    Disposal record
+
+                                              Page 3 of 14
+                                                          Screen Inventory & Flows · Lost & Found Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen           Who           What happens                   Data written       Next
+1     HM-P05 / LF-P01                Records item with photo        Found item         LF-02
+2     LF-02 / LF-P07   Finder        Tags and stores; valuables to  Custody, safe log  LF-03
+                                     safe
+3     LF-X03 / LF-05   HK desk /     Links guest; matches reports   Links              LF-P06
+                       security
+4     LF-P06                         Contacts guest                 Contact log        LF-P03
+                       System /      Verifies and releases          Claim              Closed
+5     LF-P03           desk
+                                     Disposal after retention
+6     LF-07 / LF-P04   Desk                                         Disposal           Closed
+
+                       Desk / Exec.
+                       HK
+
+                       Exec. HK
+
+                                     Page 4 of 14
+                                                                                                                             Screen Inventory & Flows · Lost & Found Module
+SECTION 3
+
+Lost & Found Module - screen flow
+
+9 main screens · 3 sub-screens · 7 pop-up windows · 4 off-screen processes · 9 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Found item
+
+Status        Meaning                                  Set by     Can move to
+              Recorded on the phone; not yet received  Finder     In storage
+Found - with                                           Custodian
+finder        Tagged and stored                                   Matched, Guest
+                                                       Desk       contacted, Due for
+In storage                                             Desk       disposal
+                                                       Desk       Guest contacted
+Matched       Linked to a lost report                  Desk       Ready to collect, To
+              Guest informed                                      ship
+Guest         At front desk (48 h hold)                           Returned, In storage
+contacted     Released to owner
+                                                                  --
+Ready to
+collect
+
+Returned /
+Shipped
+
+                                         Page 5 of 14
+                                           Screen Inventory & Flows · Lost & Found Module
+
+Status      Meaning                        Set by                           Can move to
+            Retention ended                LF-X02
+Due for                                                                     Disposed, Handed to
+disposal    Closed                         Executive                        police
+                                           Housekeeper
+Disposed /                                                                  --
+Handed to
+police
+
+Workflows                   Screen path
+                            HM-P05 / LF-P01  LF-03  LF-P07  LF-P06  LF-P03
+ Workflow                   LF-P02  LF-05  LF-P06  LF-P03
+ Found item to return       LF-X02  LF-07  LF-P04  LF-O03
+ Guest reports a lost item
+ Retention and disposal
+
+Found item to return
+
+                             Page 6 of 14
+                                                     Screen Inventory & Flows · Lost & Found Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                          Writes                         Sends to
+LF-01 Lost & Found    Shows: Found today; In         Nothing (view only)            LF-02, LF-04, LF-05, LF-07,
+Dashboard             storage; Open lost reports;                                   LF-P01, LF-P02
+                      Suggested matches; Ready       Nothing (view only)
+LF-02 Found Items     to collect / to ship; Due for                                 LF-P01, LF-03, LF-O01
+Register              disposal; Perishables          Saves: Date-time found;
+                      Shows: Item no.; Photo;        Where found; Category;         --
+LF-P01 Found Item     Category / description;        Description; Photos; Found
+Entry                 Where / when found / finder;   by; Received by (custodian);   LF-P06, LF-P05, LF-P03,
+                      Guest (if linked); Location;   Witness (cash / jewellery)...  LF-P04, LF-O01, LF-03-1,
+LF-03 Item Detail     Retention until; Status        Nothing (view only)            LF-03-2, LF-03-3
+                      Shows: Linked stay; Value                                     --
+LF-P03 Claim &        class                          Saves: Claimant;
+Release                                              Verification; Release          --
+                      Shows: Item; Found;            method; Authorisation          --
+LF-P05 Move Item      Storage; Linked guest;         letter; Courier details;       LF-P02, LF-05
+LF-P06 Contact        Custody (LF-03-1); Contacts    Packing photos; Signature      --
+Guest                 (LF-03-2); Claim (LF-03-3)     Saves: To location; Reason;
+LF-04 Lost Reports    Shows: Approval                Signature                      LF-P06
+                                                     Saves: Channel; Template;      LF-P05
+LF-P02 Lost Report    --                             Outcome (call)                 LF-P04
+Entry                                                Nothing (view only)            --
+                      --                                                            LF-P07
+LF-05 Matching                                       Saves: Guest; Stay; Item       --
+LF-06 Storage &       Shows: Report no. / date;      category / description;
+Locations             Guest / contact; Item /        Where / when lost; Contact
+LF-07 Disposal        where lost / when; Status      preference
+                      --                             Nothing (view only)
+LF-P04 Disposal
+Request               Shows: Lost report;            Nothing (view only)
+LF-08 Valuables Safe  Suggested items
+Log                   Shows: Location; Items         Nothing (view only)
+LF-P07 Safe Access
+Entry                 Shows: Item / category /       Saves: Items; Method;
+                      retention ended; Proposed      Recipient; Witness
+                      method; Status                 Nothing (view only)
+                      --
+                                                     Saves: Opened by / witness;
+                      Shows: Date-time / opened      Purpose; Items
+                      by / witness / purpose /
+                      items in or out
+                      --
+
+                      Page 7 of 14
+                                                  Screen Inventory & Flows · Lost & Found Module
+
+Screen              Reads           Writes               Sends to
+                    Shows: Reports  Nothing (view only)  --
+LF-09 Lost & Found
+Reports
+
+                                    Page 8 of 14
+                                                                                                                             Screen Inventory & Flows · Lost & Found Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+LF-01 Lost & Found Dashboard
+
+Button / option     What happens                                 Goes to
+Tile click          Opens LF-02, LF-04, LF-05 or LF-07 filtered
+                                                                 LF-02 Found Items Register,
+Record found item   Opens LF-P01 Found Item Entry                LF-04 Lost Reports, LF-05
+Record lost report  Opens LF-P02 Lost Report Entry               Matching, LF-07 Disposal
+
+                                                                 LF-P01 Found Item Entry
+
+                                                                 LF-P02 Lost Report Entry
+
+LF-02 Found Items Register
+
+Button / option     What happens                                 Goes to
+New item            Opens LF-P01 Found Item Entry                LF-P01 Found Item Entry
+Open                Opens LF-03 Item Detail                      LF-03 Item Detail
+Print tags          Prints LF-O01 tags                           LF-O01 Item tag
+
+LF-P01 Found Item Entry
+
+                            Page 9 of 14
+                                                         Screen Inventory & Flows · Lost & Found Module
+
+ Button / option   What happens                                              Goes to
+ Save                                                                        LF-O01 Item tag, LF-X01
+                   Creates the item; prints tag LF-O01; valuables alert the  Matching engine
+ Cancel            Executive Housekeeper and security; if a matching lost
+                   report exists, LF-X01 suggests a match                    stays on screen
+LF-03 Item Detail
+                   Closes without saving
+
+Button / option    What happens                                              Goes to
+Contact guest      Opens LF-P06 Contact Guest                                LF-P06 Contact Guest
+Move               Opens LF-P05 Move Item                                    LF-P05 Move Item
+Release / ship     Opens LF-P03 Claim & Release                              LF-P03 Claim & Release
+Dispose            Opens LF-P04 Disposal Request                             LF-P04 Disposal Request
+Print tag          Prints LF-O01                                             LF-O01 Item tag
+
+LF-P03 Claim & Release                                                       Goes to
+                                                                             LF-O02 Claim / release slip
+Button / option    What happens
+                                                                             stays on screen
+Release            Status Returned / Shipped; claim slip LF-O02 printed /
+                   emailed; custody closed                                   stays on screen
+
+Send payment link  Sends the courier charge link (payment gateway) before    Goes to
+                   shipping                                                  stays on screen
+
+Cancel             Closes without change                                     Goes to
+                                                                             stays on screen
+LF-P05 Move Item   What happens
+                   Adds a custody line
+ Button / option
+ Save
+
+LF-P06 Contact Guest
+
+Button / option    What happens
+
+Send / Save        Sends the message or logs the call; status Guest
+                   contacted
+
+                                          Page 10 of 14
+                                                                    Screen Inventory & Flows · Lost & Found Module
+
+LF-04 Lost Reports
+
+Button / option     What happens                                         Goes to
+New report          Opens LF-P02 Lost Report Entry                       LF-P02 Lost Report Entry
+Find matches        Opens LF-05 Matching for the report                  LF-05 Matching
+
+LF-P02 Lost Report Entry                                                 Goes to
+                                                                         LF-X01 Matching engine
+Button / option     What happens
+
+Save                Saves; LF-X01 searches found items and shows
+                    suggestions
+
+LF-05 Matching
+
+Button / option     What happens                                         Goes to
+Confirm match                                                            LF-P06 Contact Guest
+                    Links report and item; status Matched; opens LF-P06
+Not a match         Contact Guest                                        stays on screen
+
+                    Hides the suggestion
+
+LF-06 Storage & Locations
+
+Button / option     What happens                                         Goes to
+Move                Opens LF-P05 Move Item                               LF-P05 Move Item
+Audit location      Prints the location list for a quarterly audit       stays on screen
+
+                                  Page 11 of 14
+                                                     Screen Inventory & Flows · Lost & Found Module
+
+LF-07 Disposal
+
+Button / option   What happens                                               Goes to
+Request disposal  Opens LF-P04 Disposal Request                              LF-P04 Disposal Request
+Approve           Approves (Executive Housekeeper; valuables also GM)        stays on screen
+Record disposal   Records date, method, witness, receipt (charity / police)  stays on screen
+
+LF-P04 Disposal Request                                                      Goes to
+                                                                             stays on screen
+Button / option   What happens
+
+Submit            Sends for approval
+
+LF-08 Valuables Safe Log
+
+Button / option   What happens                                               Goes to
+New entry         Opens LF-P07 Safe Access Entry                             LF-P07 Safe Access Entry
+
+LF-P07 Safe Access Entry                                                     Goes to
+                                                                             stays on screen
+Button / option   What happens
+                                                                             Goes to
+Save              Records the entry                                          stays on screen
+
+LF-09 Lost & Found Reports
+
+Button / option   What happens
+
+Run               Shows the report
+
+                                      Page 12 of 14
+                                                                       Screen Inventory & Flows · Lost & Found Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code     Screen              Purpose                                   Opened from          Leads to
+                             Position of lost and found today.         Menu: Dashboard      LF-02, LF-04, LF-05,
+LF-01    Lost & Found                                                                       LF-07, LF-P01,
+         Dashboard           Every found item with status and          Menu: Found Items;   LF-P02
+                             location.                                 LF-01                LF-P01, LF-03,
+LF-02    Found Items         One item with photos, chain of            LF-02                LF-O01
+LF-03    Register            custody, linked guest, contacts and the                        LF-P06, LF-P05,
+                             outcome.                                  Menu: Lost Reports;  LF-P03, LF-P04,
+         Item Detail                                                   LF-01                LF-O01, LF-03-1,
+                             Items guests say they lost, by phone,     Menu: Matching;      LF-03-2, LF-03-3
+LF-04    Lost Reports        email or at the desk.                     LF-01, LF-04         LF-P02, LF-05
+LF-05                        Suggested matches between lost            Menu: Storage
+LF-06    Matching            reports and found items.                                       LF-P06
+                             Items by storage location (bins by        Menu: Disposal;
+LF-07    Storage &           month, valuables safe, perishables        LF-01                LF-P05
+LF-08    Locations           shelf).                                   Menu: Safe Log
+LF-09                        Items past retention and their disposal.                       LF-P04
+         Disposal                                                      Menu: Reports
+                             Every opening of the lost & found                              LF-P07
+         Valuables Safe Log  valuables safe.
+                             All reports.                                                   --
+         Lost & Found
+         Reports
+
+Sub-screens - tabs, steps, sections, panels (3)
+
+Code     Sub-screen          Inside     Purpose
+
+LF-03-1  Custody tab         LF-03      Chain of custody
+
+LF-03-2  Contacts tab        LF-03      Messages and calls
+
+LF-03-3  Claim tab           LF-03      Release details
+
+Pop-up windows (7)
+
+Code     Pop-up              Opened from         Purpose
+                             LF-01, LF-02        Record a found item (same as FD-P40 and HM-P05).
+LF-P01   Found Item Entry    LF-03               Verify the owner and release the item in person, to a
+                                                 third party, or by courier.
+LF-P03   Claim & Release     LF-03, LF-06        Move an item to another location.
+                             LF-03, LF-05        Tell the guest an item was found.
+LF-P05   Move Item           LF-01, LF-04        Record a guest's lost report.
+LF-P06   Contact Guest       LF-03, LF-07        Request disposal of items past retention.
+LF-P02   Lost Report Entry   LF-08               Record an opening of the safe.
+LF-P04   Disposal Request
+LF-P07   Safe Access Entry
+
+Off-screen processes (4)
+
+Code     Process             Runs when           What it does
+
+LF-X01   Matching engine     Found item or lost  Suggests matches by category, dates, location and
+                             report saved        keywords
+
+                                        Page 13 of 14
+                                                                   Screen Inventory & Flows · Lost & Found Module
+
+Code    Process                 Runs when                What it does
+LF-X02  Retention monitor       Night audit (same as
+LF-X03  Guest identifier        FD-X16)                  Marks items due for disposal; perishables after
+LF-X04  Message sender          Item found in a room     24-72 h; alerts custodian
+
+                                Contact guest            Links the guest who stayed in the room at that time
+                                                         or the last departure
+
+                                                         Sends the LFS template by email / WhatsApp / SMS
+
+Outputs and reports (9)
+
+Code    Name                    Content                                      Format / filters
+LF-O01  Item tag                Item no., date, category, location, barcode  Label
+                                                                             Print / PDF
+LF-O02  Claim / release slip    Item, claimant, verification, signature      PDF
+                                                                             Email / WhatsApp
+LF-O03  Disposal certificate    Items, method, witness, recipient            Period · PDF / Excel
+                                                                             Period
+LF-O04  Guest message           Found / ready / shipped                      Period
+                                                                             Period
+LF-R01  Lost & found register   All items with status
+                                                                             Period
+LF-R02  Returned and shipped Items returned, method, time to return
+
+LF-R03  Disposal register       Items disposed, method, witness
+
+LF-R04  Lost reports and match  Reports, matched %, not found
+        rate
+
+LF-R05  Safe access log         Openings and purpose
+
+                                Page 14 of 14
+
