@@ -121,3 +121,5 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - **Restaurant POS build (user 2026-11-01)** – HTML + CSS only, follow `docs/RT_BUILD_INSTRUCTIONS.md` and `docs/RT_BUILD_TRACKER.md` (demo `docs/RT_DEMO_DATA.md`, spec `docs/spec-text/rt_*.txt`). Pages in `restaurant-pos/rt-NN-name/` (RT-03 one page per open check, RT-05 one per bill); Restaurant sidebar group; styles add `css/aviv/restaurant.css`. POS check numbers continue 4601 …; folio postings of FD-08 must match.
 
 - **Kitchen Display Setup build (user 2026-11-01)** – HTML + CSS only, `docs/KTS_BUILD_INSTRUCTIONS.md` / `docs/KTS_BUILD_TRACKER.md`; pages in `kitchen-display-setup/kts-NN-name/`; sidebar item "Kitchen Display Setup" (opens KTS-01).
+
+- **Kitchen Display Module build (user 2026-11-01)** – HTML + CSS only, follow `docs/KT_BUILD_INSTRUCTIONS.md` and `docs/KT_BUILD_TRACKER.md` (demo `docs/KT_DEMO_DATA.md`, spec `docs/spec-text/kt_*.txt`). Pages in `kitchen-display/kt-NN-name/`; Kitchen sidebar group; KOT HOT-261022-0NN = POS check 46NN − 4560.

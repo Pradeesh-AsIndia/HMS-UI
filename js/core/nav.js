@@ -166,6 +166,15 @@ export const NAV = [
     { code: "RT-10", label: "Day Close", icon: "lock", href: "/restaurant-pos/rt-10-day-close/" },
     { code: "RT-11", label: "Reports", icon: "file-text", href: "/restaurant-pos/rt-11-outlet-reports/" },
   ] },
+  { id: "kitchen", label: "Lost & Found", items: [
+    { code: "KT-02", label: "Station", icon: "monitor", href: "/kitchen-display/kt-02-station-display/" },
+    { code: "KT-03", label: "Expo", icon: "check-circle", href: "/kitchen-display/kt-03-expo-pass-display/" },
+    { code: "KT-04", label: "All-day", icon: "list", href: "/kitchen-display/kt-04-all-day-count/" },
+    { code: "KT-05", label: "Availability", icon: "x-circle", href: "/kitchen-display/kt-05-item-availability/" },
+    { code: "KT-06", label: "Banquet Production", icon: "users", href: "/kitchen-display/kt-06-banquet-production-list/" },
+    { code: "KT-07", label: "Recall", icon: "undo", href: "/kitchen-display/kt-07-recall/" },
+    { code: "KT-08", label: "Reports", icon: "bar-chart", href: "/kitchen-display/kt-08-kitchen-performance/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -189,7 +198,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|KTS|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|KTS|KT|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -209,6 +218,7 @@ export function navParent(code) {
   if (main.startsWith("LF-")) return "LF-01";
   if (main.startsWith("MT-")) return "MT-01";
   if (main.startsWith("RT-")) return "RT-01";
+  if (main.startsWith("KT-")) return "KT-02";
   return "";
 }
 

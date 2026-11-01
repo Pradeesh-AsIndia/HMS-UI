@@ -1,0 +1,79 @@
+/* kt-03-expo-pass-display.css: orders across stations with item status, Ready – call / Served / Re-fire after-states. */
+.kt-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.kt-tk {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border-top: 6px solid var(--hk);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.kt-tk--ok { --hk: #2f855a; }
+.kt-tk--amber { --hk: #b7791f; }
+.kt-tk--red { --hk: #c53030; }
+
+.kt-tk header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.kt-tm {
+  color: var(--hk);
+  font-weight: 700;
+}
+
+.kt-w {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.ex-l {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.ex-l li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+}
+
+.ex-l span {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ex-l .pill {
+  grid-row: span 2;
+  grid-column: 2;
+  grid-row-start: 1;
+}
+
+.ex-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ex-a .btn {
+  min-height: 44px;
+}
+.exw:has(:is(#ready-0, #served-0):target) #ex-0 { opacity: 0.45; }
+.exw:has(#ready-0:target) #t-ready-0, .exw:has(#served-0:target) #t-served-0, .exw:has(#refire-0:target) #t-refire-0 { display: flex; animation: av-rise 320ms var(--ease); }
+.exw:has(:is(#ready-1, #served-1):target) #ex-1 { opacity: 0.45; }
+.exw:has(#ready-1:target) #t-ready-1, .exw:has(#served-1:target) #t-served-1, .exw:has(#refire-1:target) #t-refire-1 { display: flex; animation: av-rise 320ms var(--ease); }
+.exw:has(:is(#ready-2, #served-2):target) #ex-2 { opacity: 0.45; }
+.exw:has(#ready-2:target) #t-ready-2, .exw:has(#served-2:target) #t-served-2, .exw:has(#refire-2:target) #t-refire-2 { display: flex; animation: av-rise 320ms var(--ease); }

@@ -1,0 +1,9 @@
+# KT F1 – python tools/flow-check.py docs/checks/kt-flows.txt
+F1a KOT to station: /restaurant-pos/rt-03-order-entry/ -> /kitchen-display/kt-02-station-display/ -> #tap-049-1
+F1b Bump to expo: /kitchen-display/kt-02-station-display/ -> #bump-053
+F1c Expo ready: /kitchen-display/kt-02-station-display/ -> /kitchen-display/kt-07-recall/ -> #rec-0
+F1d Pass: /kitchen-display/kt-01-kds-sign-in-and-station/ -> /kitchen-display/kt-03-expo-pass-display/ -> #ready-1
+F1e 86: /kitchen-display/kt-05-item-availability/ -> #kt-p01
+F1f Banquet: /kitchen-display/kt-06-banquet-production-list/ -> /kitchen-display/kt-o01-production-sheet/
+F1h Dispatch: /kitchen-display/kt-06-banquet-production-list/ -> #disp-1
+F1g Reports: /kitchen-display/kt-08-kitchen-performance/ -> /kitchen-display/kt-r02-re-fires-and-cancellations/

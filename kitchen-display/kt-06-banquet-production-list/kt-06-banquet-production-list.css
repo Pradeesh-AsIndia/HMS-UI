@@ -1,0 +1,61 @@
+/* kt-06-banquet-production-list.css: function cards from BEOs with items and quantities, allergens / special meals, status, Print (KT-O01) and Mark dispatched after-state. */
+.bq-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.bq-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bq-h > span:first-child {
+  display: grid;
+}
+
+.bq-h small {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.bq-l {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.bq-l li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ex-a {
+  display: flex;
+  gap: 6px;
+}
+
+.bq-new {
+  display: none;
+}
+.bqw:has(#disp-0:target) #bq-0 .bq-now { display: none; }
+.bqw:has(#disp-0:target) #bq-0 .bq-new { display: inline-flex; }
+.bqw:has(#disp-0:target) #t-disp-0 { display: flex; animation: av-rise 320ms var(--ease); }
+.bqw:has(#disp-1:target) #bq-1 .bq-now { display: none; }
+.bqw:has(#disp-1:target) #bq-1 .bq-new { display: inline-flex; }
+.bqw:has(#disp-1:target) #t-disp-1 { display: flex; animation: av-rise 320ms var(--ease); }
+.bqw:has(#disp-2:target) #bq-2 .bq-now { display: none; }
+.bqw:has(#disp-2:target) #bq-2 .bq-new { display: inline-flex; }
+.bqw:has(#disp-2:target) #t-disp-2 { display: flex; animation: av-rise 320ms var(--ease); }
+.bqw:has(#disp-3:target) #bq-3 .bq-now { display: none; }
+.bqw:has(#disp-3:target) #bq-3 .bq-new { display: inline-flex; }
+.bqw:has(#disp-3:target) #t-disp-3 { display: flex; animation: av-rise 320ms var(--ease); }
+.bqw:has(#disp-4:target) #bq-4 .bq-now { display: none; }
+.bqw:has(#disp-4:target) #bq-4 .bq-new { display: inline-flex; }
+.bqw:has(#disp-4:target) #t-disp-4 { display: flex; animation: av-rise 320ms var(--ease); }
