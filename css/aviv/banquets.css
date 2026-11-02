@@ -88,3 +88,88 @@
   border-radius: 8px;
   background: var(--surface-2);
 }
+
+/* ───── Banquets & Events (BQ) ───── */
+.bq-g2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+/* cards and grid items may shrink below their content (wide tables scroll inside them) */
+.law > *,
+.bq-g2 > *,
+.law .lf-card {
+  min-width: 0;
+}
+
+.law .lf-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 760px) {
+  .bqs-nav {
+    flex-wrap: nowrap;
+    width: auto;
+    overflow-x: auto;
+    border-radius: 14px;
+    scrollbar-width: none;
+  }
+
+  .bq-ev__t {
+    min-width: 0;
+  }
+}
+
+/* event header: fields fold behind a toggle on phones only */
+.ev-tg,
+.ev-tgl {
+  display: none;
+}
+
+.ev-flds {
+  display: contents;
+}
+
+@media (max-width: 760px) {
+  .ev-tgl {
+    display: inline-flex;
+    width: fit-content;
+  }
+
+  .ev-flds {
+    display: none;
+  }
+
+  .ev-tg:checked ~ .ev-flds {
+    display: grid;
+    gap: 12px;
+  }
+
+  .ev-acts .btn {
+    flex: 1 1 calc(50% - 8px);
+    justify-content: center;
+  }
+}
+
+/* venue diary on tablets and phones: keep readable day columns, scroll sideways inside the card */
+@media (max-width: 1024px) {
+  .dyw .dpane table.dg.dt__table {
+    min-width: 960px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dyw .dpane table.dg.dt__table {
+    min-width: 880px;
+  }
+
+  .dyw .dg th.dv {
+    width: 116px;
+  }
+
+  .dyw .dg tbody th.dv > span:first-child {
+    font-size: 12px;
+  }
+}

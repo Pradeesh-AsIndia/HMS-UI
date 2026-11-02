@@ -1,0 +1,21 @@
+# BQ F1 – F4 – python tools/flow-check.py docs/checks/bq-flows.txt
+F1a Enquiry: /banquets-and-events/bq-01-banquet-dashboard/ -> /banquets-and-events/bq-02-enquiries/ -> #enq-saved
+F1b Diary: /banquets-and-events/bq-02-enquiries/ -> /banquets-and-events/bq-03-venue-diary/ -> #bq-p03
+F1c Proposal: /banquets-and-events/bq-02-enquiries/ -> #pp-0
+F1d Proposal sent: /banquets-and-events/bq-02-enquiries/ -> /banquets-and-events/bq-o01-proposal-quotation/#sent
+F1e Booking: /banquets-and-events/bq-04-event-bookings/ -> /banquets-and-events/bq-05-event-booking/new.html -> #saved
+F1f Definite: /banquets-and-events/bq-05-event-booking/ -> /banquets-and-events/bq-o02-contract/
+F1g Advance and rooms: /banquets-and-events/bq-05-event-booking/ -> #bq-p04
+F1h Room block: /banquets-and-events/bq-05-event-booking/rooms.html -> /reservation/rs-14-group-reservation/
+F2a BEO: /banquets-and-events/bq-05-event-booking/ -> /banquets-and-events/bq-06-banquet-event-orders/ -> #b-3
+F2b Acknowledge: /banquets-and-events/bq-06-banquet-event-orders/ -> #ak-3-3
+F2c Revise: /banquets-and-events/bq-06-banquet-event-orders/ -> /banquets-and-events/bq-o04-beo-change-notice/
+F2d Kitchen: /banquets-and-events/bq-06-banquet-event-orders/ -> /kitchen-display/kt-06-banquet-production-list/
+F2e Event day: /banquets-and-events/bq-01-banquet-dashboard/ -> /banquets-and-events/bq-06-banquet-event-orders/ -> /banquets-and-events/bq-o03-banquet-event-order-beo/
+F3a Close function: /banquets-and-events/bq-07-event-day-sheet/ -> /banquets-and-events/bq-08-banquet-billing/#closed
+F3b Invoice: /banquets-and-events/bq-08-banquet-billing/ -> /banquets-and-events/bq-o05-banquet-gst-invoice/
+F3c Settle: /banquets-and-events/bq-08-banquet-billing/ -> #settled
+F3d City ledger: /banquets-and-events/bq-08-banquet-billing/ -> /front-desk/fd-17-company-billing-city-ledger-transfer/
+F4a Cancel: /banquets-and-events/bq-04-event-bookings/ -> /banquets-and-events/bq-05-event-booking/ -> #bq-p05
+F4b Cancelled: /banquets-and-events/bq-05-event-booking/ -> #ev-cancelled
+F4c Report: /banquets-and-events/bq-09-banquet-reports/ -> /banquets-and-events/bq-r07-cancellations/

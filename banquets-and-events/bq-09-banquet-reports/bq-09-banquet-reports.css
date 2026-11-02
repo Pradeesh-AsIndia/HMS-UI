@@ -1,0 +1,36 @@
+/* bq-09-banquet-reports.css: report library – one card per report with Run. */
+.rp-g {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rp__ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.rp__t {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.rp__t small {
+  color: var(--ink-3);
+  font-size: 12px;
+}

@@ -125,3 +125,5 @@ The software must feel like a five-star product: calm, elegant, fast and pleasan
 - **Kitchen Display Module build (user 2026-11-01)** – HTML + CSS only, follow `docs/KT_BUILD_INSTRUCTIONS.md` and `docs/KT_BUILD_TRACKER.md` (demo `docs/KT_DEMO_DATA.md`, spec `docs/spec-text/kt_*.txt`). Pages in `kitchen-display/kt-NN-name/`; Kitchen sidebar group; KOT HOT-261022-0NN = POS check 46NN − 4560.
 
 - **Banquets & Events Setup build (user 2026-11-01)** – HTML + CSS only, `docs/BQS_BUILD_INSTRUCTIONS.md` / `docs/BQS_BUILD_TRACKER.md` (demo `docs/BQS_DEMO_DATA.md`); pages in `banquets-and-events-setup/bqs-NN-name/`; sidebar item "Banquets Setup" (opens BQS-01), section strip on every page; shared styles `css/aviv/banquets.css`.
+
+- **Banquets & Events Module build (user 2026-11-02)** – HTML + CSS only, follow `docs/BQ_BUILD_INSTRUCTIONS.md` and `docs/BQ_BUILD_TRACKER.md` (demo `docs/BQ_DEMO_DATA.md`, spec `docs/spec-text/bq_*.txt`). Pages in `banquets-and-events/bq-NN-name/` (BQ-05 tabs as pages + `evt-NNNN.html` per event); Banquets sidebar group; BQ phone / tablet rules in `css/aviv/banquets.css` inside max-width queries.

@@ -141,7 +141,7 @@ export const NAV = [
     { code: "LF-08", label: "Safe Log", icon: "lock", href: "/lost-and-found/lf-08-valuables-safe-log/" },
     { code: "LF-09", label: "Reports", icon: "file-text", href: "/lost-and-found/lf-09-lost-and-found-reports/" },
   ] },
-  { id: "engineering", label: "Lost & Found", items: [
+  { id: "engineering", label: "Engineering", items: [
     { code: "MT-01", label: "Dashboard", icon: "layout-dashboard", href: "/engineering-and-maintenance/mt-01-engineering-dashboard/" },
     { code: "MT-02", label: "Work Queue", icon: "columns", href: "/engineering-and-maintenance/mt-02-work-queue/" },
     { code: "MT-14", label: "My Jobs", icon: "smartphone", href: "/engineering-and-maintenance/mt-14-technician-my-jobs/" },
@@ -155,7 +155,7 @@ export const NAV = [
     { code: "MT-12", label: "Shift Log", icon: "book-open", href: "/engineering-and-maintenance/mt-12-engineering-shift-log/" },
     { code: "MT-13", label: "Reports", icon: "file-text", href: "/engineering-and-maintenance/mt-13-engineering-reports/" },
   ] },
-  { id: "restaurant", label: "Lost & Found", items: [
+  { id: "restaurant", label: "Restaurant", items: [
     { code: "RT-01", label: "POS Home", icon: "home", href: "/restaurant-pos/rt-01-pos-home/" },
     { code: "RT-02", label: "Tables", icon: "layout-dashboard", href: "/restaurant-pos/rt-02-table-layout/" },
     { code: "RT-03", label: "Order", icon: "utensils", href: "/restaurant-pos/rt-03-order-entry/" },
@@ -167,7 +167,7 @@ export const NAV = [
     { code: "RT-10", label: "Day Close", icon: "lock", href: "/restaurant-pos/rt-10-day-close/" },
     { code: "RT-11", label: "Reports", icon: "file-text", href: "/restaurant-pos/rt-11-outlet-reports/" },
   ] },
-  { id: "kitchen", label: "Lost & Found", items: [
+  { id: "kitchen", label: "Kitchen", items: [
     { code: "KT-02", label: "Station", icon: "monitor", href: "/kitchen-display/kt-02-station-display/" },
     { code: "KT-03", label: "Expo", icon: "check-circle", href: "/kitchen-display/kt-03-expo-pass-display/" },
     { code: "KT-04", label: "All-day", icon: "list", href: "/kitchen-display/kt-04-all-day-count/" },
@@ -175,6 +175,16 @@ export const NAV = [
     { code: "KT-06", label: "Banquet Production", icon: "users", href: "/kitchen-display/kt-06-banquet-production-list/" },
     { code: "KT-07", label: "Recall", icon: "undo", href: "/kitchen-display/kt-07-recall/" },
     { code: "KT-08", label: "Reports", icon: "bar-chart", href: "/kitchen-display/kt-08-kitchen-performance/" },
+  ] },
+  { id: "banquets", label: "Banquets", items: [
+    { code: "BQ-01", label: "Dashboard", icon: "layout-dashboard", href: "/banquets-and-events/bq-01-banquet-dashboard/" },
+    { code: "BQ-02", label: "Enquiries", icon: "inbox", href: "/banquets-and-events/bq-02-enquiries/" },
+    { code: "BQ-03", label: "Diary", icon: "calendar-range", href: "/banquets-and-events/bq-03-venue-diary/" },
+    { code: "BQ-04", label: "Bookings", icon: "list", href: "/banquets-and-events/bq-04-event-bookings/" },
+    { code: "BQ-06", label: "BEO", icon: "clipboard-list", href: "/banquets-and-events/bq-06-banquet-event-orders/" },
+    { code: "BQ-07", label: "Event Day", icon: "clipboard-check", href: "/banquets-and-events/bq-07-event-day-sheet/" },
+    { code: "BQ-08", label: "Billing", icon: "receipt", href: "/banquets-and-events/bq-08-banquet-billing/" },
+    { code: "BQ-09", label: "Reports", icon: "bar-chart", href: "/banquets-and-events/bq-09-banquet-reports/" },
   ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
@@ -199,7 +209,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|BQS|KTS|KT|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|BQS|BQ|KTS|KT|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -221,6 +231,7 @@ export function navParent(code) {
   if (main.startsWith("MT-")) return "MT-01";
   if (main.startsWith("RT-")) return "RT-01";
   if (main.startsWith("KT-")) return "KT-02";
+  if (main.startsWith("BQ-")) return main === "BQ-05" ? "BQ-04" : main;
   return "";
 }
 

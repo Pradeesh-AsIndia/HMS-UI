@@ -1,0 +1,76 @@
+/* bq-07-event-day-sheet.css: mobile-first event-day form – function, set-up checklist, actual pax, extras on the day, incidents, client sign-off, Close function → BQ-08. */
+.ed {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.ed-ck {
+  display: grid;
+  gap: 4px;
+}
+
+.ed-ck .check {
+  min-height: 44px;
+}
+
+.ed-sig {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  border: 1px dashed var(--line-2, #cbd5e1);
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-family: "Segoe Script", "Brush Script MT", cursive;
+  font-size: 30px;
+}
+
+.ev-sum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+
+.ev-sum dt {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+
+.ev-sum dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ed-foot {
+  position: sticky;
+  bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), var(--sh-2, 0 4px 12px rgb(0 0 0 / 0.08));
+}
+
+.ed-foot .btn {
+  min-height: 48px;
+}
+
+@media (max-width: 760px) {
+  .ed-foot {
+    bottom: 0;
+  }
+
+  .ed-foot .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .ed-foot .fd-muted {
+    display: none;
+  }
+}
