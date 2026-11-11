@@ -385,3 +385,44 @@
 .avc > .avc-in:nth-of-type(14):checked ~ .avc-panels > .avc-panel:nth-child(14) {
   display: block;
 }
+
+/* Phone: three days per row, today is a soft tile instead of the laptop column lines */
+@media (max-width: 760px) {
+  .app__content table.avc-t[data-mc][data-mc] > tbody > tr > td {
+    flex: 1 1 calc(33.33% - 10px) !important;
+    padding: 6px 4px;
+    border-radius: 10px;
+    box-shadow: none;
+    background: none;
+  }
+
+  .app__content table.avc-t[data-mc][data-mc] > tbody > tr > td.is-today {
+    background: var(--em-50);
+    box-shadow: inset 0 0 0 1px var(--em-100);
+    color: var(--em-800);
+  }
+
+  .app__content table.avc-t[data-mc][data-mc] > tbody > tr > td.is-today::before {
+    color: var(--em-700);
+  }
+
+  .app__content table.avc-t[data-mc][data-mc] > tbody > tr > td.is-flag {
+    color: var(--st-cancelled);
+  }
+
+  .app__content table.avc-t[data-mc][data-mc] > tbody > tr > th {
+    box-shadow: none;
+    background: none;
+  }
+
+  .app__content table.avc-t tr.avc-g > th {
+    text-align: left;
+  }
+}
+
+
+/* 2026-11-11 · book from the chart: a number in "Available by room type" opens the reservation for that category and date */
+.avc-book { display: block; margin: -4px -6px; padding: 4px 6px; border-radius: 8px; color: inherit; font-weight: 650; text-decoration: none; }
+.avc-book:hover, .avc-book:focus-visible { background: color-mix(in srgb, var(--em-600) 14%, #fff); box-shadow: inset 0 0 0 1px var(--em-600); color: var(--em-800, var(--em-600)); }
+.avc-hint { color: var(--ink-3); font-size: 12px; }
+@media (max-width: 760px) { .avc-hint { display: none; } }

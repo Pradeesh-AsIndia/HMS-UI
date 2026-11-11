@@ -1,0 +1,511 @@
+HOTEL PMS / HMS
+
+Cost Control Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Cost Control Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   CCS (setup for CC)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                  Cost Control Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Target version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up cost control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    CCS-01 Targets & Tolerances . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    CCS-02 Yield Standards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    CCS-03 Credit Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    CCS-04 Bar Control Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    CCS-05 Cost Periods & Store Mapping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 13
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 14
+
+                                                                                         Page 2 of 14
+                                                                    Cost Control Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Cost Control Setup module: cost targets by outlet and category, variance
+tolerances, yield standards, recipe review rules, credit types (staff meals, officers' meals,
+entertainment), bar control settings (peg sizes, bottle sizes) and cost-period settings used by Cost
+Control (CC).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                  Out of scope (other modules, interfaces only)
+
+ In scope (Cost Control Setup)                        Items (Stores Setup); menu items (Restaurant POS
+ Cost targets by outlet and food / beverage category  Setup)
+
+ Variance tolerances
+ Yield standards for raw items (trim loss)
+ Recipe review frequency and recost basis
+ Credit types and approval
+ Bar control: peg sizes, bottle sizes, open-bottle
+ measuring
+ Cost periods and kitchen / bar store mapping
+
+1.3 Conventions used in this document
+
+Item             Meaning
+
+Screen code      CCS-nn main screens; CCS-nn-n sub-screens (tabs, steps, panels); CCS-Pnn pop-up windows;
+                 CCS-Xnn background (off-screen) processes; CCS-Rnn reports; CCS-Onn outputs (prints, PDFs,
+                 messages). Codes are proposed and can be renumbered.
+
+Req.             M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                 automatic (system-filled, read-only).
+
+Field types      Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                 Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                 master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                 upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date    The hotel's working date set by the night audit. All "today" checks use the business date, not
+                 the computer clock.
+
+Web app          The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                 and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role                    Typical person                Main use of the module
+                                                      All settings
+Cost Controller         Cost control                  Approve targets
+
+Financial Controller /  Finance / management
+GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+                                                      Page 3 of 14
+                                                      Cost Control Setup - Functional Specification
+
+Module              What is shared
+Cost Control (CC)   Uses all settings.
+Stores Setup (STS)  Items and stores.
+
+                                        Page 4 of 14
+                                                          Cost Control Setup - Functional Specification
+
+2. Screen Inventory
+
+The Cost Control Setup has 5 main screens, 0 sub-screens, 0 pop-up windows, 1 background processes
+and 0 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type          Purpose                            Opened from
+CCS-01  Targets & Tolerances  Setup list    Cost targets and tolerances.       Menu
+CCS-02  Yield Standards       Setup list    Usable yield of raw items.         Menu
+CCS-03  Credit Types          Setup list    Credits reducing cost of sales.    Menu
+CCS-04  Bar Control Settings  Setup list    Peg and bottle sizes.              Menu
+CCS-05  Cost Periods & Store  Setup list    Periods and stores used for cost.  Menu
+        Mapping
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when     What it does
+
+CCS-X01 Setup audit logger    Every change  Old and new values
+
+                                            Page 5 of 14
+                                                                                                                                  Cost Control Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Cost Control Setup connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                   Figure 1. Cost Control Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item  Screen  Sub-items
+
+Targets    CCS-01  Cost targets and tolerances
+
+Yields     CCS-02  Yield standards
+
+Credits    CCS-03  Credit types
+
+Bar        CCS-04  Bar control settings
+
+Periods    CCS-05  Periods and store mapping
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 14
+                                                Cost Control Setup - Functional Specification
+
+4. Workflows
+
+4.1 Target version
+
+                      Figure 2. Target version
+
+Status      Meaning                             Set by           Can move to
+Draft       Proposed                            Cost Controller  Active
+Active      In use                              Financial        Superseded
+                                                Controller
+Superseded  Replaced                            System           --
+
+4.2 Setting up cost control
+
+1. Targets and tolerances are set and approved (CCS-01); yields entered with the chef (CCS-02).
+2. Credit types, bar settings and periods set (CCS-03 to CCS-05).
+3. Recipes are then entered in CC-02.
+
+Screen path: CCS-01  CCS-02  CCS-03  CCS-04  CCS-05  CC-02
+
+                      Page 7 of 14
+                                                                         Cost Control Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+CCS-01 Targets & Tolerances
+
+Type             Setup list
+Purpose          Cost targets and tolerances.
+Used by          Cost Controller (edit), Financial Controller (approve)
+Opened from      Menu: Targets
+
+Field                Type        Req  Rules / validation                           Default / source
+Outlet × category                .                                                 Food 30, Beverage 25
+Variance tolerance   Grid        M    Target cost % (food, beverage soft, liquor,  2
+Recost basis                          beer, wine)                                  Latest rate
+Recipe review        Number      M    Per ingredient                               6
+                     (%)
+                     Radio       M    Latest rate, Average rate
+                     Number
+                     (months)    M    --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                           Goes to
+                                                                                            --
+Add                  Adds a row                                                             --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Outlet × category; Variance tolerance; Recost basis; Recipe review
+
+Sends to         --
+
+CCS-02 Yield Standards
+
+Type             Setup list
+Purpose          Usable yield of raw items.
+Used by          Cost Controller, Executive Chef
+Opened from      Menu: Yields
+
+Field                Type        Req  Rules / validation                           Default / source
+                                 .                                                 --
+Item                 Lookup           --                                           --
+Yield %              Number      M    e.g. whole chicken 70%, prawns 55%, onion
+                                      90%                                               Goes to
+                                 M                                                      --
+                                                                                        --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+                                                  Page 8 of 14
+                                                                Cost Control Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Item; Yield %
+
+Sends to         --
+
+CCS-03 Credit Types
+
+Type             Setup list
+Purpose          Credits reducing cost of sales.
+Used by          Cost Controller
+Opened from      Menu: Credits
+
+Field                Type        Req   Rules / validation                          Default / source
+Credit type          Text        .                                                 --
+                                 M     Staff meal, Officers' meal, Entertainment,
+GL account           Lookup            Complimentary, Promotion, Food to bar, Bar  --
+Approval             Dropdown    M     to kitchen                                  --
+                                       Where the cost goes (e.g. staff meals  HR
+                                 M     expense)
+                                       Executive Chef, F&B Manager, GM
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                  Goes to
+                                                                                   --
+Add                  Adds a row                                                    --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Credit type; GL account; Approval
+
+Sends to         --
+
+CCS-04 Bar Control Settings
+
+Type             Setup list
+Purpose          Peg and bottle sizes.
+Used by          Cost Controller, Bar Manager
+Opened from      Menu: Bar
+
+Field                Type        Req   Rules / validation                          Default / source
+                                 .
+Peg sizes            List        M     30 ml, 60 ml                                30, 60
+Bottle sizes         List        M     180, 375, 750, 1000 ml                      --
+Open bottle measure  Radio       M     Tenths, ml by weight                        Tenths
+
+Buttons and options (action flow)                                                       Goes to
+                                                                                        --
+Button / option      What happens                                                       --
+
+Add                  Adds a row
+
+Save                 Saves
+
+                                                  Page 9 of 14
+                                                                          Cost Control Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Peg sizes; Bottle sizes; Open bottle measure
+
+Sends to         --
+
+CCS-05 Cost Periods & Store Mapping
+
+Type             Setup list
+Purpose          Periods and stores used for cost.
+Used by          Cost Controller
+Opened from      Menu: Periods
+
+Field                 Type         Req  Rules / validation                   Default / source
+Cost period                        .    Calendar month                       Calendar month
+Kitchen / bar stores  Radio        M    Stores counted as F&B cost           --
+Sales sources         Multi-selec  M    POS outlets, banquets, IRD, minibar  All
+                      t
+                      Multi-selec  M                                              Goes to
+                      t                                                           --
+                                                                                  --
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Add                   Adds a row
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Cost period; Kitchen / bar stores; Sales sources
+
+Sends to         --
+
+                                        Page 10 of 14
+                                                                  Cost Control Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 3. Cost Control Setup data flow with other modules
+
+From              To                  Data passed                                            When
+                  Cost Control Setup  Items, stores                                          On change
+Stores Setup      Cost Control        Targets, yields, credits, bar, periods                 On save
+
+Cost Control
+Setup
+
+Event             Data written                                                Who uses it
+Targets approved  Targets                                                     CC dashboards
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+CostTarget / Yield / CreditType / BarSetting
+
+Cost masters.
+
+Field             Type                Notes
+
+CostTarget        record              outlet, category, target_pct, valid_from
+
+Yield             record              item_id, yield_pct
+
+CreditType        record              name, gl_account, approval
+
+BarSetting        record              pegs, bottles, measure
+
+                                      Page 11 of 14
+7. Business Rules                                            Cost Control Setup - Functional Specification
+
+No.      Rule                                                                           Channel
+BR-01    Target changes need Financial Controller approval.                             --
+
+8. Notifications and Messages
+
+Trigger            Who is notified
+--                 --
+
+                   Page 12 of 14
+                                                                Cost Control Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                 Cost Ctrl           Exec. Chef           Fin. Ctrl
+Targets
+Yields                                                       R               Approve
+Credits, bar, periods                                                             R
+                                                             R                    R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Cost targets; yields; peg sizes.
+
+                                           Page 13 of 14
+                                    Cost Control Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item         Where it comes from    How it is covered here
+F&B costing  Presentation slide 13  CC uses CCS
+
+             Page 14 of 14
+

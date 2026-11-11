@@ -1,0 +1,1113 @@
+HOTEL PMS / HMS
+
+User & Access Management Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      User & Access Management Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   LG
+Module group:  Super Admin
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                        User & Access Management Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 User account . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 New user . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Exit and access removal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.4 Quarterly access review . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LG-01 Super Admin Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    LG-02 Users . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    LG-03 User Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    LG-P01 Reset Credentials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    LG-P02 Effective Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    LG-04 Roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    LG-05 Permission Matrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LG-06 Limits by Role . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    LG-07 Login Policy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    LG-08 Devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LG-09 Active Sessions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    LG-10 Access Review . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    LG-11 Login & Activity History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+                                                                                         Page 2 of 23
+                                                                                                        User & Access Management Module - Functional Specification
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 23
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 23
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+                                                                                         Page 3 of 23
+                                                             User & Access Management Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the User & Access Management module of Super Admin: user accounts for
+staff, managers, owners, auditors, vendors' support staff and integrations; roles and the permission
+matrix across all modules; property and department scope; approval and discount limits per role
+(central view of every module's limits); password and login policy with OTP / two-factor and mobile PIN;
+device registration; active sessions and forced log-out; user activity and login history; and periodic
+access reviews.
+
+It replaces scattered user settings in earlier documents (e.g. RS-22 users, FDS-22 Front Desk roles and
+limits) with one place; those screens link here.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                         Out of scope (other modules, interfaces only)
+                                                             Employee master (HR & Payroll)
+ In scope (User & Access Management Module)                  Module-specific settings (each setup module)
+
+ Super Admin home (all administration areas)                 Audit log storage (System & Audit)
+
+ Users: create, edit, deactivate, unlock, reset password /
+ PIN, link to employee (HR), properties, departments,
+ roles
+
+ Roles: templates (front desk agent, cashier,
+ housekeeping supervisor...) and custom roles
+
+ Permission matrix: module × screen × action (view,
+ create, edit, delete / void, approve, export, print) with
+ record scope (own, department, property, all)
+
+ Limits per role: discounts, rate overrides, allowances,
+ refunds, write-offs, purchase approvals (central view;
+ edited here or in module setups)
+
+ Login policy: password rules, expiry, lockout, OTP /
+ authenticator, mobile PIN, IP / network restriction, login
+ hours
+
+ Single sign-on (optional) with Google Workspace /
+ Microsoft 365
+
+ Device registration for mobile apps and POS terminals
+
+ Active sessions and forced log-out
+
+ Login history, user activity, permission change history
+
+ Access review (quarterly) and segregation-of-duties
+ conflicts
+
+ API users / service accounts for integrations
+
+1.3 Conventions used in this document
+
+Item         Meaning
+
+Screen code  LG-nn main screens; LG-nn-n sub-screens (tabs, steps, panels); LG-Pnn pop-up windows;
+             LG-Xnn background (off-screen) processes; LG-Rnn reports; LG-Onn outputs (prints, PDFs,
+             messages). Codes are proposed and can be renumbered.
+
+Req.         M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+             automatic (system-filled, read-only).
+
+Field types  Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+             Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+             master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+             upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+                      Page 4 of 23
+                                                         User & Access Management Module - Functional Specification
+
+Item                Meaning
+Business date
+Web app             The hotel's working date set by the night audit. All "today" checks use the business date, not
+Shared screens      the computer clock.
+
+                    The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                    and above; screens marked Mobile also work on a phone (360 px and above).
+
+                    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                    profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                    specified.
+
+1.4 Users and roles
+
+Role                    Typical person          Main use of the module
+                                                Everything in Super Admin
+Super Administrator     IT head / vendor admin  Users, resets, devices; cannot change own permissions
+                                                Reviews access, conflicts, history (read-only)
+User Administrator      IT / HR
+                                                Approves new roles and high-risk permissions
+Security / Access       FC or internal audit
+Reviewer
+
+General Manager         GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+All modules             Read roles, permissions, limits and scope on every action.
+
+HR & Payroll (HR)       Joiners create user requests; exits deactivate users (HR-X06).
+
+Dashboards & Approvals  Approval limits used for routing.
+(DA)
+
+System & Audit (SY)     Stores login and activity logs.
+
+Earlier documents       RS-22 (Users, roles), FDS-22 (Front Desk roles and limits) now link to LG.
+
+                                                Page 5 of 23
+                                                       User & Access Management Module - Functional Specification
+
+2. Screen Inventory
+
+The User & Access Management Module has 11 main screens, 0 sub-screens, 2 pop-up windows, 5
+background processes and 7 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen                 Type           Purpose                                     Opened from
+LG-01   Super Admin Home       Hub                                                        Menu
+                                              Entry to all administration: users and
+LG-02   Users                  List           access, properties, integrations, system    LG-01
+LG-03   User Form              Form           and audit.                                  LG-02
+LG-P01  Reset Credentials      Pop-up                                                     LG-02
+                                              All user accounts.
+LG-P02  Effective Permissions Pop-up                                                      LG-03
+                                              Create or edit a user.
+LG-04   Roles                  List                                                       Menu
+LG-05   Permission Matrix      Grid           Reset a user's password, PIN or OTP         LG-04
+                                              device.
+LG-06   Limits by Role         Grid                                                       Menu
+LG-07   Login Policy                          Combined permissions from all roles of the  Menu
+                               Setup          user.
+LG-08   Devices                form                                                       Menu
+                                              Roles and their users.
+LG-09                          List                                                       Menu
+LG-10                                         Module × screen × action permissions for    Menu
+        Active Sessions        List           a role.
+LG-11   Access Review          Form                                                       Menu
+                                              All money and approval limits in one view.
+        Login & Activity       Report
+        History                               Password, two-factor, lockout and session
+                                              rules.
+
+                                              Registered phones, tablets, POS terminals
+                                              and KDS screens.
+
+                                              Who is signed in now.
+
+                                              Periodic review of users and permissions;
+                                              segregation-of-duties conflicts.
+
+                                              Logins, failures and user actions.
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when               What it does
+LG-X01  Authorisation service  Every request
+                                                       Checks role permissions, scope, field masks and limits
+                                                       for every screen and action in every module
+
+LG-X02  Login and MFA          Login                   Password / OTP / PIN / SSO; lockout; device check
+        service
+
+LG-X03  HR sync                Employee join / exit /  Creates requests for new users; deactivates on exit;
+                               transfer                updates department
+
+LG-X04  Dormant account        Daily                   Locks users inactive for 60 days (setting)
+        check
+
+LG-X05  Conflict checker       Role assignment         Warns on segregation-of-duties conflicts
+
+2.2 Outputs and reports
+
+Code    Name                   Content                                     Format / filters
+LG-O01  User access report     Users with roles and effective permissions  PDF / Excel
+                                                                           PDF
+LG-O02  Access review sign-off Review results                              Report: Date
+                                                                           Report: Period
+LG-R01  Users and roles        --
+                                                                           Report: Period
+LG-R02  Login history and      --
+
+        failures
+
+LG-R03  Permission change      --
+
+        history
+
+                                                Page 6 of 23
+Code    Name                   Content  User & Access Management Module - Functional Specification
+LG-R04                         --
+        Dormant and                                                             Format / filters
+LG-R05  temporary accounts     --                                               Report: Date
+                                                                                Report: Date
+        Segregation-of-duties
+        conflicts
+
+                                        Page 7 of 23
+                                                                                                        User & Access Management Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the User & Access Management Module connect. The
+sidebar menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with
+each screen in section 5. Every button and its target is listed in each screen's action-flow table in
+section 5.
+
+                  Figure 1. User & Access Management Module screen flow
+
+3.1 Main menu of the module
+
+Menu item         Screen  Sub-items
+
+Super Admin Home  LG-01   All admin areas
+
+Users             LG-02   Users; LG-03 user form
+
+Roles             LG-04   Roles; LG-05 permission matrix
+
+Limits            LG-06   Limits by role
+
+Login Policy      LG-07   Passwords, OTP, SSO
+
+Devices           LG-08   Registered devices
+
+Sessions          LG-09   Active sessions
+
+Access Review     LG-10   Reviews and conflicts
+
+Activity          LG-11   Login and activity history
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+· Super Admin screens show a red "Admin mode" bar; every change asks for re-authentication
+
+   (password or OTP) when marked high-risk.
+
+                             Page 8 of 23
+                                            User & Access Management Module - Functional Specification
+
+4. Workflows
+
+4.1 User account
+
+                                  Figure 2. User account
+
+Status        Meaning                                     Set by           Can move to
+Pending       Created; link sent                          Admin            Active
+activation
+Active        Can log in                                  User activation  Locked, Inactive
+Locked        Too many failures / dormant                 System           Active (unlock)
+Inactive      Deactivated (exit, end date)                Admin / HR sync  Active (reactivate
+                                                                           with approval)
+
+4.2 New user
+
+                                                                                  Figure 3. New user
+
+1. HR completes joining; LG-X03 creates a user request with employee, department and suggested role.
+2. The User Administrator creates the user (LG-03), assigns properties and roles; conflicts are warned;
+
+     high-risk roles go to the GM for approval.
+3. The user receives an activation link, sets a password, registers OTP and (for mobile apps) the device.
+
+Screen path: HR-04  LG-X03  LG-03  DA-03  LG-08
+
+4.3 Exit and access removal
+
+1. When HR records an exit, LG-X03 deactivates the user at the last working time; sessions are ended
+     and devices unassigned.
+
+2. Shared keys and cards are handled in their modules (HK-22, FD key cards).
+
+Screen path: HR-04  LG-X03  LG-09
+
+                                            Page 9 of 23
+                                                                                                        User & Access Management Module - Functional Specification
+
+4.4 Quarterly access review
+
+1. The reviewer opens LG-10; dormant users, conflicts and high-risk permissions are listed.
+2. Each user is kept, changed or removed; the GM signs off; the report is stored for audit.
+
+Screen path: LG-10  LG-O02
+
+                                                                                        Page 10 of 23
+                                                      User & Access Management Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+LG-01 Super Admin Home
+
+Type               Hub
+Purpose            Entry to all administration: users and access, properties, integrations, system and audit.
+Used by            Super Administrator, User Administrator
+Opened from        Menu: Super Admin Home
+Leads to           LG-02, AD-01, IN-01, SY-01, AD-08
+
+Item               What it shows / does
+Cards
+                   Users & Access (LG), Property Administration (AD), Integrations (IN), System & Audit
+Setup status       (SY) with health indicators: users locked, failed logins today, integrations down,
+                   backups, licence
+
+                   Go-live checklist across modules (setup homes: RSS, FDS, HKS...)
+
+Buttons and options (action flow)
+
+                   LG-01 Super Admin Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option    What happens                               Goes to
+Open card          Opens LG-02, AD-01, IN-01 or SY-01
+                                                              LG-02, AD-01,
+Go-live checklist  Opens AD-08 Go-live Checklist              IN-01, SY-01
+
+                                                              AD-08
+
+Data flow of this screen
+
+Reads              Shows: Cards; Setup status
+
+Writes             Nothing (view only)
+
+Sends to           LG-02, AD-01, IN-01, SY-01, AD-08
+
+                                               Page 11 of 23
+                                                             User & Access Management Module - Functional Specification
+
+LG-02 Users
+
+Type                List
+
+Purpose             All user accounts.
+
+Used by             Super Administrator, User Administrator
+
+Opened from         Menu: Users; LG-01
+
+Leads to            LG-03, LG-P01
+
+Filters                   Type          Req  Rules / validation                                   Default / source
+                                        .    Active, Locked, Inactive, Pending activation         Active
+ Field                    Multi-selec   O    --                                                   --
+                          t
+ Status                   Multi-selec   O
+                          t
+ Role / property /
+ department
+
+Columns                      What it shows / does
+
+ Item
+ User ID / name /
+ employee no.
+ Roles / properties
+ Last login / MFA status
+ Status
+
+Buttons and options (action flow)
+
+                          LG-02 Users: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option           What happens                                                            Goes to
+New user                  Opens LG-03 User Form                                                   LG-03
+Edit                      Opens LG-03                                                             LG-03
+Unlock / reset            Opens LG-P01 Reset Credentials                                          LG-P01
+password / reset PIN
+Deactivate                Ends access immediately; sessions killed                                --
+Bulk import               Imports users from Excel / HR                                           --
+
+Sub-screens and pop-ups
+
+Code      Name                          Type       Purpose
+                                        Pop-up     Reset password, PIN or OTP device
+LG-P01    Reset Credentials
+
+                                                Page 12 of 23
+                                            User & Access Management Module - Functional Specification
+
+Data flow of this screen
+
+Reads               Shows: User ID / name / employee no.; Roles / properties; Last login / MFA status; Status
+
+Writes              Nothing (view only)
+
+Sends to            LG-03, LG-P01
+
+LG-03 User Form
+
+Type                Form
+Purpose             Create or edit a user.
+Used by             User Administrator
+Opened from         LG-02
+Leads to            DA-03, LG-P02
+
+Field               Type           Req      Rules / validation                                  Default / source
+                                   .                                                            --
+User ID             Text           M        Unique; employee no. or email                       From HR
+Display name        Text           M        --                                                  --
+Employee            Lookup         C        Required for staff (links HR; exit deactivates)     Staff
+Type                Radio          M        Staff, Owner, Auditor, Vendor support,              From HR
+                                            Service (API)                                       Home property
+Email / mobile      Email /        M        For OTP and notifications                           --
+                                                                                                --
+Properties          Phone                   Properties the user can open                        English / Asia/Kolkata
+                                                                                                --
+Default property /  Multi-selec M           --                                                  Password + OTP
+department          t                                                                           Pending activation
+Roles                                       One or more roles; conflicts warned (LG-10
+                    Dropdown M              rules)
+Language / time                             --
+zone                Multi-selec M
+Valid from / to     t                       For temporary staff, auditors, vendor support
+Login methods                               Password + OTP, Authenticator app, Mobile
+                    Dropdown O              PIN (apps), SSO
+Status                                      --
+                    Date           O
+
+                    Checkbox M
+                    list
+
+                    Display        A
+
+Buttons and options (action flow)
+
+Button / option     LG-03 User Form: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Save                                                                                            DA-03
+                        What happens
+Send activation         Saves; sends activation link / temporary password; high-risk roles      --
+                        need GM approval (DA-03)
+                        Resends link
+
+                                            Page 13 of 23
+                                                       User & Access Management Module - Functional Specification
+
+Button / option         What happens                                                        Goes to
+                        Opens LG-P02 Effective Permissions                                  LG-P02
+Effective
+permissions
+
+Sub-screens and pop-ups
+
+Code          Name                   Type              Purpose
+                                     Pop-up            What the user can do across modules
+LG-P02        Effective Permissions
+
+Data flow of this screen
+
+Reads               Shows: Status
+
+Writes              Saves: User ID; Display name; Employee; Type; Email / mobile; Properties; Default property /
+                    department; Roles...
+
+Sends to            DA-03, LG-P02
+
+LG-P01 Reset Credentials
+
+Type                Pop-up
+Purpose             Reset a user's password, PIN or OTP device.
+Used by             User Administrator
+Part of             LG-02 Users
+Opened from         LG-02
+
+Field                   Type         Req  Rules / validation                                Default / source
+What                    Radio        .                                                      Password
+Reason                  Dropdown     M    Password (temporary, must change), Mobile         --
+Verification            Checkbox          PIN, OTP device / authenticator, Unlock only      --
+                                     M    Forgotten, Locked, New device, Security
+                                          concern
+                                     M    Identity checked (in person / call-back)
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                        Goes to
+                                                                                            --
+Reset                   Sends reset via email / SMS; logged
+
+Data flow of this screen
+
+Reads               --
+
+Writes              Saves: What; Reason; Verification
+
+Sends to            --
+
+LG-P02 Effective Permissions
+
+Type                Pop-up
+Purpose             Combined permissions from all roles of the user.
+Used by             User Administrator, Reviewer
+Part of             LG-03 User Form
+Opened from         LG-03
+
+Field                   Type         Req  Rules / validation                                Default / source
+                                     .
+Matrix                  Display           Module × screen × action with source role         --
+Limits                  Display      A    Discount, refund, approval limits                 --
+
+                                     A
+
+                                             Page 14 of 23
+                                           User & Access Management Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                           Goes to
+                                                                                                --
+Export                   PDF / Excel
+
+Data flow of this screen
+
+Reads             Shows: Matrix; Limits
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+LG-04 Roles
+
+Type              List
+Purpose           Roles and their users.
+Used by           Super Administrator
+Opened from       Menu: Roles
+Leads to          LG-05
+
+Field                    Type         Req  Rules / validation                                   Default / source
+                                      .                                                         --
+Role / description /     Display           Templates: Reservation Agent, Front Desk
+template / users                      A    Agent, Cashier, Night Auditor, FO Manager,
+count / high-risk flag                     Room Attendant, Floor Supervisor, Executive
+/ last changed                             Housekeeper, Steward, Captain, Outlet
+                                           Cashier, F&B Manager, Chef, Stores Keeper,
+                                           Purchase, Accountant, FC, HR, Chief
+                                           Engineer, Technician, Revenue Manager,
+                                           Sales, GM, Owner, Auditor, Super Admin
+
+Buttons and options (action flow)
+
+Button / option         LG-04 Roles: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+New role                 What happens                                                           LG-05
+Edit permissions         Copy from a template, then open LG-05                                  LG-05
+Users in role            Opens LG-05 Permission Matrix                                          --
+                         Lists users
+
+Data flow of this screen
+
+Reads             Shows: Role / description / template / users count / high-risk flag / last changed
+
+Writes            Nothing (view only)
+
+Sends to          LG-05
+
+                                           Page 15 of 23
+                                                     User & Access Management Module - Functional Specification
+
+LG-05 Permission Matrix
+
+Type             Grid
+
+Purpose          Module × screen × action permissions for a role.
+
+Used by          Super Administrator (edit), GM (approve high-risk)
+
+Opened from      LG-04
+
+Layout           Tree of modules and screens on the left; action columns; scope dropdown per row; search;
+                 changed cells highlighted until saved.
+
+Field                   Type      Req  Rules / validation                               Default / source
+Module / screen                   .                                                     --
+Actions                 Display        All screen codes (RS, RSS, FD, FDS, HK... SY)    --
+Scope                   Checkbox  A                                                     Property
+Field masks                            View, Create, Edit, Delete / Void, Approve,      --
+High-risk                         O    Export, Print                                    --
+
+                        Dropdown C     Own records, Department, Property, All
+                                       properties
+                        Multi-selec O
+                        t              Hide guest contact, ID documents, card data,
+                                       salary, bank details
+                        Display   A
+                                       Actions marked high-risk (void, refund, rate
+                                       override, export guest data, change
+                                       permissions)
+
+Buttons and options (action flow)
+
+                 LG-05 Permission Matrix: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                 Goes to
+Save                    Saves; high-risk changes need GM approval; change history kept               --
+Compare                 Compares with another role                                                   --
+
+Data flow of this screen
+
+Reads            Shows: Module / screen; High-risk
+
+Writes           Saves: Actions; Scope; Field masks
+
+Sends to         --
+
+LG-06 Limits by Role
+
+Type             Grid
+Purpose          All money and approval limits in one view.
+Used by          Super Administrator, FC, GM
+Opened from      Menu: Limits
+
+Field                   Type      Req  Rules / validation                               Default / source
+Limit                   Display   .
+                                       Discount %, rate override %, complimentary, --
+                                  A    allowance, refund, void, write-off, PR / PO
+                                       approval, payment approval, overbooking,
+                                       OOO nights, banquet discount, laundry claim,
+                                       minibar reversal
+
+                                       Page 16 of 23
+                                                   User & Access Management Module - Functional Specification
+
+Field                Type            Req   Rules / validation                             Default / source
+Role × value         Grid            .                                                    --
+Defined in           Display         M     Values (edited here or in the owning setup;    --
+                                           one source of truth)
+                                     A     Owning setup screen                                 Goes to
+                                                                                               --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Save                 Saves with approval
+
+Data flow of this screen
+
+Reads            Shows: Limit; Defined in
+
+Writes           Saves: Role × value
+
+Sends to         --
+
+LG-07 Login Policy
+
+Type             Setup form
+
+Purpose          Password, two-factor, lockout and session rules.
+
+Used by          Super Administrator
+
+Opened from      Menu: Login Policy
+
+Field                Type            Req   Rules / validation                             Default / source
+Password rules                       .                                                    --
+                     Grid            M     Minimum 10 characters, mix of types, no
+Two-factor                                 reuse of last 5, expiry 90 days (or none with  Managers + remote
+Lockout              Dropdown        M     MFA)                                           5 / 15 min
+Session timeout                            Required for all, Required for managers and    20
+Login hours          Number          M     remote access, Optional                        --
+Network restriction  Number          M     Wrong attempts before lock; unlock time        --
+SSO                  (minutes)             Idle timeout; POS and KDS exempt (device       None
+                     Grid            O     sessions)
+                     List            O     Roles allowed only during shift hours
+                     Dropdown        O     Office IPs for finance / admin roles
+                                           None, Google Workspace, Microsoft Entra ID
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                         Goes to
+                                                                                          --
+Save                 Saves; applies at next login
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Password rules; Two-factor; Lockout; Session timeout; Login hours; Network restriction;
+                 SSO
+
+Sends to         --
+
+                                           Page 17 of 23
+                                                           User & Access Management Module - Functional Specification
+
+LG-08 Devices
+
+Type                 List
+Purpose              Registered phones, tablets, POS terminals and KDS screens.
+Used by              Super Administrator
+Opened from          Menu: Devices
+
+Field                    Type     Req       Rules / validation                              Default / source
+                                  .         --                                              --
+Device ID / type /       Display
+name / location /                 A
+assigned user or
+station / app version
+/ last seen / status
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                       Goes to
+                                                                                            --
+Approve device           Approves a pending registration                                    --
+
+Block / wipe app         Blocks a lost device and clears the app's data at next connection
+data
+
+Data flow of this screen
+
+Reads                Shows: Device ID / type / name / location / assigned user or station / app version / last seen /
+                     status
+
+Writes               Nothing (view only)
+
+Sends to             --
+
+LG-09 Active Sessions
+
+Type                 List
+Purpose              Who is signed in now.
+Used by              Super Administrator
+Opened from          Menu: Sessions
+
+Field                    Type     Req       Rules / validation                              Default / source
+                         Display  .         --                                              --
+User / property /
+device / IP / login               A                                                              Goes to
+time / last action                                                                               --
+
+Buttons and options (action flow)
+
+Button / option          What happens
+
+Force log-out            Ends the session (reason logged)
+
+Data flow of this screen
+
+Reads                Shows: User / property / device / IP / login time / last action
+
+Writes               Nothing (view only)
+
+Sends to             --
+
+                                            Page 18 of 23
+                                                       User & Access Management Module - Functional Specification
+
+LG-10 Access Review
+
+Type             Form
+
+Purpose          Periodic review of users and permissions; segregation-of-duties conflicts.
+
+Used by          Access Reviewer, GM
+
+Opened from      Menu: Access Review
+
+Field                  Type         Req  Rules / validation                                  Default / source
+Review period          Dropdown     .
+Users list             Grid         M    Quarterly                                           --
+Conflict rules         Display      M
+                                         User, roles, last login, inactive days,             --
+                                    A
+                                         conflicts; decision (keep, change, remove)
+
+                                         e.g. same user can create vendor and                --
+
+                                         approve payment; post charges and void
+
+                                         without approval; edit rates and approve rate
+
+                                         overrides
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                              Goes to
+                                                                                                 --
+Complete review        Applies removals; signs off; report kept
+
+Data flow of this screen
+
+Reads            Shows: Conflict rules
+
+Writes           Saves: Review period; Users list
+
+Sends to         --
+
+LG-11 Login & Activity History
+
+Type             Report
+Purpose          Logins, failures and user actions.
+Used by          Super Administrator, Access Reviewer
+Opened from      Menu: Activity
+
+Field                  Type         Req  Rules / validation                                  Default / source
+Report                 Dropdown     .                                                        Login history
+Filters                Mixed        M    Login history, Failed logins, Permission            --
+                                         changes, User activity (from SY audit log)
+                                    O    User, period, property, module                           Goes to
+                                                                                                  --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Export                 PDF / Excel
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Report
+
+Sends to         --
+
+                                                   Page 19 of 23
+                                                                                                        User & Access Management Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                    Figure 4. User & Access Management Module data flow with other modules
+
+From             To              Data passed                                                When
+HR & Payroll                     Joiners, exits, transfers                                  On change
+                 User & Access
+User & Access    Management      Roles, permissions, scope, limits                          Every request
+Management
+User & Access    All modules
+Management
+Dashboards &     System & Audit  Login and permission events                                Live
+Approvals
+                 User & Access   Approvals for high-risk roles                              On decision
+                 Management
+
+Event               Data written                                    Who uses it
+User created /      User                                            Modules, audit
+deactivated
+Permission changed  Role matrix, history                            Audit, DA
+Login / failure     Login log                                       SY
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+User / Role / Permission / LimitValue / Device / Session / AccessReview
+
+Access records.
+
+Field               Type                  Notes
+
+User                record                user_id, name, employee_id, type, email, mobile, properties,
+                                          defaults, roles, valid_from, valid_to, methods, status, mfa
+
+Role                record                name, description, template, high_risk
+
+Permission          record                role_id, screen_code, action, scope, masks
+
+LimitValue          record                role_id, limit_type, value, defined_in
+
+Device              record                device_id, type, name, location, user_or_station, version, last_seen,
+                                          status
+
+Session             record                user_id, device, ip, started, last_action
+
+AccessReview        record                period, lines (user, decision), signed_by
+
+                                          Page 20 of 23
+                                      User & Access Management Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every user has at least one role and one property; nobody can change their own permissions.
+BR-02  High-risk permissions and new roles need GM approval.
+BR-03  Users linked to employees are deactivated automatically at exit.
+BR-04  Two-factor is required for managers, finance, admin and any remote access (setting).
+BR-05  Shared logins are not allowed; POS and KDS use device sessions with personal PIN for each user action.
+BR-06  Dormant accounts lock after 60 days; temporary accounts end at their valid-to date.
+BR-07  Every login, failure and permission change is logged and kept per SY retention.
+
+8. Notifications and Messages
+
+Trigger                               Who is notified  Channel
+New device / login from new location  User             Email / SMS
+Account locked                        User, Admin      In-app
+High-risk role requested              GM               Approvals inbox
+Access review due                     Reviewer         In-app
+
+                                      Page 21 of 23
+                                             User & Access Management Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       Super Admin     User Admin      Reviewer          GM
+Users create / edit
+Roles and permission matrix                                               R                 R
+Limits                                                    R               R           Approve
+Login policy                                              R               R           Approve
+Devices, sessions                                        --               R
+Access review                                                             R                 R
+Activity reports                          R              --                                --
+                                                          R                                 
+                                                                                            
+
+10. Reports
+
+Code    Report               Content                         Filters / format  Used by
+LG-R01                       --                              Date              Admin, auditors
+LG-R02  Users and roles      --                              Period            Admin
+LG-R03                       --
+LG-R04  Login history and    --                              Period            Auditors
+        failures
+LG-R05                       --                              Date              Admin
+        Permission change
+        history                                              Date              FC, auditors
+
+        Dormant and
+        temporary
+        accounts
+
+        Segregation-of-dut
+        ies conflicts
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+                their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                                             Page 22 of 23
+                           User & Access Management Module - Functional Specification
+
+Area          Requirement
+
+Integrations  APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+ready         call logged with status and retry.
+
+Security      OWASP ASVS level 2 controls; passwords hashed (bcrypt / argon2); tokens short-lived; CERT-In
+              incident reporting readiness.
+
+12. Open Points to Confirm with the Hotel
+
+1. Roles needed at go-live and who holds them.
+2. Two-factor policy and whether staff use personal phones for OTP.
+3. SSO with Google Workspace or Microsoft 365?
+4. Who performs access reviews?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from             How it is covered here
+                           Presentation slide 16 (LG       LG-02, LG-05, LG-06, LG-09, LG-11
+User accounts, role and    module)
+permission matrix,                                         LG-04 to LG-06 central
+approval limits, active    RS-22 users, FDS-22 Front Desk  LG-07
+sessions and activity log  roles and limits, GM approval   LG-X02 behind CM-01
+                           "who can do what" tables
+Roles and limits per       Reservation spec NFR (Login)
+module
+                           Common screens CM-01, CM-02,
+Own login for every user:  CM-05
+password with OTP or
+mobile PIN
+
+Login, global search,
+profile
+
+13.1 Research sources
+
+· OWASP Application Security Verification Standard -
+
+    https://owasp.org/www-project-application-security-verification-standard/
+
+                           Page 23 of 23
+

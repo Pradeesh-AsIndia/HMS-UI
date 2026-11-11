@@ -1,0 +1,395 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+User & Access Management Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   LG
+Module group:  Super Admin
+Application:   Hotel PMS web application
+                                                  Screen Inventory & Flows · User & Access Management Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the User & Access Management Module, with the screen flow, action flow, workflows and data
+flow between them. It is built from the User & Access Management Module Functional Specification and
+the GM approval document, and uses the same codes.
+
+Count at a glance          Main     Sub-scre      Pop-up   Off-screen                    Outputs &  Total
+                           screens  ens           windows  processes                     reports    25
+ Module
+                           11       0             2        5                             7
+ User & Access Management
+ Module (LG)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           LG-01
+Main screen      A full page opened from the menu or another screen. Has its own address   LG-01-1
+                 in the web app.                                                           LG-P01
+                                                                                           LG-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  LG-O01 / LG-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+LG               User & Access Management Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                    Page 2 of 11
+                                                                                                      Screen Inventory & Flows · User & Access Management Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the User & Access Management Module reads from other modules, what it writes, and who
+uses it.
+
+From  To                Data passed                                             When
+                        Joiners, exits, transfers                               On change
+HR & Payroll  User &    Roles, permissions, scope, limits                       Every request
+Access Management
+                        Login and permission events                             Live
+User & Access
+Management  All         Approvals for high-risk roles                           On decision
+modules
+                                                           Who uses it
+User & Access                                              Modules, audit
+Management  System &                                       Audit, DA
+Audit                                                      SY
+
+Dashboards & Approvals
+ User & Access
+Management
+
+Events and the data they write
+
+Event            Data written
+
+User created /   User
+deactivated
+
+Permission changed Role matrix, history
+
+Login / failure  Login log
+
+                                         Page 3 of 11
+                                   Screen Inventory & Flows · User & Access Management Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen          Who          What happens           Data written  Next
+1     HR-04 / LG-X03  HR           Joiner                 User request  LG-03
+2     LG-03           User Admin   Create user, roles     User          DA-03
+3     LG-05 / LG-06   Super Admin  Roles and limits       Matrix        All
+                                                                        modules
+4     LG-07 / LG-08   Super Admin  Policy, devices        Settings      Login
+                                   Quarterly review       Sign-off      Audit
+5     LG-10           Reviewer /
+                      GM
+
+                                   Page 4 of 11
+                                                                                                      Screen Inventory & Flows · User & Access Management Module
+
+SECTION 3
+
+User & Access Management Module - screen flow
+
+11 main screens · 0 sub-screens · 2 pop-up windows · 5 off-screen processes · 7 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+User account
+
+Status      Meaning                                     Set by           Can move to
+Pending     Created; link sent                          Admin            Active
+activation
+Active      Can log in                                  User activation  Locked, Inactive
+Locked      Too many failures / dormant                 System           Active (unlock)
+Inactive    Deactivated (exit, end date)                Admin / HR sync  Active (reactivate
+                                                                         with approval)
+
+Workflows                 Screen path
+                          HR-04  LG-X03  LG-03  DA-03  LG-08
+ Workflow                 HR-04  LG-X03  LG-09
+ New user                 LG-10  LG-O02
+ Exit and access removal
+ Quarterly access review
+
+New user
+
+                                          Page 5 of 11
+                                                       Screen Inventory & Flows · User & Access Management Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                            Writes                        Sends to
+LG-01 Super Admin     Shows: Cards; Setup status       Nothing (view only)
+Home                                                                                 LG-02, AD-01, IN-01, SY-01,
+LG-02 Users           Shows: User ID / name /          Nothing (view only)           AD-08
+                      employee no.; Roles /
+LG-03 User Form       properties; Last login / MFA                                   LG-03, LG-P01
+                      status; Status
+LG-P01 Reset          Shows: Status                    Saves: User ID; Display       DA-03, LG-P02
+Credentials                                            name; Employee; Type;
+LG-P02 Effective      --                               Email / mobile; Properties;   --
+Permissions                                            Default property /            --
+LG-04 Roles           Shows: Matrix; Limits            department; Roles...
+
+LG-05 Permission      Shows: Role / description /      Saves: What; Reason;
+Matrix                template / users count /         Verification
+LG-06 Limits by Role  high-risk flag / last changed
+LG-07 Login Policy    Shows: Module / screen;          Nothing (view only)
+                      High-risk
+LG-08 Devices         Shows: Limit; Defined in         Nothing (view only)           LG-05
+                      --
+LG-09 Active                                           Saves: Actions; Scope; Field --
+Sessions              Shows: Device ID / type /        masks
+LG-10 Access Review   name / location / assigned
+LG-11 Login &         user or station / app version    Saves: Role × value           --
+Activity History      / last seen / status
+                      Shows: User / property /         Saves: Password rules;        --
+                      device / IP / login time / last
+                      action                           Two-factor; Lockout; Session
+                      Shows: Conflict rules
+                                                       timeout; Login hours;
+                      --
+                                                       Network restriction; SSO
+
+                                                       Nothing (view only)           --
+
+                                                       Nothing (view only)           --
+
+                                                       Saves: Review period; Users --
+                                                       list
+
+                                                       Saves: Report                 --
+
+                      Page 6 of 11
+                                                                                                      Screen Inventory & Flows · User & Access Management Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+LG-01 Super Admin Home
+
+ Button / option      What happens                              Goes to
+ Open card            Opens LG-02, AD-01, IN-01 or SY-01
+                                                                LG-02 Users, AD-01, IN-01,
+ Go-live checklist    Opens AD-08 Go-live Checklist             SY-01
+
+LG-02 Users                                                     AD-08
+
+Button / option       What happens                              Goes to
+New user              Opens LG-03 User Form                     LG-03 User Form
+Edit                  Opens LG-03                               LG-03 User Form
+Unlock / reset        Opens LG-P01 Reset Credentials            LG-P01 Reset Credentials
+password / reset PIN
+Deactivate            Ends access immediately; sessions killed  stays on screen
+Bulk import           Imports users from Excel / HR             stays on screen
+
+                      Page 7 of 11
+                                         Screen Inventory & Flows · User & Access Management Module
+
+LG-03 User Form
+
+Button / option     What happens                                        Goes to
+Save                Saves; sends activation link / temporary password;  DA-03
+                    high-risk roles need GM approval (DA-03)            stays on screen
+Send activation     Resends link                                        LG-P02 Effective Permissions
+Effective           Opens LG-P02 Effective Permissions
+permissions                                                             Goes to
+                                                                        stays on screen
+LG-P01 Reset Credentials
+                                                                        Goes to
+Button / option     What happens                                        stays on screen
+
+Reset               Sends reset via email / SMS; logged
+
+LG-P02 Effective Permissions
+
+Button / option     What happens
+
+Export              PDF / Excel
+
+LG-04 Roles
+
+Button / option     What happens                                        Goes to
+New role            Copy from a template, then open LG-05               LG-05 Permission Matrix
+Edit permissions    Opens LG-05 Permission Matrix                       LG-05 Permission Matrix
+Users in role       Lists users                                         stays on screen
+
+LG-05 Permission Matrix
+
+Button / option     What happens                                        Goes to
+Save                                                                    stays on screen
+                    Saves; high-risk changes need GM approval; change   stays on screen
+Compare             history kept
+                                                                        Goes to
+                    Compares with another role                          stays on screen
+
+LG-06 Limits by Role
+
+Button / option     What happens
+
+Save                Saves with approval
+
+LG-07 Login Policy
+
+                                         Page 8 of 11
+                                                     Screen Inventory & Flows · User & Access Management Module
+
+Button / option    What happens                                            Goes to
+Save               Saves; applies at next login                            stays on screen
+
+LG-08 Devices      What happens                                            Goes to
+                                                                           stays on screen
+ Button / option   Approves a pending registration                         stays on screen
+ Approve device
+ Block / wipe app  Blocks a lost device and clears the app's data at next  Goes to
+ data              connection                                              stays on screen
+
+LG-09 Active Sessions                                                      Goes to
+                                                                           stays on screen
+Button / option    What happens
+                                                                           Goes to
+Force log-out      Ends the session (reason logged)                        stays on screen
+
+LG-10 Access Review
+
+Button / option    What happens
+
+Complete review    Applies removals; signs off; report kept
+
+LG-11 Login & Activity History
+
+Button / option    What happens
+
+Export             PDF / Excel
+
+                                 Page 9 of 11
+                                                       Screen Inventory & Flows · User & Access Management Module
+
+SECTION 6
+
+Full lists
+
+Main screens (11)
+
+Code    Screen              Purpose                                 Opened from         Leads to
+
+LG-01   Super Admin         Entry to all administration: users and  Menu: Super Admin   LG-02, AD-01,
+        Home                access, properties, integrations,       Home                IN-01, SY-01, AD-08
+                            system and audit.
+LG-02   Users                                                       Menu: Users; LG-01  LG-03, LG-P01
+LG-03   User Form           All user accounts.                      LG-02               DA-03, LG-P02
+LG-04   Roles                                                       Menu: Roles         LG-05
+LG-05   Permission Matrix   Create or edit a user.                  LG-04               --
+
+LG-06   Limits by Role      Roles and their users.                  Menu: Limits        --
+
+LG-07   Login Policy        Module × screen × action permissions    Menu: Login Policy --
+                            for a role.
+LG-08   Devices                                                     Menu: Devices       --
+                            All money and approval limits in one
+LG-09   Active Sessions     view.                                   Menu: Sessions      --
+LG-10   Access Review
+                            Password, two-factor, lockout and       Menu: Access        --
+                            session rules.
+                                                                    Review
+                            Registered phones, tablets, POS
+LG-11   Login & Activity    terminals and KDS screens.              Menu: Activity      --
+        History
+                            Who is signed in now.
+
+                            Periodic review of users and
+                            permissions; segregation-of-duties
+                            conflicts.
+
+                            Logins, failures and user actions.
+
+Pop-up windows (2)
+
+Code    Pop-up                     Opened from         Purpose
+                                   LG-02               Reset a user's password, PIN or OTP device.
+LG-P01  Reset Credentials          LG-03               Combined permissions from all roles of the user.
+
+LG-P02  Effective Permissions
+
+Off-screen processes (5)
+
+Code    Process                Runs when               What it does
+                                                       Checks role permissions, scope, field masks and
+LG-X01  Authorisation service  Every request           limits for every screen and action in every module
+                                                       Password / OTP / PIN / SSO; lockout; device check
+LG-X02  Login and MFA service  Login                   Creates requests for new users; deactivates on exit;
+LG-X03  HR sync                Employee join / exit /  updates department
+                               transfer                Locks users inactive for 60 days (setting)
+LG-X04  Dormant account check  Daily                   Warns on segregation-of-duties conflicts
+LG-X05  Conflict checker       Role assignment
+
+Outputs and reports (7)
+
+Code    Name                   Content                                              Format / filters
+LG-O01  User access report     Users with roles and effective permissions           PDF / Excel
+                                                                                    PDF
+LG-O02  Access review sign-off Review results                                       Date
+                                                                                    Period
+LG-R01  Users and roles        --
+
+LG-R02  Login history and      --
+
+        failures
+
+                                              Page 10 of 11
+Code    Name                   Content  Screen Inventory & Flows · User & Access Management Module
+LG-R03                         --
+LG-R04  Permission change      --                                                     Format / filters
+LG-R05  history                --                                                     Period
+                                                                                      Date
+        Dormant and                                                                   Date
+        temporary accounts
+
+        Segregation-of-duties
+        conflicts
+
+                                        Page 11 of 11
+

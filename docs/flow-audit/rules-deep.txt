@@ -1,0 +1,203 @@
+# Second, finer pass over the setup fields of every module after Reservation and Front Desk.
+HKS-02 | Maximum hold time | hk-03, hk-02 | t | hold
+HKS-02 | Who may change status backwards | hk-02 | t | back|reason|approv
+HKS-04 | Max credits override | hk-04 | t | credit
+HKS-04 | Inspection right | hk-08 | t | supervisor|inspector
+HKS-04 | Contract end, agency | hk-07 | t | agency
+HKS-05 | Towels change rule | hk-06 | t | towel
+HKS-05 | Priority order of tasks | hk-14, hk-05 | t | priority
+HKS-05 | Inspection checklist of task | hk-09 | t | checklist
+HKS-06 | Minutes per room | hk-16 | t | min
+HKS-06 | Done by (contractor) | hk-16 | t | contractor|in-house
+HKS-06 | Chemicals / equipment | hk-16 | t | chemical|equipment
+HKS-07 | Standard minutes | hk-15 | t | min
+HKS-07 | Shift of the task | hk-15 | t | shift|morning
+HKS-08 | Weight of item | hk-09 | t | weight|score|points
+HKS-08 | Photo on fail | hk-09 | t | photo
+HKS-08 | Random % rule | hk-08 | t | random|spot
+HKS-09 | Quantity per room | hk-23, hk-06 | t | qty|quantity|×
+HKS-09 | Prepared by | hk-23 | t | prepared by|housekeeping|F&B
+HKS-09 | Turndown list time | hk-13 | t | \d\d:\d\d
+HKS-09 | Turndown items | hk-o02, hk-13 | t | chocolate|slippers|door-?knob
+HKS-10 | Floor travel credit | hk-04 | t | travel|floor
+HKS-10 | Auto-generate time | hk-04 | t | auto|generate
+HKS-10 | Block publishing above max | hk-04 | t | publish
+HKS-12 | Holder role | hk-22 | t | holder|issued to
+HKS-13 | Count entry | hk-06 | t | count
+HKS-14 | Scan room QR to start | hk-06 | t | QR|scan
+HKS-15 | DND check time, welfare | hk-12 | t | welfare
+HKS-15 | Green choice offered | hk-12 | t | green
+HKS-16 | Plan view | hk-02 | t | plan
+HKS-17 | Threshold, escalate | hk-01, hk-r07 | t | alert|escalat|SLA
+LAS-02 | Surcharge | la-03, la-o01 | t | \+ ?\d+ ?%|surcharge|express
+LAS-02 | Same-day service | la-03 | t | same-day
+LAS-02 | Working days | la-03, la-02 | t | sunday|closed|working|cut-?off
+LAS-03 | Dry-clean only item | la-03 | t | dry.clean
+LAS-04 | Post on delivery | la-05 | t | post
+LAS-04 | Late charge window | la-05 | t | late
+LAS-04 | Staff laundry charged | la-09 | t | staff|charged
+LAS-05 | Claims accepted within | la-03 | t | within|claim
+LAS-05 | Laundry count final | la-03, la-o01 | t | count
+LAS-06 | Shortage charge rule | la-08 | t | shortage|short
+LAS-07 | Capacity kg | la-07 | t | kg
+LAS-08 | Temperature, time | la-07 | t | °C|temperature|min
+LAS-09 | Exchange times | la-06 | t | \d\d:\d\d|daily
+LAS-09 | Cost centre | la-06, la-11 | t | department|cost cent
+LAS-10 | Tag printer | la-o02 | t | tag
+MBS-02 | Shelf life | mb-06 | t | expir|shelf
+MBS-02 | Alcohol | mb-07 | t | alcohol
+MBS-02 | Tax | mb-o01, mb-03 | t | GST|tax
+MBS-03 | Shelf position | mb-02 | t | shelf|door|tray
+MBS-03 | Rooms without minibar | mb-02 | t | no minibar|without minibar|without
+MBS-04 | Card on file / company / link for late charge | mb-03 | t | payment link|card on file|company
+MBS-06 | Variance tolerance | mb-08 | t | variance|tolerance
+MBS-07 | Sensor minibars | mb-02 | t | sensor|manual count|count
+LNS-02 | Size / GSM | ln-02, ln-05 | t | king|GSM|size
+LNS-02 | Store item link | ln-08 | t | ST-|store item
+LNS-03 | Pack size | ln-08, ln-04 | t | pack|nos
+LNS-04 | Location type | ln-02 | t | pantry|store
+LNS-05 | Par per room type | ln-07 | t | GDLX|per room
+LNS-05 | Pantry floor par | ln-03 | t | floor|pantry
+LNS-05 | Daily usage | ln-07 | t | usage|daily
+LNS-06 | Default reuse | ln-05 | t | rags|donate|destroy
+LNS-07 | Sizes | ln-10 | t | size
+LNS-07 | Replacement months | ln-10 | t | replace|month
+LFS-02 | Witness required | lf-02 | t | witness
+LFS-02 | Default storage | lf-02 | t | storage
+LFS-02 | Default disposal | lf-07 | t | method|disposal
+LFS-03 | Two-person access | lf-08 | t | witness|two
+LFS-04 | Approval | lf-07 | t | approv
+LFS-04 | Recipient | lf-07, lf-o03 | t | recipient|charity|given to
+LFS-05 | Third-party release | lf-o02, lf-03 | t | third|authoris|behalf
+LFS-05 | Front desk hold | lf-03 | t | front desk
+LFS-05 | Tracking URL / number | lf-03 | t | tracking
+LFS-05 | Who pays courier | lf-03 | t | guest pays|payment link|paid by
+MTS-02 | Guest-facing | mt-03, mt-02 | t | guest
+MTS-03 | Escalation level role | mt-02, mt-03 | t | escalat|chief engineer
+MTS-03 | Auto-verify | mt-03 | t | verif
+MTS-04 | Default shift | mt-12 | t | shift
+MTS-05 | QR | mt-o02 | t | QR
+MTS-06 | Critical | mt-07 | t | critical
+MTS-06 | Documents | mt-08 | t | document|manual
+MTS-07 | Window | mt-05 | t | window|due
+MTS-07 | In-house or AMC | mt-05 | t | AMC|in-house
+MTS-08 | Rotation, hours per room | mt-06 | t | rotation|hours|days
+MTS-09 | Multiplying factor | mt-09 | t | factor
+MTS-10 | Visits, response | mt-10 | t | visit|response
+MTS-11 | Authority, reminder, owner | mt-11 | t | owner
+MTS-12 | Parts value limit | mt-03 | t | parts
+MTS-12 | Alerts | mt-01 | t | alert|overdue
+RTS-03 | Description | rt-03, rt-06 | t | \w
+RTS-03 | Spice / cook options | rt-03 | t | spice
+RTS-04 | Mandatory modifier | rt-03 | t | required|choose|mandatory
+RTS-05 | Happy hour schedule | rt-01, rt-03 | t | happy hour
+RTS-06 | Seats | rt-02 | t | seat|cover
+RTS-07 | Backup printer | rt-o01, rt-03 | t | printer|backup
+RTS-07 | Terminal | rt-01 | t | POS-|terminal
+RTS-08 | Role limit | rt-03, rt-05 | t | PIN|up to|approver
+RTS-09 | Card machine / QR | rt-05 | t | machine|terminal|QR|UPI
+RTS-09 | Foreign currency | rt-05 | t | foreign|USD
+RTS-10 | Packaging charge | rt-07 | t | packag
+RTS-10 | Card batch tolerance | rt-10 | t | batch
+RTS-10 | E-bill | rt-05 | t | e-bill
+KTS-01 | Bump bar | kt-02 | t | bump
+KTS-03 | Expo required | kt-03 | t | expo
+KTS-03 | Alert when red | kt-02, kt-08 | t | sous chef|alert|red
+BQS-01 | Area, floor | bq-o01, bq-05 | t | sq|floor
+BQS-01 | Combinable | bq-03 | t | combin
+BQS-02 | Rental waived above | bq-05, bq-o01 | t | waive
+BQS-03 | Choices per course | bq-05 | t | choice|soup|starter
+BQS-05 | Signed contract due | bq-05, bq-o02 | t | signed|signature
+BQS-05 | Music cut-off | bq-o02, bq-06 | t | music
+BQS-05 | Billed on actual covers | bq-08 | t | actual|guarantee
+BQS-06 | BEO sections | bq-06, bq-o03 | t | kitchen
+PRS-01 | Trade / legal name | pr-o02 | t | \w
+PRS-01 | Contact | pr-o01, pr-o02 | t | contact|phone|email
+PRS-01 | Documents | prs-01 | t | document|attach
+PRS-03 | Time limit per level | pr-04 | t | hour|overdue|time
+PRS-05 | MSME clause | pr-o02 | t | MSME
+PRS-05 | Invoice requirements | pr-o02 | t | invoice
+STS-01 | Storage | st-06 | t | storage|cold|dry
+STS-01 | Shelf life | st-03 | t | expiry|shelf
+STS-01 | Conversion | st-03 | t | conversion|×|= ?\d
+STS-02 | Cost type | cc-04, st-10 | t | food|beverage
+STS-04 | Responsible person | st-02, st-04 | t | \w
+STS-05 | Par, max | st-06, st-02 | t | par|max
+STS-05 | Lead time | st-06 | t | lead
+STS-06 | Receipt tolerance | st-03 | t | tolerance
+STS-06 | Printed format | st-o01, st-o02 | t | GRN|ISS
+CCS-01 | Food %, liquor % | cc-03, cc-04 | t | liquor|beverage
+CCS-01 | Version of targets | cc-04, cc-01 | t | TV-|target
+CCS-02 | Trim loss | cc-02 | t | yield|trim
+CCS-03 | Approval by | cc-07 | t | approv
+CCS-03 | GL account | cc-07, cc-04 | t | \b[5-6]\d{3}\b|GL
+CCS-04 | Tenths | cc-06 | t | tenth|peg
+CCS-05 | Close by | cc-04 | t | close
+FNS-01 | IFSC | fn-o04, fn-06 | t | IFSC|bank
+FNS-03 | Reminder template | fn-03 | t | reminder|template
+FNS-04 | Creator cannot approve | fn-06 | t | approv
+FNS-04 | Payment day | fn-06 | t | monday|friday|run
+FNS-05 | Series | fn-o03, fn-o02 | t | DN-|RCT-
+ACS-01 | Account type | ac-07, ac-06 | t | income|asset|expense
+ACS-01 | Department required | ac-04 | t | department
+ACS-04 | Limit by role | ac-04, ac-03 | t | limit|approv
+ACS-05 | Useful life, method | ac-09 | t | useful life|straight|years
+ACS-05 | Income tax block | ac-o03, ac-09 | t | income tax|block|WDV
+ACS-05 | Names in external software | ac-12 | t | ledger|name
+TXS-01 | Registration type | tx-04, tx-01 | t | regular|GSTIN
+TXS-02 | Cess | tx-02, tx-04 | t | cess
+TXS-05 | Sandbox / portal | tx-06 | t | sandbox|test|IRP
+TXS-05 | B2C / credit notes | tx-06 | t | credit note|B2B
+TXS-06 | Threshold | tx-07 | t | threshold
+TXS-07 | Calendar items, owner | tx-01 | t | GSTR-9C|GSTR-9|TDS return
+HRS-01 | Registration numbers | hr-o04, hr-10 | t | PF|ESI
+HRS-01 | Shops & Establishments, Labour Welfare | hr-10 | t | labour welfare|LWF|shops
+HRS-03 | Taxable, PF wage | hr-o01, hr-09 | t | PF
+HRS-04 | EDLI / admin | hr-10, hr-r | t | EDLI|admin
+HRS-05 | Half day under | hr-06 | t | half day
+HRS-06 | Accrual, carry forward | hr-07 | t | balance|accru|carry
+HRS-06 | Encashable | hr-07, hr-09 | t | encash
+HRS-07 | Instalments | hr-08 | t | instal
+HRS-07 | OT daily limit | hr-06 | t | OT|overtime
+HRS-08 | Document validity | hr-03 | t | valid|expir
+HRS-08 | Letter templates | hr-04, hr-o03 | t | letter
+RVS-02 | Distance, weight | rv-08 | t | km|weight
+RVS-02 | Shop parameters | rv-08 | t | length of stay|adults|BAR|meal
+RVS-03 | Impact | rv-05 | t | impact|high|medium
+RVS-04 | Floor by season | rv-06 | t | floor
+RVS-05 | Priority of rule | rv-11 | t | rule
+RVS-06 | History window | rv-04 | t | pickup|history
+RVS-07 | Parity tolerance | rv-09 | t | tolerance|parity
+RVS-07 | Briefing time | rv-o01, rv-01 | t | \d\d:\d\d|daily
+DAS-01 | Night routing | da-03, da-04 | t | night|duty manager
+DAS-01 | Quick approve | da-03 | t | approve
+DAS-02 | Default period | da-01, da-02 | t | MTD|today
+DAS-03 | KPI direction, department | da-06 | t | department|higher|target
+DAS-04 | Channels | da-05 | t | whatsapp|email|push|app
+ANS-02 | Levels | an-01 | t | run|schedule|export
+ANS-03 | Format, frequency | an-09 | t | daily|weekly|PDF
+ANS-04 | Footer, confidentiality | an-o01, an-02 | t | confidential
+ANS-05 | Largest export | an-02, an-10 | t | export
+MSS-01 | GL mapping | ms-05 | t | \b[1-6]\d{3}\b|account
+MSS-02 | Default method | ms-03 | t | method|last year|per
+MSS-03 | Basis | ms-05 | t | alloc
+MSS-04 | Owner, milestone | ms-02 | t | owner|due
+MSS-04 | Formula | ms-07 | t | formula|÷|/
+MSS-05 | Recipients | ms-08 | t | recipient|owner
+MSS-05 | Draft watermark | ms-o01, ms-08 | t | draft
+OWS-02 | Owner users | ow-08, ow-01 | t | owner|Kurian|Varghese
+OWS-03 | Answers within | ow-05 | t | hours|within|due
+OWS-03 | Thresholds | ow-06 | t | above|below|threshold
+OWS-04 | Tiles order | ow-01 | t | revpar
+OWS-05 | Eliminate inter-company | ow-08, ow-09 | t | eliminat
+AD-03 | Language, number format | cm-05, ad-o01 | t | language|format|english
+AD-04 | Licence | sy-07, ad-01 | t | licen[cs]e
+AD-06 | Registry | fds-11, rss-22 | t | series|prefix
+LG-03 | Designation, department | cm-05, sy-02 | t | \w
+LG-05 | Permissions | rss-24, ans-02 | t | permission|access
+LG-07 | Lock after tries | cm-01, lg-11 | t | lock|attempt|failed
+IN-02 | Connection state | in-01, in-04 | t | connected|healthy|live
+IN-03 | Mapping | in-02, in-06 | t | mapping|map
+IN-07 | API clients | in-02 | t | API|key
+SY-05 | Backups | sy-01, sy-r04 | t | backup
+SY-07 | Licence | ad-04 | t | licen[cs]e

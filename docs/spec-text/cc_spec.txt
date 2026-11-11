@@ -1,0 +1,878 @@
+HOTEL PMS / HMS
+
+Cost Control Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Cost Control Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   CC
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                Cost Control Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Daily cost record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Daily and monthly cost . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    CC-01 Cost Control Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    CC-02 Recipe Cards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    CC-P01 Recipe Card . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    CC-03 Daily F&B; Cost . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    CC-04 Monthly F&B; Cost . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    CC-05 Consumption Variance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    CC-06 Beverage Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    CC-07 Wastage, Staff Meals & Transfers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    CC-08 Menu Engineering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    CC-09 Expense Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 2 of 20
+                                                                                                                                Cost Control Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 20
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 20
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+                                                                                         Page 3 of 20
+                                                          Cost Control Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Cost Control module: recipe costing, daily and monthly food and beverage
+cost, potential (theoretical) versus actual consumption variance, beverage control by bottle / peg,
+wastage and staff meal records, inter-kitchen and bar transfers, menu engineering, and expense
+analysis by department.
+
+Recipes, yields, cost targets and cost-period settings come from Cost Control Setup (CCS). Sales come
+from the Restaurant POS and Banquets; issues and closing stock from Stores.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                      Out of scope (other modules, interfaces only)
+                                                          Purchasing and stock (Purchase / Stores)
+ In scope (Cost Control Module)                           Recipes setup rules and targets (Cost Control Setup)
+ Cost control dashboard
+                                                          Financial statements (General Ledger / MIS)
+ Recipe cards with ingredients, yields, portion cost and
+ selling price
+
+ Daily F&B cost report (issues + direct purchases -
+ transfers - credits ÷ sales)
+
+ Monthly F&B cost with opening and closing stock
+
+ Consumption variance: potential (from POS sales ×
+ recipes) vs actual (from issues and stock)
+
+ Beverage control: bottle / peg sales vs consumption;
+ open bottle stock
+
+ Wastage, spoilage and staff meal entries
+
+ Transfers and credits (food to bar, kitchen to banquet,
+ officers' meals, entertainment)
+
+ Menu engineering (popularity × contribution)
+
+ Expense analysis by department and cost centre
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     CC-nn main screens; CC-nn-n sub-screens (tabs, steps, panels); CC-Pnn pop-up windows;
+                CC-Xnn background (off-screen) processes; CC-Rnn reports; CC-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+                         Page 4 of 20
+                                                                  Cost Control Module - Functional Specification
+
+Role                    Typical person          Main use of the module
+                                                All cost control screens
+Cost Controller         Cost control            Recipes, wastage, staff meal entries
+
+Executive Chef / Bar    Kitchen / bar           Reports, menu engineering
+Manager                                         Reports
+
+F&B Manager             F&B
+
+Financial Controller /  Finance / management
+GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+Restaurant POS (RT) /   Item sales and covers.
+Banquets (BQ)
+
+Stores (ST)             Issues, transfers, closing stock, purchase rates.
+
+Kitchen Display (KT)    Wastage from cancelled prepared items.
+
+Cost Control Setup (CCS) Recipes, yields, targets, cost periods.
+
+MIS & Budgeting (MS)    Cost % to P&L and budget.
+
+                                              Page 5 of 20
+                                                                Cost Control Module - Functional Specification
+
+2. Screen Inventory
+
+The Cost Control Module has 9 main screens, 0 sub-screens, 1 pop-up windows, 4 background
+processes and 8 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type         Purpose                                     Opened from
+CC-01   Cost Control          Dashboar     Food and beverage cost today and month      Menu
+CC-02   Dashboard             d            to date.                                    CC-01
+CC-P01  Recipe Cards          List         Standard recipes with cost and selling      CC-02
+CC-03                                      price.                                      CC-01, CC-07
+CC-04   Recipe Card           Pop-up       Create or edit a standard recipe.           CC-07
+CC-05   Daily F&B Cost        Report /     Daily food and beverage cost.               CC-01
+                              Form
+CC-06   Monthly F&B Cost      Report       Month cost with opening and closing stock.  Menu
+CC-07   Consumption Variance  Report       Potential consumption from sales ×          CC-01
+                                           recipes compared with actual
+CC-08   Beverage Control      Report /     consumption.                                Menu
+                              Form         Bottle and peg control for liquor.
+CC-09   Wastage, Staff Meals  List / Form                                              Menu
+        & Transfers                        Record wastage, staff and officers' meals,
+                              Analysis     entertainment and inter-department
+        Menu Engineering                   transfers.
+                              Report       Popularity and contribution margin of each
+        Expense Analysis                   menu item (stars, plough horses, puzzles,
+                                           dogs).
+                                           Expenses by department, cost centre and
+                                           account against budget.
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when               What it does
+CC-X01  Recipe recost         Daily / on demand       Recalculates recipe cost with latest purchase rates
+
+CC-X02  Potential             Daily                   Sales × recipes (incl. sub-recipes) by ingredient
+        consumption
+
+CC-X03  Daily cost compiler   After POS / stores day  Builds the daily cost report
+                              close
+
+CC-X04  Variance alert        Daily                   Flags ingredients and cost % above tolerance
+
+2.2 Outputs and reports
+
+Code    Name                  Content                           Format / filters
+CC-O01  Recipe card           Ingredients, method, photo, cost  PDF
+                                                                Report: Date
+CC-R01  Daily F&B cost        --                                Report: Month
+                                                                Report: Period
+CC-R02  Monthly F&B cost      --                                Report: Period
+                                                                Report: Period
+CC-R03  Consumption variance --
+                                                                Report: Period
+CC-R04  Beverage variance     --                                Report: Month
+
+CC-R05  Wastage and staff     --
+
+        meals
+
+CC-R06  Menu engineering      --
+
+CC-R07  Expense vs budget     --
+
+                                           Page 6 of 20
+                                                                                                                                Cost Control Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Cost Control Module connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                          Figure 1. Cost Control Module screen flow
+
+3.1 Main menu of the module
+
+Menu item         Screen  Sub-items
+
+Dashboard         CC-01   Today's cost %, alerts
+
+Recipes           CC-02   Recipe cards; CC-P01
+
+Daily Cost        CC-03   Daily F&B cost
+
+Monthly Cost      CC-04   Monthly cost with stock
+
+Variance          CC-05   Potential vs actual
+
+Beverage          CC-06   Bottle and peg control
+
+Wastage & Meals   CC-07   Wastage, staff meals, transfers
+
+Menu Engineering  CC-08   Popularity × contribution
+
+Expenses          CC-09   Expense analysis
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 20
+                                                                                 Cost Control Module - Functional Specification
+
+4. Workflows
+
+4.1 Daily cost record
+
+Status                                              Figure 2. Daily cost record  Set by              Can move to
+Draft      Meaning                                                               CC-X03              Finalised
+Finalised  Compiled automatically                                                Cost Controller     Locked (month close)
+Locked     Checked by cost controller                                            Stores month close  --
+           Month closed
+
+4.2 Daily and monthly cost
+
+                                                                        Figure 3. Daily and monthly cost
+
+1. After POS and stores day close, CC-X03 builds the daily cost; the cost controller adds credits (staff
+     meals, entertainment) and transfers (CC-07) and finalises (CC-03).
+
+2. Potential consumption is calculated from sales × recipes (CC-X02) and compared with actual (CC-05);
+     variances above tolerance are explained by the chef.
+
+3. At month end, closing stock from Stores verification gives the monthly cost (CC-04); the journal goes
+     to GL.
+
+Screen path: RT-10 / ST-04  CC-03  CC-07  CC-05  CC-04  AC
+
+                            Page 8 of 20
+                                                                  Cost Control Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+CC-01 Cost Control Dashboard
+
+Type             Dashboard
+Purpose          Food and beverage cost today and month to date.
+Used by          Cost Controller, F&B Manager, GM
+Opened from      Menu: Dashboard
+Leads to         CC-03, CC-05, CC-02, CC-07
+
+Item                     What it shows / does
+Food cost % today / MTD
+vs target                Items with largest potential vs actual difference
+Beverage cost % today /  Recipes whose cost changed more than 5% since last review
+MTD vs target            Value
+Top variances
+Recipes out of date
+Wastage MTD
+
+Buttons and options (action flow)
+
+             CC-01 Cost Control Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                       Goes to
+Tile click       Opens CC-03, CC-05, CC-02 or CC-07
+                                                                                    CC-03, CC-05,
+                                                                                    CC-02, CC-07
+
+Data flow of this screen
+
+Reads            Shows: Food cost % today / MTD vs target; Beverage cost % today / MTD vs target; Top
+                 variances; Recipes out of date; Wastage MTD
+
+Writes           Nothing (view only)
+
+Sends to         CC-03, CC-05, CC-02, CC-07
+
+                                             Page 9 of 20
+CC-02 Recipe Cards                                              Cost Control Module - Functional Specification
+
+Type             List                                                                      Default / source
+Purpose          Standard recipes with cost and selling price.                             --
+Used by          Cost Controller, Executive Chef
+Opened from      Menu: Recipes; CC-01
+Leads to         CC-P01, CC-O01
+
+Field                   Type     Req  Rules / validation
+                                 .    --
+Recipe / menu item /    Display
+outlet / yield /                 A
+portion cost / selling
+price (excl. tax) /
+cost % / last
+reviewed
+
+Buttons and options (action flow)
+
+                 CC-02 Recipe Cards: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                            Goes to
+New / edit              Opens CC-P01 Recipe Card                                                CC-P01
+Recost all              Recalculates portion cost with latest purchase rates                    --
+Print                   Prints CC-O01 recipe card with photo                                    CC-O01
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Create or edit a recipe
+CC-P01    Recipe Card
+
+Data flow of this screen
+
+Reads            Shows: Recipe / menu item / outlet / yield / portion cost / selling price (excl. tax) / cost % / last
+                 reviewed
+
+Writes           Nothing (view only)
+
+Sends to         CC-P01, CC-O01
+
+                                              Page 10 of 20
+                                                                     Cost Control Module - Functional Specification
+
+CC-P01 Recipe Card
+
+Type             Pop-up
+
+Purpose          Create or edit a standard recipe.
+
+Used by          Cost Controller, Executive Chef
+
+Part of          CC-02 Recipe Cards
+
+Opened from      CC-02
+
+Field                   Type         Req  Rules / validation                              Default / source
+                                     .                                                    --
+Recipe name / type      Text /       M    Menu item, Sub-recipe (gravy, dough, stock),    --
+                        Dropdown          Cocktail, Banquet dish                          --
+Linked menu item(s)     Lookup       C    RTS items / BQS dishes                          --
+Yield                   Number +     M    Number of portions or kg                        --
+                        unit
+Ingredients             Grid         M    Item or sub-recipe, quantity, unit, yield %     Calculated
+                                          (trim loss), cost at latest / average rate      --
+Method / photo /        Text /       O    --
+allergens               Image / M
+                        ulti-select  A    Sum ÷ yield
+Portion cost            Display      A    From RTS; target from CCS
+Selling price / target  Display /
+cost %                  Number
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                      Goes to
+                                                                                          --
+Save                    Saves version; used for potential consumption from the next day
+
+Data flow of this screen
+
+Reads            Shows: Portion cost; Selling price / target cost %
+
+Writes           Saves: Recipe name / type; Linked menu item(s); Yield; Ingredients; Method / photo / allergens
+
+Sends to         --
+
+CC-03 Daily F&B Cost
+
+Type             Report / Form
+
+Purpose          Daily food and beverage cost.
+
+Used by          Cost Controller
+
+Opened from      Menu: Daily Cost; CC-01, CC-07
+
+Field                   Type         Req  Rules / validation                              Default / source
+                                     .
+Date                    Date         M    --                                              Yesterday
+Issues from stores      Display      A    Food and beverage issues at cost (ST)           --
+Direct purchases        Display      A    Items received directly to kitchen / bar        --
+Transfers in / out      Display      A    Food to bar, bar to kitchen                     --
+Credits                 Display      A    Staff meals, officers' meals, entertainment,    --
+                                          complimentary at cost (CC-07)
+Net cost                Display      A    Issues + direct - transfers out + transfers in  --
+                                          - credits
+Sales                   Display      A    Food and beverage sales (POS + banquets +       --
+                                          IRD + minibar)
+
+                                                  Page 11 of 20
+Field                Type     Req  Rules / validation        Cost Control Module - Functional Specification
+                              .    --                                                   Default / source
+Cost % today / MTD Display                                                              --
+                              A
+
+Buttons and options (action flow)
+
+                 CC-03 Daily F&B Cost: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                 Goes to
+Finalise day         Locks the day's figures                                                      --
+Export               Excel / PDF                                                                  --
+
+Data flow of this screen
+
+Reads            Shows: Issues from stores; Direct purchases; Transfers in / out; Credits; Net cost; Sales; Cost %
+                 today / MTD
+
+Writes           Saves: Date
+
+Sends to         --
+
+CC-04 Monthly F&B Cost
+
+Type             Report
+Purpose          Month cost with opening and closing stock.
+Used by          Cost Controller, Financial Controller
+Opened from      Menu: Monthly Cost; CC-07
+
+Field                Type     Req  Rules / validation                   Default / source
+                     Display  .    By kitchen / bar store and category  --
+Opening stock +
+purchases ±          Display  A                                         --
+transfers - closing
+stock - credits =             A    --
+cost of sales
+
+Sales / cost % /
+target / variance
+
+                                              Page 12 of 20
+                                                                           Cost Control Module - Functional Specification
+
+Buttons and options (action flow)
+
+                  CC-04 Monthly F&B Cost: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                   Goes to
+Post to GL            Sends the cost of sales journal (with Stores close)                            --
+
+Data flow of this screen
+
+Reads             Shows: Opening stock + purchases ± transfers - closing stock - credits = cost of sales; Sales /
+                  cost % / target / variance
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+CC-05 Consumption Variance
+
+Type              Report
+Purpose           Potential consumption from sales × recipes compared with actual consumption.
+Used by           Cost Controller, Executive Chef
+Opened from       Menu: Variance; CC-01
+
+Field                 Type     Req     Rules / validation                            Default / source
+Period / store        Filters  .                                                     Month to date
+Ingredient lines      Display  M       --                                            --
+                               A       Potential quantity, actual (opening + issues
+Explanation           Text             - closing), variance quantity and value,      --
+                               C       variance %
+                                       Required for variances above tolerance
+
+Buttons and options (action flow)
+
+                 CC-05 Consumption Variance: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                   Goes to
+Drill down            Shows recipes and sales behind an ingredient's potential                       --
+
+                                       Page 13 of 20
+                                                                     Cost Control Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Ingredient lines
+
+Writes           Saves: Explanation
+
+Sends to         --
+
+CC-06 Beverage Control
+
+Type             Report / Form
+Purpose          Bottle and peg control for liquor.
+Used by          Cost Controller, Bar Manager
+Opened from      Menu: Beverage
+
+Field                   Type         Req  Rules / validation                               Default / source
+                                     .                                                     --
+Brand                   Display           Spirits by brand and bottle size (750 ml / 1 l)  --
+                        Display /    A    --
+Opening (full + open    Number                                                             --
+bottle in ml) / issues               M
+/ sales in pegs (30 /   Display
+60 ml) / closing                     A    --
+(counted, open
+bottle measured)
+
+Variance ml / pegs /
+value
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                       Goes to
+                                                                                           --
+Enter count             Opens the bar count for the day                                    --
+
+Export                  Excel (also supports excise register needs)
+
+Data flow of this screen
+
+Reads            Shows: Brand; Opening (full + open bottle in ml) / issues / sales in pegs (30 / 60 ml) / closing
+                 (counted, open bottle measured); Variance ml / pegs / value
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+CC-07 Wastage, Staff Meals & Transfers
+
+Type             List / Form
+Purpose          Record wastage, staff and officers' meals, entertainment and inter-department transfers.
+Used by          Executive Chef, Bar Manager, Cost Controller
+Opened from      Menu: Wastage & Meals; CC-01
+Leads to         CC-03, CC-04
+
+Field                   Type         Req  Rules / validation                               Default / source
+                        Radio        .                                                     --
+Type                    Grid         M    Wastage, Spoilage, Staff meal, Officers'
+                                          meal, Entertainment / complimentary,             --
+Items / quantity /                   M    Transfer                                         --
+cost                                      --
+Reason / approved
+by                      Dropdown M        --
+
+                        / Lookup
+
+                                              Page 14 of 20
+                                                                    Cost Control Module - Functional Specification
+
+Buttons and options (action flow)
+
+          CC-07 Wastage, Staff Meals & Transfers: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                  Goes to
+Save                   Credits / transfers used in CC-03 and CC-04                   CC-03, CC-04
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Type; Items / quantity / cost; Reason / approved by
+
+Sends to           CC-03, CC-04
+
+CC-08 Menu Engineering
+
+Type               Analysis
+Purpose            Popularity and contribution margin of each menu item (stars, plough horses, puzzles, dogs).
+Used by            F&B Manager, Executive Chef, Cost Controller
+Opened from        Menu: Menu Engineering
+
+Field                  Type         Req  Rules / validation                          Default / source
+                       Filters      .    --                                          Last month
+Outlet / period /      Display                                                       --
+category                            M
+Item
+                                    A    Quantity sold, menu mix %, portion cost,
+
+                                         price, contribution margin, classification
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                  Goes to
+                                                                                     --
+Export                 Excel / PDF
+
+Data flow of this screen
+
+Reads              Shows: Item
+
+Writes             Nothing (view only)
+
+Sends to           --
+
+                                         Page 15 of 20
+                                                      Cost Control Module - Functional Specification
+
+CC-09 Expense Analysis
+
+Type             Report
+Purpose          Expenses by department, cost centre and account against budget.
+Used by          Cost Controller, Financial Controller, GM
+Opened from      Menu: Expenses
+
+Field                Type     Req     Rules / validation                            Default / source
+                     Display  .                                                     --
+Department /                          Actual (from issues and bills), budget (MS),
+account / month               A       variance                                           Goes to
+                                                                                         --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Drill down           Opens the source documents
+
+Data flow of this screen
+
+Reads            Shows: Department / account / month
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                      Page 16 of 20
+                                                   Cost Control Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 4. Cost Control Module data flow with other modules
+
+From              To               Data passed                                When
+Restaurant POS /  Cost Control     Item sales, covers                         Day close
+Banquets
+Stores            Cost Control     Issues, transfers, rates, closing stock    Daily / month end
+Kitchen Display   Cost Control     Wastage from cancellations                 On cancel
+Cost Control      General Ledger   Cost of sales adjustments                  Month end
+Cost Control      MIS & Budgeting  Cost %                                     Monthly
+
+Event             Data written                     Who uses it
+Day finalised     Daily cost                       Dashboard, reports
+Recipe saved      Recipe version                   Potential consumption
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Recipe / DailyCost / Credit / Variance / BarCount
+
+Cost records.
+
+Field             Type             Notes
+
+Recipe            record           name, type, items, yield, ingredients (item, qty, unit, yield_pct),
+                                   method, version, portion_cost
+
+DailyCost         record           date, issues, direct, transfers, credits, sales, cost_pct, status
+
+Credit            record           date, type, lines, reason, approved_by
+
+BarCount          record           date, brand, open_ml, issues, sales_pegs, closing_ml, variance
+
+                                   Page 17 of 20
+                                         Cost Control Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every food and beverage menu item should have a recipe; items without recipes are listed daily.
+BR-02  Recipe cost uses the latest purchase rate (setting: average rate).
+BR-03  Variances above tolerance need an explanation before the month is closed.
+BR-04  Credits (staff meals, entertainment) need approval and reduce cost of sales.
+
+8. Notifications and Messages
+
+Trigger                   Who is notified              Channel
+Cost % above target       F&B Manager, GM              In-app
+Variance above tolerance  Executive Chef, Bar Manager  In-app
+
+                          Page 18 of 20
+                                                                Cost Control Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                         Cost Ctrl  Exec. Chef  Bar Mgr   F&B Mgr   Fin. Ctrl  GM
+Recipes
+Daily / monthly cost                                                   R         R          R
+Wastage, meals, transfers                        R           R         R                    R
+Variance explanation                                                   R         R          R
+Reports                               R                                R         R          R
+                                                 R           R                              
+
+10. Reports
+
+Code    Report             Content                              Filters / format     Used by
+CC-R01  Daily F&B cost     --                                   Date
+                                                                Month                GM, F&B
+CC-R02 Monthly F&B cost --                                      Period               Manager
+
+CC-R03  Consumption        --                                                        Financial
+                                                                                     Controller
+CC-R04
+CC-R05                                                                               Executive Chef
+
+CC-R06  variance
+CC-R07
+        Beverage variance --                                    Period               Bar Manager
+                                                                Period               GM
+        Wastage and staff --
+        meals
+
+        Menu engineering --                                     Period               F&B Manager
+                                                                Month                GM
+        Expense vs budget --
+
+11. Non-functional Requirements
+
+Area              Requirement
+Platform
+                  Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance       screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates      (PWA).
+Offline
+Concurrency       Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security          under 10 seconds for one year of data.
+Audit
+Usability         Status changes made by one user appear on every other open screen within 5 seconds, without
+                  refreshing.
+Availability
+Multi-property    Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations      their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                  Version check on every save; clear message when someone else changed the record first.
+
+                  Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                  only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                  Every create, change, status change, approval, print and export is written to the audit log with
+                  user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                  Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                  column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                  screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                  99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                  outages.
+
+                  One login can see several hotels by permission; masters can be shared across properties or kept
+                  per property (setting).
+
+                  APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                  call logged with status and retry.
+
+                                          Page 19 of 20
+                                                      Cost Control Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Food and beverage cost targets; recipes available today; peg size and bar control practice; staff meal
+     costing.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from        How it is covered here
+                           Presentation slide 13 (CC  CC-02, CC-03, CC-05, CC-09
+Recipe costing, F&B cost,  module)                    CC-03 / CC-04, CC-05, CC-09
+consumption variance       Presentation slide 13
+and expense analysis                                  Minibar sales counted in F&B cost sales
+                           USALI 12th edition notes   CC workflows
+Key screens: F&B
+costing, consumption       NCHM F&B Control course
+variance, expense          material
+analysis
+
+Minibar F&B rolls into
+the applicable outlet
+(USALI 12th)
+
+F&B control methods
+
+13.1 Research sources
+
+· NCHM - F&B Control - https://nchm.nic.in/sites/default/files/2020-05/FB_Control.pdf
+· Docyt - USALI 12th edition chart of accounts mapping -
+
+    https://www.docyt.com/article/usali-12th-edition-chart-of-accounts-mapping-a-line-by-line-reference/
+
+                           Page 20 of 20
+

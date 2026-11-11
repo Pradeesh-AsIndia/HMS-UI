@@ -1,0 +1,14 @@
+# TX – Tax & Compliance workflows (Part F) – python tools/flow-check.py docs/checks/tx-flows.txt
+F1a Monthly GST – register: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-02-gst-outward-register/ -> /front-desk/fd-16-invoices-credit-notes/
+F1b Monthly GST – exceptions: /tax-and-compliance/tx-02-gst-outward-register/ -> #v-check
+F1c Monthly GST – e-invoices: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-06-e-invoice-register/ -> /front-desk/fd-16-invoices-credit-notes/e-invoice-status.html#retry-FK-10047
+F1d Monthly GST – cancel IRN: /tax-and-compliance/tx-06-e-invoice-register/ -> /front-desk/fd-16-invoices-credit-notes/e-invoice-status.html#FD-P59-FK-10018
+F1e Monthly GST – 2B: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/ -> #matched -> /tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/#saved
+F1f Monthly GST – vendor letter: /tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/ -> /tax-and-compliance/tx-o03-itc-mismatch-letter/ -> #sent
+F1g Monthly GST – returns: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-04-gstr-1-and-gstr-3b-data/ -> #reviewed -> #exported-json -> /tax-and-compliance/tx-04-gstr-1-and-gstr-3b-data/#filed
+F1h Inward ITC flag: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-03-gst-inward-register/ -> #cf-bil-2026-00544 -> /tax-and-compliance/tx-03-gst-inward-register/#flag-changed
+F2a TDS – challan: /receivables-payables-and-banking/fn-05-bill-passing/ -> /tax-and-compliance/tx-07-tds-deducted-challans-and-returns/ -> /tax-and-compliance/tx-07-tds-deducted-challans-and-returns/#challan-added
+F2b TDS – return data: /tax-and-compliance/tx-07-tds-deducted-challans-and-returns/ -> /tax-and-compliance/tx-o02-26q-24q-return-data/ -> #exported
+F2c TDS receivable: /tax-and-compliance/tx-01-tax-dashboard/ -> /tax-and-compliance/tx-08-tds-receivable-26as-ais/ -> #fu-0 -> /tax-and-compliance/tx-08-tds-receivable-26as-ais/#followed
+G1 Ledger vs register: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /tax-and-compliance/tx-r07-gst-ledger-vs-register-reconciliation/ -> #exported
+R1 Reports: /tax-and-compliance/tx-09-tax-reports/ -> /tax-and-compliance/tx-r01-gst-outward-summary-by-rate-and-sac/ -> #exported

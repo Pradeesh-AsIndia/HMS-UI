@@ -1,0 +1,955 @@
+HOTEL PMS / HMS
+
+Analytics & Reports Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Analytics & Reports Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   AN
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                     Analytics & Reports Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Scheduled report delivery . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Daily reports after night audit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    AN-01 Report Library . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    AN-02 Report Viewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    AN-P01 Save View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AN-P02 Report Schedule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AN-03 Flash Report . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    AN-04 Manager's Report . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    AN-05 Occupancy & Revenue Statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    AN-06 Guest Statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    AN-07 Collections & Outstanding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    AN-08 Audit Trail Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    AN-09 My Scheduled Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    AN-10 Ad-hoc Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+                                                                                         Page 2 of 21
+                                                                                                                     Analytics & Reports Module - Functional Specification
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 21
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 21
+
+                                                                                         Page 3 of 21
+                                                                  Analytics & Reports Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Analytics & Reports module: the hotel-wide report library (every module's
+reports in one place), the flash report, manager's report, occupancy and revenue statistics, guest
+statistics (nationality, repeat, source), collections and outstanding, audit trail and security reports, a
+report viewer with filters and exports, scheduled distribution, saved views, and an ad-hoc analysis
+builder for managers.
+
+Report definitions, distribution lists, schedules and access come from Analytics & Reports Setup (ANS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (Analytics & Reports Module)                           Out of scope (other modules, interfaces only)
+
+Report library with search, categories, favourites              Financial statements and budgets (MIS & Budgeting)
+
+Report viewer: filters, sort, group, totals, drill-down, chart Owner portfolio (Owner App)
+toggle, PDF / Excel / CSV export, print
+
+Flash report (daily): occupancy, ADR, RevPAR, revenue
+by department, covers, collections, cash, in-house,
+arrivals, departures, OOO, comps
+
+Manager's report: day / MTD / YTD vs budget and last
+year by department and KPI
+
+Occupancy and revenue statistics by room type,
+segment, source, channel, nationality, company
+
+Guest statistics: repeat guests, nationality (incl. Form C
+counts), length of stay, lead time, cancellations
+
+Collections and outstanding (city ledger, guest ledger,
+advance deposits)
+
+Audit trail reports: user activity, logins, changes to rates /
+postings / settings, exports
+
+Scheduled reports and distribution (email / WhatsApp /
+download link)
+
+Saved views and ad-hoc analysis builder (pivot)
+
+Report usage log
+
+1.3 Conventions used in this document
+
+Item              Meaning
+
+Screen code       AN-nn main screens; AN-nn-n sub-screens (tabs, steps, panels); AN-Pnn pop-up windows;
+                  AN-Xnn background (off-screen) processes; AN-Rnn reports; AN-Onn outputs (prints, PDFs,
+                  messages). Codes are proposed and can be renumbered.
+
+Req.              M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                  automatic (system-filled, read-only).
+
+Field types       Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                  master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                  upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date     The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+Web app           The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+                                                    Page 4 of 21
+                                                              Analytics & Reports Module - Functional Specification
+
+Item                 Meaning
+Shared screens
+                     CM-nn codes are common screens of the whole system (login, global search, notifications,
+                     profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                     specified.
+
+1.4 Users and roles
+
+Role                    Typical person       Main use of the module
+                                             Reports of their department (by permission)
+All managers            HODs                 All operational reports
+                                             Financial and audit reports
+GM / Resident Manager Management
+                                             Summary reports (through Owner App)
+Financial Controller /  Finance              Audit trail reports, read-only period access
+Income Auditor
+
+Owner                   Owner
+
+Internal / external     Audit
+auditor
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+All modules             Report data; each module lists its own reports (e.g. HK-R01, FD-R12, RT-R01) - all
+                        available here.
+
+Dashboards & Approvals  Widgets drill into these reports.
+(DA)
+
+MIS & Budgeting (MS)    Budget figures for manager's report.
+
+Super Admin - System &  Audit log data.
+Audit
+
+Analytics & Reports     Definitions, distribution, schedules, access.
+Setup (ANS)
+
+                                             Page 5 of 21
+                                                          Analytics & Reports Module - Functional Specification
+
+2. Screen Inventory
+
+The Analytics & Reports Module has 10 main screens, 0 sub-screens, 2 pop-up windows, 3 background
+processes and 9 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type          Purpose                                      Opened from
+AN-01   Report Library        List          All reports the user may run, by category.   Menu
+AN-02   Report Viewer         Report        Run a report with filters, view, drill-down  AN-01
+AN-P01                                      and export.
+AN-P02  Save View             Pop-up        Save filters and layout as a view.           AN-02
+AN-03   Report Schedule       Pop-up        Send a report automatically.                 AN-01, AN-02,
+AN-04                                                                                    AN-09
+        Flash Report          Report        One-page daily summary after the night       Menu
+AN-05                                       audit.
+AN-06   Manager's Report      Report        Day, month-to-date and year-to-date          Menu
+AN-07                                       against budget and last year by
+AN-08   Occupancy & Revenue   Report        department.                                  Menu
+AN-09   Statistics            Report        Statistics by any dimension and period.
+AN-10                         Report
+        Guest Statistics      Report        Who our guests are.                          Menu
+                                            Money received and owed.                     Menu
+        Collections &
+        Outstanding                         Who did what: changes, overrides, logins     Menu
+                                            and exports.
+        Audit Trail Reports                                                              Menu
+                                            Schedules created by or sent to the user.    Menu
+        My Scheduled Reports  List
+        Ad-hoc Analysis       Builder       Pivot-style analysis on approved data sets.
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when              What it does
+
+AN-X01  Report scheduler      Schedule time / after  Runs and sends scheduled reports; retries; logs
+                              night audit            delivery
+
+AN-X02  Report data mart      Night audit and hourly Refreshes reporting tables for fast reports
+        refresh
+
+AN-X03  Export logger         Every export           Logs user, report, filters, rows, time
+
+2.2 Outputs and reports
+
+Code    Name                  Content                                 Format / filters
+AN-O01  Flash report          Daily flash                             PDF / email / WhatsApp
+                                                                      PDF
+AN-O02  Manager's report      Daily / monthly                         Report: Date
+                                                                      Report: Date
+AN-R01  Flash report          --                                      Report: Period
+                                                                      Report: Period
+AN-R02  Manager's report      --                                      Report: Date
+
+AN-R03  Statistics            --                                      Report: Period
+                                                                      Report: Period
+AN-R04  Guest statistics      --
+
+AN-R05  Collections and       --
+
+        outstanding
+
+AN-R06  Audit trail set       --
+
+AN-R07  Report usage          Who runs what
+
+                                            Page 6 of 21
+                                                                                                                     Analytics & Reports Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Analytics & Reports Module connect. The sidebar
+menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with each
+screen in section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                         Figure 1. Analytics & Reports Module screen flow
+
+3.1 Main menu of the module
+
+Menu item         Screen  Sub-items
+
+Library           AN-01   All reports
+
+Viewer            AN-02   Open report
+
+Flash Report      AN-03   Daily flash
+
+Manager's Report  AN-04   Day / MTD / YTD
+
+Statistics        AN-05   Occupancy and revenue statistics
+
+Guests            AN-06   Guest statistics
+
+Collections       AN-07   Collections and outstanding
+
+Audit Trail       AN-08   Audit reports
+
+Schedules         AN-09   My scheduled reports
+
+Analysis          AN-10   Ad-hoc analysis
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 21
+                                     Analytics & Reports Module - Functional Specification
+
+4. Workflows
+
+4.1 Scheduled report delivery
+
+                                  Figure 2. Scheduled report delivery
+
+Status     Meaning                   Set by                            Can move to
+Scheduled  Waiting for time          AN-X01                            Running
+Running    Generating                AN-X01                            Sent, Failed
+Sent       Delivered                 AN-X01                            --
+Failed     Error (retry 3 times)     AN-X01                            Running
+
+4.2 Daily reports after night audit
+
+                                                                   Figure 3. Daily reports after night audit
+
+1. The night audit finishes; AN-X02 refreshes the reporting data.
+2. AN-X01 sends the flash report and other night-audit reports to distribution lists.
+3. Managers open the library, run reports with saved views, drill into details and export when needed;
+
+     exports are logged.
+
+                                                                                         Page 8 of 21
+                                                   Analytics & Reports Module - Functional Specification
+
+Screen path: FD-21  AN-X02  AN-X01  AN-03 / AN-02
+
+Page 9 of 21
+                                                             Analytics & Reports Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+AN-01 Report Library
+
+Type             List
+Purpose          All reports the user may run, by category.
+Used by          All managers
+Opened from      Menu: Library
+Leads to         AN-02, AN-P02
+
+Field            Type           Req   Rules / validation                            Default / source
+Search           Text           .                                                   --
+Category         Tabs           O     Name, code, keyword                           --
+                                O
+Report card      Display              Front office, Reservations, Revenue,          --
+                                A     Housekeeping, Engineering, F&B, Banquets,
+                                      Purchase & stores, Finance, Tax, HR,
+                                      Management, Audit
+
+                                      Code, name, description, last run, favourite
+                                      star
+
+Buttons and options (action flow)
+
+                 AN-01 Report Library: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                     Goes to
+Open             Opens AN-02 Report Viewer                                                        AN-02
+Favourite        Adds to favourites                                                               --
+Schedule         Opens AN-P02 Report Schedule                                                     AN-P02
+
+Data flow of this screen
+
+Reads            Shows: Report card
+
+Writes           Nothing (view only)
+
+Sends to         AN-02, AN-P02
+
+                                      Page 10 of 21
+                                                                Analytics & Reports Module - Functional Specification
+
+AN-02 Report Viewer
+
+Type              Report
+Purpose           Run a report with filters, view, drill-down and export.
+Used by           All managers
+Opened from       Menu: Viewer; AN-01
+Leads to          AN-P01, AN-P02
+
+Field                  Type       Req  Rules / validation                            Default / source
+Filters                Mixed      .                                                  Saved defaults
+Layout                                 Per report definition (date range, property,  Table
+Columns                           C    department, room type, segment, user...)      Default
+Saved view                             Table, grouped, chart                         --
+                       Dropdown O      Show / hide; order
+
+                       Multi-selec O   Personal or shared views
+                       t
+
+                       Lookup     O
+
+Buttons and options (action flow)
+
+                  AN-02 Report Viewer: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                               Goes to
+Run                    Shows the report                                                           --
+Drill down             Opens the source record or a sub-report                                    --
+Export                 PDF / Excel / CSV (logged)                                                 --
+Save view              Opens AN-P01 Save View                                                     AN-P01
+Schedule               Opens AN-P02 Report Schedule                                               AN-P02
+
+Sub-screens and pop-ups
+
+Code        Name                      Type    Purpose
+                                      Pop-up  Save filters and layout
+AN-P01      Save View                 Pop-up  Schedule a report to recipients
+
+AN-P02      Report Schedule
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Layout; Columns; Saved view
+
+Sends to          AN-P01, AN-P02
+
+                                              Page 11 of 21
+                                                              Analytics & Reports Module - Functional Specification
+
+AN-P01 Save View
+
+Type             Pop-up
+Purpose          Save filters and layout as a view.
+Used by          All managers
+Part of          AN-02 Report Viewer
+Opened from      AN-02
+
+Field                Type         Req     Rules / validation                          Default / source
+                                  .                                                   --
+Name                 Text                 --                                          Only me
+Share with           Multi-selec  M       Roles / users
+                     t                                                                     Goes to
+                                  O                                                        --
+                                                                                           --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Save                 Saves the record
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Name; Share with
+
+Sends to         --
+
+AN-P02 Report Schedule
+
+Type             Pop-up
+Purpose          Send a report automatically.
+Used by          Managers (own), Administrator (all)
+Part of          AN-02 Report Viewer
+Opened from      AN-01, AN-02, AN-09
+
+Field                Type         Req     Rules / validation                          Default / source
+                                  .                                                   --
+Report / view        Display              --                                          Daily
+Frequency            Dropdown     A       Daily, Weekly (day), Monthly (date), After  07:30
+                                          night audit                                 PDF
+Time                              M       --                                          --
+Format                                    PDF, Excel, Link                            Email
+Recipients           Time         C       Users, distribution lists (ANS), external
+                                          emails (permission)                              Goes to
+Channel              Dropdown M           Email, WhatsApp                                  AN-X01
+
+                     Multi-selec M
+                     t
+
+                     Multi-selec M
+                     t
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Save                 Creates the schedule (AN-X01)
+
+                                            Page 12 of 21
+                                                                   Analytics & Reports Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Report / view
+
+Writes           Saves: Frequency; Time; Format; Recipients; Channel
+
+Sends to         --
+
+AN-03 Flash Report
+
+Type             Report
+
+Purpose          One-page daily summary after the night audit.
+
+Used by          GM, Owner, HODs
+
+Opened from      Menu: Flash Report
+
+Field                Type         Req  Rules / validation                            Default / source
+Rooms                Display      .                                                  --
+                                  A    Rooms available, occupied, OOO, comp,
+Revenue by           Display           house use; occupancy %, double occupancy,     --
+department           Display      A    ADR, RevPAR, room revenue                     --
+F&B                  Display      A                                                  --
+Movement                          A    Rooms, F&B (by outlet), banquets, minibar,
+                     Display           laundry, other - day / MTD / budget / LY      --
+Money                Display      A                                                  --
+Tomorrow                          A    Covers, average check by outlet
+
+                                       Arrivals, departures, walk-ins, no-shows,
+                                       cancellations, in-house guests, foreign
+                                       nationals
+
+                                       Collections by mode, deposits received, city
+                                       ledger transfers, guest ledger balance
+
+                                       Expected arrivals, departures, occupancy,
+                                       VIPs, groups, events
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                     Goes to
+                                                                                      --
+Export / send        PDF; send now to the flash distribution list
+
+Data flow of this screen
+
+Reads            Shows: Rooms; Revenue by department; F&B; Movement; Money; Tomorrow
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+AN-04 Manager's Report
+
+Type             Report
+Purpose          Day, month-to-date and year-to-date against budget and last year by department.
+Used by          GM, FC, Owner
+Opened from      Menu: Manager's Report
+
+Field                Type         Req  Rules / validation                            Default / source
+                                  .
+Date                 Date              --                                            Yesterday
+Lines                Display      M    Revenue lines, statistics (occupancy, ADR,    --
+                                       RevPAR, covers, average checks), key costs
+                                  A    (payroll %, food cost %) - Today / MTD / YTD
+                                       × Actual / Budget / LY / variance
+
+Buttons and options (action flow)
+
+                                       Page 13 of 21
+                                                          Analytics & Reports Module - Functional Specification
+
+Button / option      What happens                                                     Goes to
+Export               PDF / Excel                                                      --
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Saves: Date
+
+Sends to         --
+
+AN-05 Occupancy & Revenue Statistics
+
+Type             Report
+Purpose          Statistics by any dimension and period.
+Used by          GM, Revenue Manager, Sales
+Opened from      Menu: Statistics
+
+Field                Type          Req  Rules / validation                            Default / source
+Period / dimension   Filters       .                                                  --
+                                   M    Room type, segment, source, channel,
+Measures             Display            company / agent, nationality, rate plan, day  --
+                                   A    of week
+                                        Room nights, occupancy, ADR, revenue,              Goes to
+                                        share %, LOS, lead time                            --
+                                                                                           --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Chart                Toggle chart
+
+Export               Excel
+
+Data flow of this screen
+
+Reads            Shows: Measures
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+AN-06 Guest Statistics
+
+Type             Report
+Purpose          Who our guests are.
+Used by          GM, Sales, Front Office Manager
+Opened from      Menu: Guests
+
+Field                Type          Req  Rules / validation                            Default / source
+Measures             Display       .                                                  --
+                                        Repeat guest %, top repeat guests,
+                                   A    nationality and state mix, foreign arrivals        Goes to
+                                        (Form C), purpose of visit, age groups (if         --
+                                        captured), loyalty members, review scores
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Export               Excel (guest-level export needs permission and is logged)
+
+                                        Page 14 of 21
+                                                          Analytics & Reports Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Measures
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+AN-07 Collections & Outstanding
+
+Type             Report
+Purpose          Money received and owed.
+Used by          FC, GM
+Opened from      Menu: Collections
+Leads to         FN-03, FD-08
+
+Field                Type         Req  Rules / validation                             Default / source
+                                  .
+Collections          Display           By mode and day / MTD                          --
+Outstanding          Display      A    Guest ledger (in-house balances), city ledger  --
+                                       ageing, advance deposits held, banquet
+                                  A    advances
+
+Buttons and options (action flow)
+
+             AN-07 Collections & Outstanding: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                     Goes to
+Drill down           Opens FN-03 / FD-08                                              FN-03, FD-08
+
+Data flow of this screen
+
+Reads            Shows: Collections; Outstanding
+
+Writes           Nothing (view only)
+
+Sends to         FN-03, FD-08
+
+AN-08 Audit Trail Reports
+
+Type             Report
+Purpose          Who did what: changes, overrides, logins and exports.
+Used by          FC, GM, Internal auditor
+Opened from      Menu: Audit Trail
+
+Field                Type         Req  Rules / validation                             Default / source
+Report               Dropdown     .                                                   --
+                                       User activity, Login history, Rate changes,
+                                  M    Posting voids and corrections, Discounts and
+                                       comps, Setting changes, Data exports,
+                                       Re-opened bills, Room status overrides
+
+                                           Page 15 of 21
+                                                                  Analytics & Reports Module - Functional Specification
+
+Field                   Type     Req          Rules / validation                         Default / source
+                        Filters  .            --                                         --
+Period / user /         Display                                                          --
+module                           O
+Lines                                                                                         Goes to
+                                 A            Time, user, device / IP, module, record,        --
+
+                                              action, old value, new value, approver
+
+Buttons and options (action flow)
+
+Button / option         What happens
+
+Export                  PDF / Excel (logged)
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Saves: Report
+
+Sends to         --
+
+AN-09 My Scheduled Reports
+
+Type             List
+Purpose          Schedules created by or sent to the user.
+Used by          All managers
+Opened from      Menu: Schedules
+Leads to         AN-P02
+
+Field                   Type     Req          Rules / validation                         Default / source
+                                 .            --                                         --
+Schedule / report /     Display
+frequency /                      A
+recipients / last sent
+/ status
+
+Buttons and options (action flow)
+
+                 AN-09 My Scheduled Reports: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                     Goes to
+Edit                    Opens AN-P02 Report Schedule                                     AN-P02
+Pause / delete          --                                                               --
+Send now                Sends immediately                                                --
+
+Data flow of this screen
+
+Reads            Shows: Schedule / report / frequency / recipients / last sent / status
+
+Writes           Nothing (view only)
+
+Sends to         AN-P02
+
+                                              Page 16 of 21
+                                                               Analytics & Reports Module - Functional Specification
+
+AN-10 Ad-hoc Analysis
+
+Type              Builder
+Purpose           Pivot-style analysis on approved data sets.
+Used by           GM, FC, Revenue Manager, Analysts
+Opened from       Menu: Analysis
+
+Field                 Type      Req        Rules / validation                          Default / source
+Data set              Dropdown  .                                                      --
+                                M          Reservations, stays, folio postings, POS
+Rows / columns /      Drag and             checks, purchases, work orders, attendance  --
+values / filters      drop      M          (ANS-approved data sets)                    Table
+Chart                 Dropdown             --
+                                O
+                                           Bar, line, pie, table
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                     Goes to
+                                                                                       --
+Run                   Builds the analysis                                              --
+                                                                                       --
+Save as report        Saves to the library (permission)
+
+Export                Excel
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Data set; Rows / columns / values / filters; Chart
+
+Sends to          --
+
+                                           Page 17 of 21
+                                                                                                                     Analytics & Reports Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                    Figure 4. Analytics & Reports Module data flow with other modules
+
+From                To                Data passed                                      When
+All modules                           Operational data                                 Night audit /
+                    Analytics &       Budgets                                          hourly
+MIS & Budgeting     Reports           Audit log                                        On change
+                                      Definitions, lists, access
+Super Admin -       Analytics &       Scheduled reports                                Live
+System & Audit      Reports
+Analytics &                                                                            On change
+Reports Setup       Analytics &
+Analytics &         Reports                                                            Schedule
+Reports
+                    Analytics &
+                    Reports
+
+                    Managers / owner
+
+Event               Data written                                  Who uses it
+Report exported     Export log                                    Audit
+Schedule sent       Delivery log                                  AN-09
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+ReportDefinition / SavedView / Schedule / Delivery / ExportLog
+
+Reporting records.
+
+Field               Type              Notes
+
+ReportDefinition    record            code, name, category, module, data_set, filters, columns, roles
+
+SavedView           record            report_id, name, filters, layout, owner, shared_with
+
+Schedule            record            report_id, view_id, frequency, time, format, recipients, channel,
+                                      status
+
+ExportLog           record            user, report, filters, rows, format, at
+
+                                      Page 18 of 21
+                                        Analytics & Reports Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Users see only reports and rows allowed by their role and properties.
+BR-02  Guest-level data exports need permission and are logged.
+BR-03  Reports use the business date; figures after night audit are final for that date.
+BR-04  External recipients only for reports marked shareable.
+
+8. Notifications and Messages
+
+Trigger                  Who is notified                                                  Channel
+Scheduled report failed  Owner of schedule, Administrator                                 In-app
+
+                         Page 19 of 21
+                                                          Analytics & Reports Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                      HOD            Fin. Ctrl  GM       Owner      Auditor    Admin
+Department reports
+Flash and manager's report         O                                  R          R          R
+Audit trail                        R                                             R          --
+Schedules (own / all)              --                                 --                    
+Ad-hoc analysis                    O              O                   --         --         
+Guest-level export                 --                                 --         --         --
+                                   --             --                  --         --         --
+
+10. Reports
+
+Code    Report              Content                            Filters / format      Used by
+AN-R01  Flash report        --                                 Date                  GM, Owner
+AN-R02  Manager's report    --                                 Date                  GM, FC, Owner
+AN-R03  Statistics          --                                 Period                GM
+AN-R04  Guest statistics    --                                 Period                Sales
+AN-R05  Collections and     --                                 Date                  FC
+        outstanding
+AN-R06  Audit trail set     --                                 Period                Auditor
+AN-R07  Report usage        Who runs what                      Period                Administrator
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Report speed    Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Standard reports under 10 seconds for a year; flash report under 3 seconds.
+
+                                           Page 20 of 21
+                                                     Analytics & Reports Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Flash report format used today; distribution lists; manager's report lines.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                      Where it comes from        How it is covered here
+                          Presentation slide 15 (AN  AN-03, AN-04, AN-05, AN-07, AN-08
+Flash report, manager's   module)
+report, occupancy and                                AN-X01 automatic distribution
+revenue, collections and  Presentation slide 4       Superseded by ANS distribution (FDS-23 links)
+outstanding, audit trail  FDS-23, FDS-P17            In AN-01 library
+                          Earlier specifications
+Delayed MIS compiled
+manually
+
+Report distribution in
+Front Desk Setup
+
+Front desk reports
+FD-R01-R28; reservation
+reports RS-21
+
+                          Page 21 of 21
+

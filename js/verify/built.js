@@ -12,7 +12,7 @@ export const BUILT = ["SYS-00", "CM-01", "CM-02", "RSS-01"];
 export const PROCESSES_BUILT = /** @type {string[]} */ (["CM-X01", "CM-X02", "CM-X03"]);
 
 /** Codes that have a scripted scenario module in js/verify/scenarios/. */
-export const SCENARIOS = /** @type {string[]} */ (["SYS-00", "CM-01", "CM-02", "RSS-01"]);
+export const SCENARIOS = /** @type {string[]} */ (["SYS-00", "CM-01", "CM-02"]); // RSS-01 is a static page since 2026-11-04
 
 /** Screens the harness opens while nobody is signed in (the sign-in page). */
 export const SIGNED_OUT = ["CM-01"];

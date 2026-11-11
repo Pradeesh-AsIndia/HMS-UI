@@ -1,0 +1,11 @@
+# PRS F1 / F2 – python tools/flow-check.py docs/checks/prs-flows.txt
+F1a Purchase creates the vendor: /purchase-setup/prs-01-vendor-master/ -> #prs-p01 -> #added
+F1b Financial Controller approves: /purchase-setup/prs-01-vendor-master/ -> #ap-v1052
+F1c Hold with reason: /purchase-setup/prs-01-vendor-master/ -> #hold-v2011 -> #hd-v2011
+F1d Blacklist with reason: /purchase-setup/prs-01-vendor-master/ -> #black-v1047 -> #bk-v1047
+F1e Edit a vendor: /purchase-setup/prs-01-vendor-master/ -> #vf-v3027 -> #sv-v3027
+F2a Categories: /purchase-setup/prs-01-vendor-master/ -> /purchase-setup/prs-02-vendor-categories/ -> #added
+F2b Matrix test and approval: /purchase-setup/prs-02-vendor-categories/ -> /purchase-setup/prs-03-approval-matrix/ -> #test
+F2c Matrix save: /purchase-setup/prs-03-approval-matrix/ -> #saved
+F2d Rules: /purchase-setup/prs-03-approval-matrix/ -> /purchase-setup/prs-04-purchase-rules/ -> #saved
+F2e Terms: /purchase-setup/prs-04-purchase-rules/ -> /purchase-setup/prs-05-terms-templates-and-numbering/ -> #added

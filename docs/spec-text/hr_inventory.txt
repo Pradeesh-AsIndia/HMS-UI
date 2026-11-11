@@ -1,0 +1,504 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+HR & Payroll Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   HR
+Module group:  Department
+Application:   Hotel PMS web application
+                                                         Screen Inventory & Flows · HR & Payroll Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the HR & Payroll Module, with the screen flow, action flow, workflows and data flow between
+them. It is built from the HR & Payroll Module Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main       Sub-scre  Pop-up   Off-screen                      Outputs &  Total
+                           screens    ens       windows  processes                       reports    42
+ Module
+                           12         5         4        6                               15
+ HR & Payroll Module (HR)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           HR-01
+Main screen      A full page opened from the menu or another screen. Has its own address   HR-01-1
+                 in the web app.                                                           HR-P01
+                                                                                           HR-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  HR-O01 / HR-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+HR               HR & Payroll Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 14
+                                                                                                                              Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the HR & Payroll Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                           When
+                         Punches                                               Every 15 minutes
+Biometric devices /      Structures, statutory rules, leave, shifts, holidays  On change
+mobile  HR & Payroll     Employees, departments, active / left                 On change
+                         Payroll journal                                       Monthly
+HR & Payroll Setup  HR   Salary bank file, advances                            Monthly / on approval
+& Payroll
+                         Salary TDS                                            Monthly / quarterly
+HR & Payroll  All        Uniform deductions                                    On save
+modules
+
+HR & Payroll  General
+Ledger
+
+HR & Payroll 
+Receivables, Payables &
+Banking
+
+HR & Payroll  Tax &
+Compliance
+
+Linen & Amenities  HR
+& Payroll
+
+Events and the data they write
+
+Event              Data written                            Who uses it
+                                                           Logins, rosters, profiles in other
+Employee joined /  Employee status                         modules
+left                                                       Payroll
+                                                           GL, TX, FN
+Attendance locked  Attendance
+
+Payroll locked     Payroll results, journal
+
+                                             Page 3 of 14
+                                                          Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen          Who        What happens             Data written  Next
+1     HR-04           HR         Joining                  Employee      HR-05
+2     HR-05 / HR-06   HOD / HR   Roster, attendance       Attendance    HR-07
+3     HR-07 / HR-P04  HOD        Leave, overtime          Approvals     HR-09
+4     HR-09           Payroll /  Payroll run              Payroll       HR-10
+                      approvers
+5     HR-10           Payroll    Statutory files          Files         TX /
+                                                                        portals
+6     HR-09           Payroll    Journal, bank file       Journal       AC / FN
+
+                                 Page 4 of 14
+                                                                                                                              Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 3
+
+HR & Payroll Module - screen flow
+
+12 main screens · 5 sub-screens · 4 pop-up windows · 6 off-screen processes · 15 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Payroll month
+
+Status       Meaning                            Set by   Can move to
+Not started  Month open                         System   Inputs
+Inputs       Attendance locked, inputs entered  Payroll  Calculated
+Calculated   Engine run                         Payroll  Approved, Inputs
+                                                         (recalculate)
+Approved     All approvals                      GM       Paid
+Paid         Bank file confirmed                Finance  Locked
+Locked       Posted and locked                  Payroll  --
+
+             Page 5 of 14
+                                    Screen Inventory & Flows · HR & Payroll Module
+
+Leave application
+
+Status      Meaning                 Set by                                Can move to
+Pending     Applied                 Employee                              Approved, Rejected
+Approved    Approved                HOD                                   Cancelled
+Rejected /  End                     --                                    --
+Cancelled
+
+Workflows             Screen path
+                      HR-06  HR-P03 / HR-P04  HR-09  HR-10  AC / TX / FN
+ Workflow             HR-04  LN-10 / HK-22  HR-09
+ Monthly payroll      HR-11  HR-07  HR-05  HR-09
+ Joining and exit
+ Leave
+
+Monthly payroll
+
+                      Page 6 of 14
+                                                    Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                         Writes                          Sends to
+HR-01 HR Dashboard    Shows: Headcount; Today;      Nothing (view only)             HR-02, HR-06, HR-07, HR-09
+                      Pending approvals; Joiners /
+HR-02 Employees       exits this month; Payroll     Nothing (view only)             HR-04, HR-03
+                      status; Expiring
+HR-03 Employee        Shows: Employee no. /         Saves: Name / father's or       HR-P01, HR-P02, HR-04,
+Profile               name / photo / department /   spouse's name / DOB /           HR-03-1, HR-03-2, HR-03-3,
+                      designation / grade / type /  gender / marital status /       HR-03-4, HR-03-5
+HR-P01 Salary         join date / status            blood group; Photo; Mobile /
+Revision              --                            email / present and             --
+HR-P02 Job Change                                   permanent address;              --
+                      --                            Emergency contact;              --
+HR-04 Joining & Exit                                Aadhaar; PAN; UAN / PF no.;
+                      --                            ESI IP no....                   --
+HR-05 Duty Roster                                   Saves: Effective from; New      HR-X01, HR-P03, HR-P04
+HR-06 Attendance      Shows: Full and final         structure / CTC; Reason         --
+HR-P03 Attendance                                   Saves: Effective from; New      --
+Regularisation        Shows: Coverage               department / designation /      --
+HR-P04 Overtime       Shows: Employee lines;        grade / manager                 --
+Approval              Exceptions                    Saves: Offer / appointment
+HR-07 Leave           --                            letter; Documents collected;    HR-X02, HR-O01
+HR-08 Advances &                                    Induction; Uniform and ID
+Loans                 Shows: Employee / date /      card; System login;             --
+                      hours / reason                Resignation / termination
+HR-09 Payroll Run     Shows: Balance; Status        date / last working day;
+                      --                            Clearance
+HR-10 Statutory                                     Saves: Cell
+                      Shows: Attendance locked;     Nothing (view only)
+                      Employee results;
+                      Exceptions; Approval; Bank    Saves: Date / correct in / out
+                      file; Journal                 / status; Reason
+                      Shows: PF; ESI; Professional  Nothing (view only)
+                      Tax (Kerala); Labour Welfare
+                      Fund (Kerala); TDS on         Saves: Application
+                      salary; Bonus / gratuity      Saves: Employee / type
+                                                    (salary advance, festival
+                                                    advance, loan) / amount /
+                                                    date / instalments / balance
+                                                    / status
+                                                    Saves: Month; Variable
+                                                    inputs
+
+                                                    Nothing (view only)
+
+                      Page 7 of 14
+                                                Screen Inventory & Flows · HR & Payroll Module
+
+Screen            Reads                         Writes               Sends to
+HR-11 Employee                                  Saves: Requests      --
+Self-service      Shows: My roster /
+                  attendance / leave balance /  Nothing (view only)  --
+HR-12 HR Reports  payslips / Form 16 /
+                  advances
+
+                  Shows: Reports
+
+                  Page 8 of 14
+                                                                                                                              Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+HR-01 HR Dashboard
+
+Button / option  What happens                        Goes to
+Tile click       Opens HR-02, HR-06, HR-07 or HR-09
+                                                     HR-02 Employees, HR-06
+                                                     Attendance, HR-07 Leave,
+                                                     HR-09 Payroll Run
+
+HR-02 Employees
+
+Button / option  What happens                        Goes to
+New employee     Opens HR-04 Joining for a new hire  HR-04 Joining & Exit
+Open             Opens HR-03 Employee Profile        HR-03 Employee Profile
+Export           Excel (permission)                  stays on screen
+
+                 Page 9 of 14
+                                                             Screen Inventory & Flows · HR & Payroll Module
+
+HR-03 Employee Profile
+
+Button / option       What happens                                              Goes to
+Save                  Saves; changes to pay and bank need HR Manager            stays on screen
+                      approval
+Salary revision       Opens HR-P01 Salary Revision                              HR-P01 Salary Revision
+Transfer / promotion  Opens HR-P02 Job Change                                   HR-P02 Job Change
+Start exit            Opens HR-04 Joining & Exit with exit                      HR-04 Joining & Exit
+
+HR-P01 Salary Revision
+
+Button / option       What happens                                              Goes to
+                                                                                stays on screen
+Submit                GM / HR Manager approval; payroll applies from effective
+                      date
+
+HR-P02 Job Change
+
+Button / option       What happens                                              Goes to
+                                                                                stays on screen
+Submit                Approval; history kept
+
+HR-04 Joining & Exit
+
+Button / option       What happens                                              Goes to
+Complete joining                                                                stays on screen
+Complete exit         Activates the employee for attendance and payroll         stays on screen
+
+                      Calculates F&F; approval; payment through payroll / FN;
+                      relieving and experience letters
+
+                                              Page 10 of 14
+HR-05 Duty Roster                                           Screen Inventory & Flows · HR & Payroll Module
+
+Button / option    What happens                                              Goes to
+                                                                             stays on screen
+Copy previous week Copies pattern                                            stays on screen
+
+Publish            Publishes to staff self-service
+
+HR-06 Attendance
+
+Button / option    What happens                                      Goes to
+Import punches     Imports from biometric devices (HR-X01)           HR-X01 Attendance import
+Regularise         Opens HR-P03 Attendance Regularisation            HR-P03 Attendance
+                                                                     Regularisation
+Approve overtime   Opens HR-P04 Overtime Approval                    HR-P04 Overtime Approval
+Lock month         Locks attendance for payroll                      stays on screen
+
+HR-P03 Attendance Regularisation                                     Goes to
+                                                                     stays on screen
+Button / option    What happens
+                                                                     Goes to
+Submit             HOD approves; attendance updated                  stays on screen
+
+HR-P04 Overtime Approval
+
+Button / option    What happens
+
+Approve / reject   Approved hours go to payroll
+
+HR-07 Leave
+
+Button / option    What happens                                      Goes to
+Apply              Sends to HOD                                      stays on screen
+Approve / reject   HOD; roster updated                               stays on screen
+Leave encashment   Per policy at year end / exit                     stays on screen
+
+HR-08 Advances & Loans                                               Goes to
+                                                                     stays on screen
+Button / option    What happens
+
+New request        Employee or HR raises; approval; paid through FN
+
+                                   Page 11 of 14
+Button / option         What happens                               Screen Inventory & Flows · HR & Payroll Module
+Recovery                Deducted automatically in payroll
+                                                                                    Goes to
+                                                                                    stays on screen
+
+HR-09 Payroll Run
+
+Button / option         What happens                               Goes to
+Calculate               Runs HR-X02 Payroll engine                 HR-X02 Payroll engine
+Approve                 Moves through approvers                    stays on screen
+Generate payslips       Payslips HR-O01 to self-service and email  HR-O01 Payslip
+Generate bank file      Creates the bank file (FN payment)         stays on screen
+Post journal            Posts to GL (AC)                           stays on screen
+Lock payroll            Locks the month                            stays on screen
+
+HR-10 Statutory         What happens                               Goes to
+                        Creates upload files                       stays on screen
+ Button / option
+ Export ECR / ESI / PT  Sends 24Q data                             stays on screen
+ files
+ Send TDS to TX                                                    Goes to
+                                                                   stays on screen
+HR-11 Employee Self-service                                        stays on screen
+                                                                   stays on screen
+Button / option         What happens
+                                                                   Goes to
+Punch                   Records attendance                         stays on screen
+
+Apply leave             Opens leave request
+
+Download payslip        PDF
+
+HR-12 HR Reports        What happens
+                        Shows the report
+ Button / option
+ Run
+
+                                              Page 12 of 14
+                                                                    Screen Inventory & Flows · HR & Payroll Module
+
+SECTION 6
+
+Full lists
+
+Main screens (12)
+
+Code     Screen             Purpose                                 Opened from         Leads to
+                            People position.                        Menu: Dashboard     HR-02, HR-06,
+HR-01    HR Dashboard                                                                   HR-07, HR-09
+                            All employees.                          Menu: Employees;    HR-04, HR-03
+HR-02    Employees                                                  HR-01
+                            Everything about one employee.          HR-02               HR-P01, HR-P02,
+HR-03    Employee Profile                                                               HR-04, HR-03-1,
+                            Onboarding checklist for new staff and  Menu: Joining &     HR-03-2, HR-03-3,
+HR-04    Joining & Exit     exit with clearance and full and final  Exit; HR-02, HR-03  HR-03-4, HR-03-5
+                            settlement.                                                 --
+                            Weekly roster by department with
+HR-05    Duty Roster        shifts and weekly offs (housekeeping    Menu: Roster        --
+                            uses HK-07 with the same data).
+HR-06    Attendance         Daily attendance from biometric         Menu: Attendance;   HR-X01, HR-P03,
+                            devices or mobile punch, with           HR-01               HR-P04
+                            exceptions.
+HR-07    Leave              Leave applications, approvals and       Menu: Leave; HR-01 --
+HR-08                       balances.
+HR-09    Advances & Loans   Salary advances and loans with          Menu: Advances      --
+HR-10                       recovery.
+HR-11    Payroll Run        Monthly payroll from attendance to      Menu: Payroll;      HR-X02, HR-O01
+HR-12                       payment and posting.                    HR-01               --
+         Statutory          Statutory contributions and returns
+                            data.                                   Menu: Statutory
+         Employee           Staff phone screens: punch, roster,
+         Self-service       leave, payslips, profile.               Menu: Self-service --
+         HR Reports         HR and payroll reports.
+                                                                    Menu: Reports       --
+
+Sub-screens - tabs, steps, sections, panels (5)
+
+Code     Sub-screen                 Inside  Purpose
+
+HR-03-1  Personal tab               HR-03   Personal details
+
+HR-03-2  Identity & statutory tab   HR-03   IDs and statutory numbers
+
+HR-03-3  Job tab                    HR-03   Department, designation, type
+
+HR-03-4  Pay tab                    HR-03   Structure, bank, tax
+
+HR-03-5  Documents tab              HR-03   Files
+
+Pop-up windows (4)
+
+Code     Pop-up                     Opened from    Purpose
+                                    HR-03          Revise salary with effective date (arrears calculated).
+HR-P01   Salary Revision            HR-03          Transfer, promotion or designation change.
+                                    HR-06          Correct attendance with reason.
+HR-P02   Job Change                 HR-06          Approve overtime.
+
+HR-P03   Attendance Regularisation
+
+HR-P04   Overtime Approval
+
+Off-screen processes (6)
+
+                                            Page 13 of 14
+                                                                 Screen Inventory & Flows · HR & Payroll Module
+
+Code    Process                  Runs when                What it does
+HR-X01  Attendance import        Every 15 minutes
+HR-X02                           Calculate                Pulls punches from biometric devices and mobile;
+HR-X03  Payroll engine           Monthly                  applies shift rules (grace, half day)
+HR-X04                           Daily
+HR-X05  Leave accrual            Post                     Pro-rata earnings, LOP, overtime, statutory
+HR-X06                           Join / exit              deductions by HRS rules, TDS projection, recoveries
+        Document expiry
+        monitor                                           Credits leave per policy; year-end carry forward /
+        Payroll journal poster                            lapse
+        Login sync
+                                                          Police verification, medical fitness, contract end
+                                                          reminders
+
+                                                          Journal to GL by department and component
+
+                                                          Requests user creation / deactivation in Super
+                                                          Admin
+
+Outputs and reports (15)
+
+Code    Name                     Content                                       Format / filters
+HR-O01  Payslip                  Earnings, deductions, net, YTD                PDF / self-service
+                                                                               Bank format
+HR-O02  Bank salary file         Transfers                                     PDF
+
+HR-O03  Letters                  Offer, appointment, confirmation, increment,  Upload files
+                                 relieving, experience                         File / PDF
+                                                                               Month
+HR-O04  Statutory files          ECR, ESI, PT                                  Period
+
+HR-O05  Form 16 data             Annual TDS certificate data                   Period
+                                                                               Date
+HR-R01  Headcount and attrition By department                                  Month
+                                                                               Month
+HR-R02  Attendance and           By department
+        absenteeism                                                            Month
+
+HR-R03  Overtime                 By department                                 Date
+                                                                               Date
+HR-R04  Leave balances           --                                            Period
+
+HR-R05  Payroll register         Earnings and deductions
+
+HR-R06  Salary cost by           --
+
+        department (USALI
+
+        payroll schedule data /
+
+        FTE)
+
+HR-R07  Statutory register (PF, --
+        ESI, PT, LWF)
+
+HR-R08  Advances outstanding --
+
+HR-R09  Document expiry          --
+
+HR-R10  Joiners and exits        --
+
+                                               Page 14 of 14
+

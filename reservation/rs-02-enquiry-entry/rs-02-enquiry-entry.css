@@ -245,3 +245,18 @@ body:not(:has(.va:target)):not(:has(.variant :target)) .va-act--new {
 #EQ-26-27-0026:target ~ .v-EQ-26-27-0026 {
   display: block;
 }
+
+/* only the buttons of the enquiry on screen: the other enquiries' buttons stay hidden until that enquiry opens */
+.page-header__actions > a[data-flow="opener"] {
+  display: none;
+}
+
+body:has(#EQ-26-27-0017:target, .v-EQ-26-27-0017 :target) .page-header__actions > a[href$="-0017"],
+body:has(#EQ-26-27-0018:target, .v-EQ-26-27-0018 :target) .page-header__actions > a[href$="-0018"],
+body:has(#EQ-26-27-0019:target, .v-EQ-26-27-0019 :target) .page-header__actions > a[href$="-0019"] {
+  display: inline-flex;
+}
+
+/* 2026-11-11 · enquiry type: the group fields appear when "Group booking" is chosen */
+.eq-grp-fields { display: none; }
+.variant:has(select.eq-type option[value="grp"]:checked) .eq-grp-fields { display: contents; }

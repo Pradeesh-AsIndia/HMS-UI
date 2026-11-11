@@ -1,0 +1,15 @@
+# RV – Revenue Management workflows (Part F) – python tools/flow-check.py docs/checks/rv-flows.txt
+F1a Daily routine – dashboard to suggestions: /revenue-management/rv-01-revenue-dashboard/ -> /revenue-management/rv-11-pricing-recommendations/ -> #rc-ok-1041 -> #rc-no-1045 -> #all-ok
+F1b Daily routine – on the books: /revenue-management/rv-01-revenue-dashboard/ -> /revenue-management/rv-02-business-on-the-books/#d-2026-10-24 -> /revenue-management/rv-06-rate-grid/
+F1c Daily routine – pace: /revenue-management/rv-01-revenue-dashboard/ -> /revenue-management/rv-03-pickup-and-pace/ -> #exported
+F1d Daily routine – competitors: /revenue-management/rv-08-competitor-rates/ -> #refreshed -> #exported
+F1e Daily routine – parity: /revenue-management/rv-01-revenue-dashboard/ -> /revenue-management/rv-09-rate-parity/ -> #pr-inv-ago-2026-10-28 -> #pr-ok-ago-2026-10-28
+F1f Daily routine – rate grid: /revenue-management/rv-06-rate-grid/ -> #rv-p01 -> /revenue-management/rv-06-rate-grid/#bulk-applied -> #rv-p02 -> /revenue-management/rv-06-rate-grid/#published
+F1g Daily routine – restrictions: /revenue-management/rv-07-restrictions-and-overbooking/ -> /revenue-management/rv-07-restrictions-and-overbooking/#published -> #gm
+F1h Forecast: /revenue-management/rv-04-forecast/ -> #rv-x02 -> /revenue-management/rv-04-forecast/#recalculated -> /revenue-management/rv-04-forecast/#saved -> /housekeeping/hk-18-occupancy-and-staffing-forecast/
+F1i Briefing: /revenue-management/rv-12-revenue-reports/ -> /revenue-management/rv-o01-daily-revenue-briefing/ -> #exported
+F2a Group evaluation: /reservation/rs-14-group-reservation/ -> /revenue-management/rv-10-group-evaluation/ -> /revenue-management/rv-10-group-evaluation/#saved
+F3a Events: /revenue-management/rv-05-demand-calendar/ -> /revenue-management-setup/rvs-03-events-calendar/
+F3b Events save: /revenue-management/rv-05-demand-calendar/ -> /revenue-management/rv-05-demand-calendar/#saved -> /revenue-management/rv-05-demand-calendar/#added
+R1 Reports: /revenue-management/rv-12-revenue-reports/ -> /revenue-management/rv-r02-segment-and-channel-mix/ -> #exported
+R2 Reports: /revenue-management/rv-12-revenue-reports/ -> /revenue-management/rv-r09-top-accounts-production/ -> #exported

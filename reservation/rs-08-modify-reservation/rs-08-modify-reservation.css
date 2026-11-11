@@ -510,3 +510,40 @@
 #FK-10224:target ~ .v-FK-10224 {
   display: block;
 }
+
+/* In-house bookings: extend or change the stay (radio chips choose how many rows and totals show) */
+.rs08x-lead { margin: 4px 0 12px; }
+.rs08x-n { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.rs08x-r { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.rs08x-c { display: grid; gap: 1px; min-width: 112px; padding: 8px 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; cursor: pointer; transition: box-shadow .15s ease-out, background .15s ease-out; }
+.rs08x-c b { color: var(--ink); font-weight: 600; }
+.rs08x-c span { color: var(--ink-3); font-size: 12px; }
+.rs08x-c:hover { box-shadow: inset 0 0 0 1px var(--br-400); }
+.rs08x-r:checked + .rs08x-c { background: var(--em-600); box-shadow: none; }
+.rs08x-r:checked + .rs08x-c b, .rs08x-r:checked + .rs08x-c span { color: #fff; }
+.rs08x-r:focus-visible + .rs08x-c { outline: 2px solid var(--gold); outline-offset: 2px; }
+.rs08x-other { display: none; margin-bottom: 12px; }
+.rs08x:has(input[data-xn="7"]:checked) .rs08x-other { display: block; }
+.rs08x-f { margin-top: 12px; }
+.rs08x-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.rs08x-sub { display: block; color: var(--ink-3); font-size: 12px; }
+.rs08x-in { width: 84px; min-height: 34px; padding: 4px 8px; text-align: right; }
+.rs08x-tot > td { background: var(--surface-2); }
+.rs08x-foot { margin: 10px 0 0; }
+.rs08x-kept { margin-top: 12px; }
+.rs08x-kept > summary { color: var(--ink-2); font-size: 13px; font-weight: 600; cursor: pointer; }
+.rs08x-kept > .s-scroll, .rs08x-kept > .s-grid3 { margin-top: 10px; }
+.rs08x-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rs08x-act { display: flex; justify-content: flex-end; gap: 8px; }
+.rs08x .rs08-chg { align-self: start; }
+.rs08x:has(input[data-xn="1"]:checked) [data-x]:not([data-x="1"]) { display: none !important; }
+.rs08x:has(input[data-xn="1"]:checked) [data-xt]:not([data-xt="1"]) { display: none !important; }
+.rs08x:has(input[data-xn="2"]:checked) [data-x]:not([data-x="1"],[data-x="2"]) { display: none !important; }
+.rs08x:has(input[data-xn="2"]:checked) [data-xt]:not([data-xt="2"]) { display: none !important; }
+.rs08x:has(input[data-xn="3"]:checked) [data-x]:not([data-x="1"],[data-x="2"],[data-x="3"]) { display: none !important; }
+.rs08x:has(input[data-xn="3"]:checked) [data-xt]:not([data-xt="3"]) { display: none !important; }
+.rs08x:has(input[data-xn="4"]:checked) [data-x]:not([data-x="1"],[data-x="2"],[data-x="3"],[data-x="4"]) { display: none !important; }
+.rs08x:has(input[data-xn="4"]:checked) [data-xt]:not([data-xt="4"]) { display: none !important; }
+.rs08x:has(input[data-xn="7"]:checked) [data-x]:not([data-x="1"],[data-x="2"],[data-x="3"],[data-x="4"],[data-x="5"],[data-x="6"],[data-x="7"]) { display: none !important; }
+.rs08x:has(input[data-xn="7"]:checked) [data-xt]:not([data-xt="7"]) { display: none !important; }
+@media (max-width: 760px) { .rs08x-c { flex: 1 1 40%; min-width: 0; } .rs08x-in { width: 100%; } .rs08x-act > .btn { flex: 1; justify-content: center; } }

@@ -1,0 +1,9 @@
+# CCS F1 – python tools/flow-check.py docs/checks/ccs-flows.txt
+F1a Targets: /cost-control-setup/ccs-01-targets-and-tolerances/ -> #saved
+F1b Send draft for approval: /cost-control-setup/ccs-01-targets-and-tolerances/ -> #sent
+F1c Approve and activate: /cost-control-setup/ccs-01-targets-and-tolerances/ -> #activated
+F1d Add outlet row: /cost-control-setup/ccs-01-targets-and-tolerances/ -> #added
+F1e Yields: /cost-control-setup/ccs-01-targets-and-tolerances/ -> /cost-control-setup/ccs-02-yield-standards/ -> #added
+F1f Credits: /cost-control-setup/ccs-02-yield-standards/ -> /cost-control-setup/ccs-03-credit-types/ -> #added
+F1g Bar: /cost-control-setup/ccs-03-credit-types/ -> /cost-control-setup/ccs-04-bar-control-settings/ -> #added-peg
+F1h Periods: /cost-control-setup/ccs-04-bar-control-settings/ -> /cost-control-setup/ccs-05-cost-periods-and-store-mapping/ -> #added

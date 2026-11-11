@@ -1,4 +1,4 @@
-# Design system reference (Aviv Luxe) – what to copy for Front Desk screens
+# Design system reference (Zeno Luxe) – what to copy for Front Desk screens
 
 Everything below already exists in `css/tokens.css`, `components.css`, `layout.css`, `static.css` (shared by all static pages) and `fd.css` (Front Desk components composed **only** from the tokens). Do not add colours, fonts, radii or shadows.
 

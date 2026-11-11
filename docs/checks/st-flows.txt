@@ -1,0 +1,18 @@
+# ST F1 / F2 / F3 – python tools/flow-check.py docs/checks/st-flows.txt
+F1a Receive the delivery of today: /stores-and-inventory/st-03-goods-received-note/ -> /stores-and-inventory/st-03-goods-received-note/grn-2026-00288.html -> #saved
+F1b Print the GRN: /stores-and-inventory/st-03-goods-received-note/grn-2026-00288.html -> /stores-and-inventory/st-o01-grn/grn-2026-00288.html
+F1c Open the saved GRN: /stores-and-inventory/st-03-goods-received-note/grn-2026-00288.html -> #saved -> /stores-and-inventory/st-09-document-detail-view/grn-2026-00288.html
+F1d Return rejected goods: /stores-and-inventory/st-03-goods-received-note/grn-2026-00288.html -> /stores-and-inventory/st-05-transfers-and-returns/ -> #saved
+F1e Vendor return note: /stores-and-inventory/st-05-transfers-and-returns/ -> /stores-and-inventory/st-o03-return-to-vendor-note/rtv-2026-0013.html#printed
+F2a New requisition: /stores-and-inventory/st-02-material-requisitions/ -> #st-p01 -> #added
+F2b HOD approves: /stores-and-inventory/st-02-material-requisitions/ -> #ap-bq-mr-2026-0034
+F2c Issue against the MR: /stores-and-inventory/st-02-material-requisitions/ -> /stores-and-inventory/st-04-issue/si-2026-0392.html -> #saved
+F2d Issue slip: /stores-and-inventory/st-04-issue/si-2026-0392.html -> /stores-and-inventory/st-o02-issue-slip/si-2026-0392.html
+F2e Convert to PR: /stores-and-inventory/st-02-material-requisitions/ -> /purchase/pr-03-purchase-requisition/
+F2f Create PR from stock: /stores-and-inventory/st-06-stock-on-hand/ -> #prall
+F2g Item ledger to document: /stores-and-inventory/st-06-stock-on-hand/ -> #led-main-stgro031 -> /stores-and-inventory/st-09-document-detail-view/grn-2026-00281.html
+F3a Count: /stores-and-inventory/st-07-physical-verification/ -> #submitted -> #posted
+F3b Month close: /stores-and-inventory/st-10-inventory-month-close/ -> #posted -> #lock -> #locked
+F3c Cash book: /stores-and-inventory/st-08-stores-cash-book/ -> #added
+F3d Replenishment: /stores-and-inventory/st-08-stores-cash-book/ -> #replenish
+F3e Dashboard tiles: /stores-and-inventory/st-01-stores-dashboard/ -> /stores-and-inventory/st-03-goods-received-note/ -> /stores-and-inventory/st-02-material-requisitions/

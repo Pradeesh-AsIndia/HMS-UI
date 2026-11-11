@@ -1,0 +1,8 @@
+# ACS F1 – python tools/flow-check.py docs/checks/acs-flows.txt
+F1a Chart: /general-ledger-setup/acs-01-chart-of-accounts/ -> #e-5101 -> #saved
+F1b Add and load: /general-ledger-setup/acs-01-chart-of-accounts/ -> #added -> #loaded
+F1c Departments: /general-ledger-setup/acs-01-chart-of-accounts/ -> /general-ledger-setup/acs-02-departments-and-cost-centres/ -> #added
+F1d Posting rules: /general-ledger-setup/acs-02-departments-and-cost-centres/ -> /general-ledger-setup/acs-03-posting-rules/ -> #mapped -> #tested
+F1e Vouchers: /general-ledger-setup/acs-03-posting-rules/ -> /general-ledger-setup/acs-04-vouchers-limits-and-periods/ -> #saved
+F1f Assets: /general-ledger-setup/acs-04-vouchers-limits-and-periods/ -> /general-ledger-setup/acs-05-asset-classes-and-export-mapping/ -> #added
+F1g Print chart: /general-ledger-setup/acs-01-chart-of-accounts/ -> /general-ledger-setup/acs-o01-chart-of-accounts-print/ -> #exported

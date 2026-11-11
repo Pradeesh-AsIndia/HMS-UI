@@ -14,3 +14,30 @@
 #GRP-0003:target ~ .v-GRP-0003 {
   display: block;
 }
+
+
+/* ── 2026-11-04: group rates for every room category, occupancy and meal plan; meal plan per day ── */
+.rs14-h { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; margin-bottom: 10px; }
+.rs14-acts { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+.rs14-src { display: grid; gap: 2px; font-size: 12px; color: var(--ink-3); }
+.rs14-gridscroll { max-height: 460px; }
+.rg-in { width: 104px; text-align: right; }
+.rs14-tot > td { background: var(--surface-2); }
+[data-code="RS-14-rates"] .card { margin-bottom: 14px; }
+@media (max-width: 760px) { .rg-in { width: 100%; } }
+.rs14-ctot > td { background: var(--surface-2); }
+.rs14-cnote { margin: 10px 0 0; }
+
+/* RS-14b New group: group rate, release cut-off, contact email and notes share one row */
+.rs14-new-row { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(170px, 1fr) minmax(180px, 1.2fr) minmax(220px, 2fr); gap: 14px 18px; align-items: start; margin-top: 14px; }
+.rs14-new-row .field__input--area { min-height: 36px; height: 36px; padding-block: 7px; line-height: 20px; resize: vertical; }
+@media (max-width: 1200px) { .rs14-new-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .rs14-new-row { grid-template-columns: 1fr; } }
+
+
+/* 2026-11-11 · group started from an enquiry (RS-03 / RS-02 "Convert to group") */
+.rs14-enq { display: none; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: var(--br-50); box-shadow: 0 0 0 1px var(--br-300); }
+.rs14-enq:target { display: flex; }
+.rs14-enq > span { flex: 1 1 auto; min-width: 0; }
+.rs14-enq > svg { flex: none; color: var(--em-600); }
+@media (max-width: 760px) { .rs14-enq { flex-wrap: wrap; } .rs14-enq .btn { flex: 1 1 100%; justify-content: center; } }

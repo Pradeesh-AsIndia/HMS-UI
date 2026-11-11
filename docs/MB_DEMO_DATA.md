@@ -43,7 +43,7 @@ After-states: MBL-20261022-009 room 402 Mrs Kavita Singh (FK-10048) soft drink +
 | 107 | Alcohol-free | Religious / dietary | 23 Oct 2026 | Rahul Varma 20 Oct 15:30 |
 | 113 | Alcohol-free | Minor guests | 24 Oct 2026 | Sneha Joseph 20 Oct 16:10 |
 
-Complimentary flags: 514 CR-02 Suite welcome, 515 CR-02 Suite welcome, 516 CR-02 Suite welcome, 517 CR-02 Suite welcome, 202 CR-04 Government dignitary, 306 CR-03 Owner / GM guest, 116 CR-08 Travel media, 108 CR-06 Aviv Club rate, 407 CR-06 Aviv Club rate, 416 CR-06 Aviv Club rate, 505 CR-06 Aviv Club rate; every room: water 2 per guest per day (CR-01).
+Complimentary flags: 514 CR-02 Suite welcome, 515 CR-02 Suite welcome, 516 CR-02 Suite welcome, 517 CR-02 Suite welcome, 202 CR-04 Government dignitary, 306 CR-03 Owner / GM guest, 116 CR-08 Travel media, 108 CR-06 Zeno Club rate, 407 CR-06 Zeno Club rate, 416 CR-06 Zeno Club rate, 505 CR-06 Zeno Club rate; every room: water 2 per guest per day (CR-01).
 
 ## 3. Replenishment (MB-04)
 

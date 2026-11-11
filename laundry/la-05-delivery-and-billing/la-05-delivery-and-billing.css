@@ -95,9 +95,21 @@
 }
 .la5-pane { display: none; }
 .la5:not(:has(:is(#la-05-2, #la-05-3, #posted-sel):target)) .la5-pane--la-05-1 { display: block; }
-.la5:not(:has(:is(#la-05-2, #la-05-3, #posted-sel):target)) .hv__v[data-v="la-05-1"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.la5:not(:has(:is(#la-05-2, #la-05-3, #posted-sel):target)) .hv__v[data-v="la-05-1"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .la5:has(:is(#la-05-2, #posted-sel):target) .la5-pane--la-05-2, .la5:has(#la-05-3:target) .la5-pane--la-05-3 { display: block; }
-.la5:has(:is(#la-05-2, #posted-sel):target) .hv__v[data-v="la-05-2"], .la5:has(#la-05-3:target) .hv__v[data-v="la-05-3"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.la5:has(:is(#la-05-2, #posted-sel):target) .hv__v[data-v="la-05-2"], .la5:has(#la-05-3:target) .hv__v[data-v="la-05-3"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 body:has(#posted-sel:target) .la5-r.is-post > td { background: var(--ok-bg); }
 body:has(#posted-sel:target) .la5-r.is-post :is(.la-now--post) { display: flex; }
 body:has(#posted-sel:target) .la5-r.is-post .la-was { display: none; }

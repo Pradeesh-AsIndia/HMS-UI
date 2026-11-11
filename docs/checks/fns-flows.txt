@@ -1,0 +1,8 @@
+# FNS F1 – python tools/flow-check.py docs/checks/fns-flows.txt
+F1a Banks: /finance-setup/fns-01-bank-accounts/ -> #saved
+F1b Add bank: /finance-setup/fns-01-bank-accounts/ -> #added
+F1c Cash: /finance-setup/fns-01-bank-accounts/ -> /finance-setup/fns-02-cash-and-imprest-accounts/ -> #added
+F1d Credit: /finance-setup/fns-02-cash-and-imprest-accounts/ -> /finance-setup/fns-03-credit-and-dunning/ -> #saved
+F1e Matching and GM approval: /finance-setup/fns-03-credit-and-dunning/ -> /finance-setup/fns-04-matching-and-payments/ -> #saved -> #approved
+F1f Limits: /finance-setup/fns-04-matching-and-payments/ -> /finance-setup/fns-05-limits-and-numbering/ -> #added
+F1g Opening balances: /finance-setup/fns-05-limits-and-numbering/ -> /finance-setup/fns-06-opening-balances/ -> #validated -> #imported

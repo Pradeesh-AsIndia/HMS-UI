@@ -1,0 +1,12 @@
+# MSS – MIS & Budgeting Setup workflows – python tools/flow-check.py docs/checks/mss-flows.txt
+F1a Setting up MIS: /general-ledger-setup/acs-01-chart-of-accounts/ -> /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/ -> /mis-and-budgeting-setup/mss-02-budget-templates-and-drivers/ -> /mis-and-budgeting-setup/mss-03-allocations/ -> /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/ -> /mis-and-budgeting-setup/mss-05-mis-pack-template/
+F1b Statement lines: /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/ -> /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/#added -> /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/#saved
+F1c Unmapped accounts: /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/ -> /general-ledger-setup/acs-01-chart-of-accounts/
+F1d Templates: /mis-and-budgeting-setup/mss-02-budget-templates-and-drivers/ -> /mis-and-budgeting-setup/mss-02-budget-templates-and-drivers/#added -> /mis-and-budgeting-setup/mss-02-budget-templates-and-drivers/#saved
+F1e Allocations: /mis-and-budgeting-setup/mss-03-allocations/ -> /mis-and-budgeting-setup/mss-03-allocations/#added -> /mis-and-budgeting-setup/mss-03-allocations/#saved
+F1f Calendar and thresholds: /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/ -> /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/#added -> /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/#saved
+F1g Pack template: /mis-and-budgeting-setup/mss-05-mis-pack-template/ -> /mis-and-budgeting-setup/mss-05-mis-pack-template/#added -> /mis-and-budgeting-setup/mss-05-mis-pack-template/#saved
+F2 From the module: /mis-and-budgeting/ms-05-financial-statements/ -> /mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/
+F3 Templates to budget: /mis-and-budgeting/ms-03-department-budget/ -> /mis-and-budgeting-setup/mss-02-budget-templates-and-drivers/
+F4 Calendar from versions: /mis-and-budgeting/ms-02-budget-versions/ -> /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/
+F5 Pack template from wizard: /mis-and-budgeting/ms-08-monthly-mis-pack/ -> /mis-and-budgeting-setup/mss-05-mis-pack-template/

@@ -1,3 +1,5 @@
+/* step-4-feedback.css – styles of FD-15-4 Check-out & Settlement – the “step 4 feedback” tab / step (laptop rules; phone rules sit in max-width media queries). */
+
 .variants > .variant:has(.fd-toast:target) {
   display: block;
 }

@@ -145,34 +145,124 @@ body:has(#p01-next:target) #t-next {
   display: flex;
   animation: av-rise 320ms var(--ease);
 }
-.low:not(:has(:is(#v-open, #v-due, #v-dep, #v-pick, #v-recv, #v-proc, #v-ready, #v-out, #v-dlv, #v-billed, #v-hold, #v-cxl, #v-claim, #v-all):target)) .hv__v[data-v="v-open"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.low:has(#v-open:target) .hv__v[data-v="v-open"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:not(:has(:is(#v-open, #v-due, #v-dep, #v-pick, #v-recv, #v-proc, #v-ready, #v-out, #v-dlv, #v-billed, #v-hold, #v-cxl, #v-claim, #v-all):target)) .hv__v[data-v="v-open"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.low:has(#v-open:target) .hv__v[data-v="v-open"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-open:target) .lo-row:not(:not(.is-closed)), .low:not(:has(:is(#v-open, #v-due, #v-dep, #v-pick, #v-recv, #v-proc, #v-ready, #v-out, #v-dlv, #v-billed, #v-hold, #v-cxl, #v-claim, #v-all):target)) .lo-row:not(:not(.is-closed)) { display: none; }
-.low:has(#v-due:target) .hv__v[data-v="v-due"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-due:target) .hv__v[data-v="v-due"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-due:target) .lo-row:not(.is-due) { display: none; }
-.low:has(#v-dep:target) .hv__v[data-v="v-dep"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-dep:target) .hv__v[data-v="v-dep"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-dep:target) .lo-row:not(.is-dep) { display: none; }
-.low:has(#v-pick:target) .hv__v[data-v="v-pick"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-pick:target) .hv__v[data-v="v-pick"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-pick:target) .lo-row:not(.st-pick) { display: none; }
-.low:has(#v-recv:target) .hv__v[data-v="v-recv"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-recv:target) .hv__v[data-v="v-recv"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-recv:target) .lo-row:not(.st-recv) { display: none; }
-.low:has(#v-proc:target) .hv__v[data-v="v-proc"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-proc:target) .hv__v[data-v="v-proc"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-proc:target) .lo-row:not(.st-proc) { display: none; }
-.low:has(#v-ready:target) .hv__v[data-v="v-ready"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-ready:target) .hv__v[data-v="v-ready"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-ready:target) .lo-row:not(.st-ready) { display: none; }
-.low:has(#v-out:target) .hv__v[data-v="v-out"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-out:target) .hv__v[data-v="v-out"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-out:target) .lo-row:not(.st-out) { display: none; }
-.low:has(#v-dlv:target) .hv__v[data-v="v-dlv"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-dlv:target) .hv__v[data-v="v-dlv"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-dlv:target) .lo-row:not(.st-dlv) { display: none; }
-.low:has(#v-billed:target) .hv__v[data-v="v-billed"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-billed:target) .hv__v[data-v="v-billed"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-billed:target) .lo-row:not(.st-billed) { display: none; }
-.low:has(#v-hold:target) .hv__v[data-v="v-hold"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-hold:target) .hv__v[data-v="v-hold"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-hold:target) .lo-row:not(.st-hold) { display: none; }
-.low:has(#v-cxl:target) .hv__v[data-v="v-cxl"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-cxl:target) .hv__v[data-v="v-cxl"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-cxl:target) .lo-row:not(.st-cxl) { display: none; }
-.low:has(#v-claim:target) .hv__v[data-v="v-claim"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-claim:target) .hv__v[data-v="v-claim"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#v-claim:target) .lo-row:not(.is-claim) { display: none; }
-.low:has(#v-all:target) .hv__v[data-v="v-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.low:has(#v-all:target) .hv__v[data-v="v-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .low:has(#fs-REG:not(:checked)) .lo-row.sv-REG { display: none; }
 .low:has(#fs-EXP:not(:checked)) .lo-row.sv-EXP { display: none; }
 .low:has(#fs-SDY:not(:checked)) .lo-row.sv-SDY { display: none; }

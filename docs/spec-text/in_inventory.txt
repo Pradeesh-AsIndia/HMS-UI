@@ -1,0 +1,312 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Integrations Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   IN
+Module group:  Super Admin
+Application:   Hotel PMS web application
+                                                         Screen Inventory & Flows · Integrations Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Integrations Module, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Integrations Module Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main       Sub-scre  Pop-up   Off-screen                      Outputs &  Total
+                           screens    ens       windows  processes                       reports    17
+ Module
+                           7          0         1        5                               4
+ Integrations Module (IN)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           IN-01
+Main screen      A full page opened from the menu or another screen. Has its own address   IN-01-1
+                 in the web app.                                                           IN-P01
+                                                                                           IN-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  IN-O01 / IN-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+IN               Integrations Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 10
+                                                                                                                               Screen Inventory & Flows · Integrations Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Integrations Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                            When
+Modules  Integrations                                                          Live
+                        Outgoing events (bookings, rates, postings, messages,
+Outside systems         invoices)                                              Live
+Integrations
+Integrations  Modules   Incoming messages (OTA bookings, payments, punches,    Live
+Integrations  System &  alarms)                                                Live
+Audit
+                        Processed incoming data, delivery status
+
+                        Logs and alerts
+
+Events and the data they write
+
+Event            Data written                    Who uses it
+                                                 Admin, business owner
+Message failed   Error queue item                Admin
+
+Connection down  Alert
+
+                                   Page 3 of 10
+                                                          Screen Inventory & Flows · Integrations Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who          What happens            Data written  Next
+1     IN-02          Super Admin  Configure test          Connection    IN-03
+2     IN-03          Admin /      Mappings                Mappings      IN-P01
+                     owner
+3     IN-P01         Owner        Go live                 Status        IN-04
+                     Admin        Monitor, fix errors     Logs          --
+4     IN-04 / IN-06
+
+                                  Page 4 of 10
+                                                                                                                               Screen Inventory & Flows · Integrations Module
+
+SECTION 3
+
+Integrations Module - screen flow
+
+7 main screens · 0 sub-screens · 1 pop-up windows · 5 off-screen processes · 4 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Connection
+
+Status             Meaning                                      Set by            Can move to
+Not configured     Available, not set up                        --                Test
+Test               Connected to test environment                Admin             Live
+Live               Production                                   Admin (approval)  Paused, Error
+Paused             Stopped; messages queue                      Admin             Live
+Error              Failing health checks                        IN-X02            Live (recovered)
+
+Workflows          Screen path
+                   IN-02  IN-03  IN-P01  IN-04  IN-06
+ Workflow
+
+ Connecting a new
+ provider
+
+                                                  Page 5 of 10
+                                         Screen Inventory & Flows · Integrations Module
+
+Connecting a new provider
+
+                           Page 6 of 10
+                                                     Screen Inventory & Flows · Integrations Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                           Writes                         Sends to
+IN-01 Integration    Shows: Integration; Status      Nothing (view only)            IN-02, IN-04
+Catalogue                                                                           IN-P01
+IN-02 Connection     Shows: Provider /               Saves: Environment;
+Setup                integration                     Endpoint / host / port;        --
+                                                     Credentials; Property / hotel  --
+IN-P01 Go-live       --                              ID at provider; Schedule;      IN-05, IN-06
+Confirmation                                         Retry policy; Alert            --
+IN-03 Code Mappings  --                              recipients; Device details
+                                                     Saves: Tests passed;           --
+IN-04 Integration    Shows: Tiles per connection     Business owner sign-off        --
+Health                                               Saves: Connection; Mapping
+IN-05 Message Log    Shows: Time / connection /      type; Our code / provider
+                     direction / message type /      code
+IN-06 Error Queue    reference (e.g. reservation     Nothing (view only)
+                     no.) / status / response time;
+IN-07 API Keys &     Payload                         Nothing (view only)
+Webhooks             Shows: Message / error /
+                     attempts / first failed /       Nothing (view only)
+                     business impact
+                     Shows: API client               Saves: Webhooks
+
+                     Page 7 of 10
+                                                                                                                               Screen Inventory & Flows · Integrations Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+IN-01 Integration Catalogue
+
+Button / option  What happens                                              Goes to
+Configure        Opens IN-02 Connection Setup                              IN-02 Connection Setup
+Health           Opens IN-04 for the integration                           IN-04 Integration Health
+
+IN-02 Connection Setup
+
+Button / option  What happens                                              Goes to
+Test connection  Calls the provider's test / health endpoint               stays on screen
+Save             Saves (Test)                                              stays on screen
+Go live          Switches to Live after successful tests (approval)        stays on screen
+Pause            Stops sending; messages queue                             stays on screen
+
+IN-P01 Go-live Confirmation                                                Goes to
+                                                                           stays on screen
+Button / option  What happens
+                                                                           Goes to
+Go live          Status Live                                               stays on screen
+                                                                           stays on screen
+IN-03 Code Mappings
+
+Button / option  What happens
+
+Fetch provider codes Pulls the provider's list (where supported)
+
+Save             Saves; unmapped items block go-live
+
+IN-04 Integration Health
+
+Button / option  What happens                                              Goes to
+Open log         Opens IN-05 Message Log filtered                          IN-05 Message Log
+
+                                                             Page 8 of 10
+Button / option    What happens                            Screen Inventory & Flows · Integrations Module
+Open errors        Opens IN-06 Error Queue
+                                                                           Goes to
+                                                                           IN-06 Error Queue
+
+IN-05 Message Log
+
+Button / option    What happens                            Goes to
+View payload       Shows masked payload                    stays on screen
+Resend             Re-sends a message (where idempotent)   stays on screen
+
+IN-06 Error Queue
+
+Button / option    What happens                            Goes to
+Fix and resubmit   After fixing mapping / data, resubmits  stays on screen
+Discard            With reason (logged)                    stays on screen
+Assign             Assigns to a person                     stays on screen
+
+IN-07 API Keys & Webhooks                                  Goes to
+                                                           stays on screen
+Button / option    What happens                            stays on screen
+                                                           stays on screen
+Create key         Shows the key once
+
+Revoke             Revokes immediately
+
+Test webhook       Sends a sample event
+
+                                            Page 9 of 10
+                                                                    Screen Inventory & Flows · Integrations Module
+
+SECTION 6
+
+Full lists
+
+Main screens (7)
+
+Code    Screen              Purpose                                 Opened from          Leads to
+IN-01                       All available integrations and their    Menu: Catalogue      IN-02, IN-04
+        Integration         status.
+        Catalogue           Configure one connection.
+                            Map our codes to the provider's codes.
+IN-02   Connection Setup    Live status of all connections.         IN-01                IN-P01
+                            Every message sent or received.                              --
+IN-03   Code Mappings                                               Menu: Mappings       IN-05, IN-06
+                            Failed messages after retries.                               --
+IN-04   Integration Health                                          Menu: Health; IN-01
+                            Keys for partners and webhook                                --
+IN-05   Message Log         subscriptions.                          Menu: Message Log;
+                                                                    IN-04                --
+IN-06   Error Queue
+                                                                    Menu: Error Queue;
+IN-07   API Keys &                                                  IN-04
+        Webhooks
+                                                                    Menu: API &
+                                                                    Webhooks
+
+Pop-up windows (1)
+
+Code    Pop-up                    Opened from          Purpose
+                                  IN-02                Confirm a connection goes live.
+IN-P01  Go-live Confirmation
+
+Off-screen processes (5)
+
+Code    Process               Runs when                What it does
+
+IN-X01  Message broker        Every integration event  Queues, sends, retries with back-off, guarantees
+                                                       order per reservation
+IN-X02  Health monitor        Every minute
+                                                       Checks connections; raises alerts after consecutive
+IN-X03  Mapping validator     On save / incoming       failures
+IN-X04  Credential vault      message
+                                                       Flags unmapped codes; holds messages in error
+                              Credential save / use    queue
+
+IN-X05  Log retention         Nightly                  Encrypts and rotates credentials; never exposes
+                                                       them in logs
+
+                                                       Keeps message logs for the period set in SY; masks
+                                                       payloads
+
+Outputs and reports (4)
+
+Code    Name                  Content                               Format / filters
+                                                                    PDF
+IN-O01  Integration status    Health and errors
+        report                                                      Period
+                                                                    Period
+IN-R01  Integration uptime    By connection                         Period
+
+IN-R02  Errors by type        --
+
+IN-R03  Message volumes       --
+
+                                            Page 10 of 10
+

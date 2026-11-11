@@ -1,0 +1,261 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Purchase Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   PRS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                    Screen Inventory & Flows · Purchase Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Purchase Setup, with the screen flow, action flow, workflows and data flow between them.
+It is built from the Purchase Setup Functional Specification and the GM approval document, and uses
+the same codes.
+
+Count at a glance      Main      Sub-scre  Pop-up   Off-screen                           Outputs &  Total
+                       screens   ens       windows  processes                            reports    8
+ Module
+                       5         0         1        2                                    0
+ Purchase Setup (PRS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           PRS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   PRS-01-1
+                 in the web app.                                                           PRS-P01
+                                                                                           PRS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  PRS-O01 / PRS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+PRS              Purchase Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                 Page 2 of 8
+                                                                                                                                     Screen Inventory & Flows · Purchase Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Purchase Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                         When
+                         Vendors, matrix, rules, terms                       On save
+Purchase Setup           Vendor master                                       On save
+Purchase
+                         TDS sections                                        On change
+Purchase Setup 
+Receivables, Payables &                                 Who uses it
+Banking                                                 PR, FN
+
+Tax Setup  Purchase
+Setup
+
+Events and the data they write
+
+Event            Data written
+
+Vendor approved  Vendor
+
+                                Page 3 of 8
+                                                          Screen Inventory & Flows · Purchase Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who         What happens          Data written  Next
+1     PRS-02            Purchase    Categories            --            PRS-01
+2     PRS-01            Purchase /  Vendors               Vendors       PRS-03
+                        FC
+3     PRS-03 / 04 / 05  FC / GM     Matrix, rules, terms  Settings      PR go-live
+
+                                    Page 4 of 8
+                                                                                                                                     Screen Inventory & Flows · Purchase Setup
+SECTION 3
+
+Purchase Setup - screen flow
+
+5 main screens · 0 sub-screens · 1 pop-up windows · 2 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Vendor
+
+Status       Meaning                           Set by      Can move to
+Pending      Created                           Purchase    Approved
+approval     Usable                                        On hold, Blacklisted
+Approved     Temporarily blocked               Financial   Approved
+             Not usable                        Controller  --
+On hold                                        Financial
+                                               Controller
+Blacklisted                                    Financial
+                                               Controller
+
+Workflows           Screen path
+                    PRS-01  PRS-P01  approve
+ Workflow
+ Vendor onboarding
+
+                                  Page 5 of 8
+                                     Screen Inventory & Flows · Purchase Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen           Reads  Writes                                        Sends to
+                 --                                                   PRS-P01
+PRS-01 Vendor           Saves: Vendor code / legal
+Master                  name / trade name; GSTIN /                    --
+                        state; PAN; MSME / Udyam                      --
+PRS-P01 Vendor   --     no.; Address / contacts /                     --
+                        email / phone; Categories;                    --
+Form                    Bank account / IFSC /
+                        cancelled cheque; Payment                     --
+PRS-02 Vendor    --     terms...
+
+Categories              Saves: Fields
+
+PRS-03 Approval  --     Saves: Category
+
+Matrix                  Saves: Document; Rules;
+                        Time limit per level;
+PRS-04 Purchase  --     Delegation
+
+Rules                   Saves: Minimum quotes by
+                        value; Price tolerance;
+PRS-05 Terms,    --     Budget control; Direct PO
+                        allowed for; GRN
+Templates &             over-receipt tolerance
+
+Numbering               Saves: Payment terms;
+                        Standard PO terms; RFQ /
+                        PO templates; Numbering
+
+                        Page 6 of 8
+                                                                                                                                     Screen Inventory & Flows · Purchase Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+PRS-01 Vendor Master
+
+Button / option   What happens                                         Goes to
+Add vendor        Opens PRS-P01 Vendor Form                            PRS-P01 Vendor Form
+Approve           Financial Controller approves; vendor usable on POs  stays on screen
+Blacklist / hold  With reason                                          stays on screen
+
+PRS-P01 Vendor Form                                                    Goes to
+                                                                       stays on screen
+Button / option   What happens                                         stays on screen
+
+Save              Saves the record                                     Goes to
+                                                                       stays on screen
+Cancel            Closes without saving                                stays on screen
+
+PRS-02 Vendor Categories                                               Goes to
+                                                                       stays on screen
+Button / option   What happens                                         stays on screen
+
+Add               Adds a row                                           Goes to
+                                                                       stays on screen
+Save              Saves
+                                                                       Goes to
+PRS-03 Approval Matrix                                                 stays on screen
+                                                                       stays on screen
+Button / option   What happens
+
+Save              Saves; GM approval required
+
+Test              Shows who would approve a sample document
+
+PRS-04 Purchase Rules
+
+Button / option   What happens
+
+Save              Saves
+
+PRS-05 Terms, Templates & Numbering
+
+Button / option   What happens
+
+Add               Adds a row
+
+Save              Saves
+
+                                         Page 7 of 8
+                                                                    Screen Inventory & Flows · Purchase Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (5)
+
+Code     Screen             Purpose                                 Opened from       Leads to
+                            Vendors with compliance and bank        Menu: Vendors     PRS-P01
+PRS-01 Vendor Master        details.
+                            Vendor categories.                      Menu: Categories  --
+PRS-02   Vendor Categories  Who approves PRs and POs.               Menu: Approval    --
+PRS-03   Approval Matrix                                            Matrix
+                            Quotation, tolerance and budget rules.  Menu: Rules       --
+PRS-04   Purchase Rules     Terms and templates.                    Menu: Terms &     --
+PRS-05                                                              Templates
+         Terms, Templates
+         & Numbering
+
+Pop-up windows (1)
+
+Code     Pop-up             Opened from     Purpose
+                            PRS-01          Create or edit a vendor.
+PRS-P01  Vendor Form
+
+Off-screen processes (2)
+
+Code     Process            Runs when                    What it does
+                                                         Format and checksum; optional online verification
+PRS-X01 GSTIN / PAN validation Vendor save               Old and new values
+
+PRS-X02 Setup audit logger  Every change
+
+                                            Page 8 of 8
+

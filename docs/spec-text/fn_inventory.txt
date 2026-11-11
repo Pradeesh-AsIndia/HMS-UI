@@ -1,0 +1,466 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Receivables, Payables & Banking Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   FN
+Module group:  Department
+Application:   Hotel PMS web application
+                                   Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Receivables, Payables & Banking Module, with the screen flow, action flow, workflows and
+data flow between them. It is built from the Receivables, Payables & Banking Module Functional
+Specification and the GM approval document, and uses the same codes.
+
+Count at a glance         Main     Sub-scre  Pop-up      Off-screen                      Outputs &  Total
+                          screens  ens       windows     processes                       reports    36
+ Module
+                          10       4         2           6                               14
+ Receivables, Payables &
+ Banking Module (FN)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           FN-01
+Main screen      A full page opened from the menu or another screen. Has its own address   FN-01-1
+                 in the web app.                                                           FN-P01
+                                                                                           FN-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  FN-O01 / FN-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+FN               Receivables, Payables & Banking Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                   Page 2 of 13
+                                                                                               Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Receivables, Payables & Banking Module reads from other modules, what it writes, and who
+uses it.
+
+From  To                 Data passed                                           When
+                         City ledger transfers, advances, cash handovers       On transfer / shift close
+Front Desk               Event invoices, advances                              On billing
+Receivables, Payables &  POs, GRNs, service certificates, debit note requests  On save
+Banking                  Journal lines for every document                      On save
+                         TDS deducted / receivable, GST input on bills         On save
+Banquets & Events        Available credit, account hold                        Live
+Receivables, Payables &  Statements                                            On import
+Banking
+
+Purchase / Stores 
+Receivables, Payables &
+Banking
+
+Receivables, Payables &
+Banking  General
+Ledger
+
+Receivables, Payables &
+Banking  Tax &
+Compliance
+
+Receivables, Payables &
+Banking  Front Desk /
+Banquets
+
+Banks  Receivables,
+Payables & Banking
+
+Events and the data they write
+
+Event          Data written                       Who uses it
+                                                  AR, credit
+Invoice transferred AR invoice                    GL, credit
+                                                  GL, TX
+Receipt saved  Receipt, allocation                GL, vendor
+
+Bill passed    AP bill, TDS
+
+Payment made   Payment
+
+                                    Page 3 of 13
+                                    Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen          Who           What happens                     Data written  Next
+1     FD-17 / BQ-08   Front desk /  Transfer to city ledger          AR invoice    FN-03
+                      banquets
+2     FN-03 / FN-X02  AR            Statements and reminders         Follow-up     FN-04
+                      AR / cashier  Receipt and allocation           Receipt       AC
+3     FN-04           AP            Bill passing with match and TDS  AP bill       FN-06
+                      AP / FC / GM  Payment proposal, approval,      Payment       AC
+4     FN-05                         bank file
+                      Finance       Reconciliation, cash             BRS           AC
+5     FN-06           cashier
+
+6     FN-07 / FN-08
+
+                                    Page 4 of 13
+                                                                                               Screen Inventory & Flows · Receivables, Payables & Banking Module
+SECTION 3
+
+Receivables, Payables & Banking Module - screen
+flow
+
+10 main screens · 4 sub-screens · 2 pop-up windows · 6 off-screen processes · 14 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+City ledger invoice
+
+Status          Meaning                            Set by    Can move to
+Open            Transferred, unpaid                FN-X01    Part paid, Paid,
+                                                             Disputed
+Part paid       Partly received                    Receipt   Paid
+Disputed        Under dispute                      AR        Open, Credit noted
+Paid            Fully received                     Receipt   --
+Credit noted /  Reduced                            Approval  --
+Written off
+
+                                     Page 5 of 13
+                                   Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+Vendor bill
+
+Status       Meaning                             Set by                  Can move to
+Received     Entered                             AP                      Matched, On hold
+Matched      3-way match OK                      AP                      Passed
+On hold      Difference / dispute                AP                      Matched
+Passed       Liability booked                    AP                      Scheduled
+Scheduled    In payment proposal                 AP                      Paid
+Paid         Paid                                Finance                 --
+
+Workflows                   Screen path
+                            FD-17 / BQ-08  FN-X01  FN-03  FN-04  FN-X04
+ Workflow                   ST-03 / PR-09  FN-05  FN-06  AC
+ City ledger: bill to cash  FD-P58  FN-08  FN-07
+ Purchase to pay
+ Cash and bank
+
+City ledger: bill to cash
+
+Purchase to pay
+
+                                   Page 6 of 13
+                                                  Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                       Writes                         Sends to
+FN-01 Finance         Shows: Receivables;         Nothing (view only)            FN-02, FN-06, FN-07, FN-08,
+Dashboard             Payables; Bank and cash;                                   FN-09
+FN-02 City Ledger     Today                       Nothing (view only)            FN-03, FN-O01
+                      Shows: Account / type /
+FN-03 Account         credit limit / balance /    Nothing (view only)            FN-04, FN-P01, FN-O01,
+Ledger                overdue / last receipt /                                   FN-03-1, FN-03-2, FN-03-3,
+                      status (active, on hold)    Saves: Invoice; Type;          FN-03-4
+FN-P01 Credit Note /  Shows: Open invoices        Amount / reason
+Write-off             (FN-03-1); Transactions     Saves: Account; Date /         --
+FN-04 Receipt         (FN-03-2); Follow-up        mode / bank / reference;       FN-O02
+                      (FN-03-3); Documents        Amount received; TDS
+FN-05 Bill Passing    (FN-03-4); Account          deducted by customer; Bank     FN-P02
+                      --                          charges; Allocation
+FN-P02 Debit Note                                 Saves: Vendor / invoice no. /  --
+                      --                          date; Type; PO / GRN /
+FN-06 Payments                                    certificate; Taxable value /   FN-O04
+FN-07 Bank            Shows: Match result; TDS;   CGST / SGST / IGST; RCM;       FN-X03, FN-O05
+Reconciliation        Net payable                 Expense account /
+FN-08 Petty Cash &                                department; Invoice copy       --
+Cash Handovers        --                          Saves: Vendor / reference      --
+FN-09 Ageing                                      bill / GRN return; Reason /    --
+FN-10 Finance         Shows: Approvers            amount / GST
+Reports                                           Saves: Due up to; Advances;
+                      Shows: Book balance / bank  Bank account; Mode
+                      balance / difference        Saves: Bank account /
+                                                  statement period; Import
+                      Shows: Handover; Replenish  statement
+                                                  Saves: Received amount;
+                      --                          Imprest account; Vouchers
+                      Shows: Reports              Saves: Type; As on / buckets
+                                                  Nothing (view only)
+
+                      Page 7 of 13
+                                                                                               Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+FN-01 Finance Dashboard
+
+Button / option    What happens                                           Goes to
+Tile click         Opens FN-02, FN-06, FN-07, FN-08 or FN-09
+                                                                          FN-02 City Ledger, FN-06
+                                                                          Payments, FN-07 Bank
+                                                                          Reconciliation, FN-08 Petty
+                                                                          Cash & Cash Handovers, FN-09
+                                                                          Ageing
+
+FN-02 City Ledger
+
+Button / option    What happens                                           Goes to
+Open account       Opens FN-03 Account Ledger                             FN-03 Account Ledger
+Send statements    Sends statements to selected accounts (FN-O01)         FN-O01 Statement of account
+Put on hold        Blocks further credit (Front Desk and Banquets check)  stays on screen
+
+                   Page 8 of 13
+                                Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+FN-03 Account Ledger
+
+Button / option  What happens                                              Goes to
+Record receipt   Opens FN-04 Receipt                                       FN-04 Receipt
+Credit note /    Opens FN-P01 Credit Note / Write-off                      FN-P01 Credit Note / Write-off
+write-off
+Mark dispute     Flags an invoice as disputed with reason; excluded from   stays on screen
+                 dunning
+Log follow-up                                                              stays on screen
+Statement        Adds a call or note with promise date                     FN-O01 Statement of account
+
+                 Prints / sends FN-O01 Statement of account
+
+FN-P01 Credit Note / Write-off
+
+Button / option  What happens                                              Goes to
+                                                                           FD-16
+Submit           Approval as per FNS; on approval posts to GL; GST credit
+                 note through FD-16 / TX
+
+FN-04 Receipt
+
+Button / option  What happens                                              Goes to
+Save                                                                       stays on screen
+                 Posts receipt; invoices updated; GL entries (bank Dr,
+Print receipt    debtor Cr, TDS receivable Dr)                             FN-O02 Receipt
+
+                 FN-O02
+
+                                Page 9 of 13
+                                   Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+FN-05 Bill Passing
+
+Button / option      What happens                                                Goes to
+Pass bill            Posts the bill (expense / inventory clearing Dr, GST input  stays on screen
+                     Dr, vendor Cr, TDS payable Cr)
+Hold / dispute       With reason; vendor informed                                stays on screen
+Raise debit note     Opens FN-P02 Debit Note                                     FN-P02 Debit Note
+
+FN-P02 Debit Note                                                                Goes to
+                                                                                 FN-O03 Debit note
+Button / option      What happens
+
+Save                 Posts and sends FN-O03 to the vendor
+
+FN-06 Payments
+
+Button / option      What happens                                                Goes to
+Create proposal                                                                  stays on screen
+Submit for approval  Builds the payment proposal                                 stays on screen
+Generate bank file                                                               stays on screen
+                     Routes to approvers (mobile)
+Mark paid                                                                        FN-O04 Payment advice
+                     After approval, creates the bank upload file / cheque
+                     print; status Paid on confirmation
+
+                     Records UTR / cheque no.; posts (vendor Dr, bank Cr);
+                     payment advice to vendor (FN-O04)
+
+FN-07 Bank Reconciliation
+
+Button / option      What happens                                                Goes to
+Auto-match           Runs FN-X03                                                 FN-X03 Bank auto-match
+Match manually       Pairs selected lines                                        stays on screen
+Create entry         Creates bank charges / interest / card settlement entries   stays on screen
+                     for unmatched bank lines
+Finalise             Locks the reconciliation; prints FN-O05 BRS                 FN-O05 Bank reconciliation
+                                                                                 statement
+
+                                   Page 10 of 13
+                                     Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+FN-08 Petty Cash & Cash Handovers
+
+ Button / option   What happens                                Goes to
+ Receive handover  Confirms cash received; posts cash-in-hand  stays on screen
+ Bank deposit      Records deposit slip to bank                stays on screen
+ Approve           Pays the imprest top-up; posts expenses     stays on screen
+ replenishment
+
+FN-09 Ageing
+
+Button / option    What happens                                Goes to
+Export             Excel / PDF                                 stays on screen
+
+FN-10 Finance Reports                                          Goes to
+                                                               stays on screen
+Button / option    What happens
+
+Run                Shows the report
+
+                                     Page 11 of 13
+                                                Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+SECTION 6
+
+Full lists
+
+Main screens (10)
+
+Code     Screen                Purpose                                   Opened from         Leads to
+                               Money position.                           Menu: Dashboard     FN-02, FN-06,
+FN-01    Finance                                                                             FN-07, FN-08, FN-09
+         Dashboard                                                                           FN-03, FN-O01
+
+FN-02    City Ledger           Company, agent and OTA accounts           Menu: City Ledger;  FN-04, FN-P01,
+                               with balances.                            FN-01               FN-O01, FN-03-1,
+FN-03    Account Ledger                                                                      FN-03-2, FN-03-3,
+                               One account's invoices, receipts, credit  FN-02               FN-03-4
+                               notes and follow-up.                                          FN-O02
+
+FN-04    Receipt               Record money received from a debtor       Menu: Receipts;     FN-P02
+FN-05                          and allocate it to invoices.              FN-03
+         Bill Passing                                                    Menu: Bill Passing  FN-O04
+FN-06                          Pass a vendor bill after matching it
+FN-07    Payments              with the PO and GRN (or service           Menu: Payments;     FN-X03, FN-O05
+FN-08                          certificate).                             FN-01
+         Bank                                                            Menu: Banking;      --
+FN-09    Reconciliation        Propose, approve and execute vendor       FN-01
+FN-10    Petty Cash & Cash     payments and advances.                    Menu: Petty Cash;   --
+         Handovers                                                       FN-01
+                               Match bank statement lines with book                          --
+         Ageing                entries.                                  Menu: Ageing;
+                                                                         FN-01
+         Finance Reports       Imprest accounts, petty expenses,         Menu: Reports
+                               replenishment and cash received from
+                               front desk / outlets.
+
+                               Debtor and creditor ageing.
+
+                               Finance reports.
+
+Sub-screens - tabs, steps, sections, panels (4)
+
+Code     Sub-screen               Inside        Purpose
+
+FN-03-1  Open invoices tab        FN-03         Unpaid invoices
+
+FN-03-2  Transactions tab         FN-03         All transactions
+
+FN-03-3  Follow-up tab            FN-03         Collection follow-up
+
+FN-03-4  Documents tab            FN-03         Files
+
+Pop-up windows (2)
+
+Code     Pop-up                   Opened from              Purpose
+                                  FN-03                    Reduce or write off an invoice.
+FN-P01   Credit Note / Write-off  FN-05                    Debit note for returns, shortages or rate differences.
+
+FN-P02   Debit Note
+
+Off-screen processes (6)
+
+Code     Process                  Runs when                What it does
+
+FN-X01   City ledger receiver     FD-17 / BQ-08 transfer   Creates the invoice in the account; checks credit
+                                                           limit; notifies AR
+FN-X02   Dunning scheduler        Daily
+                                                           Sends reminders by template at due, +7, +15, +30
+FN-X03   Bank auto-match          Statement import         days; escalates to sales / GM
+FN-X04   Credit limit sync        Every receipt / invoice
+                                                           Matches by amount, date and reference
+
+                                                           Updates available credit used by Front Desk and
+                                                           Banquets
+
+                                                Page 12 of 13
+                                               Screen Inventory & Flows · Receivables, Payables & Banking Module
+
+Code    Process                Runs when                 What it does
+FN-X05  GL poster                                        Posts journal lines to AC with document link
+                               Every receipt, bill,
+FN-X06  MSME due monitor       payment, note             Flags MSME bills nearing 45 days
+
+                               Daily
+
+Outputs and reports (14)
+
+Code    Name                   Content                                    Format / filters
+FN-O01  Statement of account   Open invoices and ageing                   PDF / email
+                                                                          PDF
+FN-O02  Receipt                Money received                             PDF
+                                                                          Email
+FN-O03  Debit note             To vendor                                  PDF
+
+FN-O04  Payment advice         Bills paid, TDS deducted                   Date
+                                                                          Period
+FN-O05  Bank reconciliation    BRS                                        Period
+        statement                                                         Date
+                                                                          Period
+FN-R01  Debtor ageing          By account and bucket                      Period
+                                                                          Period
+FN-R02  Collections            Receipts by account and period             Period
+                                                                          Date
+FN-R03  City ledger transfers  From FD / BQ
+
+FN-R04  Creditor ageing        By vendor and bucket
+
+FN-R05  Bills passed / pending With match status
+
+FN-R06  Payments register      With TDS
+
+FN-R07  Bank book and BRS      Per account
+
+FN-R08  Petty cash register    Per imprest
+
+FN-R09  Cash flow forecast     Receivables and payables due next 4 weeks
+
+                                             Page 13 of 13
+

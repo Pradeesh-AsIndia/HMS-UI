@@ -1,0 +1,607 @@
+HOTEL PMS / HMS
+
+General Ledger Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      General Ledger Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   ACS (setup for AC)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                              General Ledger Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Account . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up the ledger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    ACS-01 Chart of Accounts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    ACS-02 Departments & Cost Centres . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    ACS-03 Posting Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    ACS-04 Vouchers, Limits & Periods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    ACS-05 Asset Classes & Export Mapping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 15
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+                                                                                         Page 2 of 15
+                                                            General Ledger Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the General Ledger Setup module: the chart of accounts (groups and ledgers,
+USALI-aligned), departments and cost centres, posting rules mapping operational codes (charge codes,
+payment modes, item categories, tax codes, payroll heads) to accounts, voucher types and numbering,
+approval limits, financial periods, fixed asset classes, and mapping for export to an external package.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                        Out of scope (other modules, interfaces only)
+
+ In scope (General Ledger Setup)                            Charge codes themselves (FDS-08), items (STS), tax
+                                                            codes (TXS)
+ Chart of accounts: groups (assets, liabilities, income,
+ expenses) and ledgers, with USALI schedule mapping
+
+ Departments / cost centres: Rooms, F&B (per outlet),
+ Banquets, Other operated (laundry, spa, transport),
+ Minibar (rolled into F&B), A&G, Sales & Marketing, POM
+ (engineering), Utilities, HR, IT
+
+ Posting rules: charge codes, payment modes, tax codes,
+ item categories, payroll heads, AR / AP control accounts,
+ clearing and suspense accounts
+
+ Voucher types, numbering and approval limits
+
+ Financial years and periods
+
+ Fixed asset classes, useful lives, methods, income-tax
+ blocks
+
+ Export mapping (Tally ledger names)
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     ACS-nn main screens; ACS-nn-n sub-screens (tabs, steps, panels); ACS-Pnn pop-up windows;
+                ACS-Xnn background (off-screen) processes; ACS-Rnn reports; ACS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                  Typical person                        Main use of the module
+                                                            All settings
+Financial Controller  Finance head                          Review
+                                                            Export mapping
+Auditor / consultant  External
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+                                             Page 3 of 15
+                                                                General Ledger Setup - Functional Specification
+
+1.5 Related modules
+
+Module                What is shared
+
+General Ledger (AC)   Uses all settings.
+
+Every module          Their codes are mapped to accounts here.
+
+MIS & Budgeting (MS)  Report lines built from account groups.
+
+                                          Page 4 of 15
+                                                         General Ledger Setup - Functional Specification
+
+2. Screen Inventory
+
+The General Ledger Setup has 5 main screens, 0 sub-screens, 0 pop-up windows, 2 background
+processes and 1 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen              Type          Purpose                                     Opened from
+ACS-01                       Setup list    Account groups and ledgers.                 Menu
+ACS-02   Chart of Accounts   Setup list    Departments used on postings.               Menu
+
+ACS-03   Departments & Cost  Setup list    Map every operational code to accounts.     Menu
+ACS-04   Centres             Setup list                                                Menu
+                                           Voucher types, numbering, approval limits,
+ACS-05   Posting Rules       Setup list    periods.                                    Menu
+
+         Vouchers, Limits &                Fixed asset classes and export mapping.
+         Periods
+
+         Asset Classes &
+         Export Mapping
+
+2.1 Background (off-screen) processes
+
+Code     Process             Runs when     What it does
+
+ACS-X01  Mapping             Daily         Lists codes used in modules without posting rules
+         completeness check
+
+ACS-X02 Setup audit logger   Every change  Old and new values
+
+2.2 Outputs and reports
+
+Code     Name                Content                                      Format / filters
+                                                                          PDF / Excel
+ACS-O01 Chart of accounts print Tree with USALI mapping
+
+                                           Page 5 of 15
+                                                                                                                              General Ledger Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the General Ledger Setup connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                            Figure 1. General Ledger Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Chart of Accounts   ACS-01  Groups and ledgers
+
+Departments         ACS-02  Departments and cost centres
+
+Posting Rules       ACS-03  Mapping of codes
+
+Vouchers & Periods  ACS-04  Types, numbering, limits, periods
+
+Assets & Export     ACS-05  Asset classes, export mapping
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 15
+                                              General Ledger Setup - Functional Specification
+
+4. Workflows
+
+4.1 Account
+
+                           Figure 2. Account
+
+Status    Meaning                             Set by  Can move to
+Active    Usable                              FC      Inactive
+Inactive  No new postings                     FC      Active
+
+4.2 Setting up the ledger
+
+1. The chart of accounts is loaded (USALI template or the hotel's current chart) and reviewed (ACS-01).
+2. Departments are created (ACS-02).
+3. Every charge code, payment mode, tax code, item category and payroll head is mapped (ACS-03);
+
+     test postings checked.
+4. Voucher types, limits and periods (ACS-04), asset classes and export mapping (ACS-05) are set.
+5. Opening trial balance is imported (through FNS-06 and a journal).
+
+Screen path: ACS-01  ACS-02  ACS-03  ACS-04  ACS-05  FNS-06
+
+                           Page 7 of 15
+                                                               General Ledger Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+ACS-01 Chart of Accounts
+
+Type             Setup list
+
+Purpose          Account groups and ledgers.
+
+Used by          Financial Controller
+
+Opened from      Menu: Chart of Accounts
+
+Field                Type      Req        Rules / validation                           Default / source
+Code / name          Text      .                                                       --
+Group / parent       Lookup    M          Unique code                                  --
+Type                 Dropdown  M                                                       --
+                               M          Tree: Assets, Liabilities, Equity, Income,
+USALI line           Lookup               Expenses                                     --
+                               O
+Department required  Toggle               Bank, Cash, Receivable control, Payable      Income / expense: On
+Active               Toggle    M          control, Inventory, Fixed asset, Revenue,    On
+                               M          Cost of sales, Payroll, Expense, Tax,
+                                          Suspense, Clearing
+
+                                          Schedule and line (e.g. Rooms - Transient
+                                          rooms revenue; F&B - Food revenue; A&G -
+                                          Credit card commissions)
+
+                                          Postings must carry a department
+
+                                          --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                      Goes to
+                                                                                       --
+Add account          Adds a ledger                                                     --
+                                                                                       --
+Import               Imports a chart from Excel
+
+Load USALI template Loads a proposed USALI-aligned chart for review
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Code / name; Group / parent; Type; USALI line; Department required; Active
+
+Sends to         --
+
+ACS-02 Departments & Cost Centres
+
+Type             Setup list
+Purpose          Departments used on postings.
+Used by          Financial Controller
+Opened from      Menu: Departments
+
+Field                Type      Req        Rules / validation                           Default / source
+Department           Text      .                                                       --
+                               M          Rooms; F&B - each outlet; Banquets; Minibar
+Type                 Dropdown             (reported in F&B); Laundry; Spa; Transport;  --
+                               M          A&G; Sales & Marketing; Property operations
+                                          & maintenance; Utilities; IT; HR
+                                          Operated, Undistributed, Non-operating
+
+                                                 Page 8 of 15
+                                                              General Ledger Setup - Functional Specification
+
+Field                Type        Req   Rules / validation                             Default / source
+Head                 Lookup      .     --                                             --
+
+                                 O                                                         Goes to
+                                                                                           --
+Buttons and options (action flow)                                                          --
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Department; Type; Head
+
+Sends to         --
+
+ACS-03 Posting Rules
+
+Type             Setup list
+Purpose          Map every operational code to accounts.
+Used by          Financial Controller
+Opened from      Menu: Posting Rules
+
+Field                Type        Req   Rules / validation                             Default / source
+                     Dropdown    .                                                    --
+Source                           M     Charge code, Payment mode, Tax code, Item
+                     Lookup            category, Payroll head, Deposit, City ledger,  --
+Code                 Lookup      M     Paid-out, Allowance, Rounding                  --
+Debit / credit                   M     From the source master
+account                                --
+Department
+                     Lookup / C        Fixed or from the source (outlet)              --
+Unmapped list        Rule
+
+                     Display     A     Codes used but not mapped (from suspense) --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                         Goes to
+                                                                                          --
+Map                  Saves the rule                                                       --
+
+Test posting         Shows the journal a sample document would create
+
+Data flow of this screen
+
+Reads            Shows: Unmapped list
+
+Writes           Saves: Source; Code; Debit / credit account; Department
+
+Sends to         --
+
+                                                Page 9 of 15
+                                                                      General Ledger Setup - Functional Specification
+
+ACS-04 Vouchers, Limits & Periods
+
+Type             Setup list
+Purpose          Voucher types, numbering, approval limits, periods.
+Used by          Financial Controller
+Opened from      Menu: Vouchers & Periods
+
+Field                   Type        Req  Rules / validation                        Default / source
+                                    .
+Voucher types           List        M    Journal, Payment, Receipt, Contra         --
+Numbering               Text        M    JV/26-27/00001 etc.                       --
+Approval limits         Grid        M    Role × voucher type × amount              Accountant 25,000
+Attachment required     Currency    M    --                                        10,000
+above
+Financial year          Date        M    April-March                               --
+                        range
+
+Buttons and options (action flow)
+
+Button / option         What happens                                               Goes to
+                                                                                   --
+Add                     Adds a row                                                 --
+
+Save                    Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Voucher types; Numbering; Approval limits; Attachment required above
+
+Sends to         --
+
+ACS-05 Asset Classes & Export Mapping
+
+Type             Setup list
+Purpose          Fixed asset classes and export mapping.
+Used by          Financial Controller
+Opened from      Menu: Assets & Export
+
+Field                   Type        Req  Rules / validation                        Default / source
+                                    .                                              --
+Asset class             Text        M    Building, Plant & machinery, Furniture &
+                                         fixtures, Kitchen equipment, Computers,   --
+Useful life / method /  Number /    M    Vehicles
+residual %              Dropdown         Companies Act Schedule II lives           --
+                        / Number    M                                              --
+Income-tax block /      Text /      O    --
+rate                    Number                                                          Goes to
+Export mapping          Grid             Ledger  external ledger name                   --
+                                                                                        --
+Buttons and options (action flow)
+
+Button / option         What happens
+
+Add                     Adds a row
+
+Save                    Saves
+
+                                         Page 10 of 15
+                                         General Ledger Setup - Functional Specification
+
+Data flow of this screen
+
+Reads     --
+
+Writes    Saves: Asset class; Useful life / method / residual %; Income-tax block / rate; Export mapping
+
+Sends to  --
+
+                          Page 11 of 15
+                                                   General Ledger Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 3. General Ledger Setup data flow with other modules
+
+From             To              Data passed                                      When
+                                 Codes to map                                     On change
+All module       General Ledger                                                   On save
+setups           Setup           Accounts, departments, rules, periods            On save
+
+General Ledger   General Ledger
+Setup
+                 MIS & Budgeting Account groups and USALI lines
+General Ledger
+Setup
+
+Event            Data written                                    Who uses it
+Rule saved       Mapping                                         AC-X01
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Account / Department / PostingRule / VoucherType / AssetClass
+
+Ledger masters.
+
+Field            Type            Notes
+
+Account          record          code, name, parent, type, usali_line, dept_required, active
+
+Department       record          name, type, head
+
+PostingRule      record          source, code, dr_account, cr_account, department_rule
+
+AssetClass       record          name, life, method, residual, it_block, it_rate
+
+                                 Page 12 of 15
+                                           General Ledger Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every code used in operations must have a posting rule before go-live (ACS-X01 empty).
+BR-02  Accounts with postings cannot be deleted; only deactivated.
+
+8. Notifications and Messages
+
+Trigger              Who is notified       Channel
+Unmapped code found  Financial Controller  In-app
+
+                     Page 13 of 15
+                                                              General Ledger Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Fin. Ctrl           Auditor               Admin
+Chart and departments
+Posting rules                                                    R                     R
+Vouchers, periods, assets                                        R                     --
+Export mapping                                                   R                     --
+                                                                 --                    
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Existing chart of accounts; department structure; external package.
+
+                                               Page 14 of 15
+                                                          General Ledger Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                   Where it comes from                How it is covered here
+                       Presentation slide 14              ACS-03
+Automatic department
+postings
+
+USALI departments and  USALI 12th edition                 ACS-01 / ACS-02
+lines
+
+13.1 Research sources
+
+· Docyt - USALI 12th edition chart of accounts mapping -
+
+    https://www.docyt.com/article/usali-12th-edition-chart-of-accounts-mapping-a-line-by-line-reference/
+
+                                           Page 15 of 15
+

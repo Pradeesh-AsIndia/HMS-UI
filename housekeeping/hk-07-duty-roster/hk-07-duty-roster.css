@@ -25,10 +25,10 @@
   overflow: hidden;
   border-radius: 16px;
   background:
-    radial-gradient(60% 140% at 100% 0%, rgb(200 169 106 / 0.2), transparent 60%),
-    radial-gradient(50% 120% at 0% 100%, rgb(31 61 51 / 0.9), transparent 70%),
-    #0e1a2b;
-  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.9), 0 22px 44px -32px rgb(14 26 43 / 0.75);
+    radial-gradient(60% 140% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.2), transparent 60%),
+    radial-gradient(50% 120% at 0% 100%, rgb(var(--forest-rgb, 31 61 51) / 0.9), transparent 70%),
+    var(--deep, #0e1a2b);
+  box-shadow: 0 0 0 1px rgb(var(--deep-rgb, 14 26 43) / 0.9), 0 22px 44px -32px rgb(var(--deep-rgb, 14 26 43) / 0.75);
   color: #fff;
 }
 
@@ -44,7 +44,7 @@
 }
 
 .hk7-sum span {
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.06em;
@@ -155,7 +155,6 @@
 
 .dh.is-today {
   background: var(--em-50) !important;
-  box-shadow: inset 0 3px 0 var(--em-600);
 }
 
 .rg th {
@@ -208,7 +207,7 @@
 
 .rs__av--tmp {
   background: linear-gradient(145deg, var(--br-300), var(--br-600));
-  color: #0e1a2b;
+  color: var(--deep, #0e1a2b);
 }
 
 .rc {
@@ -227,7 +226,6 @@
   padding: 5px 6px;
   border-radius: 9px;
   background: color-mix(in srgb, var(--sc) 9%, var(--surface));
-  box-shadow: inset 3px 0 0 var(--sc);
 }
 
 .rc__sh,

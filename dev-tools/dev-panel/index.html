@@ -3,12 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aviv PMS · Developer panel</title>
+  <title>Zeno PMS · Developer panel</title>
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <script src="/js/core/boot.js"></script>
-  <link rel="stylesheet" href="/css/aviv/aviv.css">
-  <link rel="stylesheet" href="/css/aviv/legacy.css">
+  <script src="/js/theme/theme-boot.js"></script>
+  <link rel="stylesheet" href="/css/zeno/zeno.css">
+  <link rel="stylesheet" href="/css/zeno/legacy.css">
         <link rel="stylesheet" href="dev-panel.css">
+        <link rel="stylesheet" href="/css/zeno/refresh.css">
+        <link rel="stylesheet" href="/css/zeno/responsive.css">
+        <link rel="stylesheet" href="/css/zeno/theme.css">
+        <script src="/js/theme/theme-studio.js" defer></script>
 
 </head>
 <body data-screen="SYS-DEV">
@@ -26,7 +31,7 @@
         <h2 class="card__title" id="bd-h">Business date</h2>
         <p class="dev__meta">Every screen uses this date, not the computer date.</p>
         <form class="row" id="bd-form" novalidate>
-          <div class="field">
+          <div class="field" data-fw="s">
             <label class="field__label" for="bd-input">Date</label>
             <input class="field__input num" id="bd-input" type="date" required>
           </div>

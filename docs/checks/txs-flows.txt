@@ -1,0 +1,10 @@
+# TXS – Tax Setup workflows (Part F) – python tools/flow-check.py docs/checks/txs-flows.txt
+F1a Rates: /tax-setup/txs-01-gst-registrations/ -> /tax-setup/txs-02-tax-classes-and-rates/ -> #cf-5 -> /tax-setup/txs-02-tax-classes-and-rates/#confirmed
+F1b New rate row: /tax-setup/txs-02-tax-classes-and-rates/ -> /tax-setup/txs-02-tax-classes-and-rates/#added
+F1c Codes: /tax-setup/txs-02-tax-classes-and-rates/ -> /tax-setup/txs-03-hsn-sac-codes/ -> /tax-setup/txs-03-hsn-sac-codes/#added
+F1d Rules: /tax-setup/txs-03-hsn-sac-codes/ -> /tax-setup/txs-04-tax-rules/ -> /tax-setup/txs-04-tax-rules/#saved
+F1e Sign-off: /tax-setup/txs-02-tax-classes-and-rates/ -> /tax-setup/txs-o01-tax-configuration-summary/ -> #signed
+R1 Registration: /tax-setup/txs-01-gst-registrations/ -> /tax-setup/txs-01-gst-registrations/#added
+E1 E-invoice: /tax-setup/txs-04-tax-rules/ -> /tax-setup/txs-05-e-invoice-settings/ -> #tested
+T1 TDS: /tax-setup/txs-05-e-invoice-settings/ -> /tax-setup/txs-06-tds-tcs-sections/ -> /tax-setup/txs-06-tds-tcs-sections/#added
+C1 Calendar: /tax-setup/txs-06-tds-tcs-sections/ -> /tax-setup/txs-07-compliance-calendar/ -> /tax-setup/txs-07-compliance-calendar/#added

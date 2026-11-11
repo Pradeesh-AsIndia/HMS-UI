@@ -1,0 +1,857 @@
+# Setup fields of `analytics-and-reports-setup` and how far each label travels
+
+
+## ans-01-report-registry
+
+Table columns: Report; Name · module; Category; Description; Enabled; Status; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Report code *** [text] = SP-R01 → front-desk:1
+- **Category *** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → engineering-and-maintenance:55, purchase:42, front-desk:11, lost-and-found:8, property-administration:8, restaurant-pos:6
+- **Category of AN-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R04** [text] = Guest statistics → NOWHERE
+- **Enabled** [checkbox] → front-desk-setup:3, property-administration:1
+- **Category of FD-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O01** [text] = Registration card → NOWHERE
+- **Category of FD-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O02** [text] = Guest bill (folio) – interim / → NOWHERE
+- **Category of FD-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O03** [text] = GST tax invoice (B2B / B2C) → NOWHERE
+- **Category of FD-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O04** [text] = Credit note → NOWHERE
+- **Category of FD-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O05** [text] = Payment receipt → NOWHERE
+- **Category of FD-O06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O06** [text] = Paid-out voucher → NOWHERE
+- **Category of FD-O07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O07** [text] = Encashment certificate → NOWHERE
+- **Category of FD-O08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O08** [text] = Form III data sheet → NOWHERE
+- **Category of FD-O09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O09** [text] = Message slip / wake-up list → NOWHERE
+- **Category of FD-O10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O10** [text] = Welcome / thank-you / feedback → NOWHERE
+- **Category of FD-O11** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O11** [text] = Lost & found tag and claim sli → NOWHERE
+- **Category of FD-O12** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O12** [text] = Luggage tag and receipt → NOWHERE
+- **Category of FD-O13** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O13** [text] = Locker agreement / receipt → NOWHERE
+- **Category of FD-O14** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O14** [text] = Visitor pass → NOWHERE
+- **Category of FD-O15** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O15** [text] = Transport / tour booking slip → NOWHERE
+- **Category of FD-O16** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O16** [text] = Advance receipt (with GST on a → NOWHERE
+- **Category of FD-O17** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O17** [text] = Cash handover slip → NOWHERE
+- **Category of FD-O18** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-O18** [text] = Shift handover log print → NOWHERE
+- **Category of FD-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R01** [text] = Guest, room, dates, pax, rate, → NOWHERE
+- **Category of FD-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R02** [text] = Room, status, guest, departure → NOWHERE
+- **Category of FD-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R03** [text] = VIP level, requests, pre-assig → NOWHERE
+- **Category of FD-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R04** [text] = Guest, passport, due by, statu → NOWHERE
+- **Category of FD-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R05** [text] = Opening, collections by mode,  → NOWHERE
+- **Category of FD-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R06** [text] = Receipts with references → NOWHERE
+- **Category of FD-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R07** [text] = Item, amount, reason, approver → NOWHERE
+- **Category of FD-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R08** [text] = Guest, type, amount, receipt → NOWHERE
+- **Category of FD-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R09** [text] = In-house balances, limits, pre → NOWHERE
+- **Category of FD-R10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R10** [text] = Transfers, amounts, status → NOWHERE
+- **Category of FD-R11** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R11** [text] = Booking, policy, charge → NOWHERE
+- **Category of FD-R12** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R12** [text] = Occupancy %, rooms sold, ADR,  → NOWHERE
+- **Category of FD-R13** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R13** [text] = Trial balance of postings by c → NOWHERE
+- **Category of FD-R14** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R14** [text] = Item, place, finder, status → NOWHERE
+- **Category of FD-R15** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R15** [text] = Visitor, ID, room, in / out → NOWHERE
+- **Category of FD-R16** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R16** [text] = Entries, owners, status → NOWHERE
+- **Category of FD-R17** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R17** [text] = ID type, masked number, addres → NOWHERE
+- **Category of FD-R18** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R18** [text] = Room, booked vs posted rate, z → NOWHERE
+- **Category of FD-R19** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R19** [text] = Room, guest, approver → NOWHERE
+- **Category of FD-R20** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R20** [text] = Charges moved to credit, appro → NOWHERE
+- **Category of FD-R21** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R21** [text] = Deposits held, applied, refund → NOWHERE
+- **Category of FD-R22** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R22** [text] = Opening, receipts, payments, h → NOWHERE
+- **Category of FD-R23** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R23** [text] = Bookings, vendor, price, cost → NOWHERE
+- **Category of FD-R24** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R24** [text] = Member, tier, stays → NOWHERE
+- **Category of FD-R25** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R25** [text] = Totals by finance account → NOWHERE
+- **Category of FD-R26** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R26** [text] = From, to, reason, rate decisio → NOWHERE
+- **Category of FD-R27** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R27** [text] = Counts, average time, overdue → NOWHERE
+- **Category of FD-R28** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FD-R28** [text] = Occupancy %, room nights, ADR → NOWHERE
+- **Category of FDS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O01** [text] = Registration card template → NOWHERE
+- **Category of FDS-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O02** [text] = Invoice templates (B2B / B2C) → NOWHERE
+- **Category of FDS-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O03** [text] = Credit note template → NOWHERE
+- **Category of FDS-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O04** [text] = Receipt, advance receipt and p → NOWHERE
+- **Category of FDS-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O05** [text] = Cashier shift report template → NOWHERE
+- **Category of FDS-O06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O06** [text] = Settings audit report → NOWHERE
+- **Category of FDS-O07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FDS-O07** [text] = Encashment certificate templat → NOWHERE
+- **Category of RS-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R01** [text] = Arrivals list → NOWHERE
+- **Category of RS-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R02** [text] = Departures list → NOWHERE
+- **Category of RS-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R03** [text] = Expected in-house → NOWHERE
+- **Category of RS-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R04** [text] = Room availability forecast → NOWHERE
+- **Category of RS-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R05** [text] = Occupancy forecast → NOWHERE
+- **Category of RS-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R06** [text] = Pickup report → NOWHERE
+- **Category of RS-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R07** [text] = Booking pace vs last year → NOWHERE
+- **Category of RS-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R08** [text] = Bookings by source / segment / → NOWHERE
+- **Category of RS-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R09** [text] = Company / agent production → NOWHERE
+- **Category of RS-R10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R10** [text] = Cancellation report → NOWHERE
+- **Category of RS-R11** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R11** [text] = No-show report → NOWHERE
+- **Category of RS-R12** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R12** [text] = Tentative / auto release → NOWHERE
+- **Category of RS-R13** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R13** [text] = Deposit report → NOWHERE
+- **Category of RS-R14** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R14** [text] = Payment receipts register → NOWHERE
+- **Category of RS-R15** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R15** [text] = Refund report → NOWHERE
+- **Category of RS-R16** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R16** [text] = Enquiry conversion → NOWHERE
+- **Category of RS-R17** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R17** [text] = Waitlist report → NOWHERE
+- **Category of RS-R18** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R18** [text] = Group block & pickup → NOWHERE
+- **Category of RS-R19** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R19** [text] = Rate override & discount → NOWHERE
+- **Category of RS-R20** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R20** [text] = VIP & special requests → NOWHERE
+- **Category of RS-R21** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R21** [text] = Reservation audit report → NOWHERE
+- **Category of RS-R22** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RS-R22** [text] = Channel booking report → NOWHERE
+- **Category of RV-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-O01** [text] = Daily Revenue Briefing → NOWHERE
+- **Category of RV-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R01** [text] = Daily KPI Report → NOWHERE
+- **Category of RV-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R02** [text] = Segment and Channel Mix → NOWHERE
+- **Category of RV-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R03** [text] = Pickup Report → NOWHERE
+- **Category of RV-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R04** [text] = Pace Report → NOWHERE
+- **Category of RV-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R05** [text] = Forecast vs Actual Accuracy → NOWHERE
+- **Category of RV-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R06** [text] = Rate Change History → NOWHERE
+- **Category of RV-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R07** [text] = Competitor Position → NOWHERE
+- **Category of RV-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R08** [text] = Denials and Regrets → NOWHERE
+- **Category of RV-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RV-R09** [text] = Top Accounts Production → NOWHERE
+- **Category of HK-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O01** [text] = Attendant task sheets → NOWHERE
+- **Category of HK-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O02** [text] = Turndown sheet → NOWHERE
+- **Category of HK-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O03** [text] = Room status sheet → NOWHERE
+- **Category of HK-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O04** [text] = Discrepancy report → NOWHERE
+- **Category of HK-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O05** [text] = Out of order notice → NOWHERE
+- **Category of HK-O06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O06** [text] = Inspection report → NOWHERE
+- **Category of HK-O07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-O07** [text] = Public area checklist → NOWHERE
+- **Category of HK-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R01** [text] = Room status report → NOWHERE
+- **Category of HK-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R02** [text] = Attendant productivity → NOWHERE
+- **Category of HK-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R03** [text] = Inspection scores & failures → NOWHERE
+- **Category of HK-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R04** [text] = Discrepancy history → NOWHERE
+- **Category of HK-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R05** [text] = OOO / OOS history → NOWHERE
+- **Category of HK-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R06** [text] = Cleaning time analysis → NOWHERE
+- **Category of HK-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R07** [text] = Housekeeping requests SLA → NOWHERE
+- **Category of HK-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R08** [text] = Public area compliance → NOWHERE
+- **Category of HK-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R09** [text] = Deep cleaning due / overdue → NOWHERE
+- **Category of HK-R10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R10** [text] = Staffing forecast → NOWHERE
+- **Category of HK-R11** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R11** [text] = DND and refused service → NOWHERE
+- **Category of HK-R12** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R12** [text] = Key control log → NOWHERE
+- **Category of HK-R13** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HK-R13** [text] = Room history → NOWHERE
+- **Category of HKS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HKS-O01** [text] = Settings Audit Report → NOWHERE
+- **Category of HKS-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HKS-O02** [text] = Checklist Print → NOWHERE
+- **Category of HKS-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HKS-O03** [text] = Area QR Labels → NOWHERE
+- **Category of LA-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O01** [text] = Laundry Bill / Voucher → NOWHERE
+- **Category of LA-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O02** [text] = Bag and Item Tags → NOWHERE
+- **Category of LA-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O03** [text] = Vendor Challan → NOWHERE
+- **Category of LA-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O04** [text] = Delivery Slip → NOWHERE
+- **Category of LA-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O05** [text] = Linen Exchange Slip → NOWHERE
+- **Category of LA-O06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-O06** [text] = Guest Message → NOWHERE
+- **Category of LA-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R01** [text] = Guest laundry sales → NOWHERE
+- **Category of LA-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R02** [text] = Turnaround and late deliveries → NOWHERE
+- **Category of LA-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R03** [text] = Not billed / late charges → NOWHERE
+- **Category of LA-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R04** [text] = Rewash and damage → NOWHERE
+- **Category of LA-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R05** [text] = House linen processed → NOWHERE
+- **Category of LA-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R06** [text] = Vendor challans → NOWHERE
+- **Category of LA-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R07** [text] = Machine utilisation → NOWHERE
+- **Category of LA-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R08** [text] = Chemical consumption → NOWHERE
+- **Category of LA-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LA-R09** [text] = Cost per kg → NOWHERE
+- **Category of LAS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LAS-O01** [text] = Guest laundry list → NOWHERE
+- **Category of LAS-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LAS-O02** [text] = Price list → NOWHERE
+- **Category of LF-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-O01** [text] = Item tag → NOWHERE
+- **Category of LF-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-O02** [text] = Claim / release slip → NOWHERE
+- **Category of LF-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-O03** [text] = Disposal certificate → NOWHERE
+- **Category of LF-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-O04** [text] = Guest message → NOWHERE
+- **Category of LF-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-R01** [text] = Lost & found register → NOWHERE
+- **Category of LF-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-R02** [text] = Returned and shipped → NOWHERE
+- **Category of LF-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-R03** [text] = Disposal register → NOWHERE
+- **Category of LF-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-R04** [text] = Lost reports and match rate → NOWHERE
+- **Category of LF-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LF-R05** [text] = Safe access log → NOWHERE
+- **Category of LFS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LFS-O01** [text] = Retention policy sheet → NOWHERE
+- **Category of LN-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-O01** [text] = Pantry issue slip → NOWHERE
+- **Category of LN-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-O02** [text] = Count sheet → NOWHERE
+- **Category of LN-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-O03** [text] = Discard note → NOWHERE
+- **Category of LN-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R01** [text] = Linen inventory and par → NOWHERE
+- **Category of LN-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R02** [text] = Linen loss and discard → NOWHERE
+- **Category of LN-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R03** [text] = Count variance → NOWHERE
+- **Category of LN-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R04** [text] = Amenity consumption per occupi → NOWHERE
+- **Category of LN-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R05** [text] = Pantry issues → NOWHERE
+- **Category of LN-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R06** [text] = Uniform issue and replacement → NOWHERE
+- **Category of LN-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LN-R07** [text] = Linen and amenity cost → NOWHERE
+- **Category of LNS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of LNS-O01** [text] = Par sheet → NOWHERE
+- **Category of MB-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-O01** [text] = Minibar voucher → NOWHERE
+- **Category of MB-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-O02** [text] = Cart pick list → NOWHERE
+- **Category of MB-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-O03** [text] = Count sheet → NOWHERE
+- **Category of MB-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R01** [text] = Minibar sales → NOWHERE
+- **Category of MB-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R02** [text] = Late charges and recovery → NOWHERE
+- **Category of MB-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R03** [text] = Disputes and reversals → NOWHERE
+- **Category of MB-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R04** [text] = Stock and variance → NOWHERE
+- **Category of MB-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R05** [text] = Expiry write-offs → NOWHERE
+- **Category of MB-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R06** [text] = Departure check compliance → NOWHERE
+- **Category of MB-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MB-R07** [text] = Minibar cost % → NOWHERE
+- **Category of MBS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MBS-O01** [text] = Minibar menu card → NOWHERE
+- **Category of MBS-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MBS-O02** [text] = Layout chart → NOWHERE
+- **Category of MT-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-O01** [text] = Job card → NOWHERE
+- **Category of MT-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-O02** [text] = Asset QR label → NOWHERE
+- **Category of MT-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-O03** [text] = PM checklist sheet → NOWHERE
+- **Category of MT-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R01** [text] = Work orders summary → NOWHERE
+- **Category of MT-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R02** [text] = Open and overdue work orders → NOWHERE
+- **Category of MT-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R03** [text] = Guest room complaints → NOWHERE
+- **Category of MT-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R04** [text] = PM compliance → NOWHERE
+- **Category of MT-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R05** [text] = Asset history and cost → NOWHERE
+- **Category of MT-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R06** [text] = Utilities consumption → NOWHERE
+- **Category of MT-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R07** [text] = Technician productivity → NOWHERE
+- **Category of MT-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R08** [text] = Contractor and AMC → NOWHERE
+- **Category of MT-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MT-R09** [text] = Compliance status → NOWHERE
+- **Category of MTS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MTS-O01** [text] = Asset and location QR labels → NOWHERE
+- **Category of MTS-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of MTS-O02** [text] = PM plan for the year → NOWHERE
+- **Category of KT-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of KT-O01** [text] = Production sheet → NOWHERE
+- **Category of KT-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of KT-R01** [text] = Kitchen ticket times → NOWHERE
+- **Category of KT-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of KT-R02** [text] = Re-fires and cancellations → NOWHERE
+- **Category of KT-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of KT-R03** [text] = 86 log → NOWHERE
+- **Category of RT-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-O01** [text] = KOT / BOT → NOWHERE
+- **Category of RT-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-O02** [text] = Bill (GST invoice) → NOWHERE
+- **Category of RT-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-O03** [text] = Shift report → NOWHERE
+- **Category of RT-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-O04** [text] = Room service tray slip → NOWHERE
+- **Category of RT-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R01** [text] = Outlet sales summary → NOWHERE
+- **Category of RT-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R02** [text] = Item sales (menu engineering) → NOWHERE
+- **Category of RT-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R03** [text] = Covers and average check → NOWHERE
+- **Category of RT-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R04** [text] = Voids and cancellations → NOWHERE
+- **Category of RT-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R05** [text] = Discounts and complimentary → NOWHERE
+- **Category of RT-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R06** [text] = Not-billed KOTs → NOWHERE
+- **Category of RT-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R07** [text] = Room postings → NOWHERE
+- **Category of RT-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R08** [text] = Steward performance → NOWHERE
+- **Category of RT-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R09** [text] = Room service timing → NOWHERE
+- **Category of RT-R10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RT-R10** [text] = GST outlet sales register → NOWHERE
+- **Category of RTS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of RTS-O01** [text] = Printed menu export → NOWHERE
+- **Category of BQ-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-O01** [text] = Proposal / quotation → NOWHERE
+- **Category of BQ-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-O02** [text] = Contract → NOWHERE
+- **Category of BQ-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-O03** [text] = Banquet event order (BEO) → NOWHERE
+- **Category of BQ-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-O04** [text] = BEO change notice → NOWHERE
+- **Category of BQ-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-O05** [text] = Banquet GST invoice → NOWHERE
+- **Category of BQ-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R01** [text] = Banquet revenue → NOWHERE
+- **Category of BQ-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R02** [text] = Pipeline and conversion → NOWHERE
+- **Category of BQ-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R03** [text] = Venue utilisation → NOWHERE
+- **Category of BQ-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R04** [text] = Covers and average spend → NOWHERE
+- **Category of BQ-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R05** [text] = Advances and outstanding → NOWHERE
+- **Category of BQ-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R06** [text] = Events this week / BEO status → NOWHERE
+- **Category of BQ-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R07** [text] = Cancellations → NOWHERE
+- **Category of BQ-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQ-R08** [text] = Sales executive performance → NOWHERE
+- **Category of BQS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of BQS-O01** [text] = Banquet kit → NOWHERE
+- **Category of PR-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-O01** [text] = Request for Quotation → NOWHERE
+- **Category of PR-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-O02** [text] = Purchase Order PO-2026-00311 → NOWHERE
+- **Category of PR-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-O03** [text] = Comparative Statement → NOWHERE
+- **Category of PR-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R01** [text] = Purchase Register → NOWHERE
+- **Category of PR-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R02** [text] = Pending PRs and POs → NOWHERE
+- **Category of PR-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R03** [text] = Price Trend → NOWHERE
+- **Category of PR-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R04** [text] = Vendor Performance → NOWHERE
+- **Category of PR-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R05** [text] = Spend vs Budget → NOWHERE
+- **Category of PR-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R06** [text] = Approval Turnaround → NOWHERE
+- **Category of PR-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of PR-R07** [text] = Rate Contract Compliance → NOWHERE
+- **Category of ST-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-O01** [text] = Goods Received Note GRN-2026-0 → NOWHERE
+- **Category of ST-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-O02** [text] = Issue Slip SI-2026-0391 → NOWHERE
+- **Category of ST-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-O03** [text] = Return to Vendor Note RTV-2026 → NOWHERE
+- **Category of ST-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R01** [text] = Stock Summary → NOWHERE
+- **Category of ST-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R02** [text] = Consumption by Department → NOWHERE
+- **Category of ST-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R03** [text] = GRN Register → NOWHERE
+- **Category of ST-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R04** [text] = Expiry and Slow-moving → NOWHERE
+- **Category of ST-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R05** [text] = Variance (Verification) → NOWHERE
+- **Category of ST-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R06** [text] = Reorder Report → NOWHERE
+- **Category of ST-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ST-R07** [text] = Stores Cash Book Report → NOWHERE
+- **Category of AC-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-O01** [text] = Voucher Print → NOWHERE
+- **Category of AC-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-O02** [text] = Ledger / Trial Balance Prints → NOWHERE
+- **Category of AC-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-O03** [text] = Fixed Asset Schedule → NOWHERE
+- **Category of AC-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R01** [text] = Trial Balance Report → NOWHERE
+- **Category of AC-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R02** [text] = General Ledger Report → NOWHERE
+- **Category of AC-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R03** [text] = Day, Cash and Bank Books → NOWHERE
+- **Category of AC-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R04** [text] = Department Revenue and Expense → NOWHERE
+- **Category of AC-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R05** [text] = Suspense and Unmapped → NOWHERE
+- **Category of AC-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R06** [text] = Fixed Asset Register and Depre → NOWHERE
+- **Category of AC-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AC-R07** [text] = Voucher Register with Approval → NOWHERE
+- **Category of ACS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of ACS-O01** [text] = Chart of Accounts (print) → NOWHERE
+- **Category of AN-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R05** [text] = Collections and outstanding → NOWHERE
+- **Category of CC-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-O01** [text] = Recipe Card – Karimeen pollich → NOWHERE
+- **Category of CC-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R01** [text] = Daily F&B Cost Report → NOWHERE
+- **Category of CC-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R02** [text] = Monthly F&B Cost Report → NOWHERE
+- **Category of CC-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R03** [text] = Consumption Variance Report → NOWHERE
+- **Category of CC-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R04** [text] = Beverage Variance Report → NOWHERE
+- **Category of CC-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R05** [text] = Wastage and Staff Meals Report → NOWHERE
+- **Category of CC-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R06** [text] = Menu Engineering Report → NOWHERE
+- **Category of CC-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of CC-R07** [text] = Expense vs Budget Report → NOWHERE
+- **Category of FN-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-O01** [text] = Statement of Account – Infopar → NOWHERE
+- **Category of FN-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-O02** [text] = Receipt → NOWHERE
+- **Category of FN-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-O03** [text] = Debit Note → NOWHERE
+- **Category of FN-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-O04** [text] = Payment Advice → NOWHERE
+- **Category of FN-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-O05** [text] = Bank Reconciliation Statement → NOWHERE
+- **Category of FN-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R01** [text] = Debtor Ageing → NOWHERE
+- **Category of FN-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R02** [text] = Collections → NOWHERE
+- **Category of FN-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R03** [text] = City Ledger Transfers → NOWHERE
+- **Category of FN-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R04** [text] = Creditor Ageing → NOWHERE
+- **Category of FN-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R05** [text] = Bills Passed / Pending → NOWHERE
+- **Category of FN-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R06** [text] = Payments Register → NOWHERE
+- **Category of FN-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R07** [text] = Bank Book and BRS → NOWHERE
+- **Category of FN-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R08** [text] = Petty Cash Register → NOWHERE
+- **Category of FN-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of FN-R09** [text] = Cash Flow Forecast → NOWHERE
+- **Category of TX-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-O01** [text] = GSTR-1 JSON / Excel → NOWHERE
+- **Category of TX-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-O02** [text] = 26Q / 24Q Return Data → NOWHERE
+- **Category of TX-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-O03** [text] = ITC Mismatch Letter → NOWHERE
+- **Category of TX-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R01** [text] = GST Outward Summary by Rate an → NOWHERE
+- **Category of TX-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R02** [text] = GST Inward and ITC → NOWHERE
+- **Category of TX-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R03** [text] = HSN / SAC Summary → NOWHERE
+- **Category of TX-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R04** [text] = E-invoice Exceptions → NOWHERE
+- **Category of TX-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R05** [text] = TDS Deducted and Deposited → NOWHERE
+- **Category of TX-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R06** [text] = TDS Receivable Reconciliation → NOWHERE
+- **Category of TX-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TX-R07** [text] = GST Ledger vs Register Reconci → NOWHERE
+- **Category of TXS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of TXS-O01** [text] = Tax Configuration Summary → NOWHERE
+- **Category of HR-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-O01** [text] = Payslip – Meera Nathan → NOWHERE
+- **Category of HR-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-O02** [text] = Bank Salary File → NOWHERE
+- **Category of HR-O03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-O03** [text] = Letters → NOWHERE
+- **Category of HR-O04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-O04** [text] = Statutory Files → NOWHERE
+- **Category of HR-O05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-O05** [text] = Form 16 Data → NOWHERE
+- **Category of HR-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R01** [text] = Headcount and Attrition → NOWHERE
+- **Category of HR-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R02** [text] = Attendance and Absenteeism → NOWHERE
+- **Category of HR-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R03** [text] = Overtime → NOWHERE
+- **Category of HR-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R04** [text] = Leave Balances → NOWHERE
+- **Category of HR-R05** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R05** [text] = Payroll Register → NOWHERE
+- **Category of HR-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R06** [text] = Salary Cost by Department (USA → NOWHERE
+- **Category of HR-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R07** [text] = Statutory Register → NOWHERE
+- **Category of HR-R08** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R08** [text] = Advances Outstanding → NOWHERE
+- **Category of HR-R09** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R09** [text] = Document Expiry → NOWHERE
+- **Category of HR-R10** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HR-R10** [text] = Joiners and Exits → NOWHERE
+- **Category of HRS-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of HRS-O01** [text] = Salary Structure Sheet → NOWHERE
+- **Category of AN-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-O01** [text] = Flash report (print) → NOWHERE
+- **Category of AN-O02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-O02** [text] = Manager's report (print) → NOWHERE
+- **Category of AN-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R01** [text] = Flash report → NOWHERE
+- **Category of AN-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R02** [text] = Manager's report → NOWHERE
+- **Category of AN-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R03** [text] = Statistics → NOWHERE
+- **Category of DA-O01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of DA-O01** [text] = Management Briefing → NOWHERE
+- **Category of DA-R01** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of DA-R01** [text] = Approval Register → NOWHERE
+- **Category of DA-R02** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of DA-R02** [text] = Approval Turnaround → NOWHERE
+- **Category of DA-R03** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of DA-R03** [text] = Overrides and Exceptions → NOWHERE
+- **Category of DA-R04** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of DA-R04** [text] = Alerts Summary → NOWHERE
+- **Category of AN-R06** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R06** [text] = Audit trail set → NOWHERE
+- **Category of AN-R07** [select] {Front office / Reservations / Revenue / Housekeeping / Engineering / F&B / Banquets / Purchase & stores / Finance / Tax} → NOWHERE
+- **Description of AN-R07** [text] = Report usage → NOWHERE
+
+## ans-02-report-access
+
+Table columns: Role; Property scope; Front office; Reservations; Revenue; Housekeeping; Engineering; F&B; Banquets; Purchase & stores; Finance; Tax; HR; Management; Audit; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Role *** [select] {General Manager / Financial Controller / Front Office Manager / Revenue Manager / Executive Housekeeper / Chief Engineer / F&B Manager / HR Manager / } → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
+- **Property scope *** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Level for the Management category *** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Property scope of General Manager** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **General Manager – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **General Manager – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Financial Controller** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Financial Controller – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Financial Controller – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Front Office Manager** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Front Office Manager – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Front Office Manager – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Revenue Manager** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Revenue Manager – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Revenue Manager – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Executive Housekeeper** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Executive Housekeeper – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Executive Housekeeper – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Chief Engineer** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Chief Engineer – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Chief Engineer – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of F&B Manager** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **F&B Manager – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **F&B Manager – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of HR Manager** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **HR Manager – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **HR Manager – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Director of Sales** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Director of Sales – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Director of Sales – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Internal Auditor** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Internal Auditor – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Internal Auditor – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Property scope of Owner** [select] {Own property / Selected properties / All properties} → NOWHERE
+- **Owner – Front office** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Reservations** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Revenue** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Housekeeping** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Engineering** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – F&B** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Banquets** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Purchase & stores** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Finance** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Tax** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – HR** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Management** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+- **Owner – Audit** [select] {Run, schedule, export / Run and export / Run only / No access} → NOWHERE
+
+## ans-03-distribution-and-default-schedules
+
+Table columns: List; Members; People; External emails; Report; Frequency; Time; Format; On; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **List name *** [text] = Spa list → reservation:1
+- **Members *** [text] = Spa Manager, Executive Houseke → front-desk:6, reservation:3, setup:3, analytics-and-reports:2, hr-and-payroll:2, tax-setup:2
+- **External emails** [text] → NOWHERE
+- **List** [text] = Flash list → user-and-access-management:203, front-desk:40, front-desk-setup:28, reservation:19, housekeeping:18, housekeeping-setup:17
+- **Members of Flash list** [text] = General Manager, Resident Mana → NOWHERE
+- **External emails of Flash list** [text] = owner@zenokochi.example → NOWHERE
+- **Members of Management list** [text] = General Manager, Resident Mana → NOWHERE
+- **External emails of Management list** [text] → NOWHERE
+- **Members of Night audit pack list** [text] = Financial Controller, Income a → NOWHERE
+- **External emails of Night audit pack list** [text] → NOWHERE
+- **Members of Owner list** [text] = General Manager → NOWHERE
+- **External emails of Owner list** [text] = owner@zenokochi.example, accou → NOWHERE
+- **Report** [text] = Flash report → hr-and-payroll:202, front-desk:53, user-and-access-management:52, restaurant-pos:27, housekeeping:26, analytics-and-reports:19
+- **Frequency of Flash report** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
+- **Time of Flash report** [time] = 07:30 → NOWHERE
+- **List of Flash report** [select] {Flash list / Management list / Night audit pack list / Owner list} → NOWHERE
+- **Format of Flash report** [select] {PDF / Excel / PDF, link / Link} → NOWHERE
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Frequency of Manager's report** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
+- **Time of Manager's report** [time] = 08:00 → NOWHERE
+- **List of Manager's report** [select] {Flash list / Management list / Night audit pack list / Owner list} → NOWHERE
+- **Format of Manager's report** [select] {PDF / Excel / PDF, link / Link} → NOWHERE
+- **Frequency of Night audit pack** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
+- **Time of Night audit pack** [time] = 03:15 → NOWHERE
+- **List of Night audit pack** [select] {Flash list / Management list / Night audit pack list / Owner list} → NOWHERE
+- **Format of Night audit pack** [select] {PDF / Excel / PDF, link / Link} → NOWHERE
+- **Frequency of Monthly owner pack** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
+- **Time of Monthly owner pack** [time] = 09:00 → NOWHERE
+- **List of Monthly owner pack** [select] {Flash list / Management list / Night audit pack list / Owner list} → NOWHERE
+- **Format of Monthly owner pack** [select] {PDF / Excel / PDF, link / Link} → NOWHERE
+- **Frequency of Weekly cost control pack** [select] {Daily / After night audit / Weekly – Monday / Monthly – 3rd / Monthly – 5th} → NOWHERE
+- **Time of Weekly cost control pack** [time] = 09:00 → NOWHERE
+- **List of Weekly cost control pack** [select] {Flash list / Management list / Night audit pack list / Owner list} → NOWHERE
+- **Format of Weekly cost control pack** [select] {PDF / Excel / PDF, link / Link} → NOWHERE
+
+## ans-04-layouts-and-branding
+
+Table columns: Layout; Paper; Contents; Status; When; Who; What; Old → new
+
+- **Hotel name in the header *** [text] = The Zeno Kochi → NOWHERE
+- **Address *** [text] = Bristow Road, Willingdon Islan → hr-and-payroll:189, lost-and-found:18, front-desk:15, property-administration:10, front-desk-setup:7, integrations:6
+- **GSTIN · PAN *** [text] = 32AACCE1226H1Z9 · AACCE1226H → purchase-setup:1
+- **Telephone · email *** [text] = +91 484 266 8888 · reservation → NOWHERE
+- **Logo *** [file] → property-administration:8, purchase:4, front-desk-setup:3, common:1, mis-and-budgeting-setup:1, owner-app-and-multi-property-setup:1
+- **Paper *** [select] {A4 portrait / A4 landscape} → lost-and-found:7, purchase:4, stores-setup:4, front-desk-setup:3, common:2, engineering-and-maintenance:2
+- **Footer *** [text] = The Zeno Kochi · Confidential  → front-desk-setup:1, mis-and-budgeting-setup:1, property-administration:1, restaurant-pos-setup:1
+- **Confidentiality note *** [textarea] = This report contains guest and → mis-and-budgeting-setup:1
+
+## ans-05-data-sets-and-export-rules
+
+Table columns: Data set; Fields allowed; Roles; On; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Data set *** [text] = Spa bookings → owner-app-and-multi-property:6, user-and-access-management:2, analytics-and-reports:1
+- **Fields allowed *** [text] = treatment, therapist, date, am → NOWHERE
+- **Roles *** [text] = General Manager, Spa Manager → user-and-access-management:223, front-desk-setup:6, housekeeping-setup:4, analytics-and-reports-setup:3, front-desk:3, housekeeping:3
+- **Fields of Reservations** [text] = booking no., guest, dates, roo → NOWHERE
+- **Roles of Reservations** [text] = General Manager, Revenue Manag → NOWHERE
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Fields of Stays** [text] = stay, room, nights, ADR, reven → NOWHERE
+- **Roles of Stays** [text] = General Manager, Revenue Manag → NOWHERE
+- **Fields of Folio postings** [text] = date, charge code, department, → NOWHERE
+- **Roles of Folio postings** [text] = General Manager, Financial Con → NOWHERE
+- **Fields of POS checks** [text] = outlet, table, items, covers,  → NOWHERE
+- **Roles of POS checks** [text] = General Manager, F&B Manager,  → NOWHERE
+- **Fields of Purchases** [text] = PR, PO, vendor, item, quantity → NOWHERE
+- **Roles of Purchases** [text] = General Manager, Financial Con → NOWHERE
+- **Fields of Work orders** [text] = WO, asset, trade, priority, ti → NOWHERE
+- **Roles of Work orders** [text] = General Manager, Chief Enginee → NOWHERE
+- **Fields of Attendance** [text] = employee no., date, shift, hou → NOWHERE
+- **Roles of Attendance** [text] = General Manager, HR Manager → NOWHERE
+- **PDF** [checkbox] = PDF → user-and-access-management:221, hr-and-payroll:213, general-ledger:116, stores-and-inventory:80, purchase:42, engineering-and-maintenance:39
+- **Excel** [checkbox] = Excel → user-and-access-management:222, general-ledger:111, stores-and-inventory:79, cost-control:32, purchase:28, receivables-payables-and-banking:26
+- **CSV** [checkbox] = CSV → front-desk-setup:11, front-desk:6, reservation:6, analytics-and-reports:3, property-administration:2, receivables-payables-and-banking:2
+- **Guest data export needs the General Manager's permission for each expo** [checkbox] → NOWHERE
+- **Watermark user and time on exported PDFs** [checkbox] → NOWHERE
+- **Largest export (rows) *** [number] = 50000 → NOWHERE
+- **Every export is written to the audit log** [select] {Always (cannot be switched off)} → mis-and-budgeting:11, analytics-and-reports:1

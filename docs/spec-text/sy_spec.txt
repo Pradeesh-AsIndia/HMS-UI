@@ -1,0 +1,833 @@
+HOTEL PMS / HMS
+
+System & Audit Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      System & Audit Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   SY
+Module group:  Super Admin
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                           System & Audit Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Data request . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Guest asks to erase their data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    SY-01 System Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    SY-02 Audit Log Search . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    SY-03 Retention Schedules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    SY-04 Privacy Centre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    SY-05 Backups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    SY-06 Scheduled Jobs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    SY-07 Licence & Releases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    SY-08 Announcements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 2 of 19
+                                                                                                                           System & Audit Module - Functional Specification
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 19
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 3 of 19
+                                                                   System & Audit Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the System & Audit module of Super Admin: the central audit log (who did
+what, when, from where, old and new values) and its search; data retention and privacy controls (DPDP
+Act 2023: consent records, data access and erasure requests, retention schedules, masking); backups
+and restore tests; system health (jobs, queues, storage); scheduled jobs registry; licence and version
+information; release notes and maintenance windows; system-wide notifications and announcements;
+and support ticket links.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (System & Audit Module)                          Out of scope (other modules, interfaces only)
+
+System dashboard (health, jobs, storage, backups,         User permissions (User & Access Management)
+licence)
+
+Audit log search across modules with drill-down and       Integration logs (Integrations)
+export
+
+Data retention schedules by data type and legal
+requirement
+
+Privacy: consent records, guest / employee data requests
+(access, correction, erasure), masking rules, breach
+register
+
+Backups: schedule, status, restore tests
+
+Scheduled jobs registry (night audit tasks, schedulers,
+monitors) with run history
+
+Licence, version, release notes; maintenance windows
+
+System announcements to users
+
+Support tickets (link to CM-04 / CM-P11)
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     SY-nn main screens; SY-nn-n sub-screens (tabs, steps, panels); SY-Pnn pop-up windows; SY-Xnn
+                background (off-screen) processes; SY-Rnn reports; SY-Onn outputs (prints, PDFs, messages).
+                Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+                                                     Page 4 of 19
+                                                            System & Audit Module - Functional Specification
+
+Role                     Typical person          Main use of the module
+                                                 All system screens
+Super Administrator      IT / vendor             Privacy requests, retention, breach register
+
+Data Protection Officer  FC / GM nominee         Audit log search (read-only)
+/ Privacy Owner
+                                                 Dashboard, approvals of erasure and retention changes
+Internal / external      Audit
+auditor
+
+GM                       General Manager
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+All modules              Write audit events; follow retention and masking rules.
+
+User & Access            Login and permission events.
+Management (LG)
+
+Integrations (IN)        Message log retention.
+
+Analytics & Reports      Audit trail reports use this log.
+(AN-08)
+
+                                             Page 5 of 19
+                                                                System & Audit Module - Functional Specification
+
+2. Screen Inventory
+
+The System & Audit Module has 8 main screens, 3 sub-screens, 0 pop-up windows, 5 background
+processes and 7 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen               Type          Purpose                                      Opened from
+SY-01    System Dashboard     Dashboar      Health of the system.                        Menu
+                              d
+SY-02    Audit Log Search     List          Search every audited action across           Menu
+                                            modules.
+SY-03    Retention Schedules  Setup list    How long each kind of data is kept and       Menu
+                                            what happens after.
+SY-04    Privacy Centre       List / Form   Consents, data requests and breach           SY-01
+                                            register.
+SY-04-1  Requests tab         Tab           Data requests                                SY-04
+SY-04-2  Consents tab         Tab           Consent records                              SY-04
+SY-04-3  Breach register tab  Tab           Incidents                                    SY-04
+SY-05    Backups              List          Backup schedule, results and restore tests.  SY-01
+SY-06    Scheduled Jobs       List          All automatic jobs and their run history.    SY-01
+SY-07    Licence & Releases   View          Licence, version and maintenance.            SY-01
+SY-08    Announcements        List / Form   Messages shown to users on login or as       SY-07
+                                            banners.
+
+2.1 Background (off-screen) processes
+
+Code     Process              Runs when                What it does
+SY-X01   Audit writer                                  Writes append-only audit records with hash chaining
+                              Every audited action in
+                              every module
+
+SY-X02   Retention runner     Nightly                  Deletes / anonymises / archives data past retention
+                                                       (after approval of the schedule)
+
+SY-X03   Backup service       Continuous / daily       Backups, off-site copies, alerts on failure
+
+SY-X04   Job scheduler        Schedules                Runs all scheduled jobs; records history; alerts on
+                                                       failure
+
+SY-X05   Health monitor       Every minute             Service checks; alerts
+
+2.2 Outputs and reports
+
+Code     Name                 Content                                          Format / filters
+SY-O01   Audit extract        Filtered audit log                               PDF / Excel
+                                                                               PDF
+SY-O02   Data access report   One person's data across modules                 PDF
+
+SY-O03   Backup and restore   --                                               Report: Period
+                                                                               Report: Period
+         report                                                                Report: Period
+                                                                               Report: Period
+SY-R01   Audit summary        Actions by type, module, user
+
+SY-R02   Privacy requests     Received, closed on time
+
+SY-R03   Job failures         --
+
+SY-R04   Backup compliance    --
+
+                                            Page 6 of 19
+                                                                                                                           System & Audit Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the System & Audit Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                            Figure 1. System & Audit Module screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Dashboard           SY-01   System health
+
+Audit Log           SY-02   Search
+
+Retention           SY-03   Retention schedules
+
+Privacy             SY-04   Requests, consents, breaches
+
+Backups             SY-05   Backups and restore tests
+
+Jobs                SY-06   Scheduled jobs
+
+Licence & Releases  SY-07   Licence, versions, maintenance
+
+Announcements       SY-08   Messages to users
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                                    Page 7 of 19
+                                                                               System & Audit Module - Functional Specification
+
+4. Workflows
+
+4.1 Data request
+
+Status                                                 Figure 2. Data request  Set by  Can move to
+Received   Meaning                                                             DPO     Verified
+Verified   Logged                                                              DPO     Fulfilled, Rejected
+Fulfilled  Identity checked                                                    DPO     Closed
+Rejected   Done within time                                                    DPO     Closed
+Closed     Not possible (legal hold) with reason                               DPO     --
+           Ended
+
+4.2 Guest asks to erase their data
+
+                                                                  Figure 3. Guest asks to erase their data
+
+1. The request is recorded with identity verification (SY-04).
+2. The system lists the person's data across modules and the legal retention that applies (e.g. invoices 8
+
+     years, Form C records).
+3. Data without legal need is erased or anonymised after approval; legal records are kept with restricted
+
+     access; marketing consent is withdrawn.
+4. The guest is answered within the time limit; the request is closed.
+
+Screen path: SY-04  SY-O02  SY-X02
+
+                                                                                         Page 8 of 19
+                                                               System & Audit Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+SY-01 System Dashboard
+
+Type             Dashboard
+Purpose          Health of the system.
+Used by          Super Administrator, GM (view)
+Opened from      Menu: Dashboard
+Leads to         SY-05, SY-06, SY-07, SY-04
+
+Item             What it shows / does
+Services         Up / degraded / down for web, mobile API, POS sync, broker, reports
+Jobs             Last night audit run, failed jobs in 24 h
+Storage          Database and file storage use, growth
+Backups          Last backup, last restore test
+Licence          Modules, users, expiry
+Privacy          Open data requests and due dates
+
+Buttons and options (action flow)
+
+                 SY-01 System Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                       Goes to
+Tile click       Opens SY-05, SY-06, SY-07 or SY-04
+                                                                                                    SY-05, SY-06,
+                                                                                                    SY-07, SY-04
+
+Data flow of this screen
+
+Reads            Shows: Services; Jobs; Storage; Backups; Licence; Privacy
+
+Writes           Nothing (view only)
+
+Sends to         SY-05, SY-06, SY-07, SY-04
+
+                                                 Page 9 of 19
+                                                                  System & Audit Module - Functional Specification
+
+SY-02 Audit Log Search
+
+Type             List
+Purpose          Search every audited action across modules.
+Used by          Super Administrator, Auditor, FC
+Opened from      Menu: Audit Log
+
+Field                Type         Req      Rules / validation                              Default / source
+Filters              Mixed        .                                                        Today
+                                  O        Date-time range, user, module, screen code,
+Lines                Display               record (e.g. RES no., folio, PO), action type   --
+                                  A        (create, edit, delete / void, approve, login,
+                                           export, print, setting change)
+
+                                           Time, user, role, device / IP, module, record,
+                                           action, field, old value, new value, reason,
+                                           approver
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                              Goes to
+                                                                                               --
+Open record          Opens the record in its module (permission)                               --
+                                                                                               --
+Export               PDF / Excel (logged)
+
+Record history       Shows all changes of one record in order
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+SY-03 Retention Schedules
+
+Type             Setup list
+
+Purpose          How long each kind of data is kept and what happens after.
+
+Used by          Data Protection Officer, Super Administrator (edit), GM (approve)
+
+Opened from      Menu: Retention
+
+Field                Type         Req      Rules / validation                              Default / source
+Data type            Text         .
+                                  M        Guest profiles, ID document images,             --
+Retention            Number +
+Basis                unit         M        registration cards, Form C data, folios and
+After retention      Text
+                     Dropdown     M        invoices, payments, POS bills, payroll,
+                                  M
+                                           employee documents, CCTV references,
+
+                                           audit logs, integration logs, photos (HK / LF)
+
+                                           e.g. tax / accounting records 8 years; audit --
+                                           log 8 years; ID images as per legal need; HK
+                                           photos 90 days
+
+                                           Law or purpose (GST, Companies Act, Income --
+                                           Tax, Foreigners' registration rules, DPDP)
+
+                                           Delete, Anonymise, Archive                      --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                              Goes to
+                                                                                               --
+Save                 Saves with approval                                                       --
+
+Run preview          Shows what would be removed at next run
+
+                                           Page 10 of 19
+                                                                      System & Audit Module - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Data type; Retention; Basis; After retention
+
+Sends to         --
+
+SY-04 Privacy Centre
+
+Type             List / Form
+
+Purpose          Consents, data requests and breach register.
+
+Used by          Data Protection Officer
+
+Opened from      Menu: Privacy; SY-01
+
+Leads to         SY-O02, SY-04-1, SY-04-2, SY-04-3
+
+Requests (SY-04-1)
+
+Field                Type     Req         Rules / validation                          Default / source
+                              .                                                       --
+Request              Form                 Data principal (guest / employee), type
+                              M           (access, correction, erasure, grievance,
+                                          nominate), received on, due by, identity
+                                          verified, status, response
+
+Consents (SY-04-2)
+
+Field                Type     Req         Rules / validation                          Default / source
+                              .
+Consent records      Display              Purpose (marketing email / WhatsApp / SMS), --
+                              A           given / withdrawn, time, channel (from guest
+                                          profiles)
+
+Breach register (SY-04-3)
+
+Field                Type     Req         Rules / validation                          Default / source
+                              .                                                       --
+Incident             Form                 Date, what happened, data affected, people
+                              C           affected, actions, notification to Data
+                                          Protection Board / CERT-In and affected
+                                          people, dates
+
+Buttons and options (action flow)
+
+                 SY-04 Privacy Centre: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                    Page 11 of 19
+                                                                    System & Audit Module - Functional Specification
+
+Button / option         What happens                                                                 Goes to
+Fulfil access request   Generates a data report of the person across modules (SY-O02)                SY-O02
+Erase / anonymise       Erases or anonymises where no legal retention applies (approval);            --
+                        legal records kept with restriction
+Record breach           Opens a breach record and alerts management                                  --
+
+Sub-screens and pop-ups
+
+Code      Name                       Type          Purpose
+                                     Tab           Data requests
+SY-04-1   Requests tab               Tab           Consent records
+                                     Tab           Incidents
+SY-04-2   Consents tab
+
+SY-04-3   Breach register tab
+
+Data flow of this screen
+
+Reads           Shows: Consent records
+
+Writes          Saves: Request; Incident
+
+Sends to        SY-O02, SY-04-1, SY-04-2, SY-04-3
+
+SY-05 Backups
+
+Type            List
+
+Purpose         Backup schedule, results and restore tests.
+
+Used by         Super Administrator
+
+Opened from     Menu: Backups; SY-01
+
+Field                   Type     Req      Rules / validation                                     Default / source
+Schedule                Display  .
+Results                 Display  A        Continuous database backup, daily full, file --
+Restore tests           Grid              storage daily; retention 30 days; off-site copy
+                                 A
+                                 M        Time, type, size, status, location                     --
+
+                                          Quarterly test: date, restored to, time taken, --
+                                          verified by
+
+Buttons and options (action flow)
+
+                       SY-05 Backups: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                 Goes to
+Record restore test     Adds a test result                                                           --
+Download backup         Super Administrator with GM approval (logged)                                --
+
+                                           Page 12 of 19
+                                                            System & Audit Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Schedule; Results
+
+Writes           Saves: Restore tests
+
+Sends to         --
+
+SY-06 Scheduled Jobs
+
+Type             List
+Purpose          All automatic jobs and their run history.
+Used by          Super Administrator
+Opened from      Menu: Jobs; SY-01
+
+Field                Type     Req          Rules / validation                              Default / source
+Job                  Display  .                                                            --
+                                           Code (e.g. FD-X10 night audit posting,
+                              A            HK-X02, RV-X01, AN-X01, LG-X04, IN-X05),
+                                           schedule, last run, duration, result, next run
+
+Buttons and options (action flow)
+
+                 SY-06 Scheduled Jobs: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                 Goes to
+Run now              Runs a job manually (where allowed)                                          --
+Pause / resume       Pauses a job (not night audit)                                               --
+View log             Shows run output                                                             --
+
+Data flow of this screen
+
+Reads            Shows: Job
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+SY-07 Licence & Releases
+
+Type             View
+Purpose          Licence, version and maintenance.
+Used by          Super Administrator, GM
+Opened from      Menu: Licence & Releases; SY-01
+Leads to         SY-08
+
+Field                Type     Req          Rules / validation                              Default / source
+                              .
+Licence              Display               Properties, modules, user count, valid until    --
+Version              Display  A            Web, mobile apps, POS versions                  --
+
+                              A
+
+                                           Page 13 of 19
+                                                                  System & Audit Module - Functional Specification
+
+Field                   Type     Req  Rules / validation                          Default / source
+                                 .
+Release notes           Display       Changes by release                          --
+Maintenance             Grid     A    Planned windows (outside 23:00-03:00 night  --
+windows                               audit) and notices
+                                 M
+
+Buttons and options (action flow)
+
+                 SY-07 Licence & Releases: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                             Goes to
+                        Sets a window and announcement (SY-08)                                   SY-08
+Schedule
+maintenance
+
+Data flow of this screen
+
+Reads            Shows: Licence; Version; Release notes
+
+Writes           Saves: Maintenance windows
+
+Sends to         SY-08
+
+SY-08 Announcements
+
+Type             List / Form
+Purpose          Messages shown to users on login or as banners.
+Used by          Super Administrator, GM
+Opened from      Menu: Announcements; SY-07
+
+Field                   Type     Req  Rules / validation                          Default / source
+                                 .    --                                          --
+Message / audience      Mixed
+(roles, properties) /            M
+from / to / type
+(banner, login
+pop-up)
+
+Buttons and options (action flow)
+
+                 SY-08 Announcements: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                             Goes to
+Publish                 Shows to the audience                                                    --
+
+                                               Page 14 of 19
+                                         System & Audit Module - Functional Specification
+
+Data flow of this screen
+
+Reads     --
+
+Writes    Saves: Message / audience (roles, properties) / from / to / type (banner, login pop-up)
+
+Sends to  --
+
+                          Page 15 of 19
+                                                          System & Audit Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 4. System & Audit Module data flow with other modules
+
+From              To              Data passed                                    When
+All modules       System & Audit  Audit events                                   Every action
+User & Access     System & Audit  Login events                                   Live
+Management
+System & Audit    All modules     Retention actions, announcements               Nightly / on
+                                                                                 publish
+System & Audit    Analytics &     Audit data for reports                         Live
+                  Reports
+
+Event             Data written                                      Who uses it
+Audited action    Audit record                                      Auditors
+Backup failed     Alert                                             Admin
+Data request due  Alert                                             DPO
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+AuditRecord / RetentionRule / DataRequest / Consent / Breach / Backup / JobRun
+
+System records.
+
+Field             Type            Notes
+
+AuditRecord       record          at, user, role, device, ip, module, screen, record_ref, action, field, old,
+                                  new, reason, approver, hash, prev_hash
+
+RetentionRule     record          data_type, period, basis, action, approved_by
+
+DataRequest       record          person, type, received, due, verified, status, response
+
+Breach            record          date, description, data, people, actions, notifications
+
+JobRun            record          job, started, ended, result, log
+
+                                  Page 16 of 19
+                                                 System & Audit Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01
+       Audit records are append-only and tamper-evident (hash chain); kept at least 8 years (configurable, not
+BR-02  below legal minimum).
+
+BR-03  Personal data are kept only as long as the retention schedule allows; legal retention overrides erasure
+BR-04  requests.
+BR-05
+BR-06  Data requests are answered within the time set by law / policy; identity is verified first.
+
+       Backups daily with off-site copy; restore tested quarterly.
+
+       Maintenance windows avoid the night audit period.
+
+       Security incidents are recorded and reported as required (CERT-In within 6 hours for reportable incidents;
+       Data Protection Board as per DPDP rules).
+
+8. Notifications and Messages
+
+Trigger                     Who is notified      Channel
+Backup / job failure        Super Administrator  In-app, SMS
+Data request due in 3 days  DPO                  In-app
+Breach recorded             GM, DPO              In-app, SMS
+Maintenance announcement    Users in audience    Banner
+
+                            Page 17 of 19
+                                                          System & Audit Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                    Super Admin     DPO             Auditor           GM
+Dashboard
+Audit log search                                       R              --                 
+Retention schedules                                                                      
+Privacy centre                                                         R           Approve
+Backups                                R                               R                 R
+Jobs                                                  --               R                 R
+Licence, announcements                                --              --                 R
+                                                      --              --                 
+
+10. Reports
+
+Code    Report            Content                         Filters / format  Used by
+SY-R01  Audit summary     Actions by type, module, user   Period            Auditors
+SY-R02  Privacy requests  Received, closed on time        Period            DPO
+SY-R03  Job failures      --                              Period            Admin
+SY-R04  Backup            --                              Period            Admin, GM
+        compliance
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Hosting         Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Data stored in India; encryption at rest and in transit; access to production limited and logged.
+
+                                          Page 18 of 19
+                                                        System & Audit Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Who is the privacy owner (DPO)?
+2. Retention periods the hotel wants beyond legal minimums.
+3. Backup location and recovery time objective (proposed RPO 15 min, RTO 4 hours).
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                      Where it comes from           How it is covered here
+Audit log kept 8 years,   Reservation spec NFR (Audit)  SY-X01, BR-01
+cannot be edited                                        SY-02 with LG-11
+Activity log              Presentation slide 16 (LG     SY-03, LG masks
+                          module)
+ID documents encrypted;   Reservation spec NFR, FDS-06  SY-05
+access logged; Aadhaar
+masking                   Reservation spec NFR
+Daily backups; printable
+lists for outages
+
+13.1 Research sources
+
+� Digital Personal Data Protection Act, 2023 (MeitY) - https://www.meity.gov.in/data-protection-framework
+� CERT-In directions on cyber incident reporting - https://www.cert-in.org.in
+
+                          Page 19 of 19
+

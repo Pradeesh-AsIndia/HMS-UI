@@ -1,0 +1,649 @@
+HOTEL PMS / HMS
+
+Stores Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Stores Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   STS (setup for ST)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                           Stores Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Item . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up stores . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    STS-01 Item Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    STS-P01 Item Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    STS-02 Categories & GL Mapping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    STS-03 Units & Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    STS-04 Stores & Sub-stores . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    STS-05 Reorder & Par Levels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    STS-06 Valuation, Tolerances & Close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 15
+
+                                                                                         Page 2 of 15
+                                                           Stores Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Stores Setup module: the item master (shared by Purchase, Stores, Cost
+Control, Minibar, Linen & Amenities and Engineering), item categories and GL mapping, units and
+conversions, stores and department sub-stores, reorder and par levels, batch / expiry settings,
+valuation method, tolerances, numbering and month-close settings.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                     Out of scope (other modules, interfaces only)
+
+ In scope (Stores Setup)                                 Vendors (Purchase Setup); recipes (Cost Control Setup);
+ Item master: code, name, category, unit, purchase unit  GL accounts (General Ledger Setup)
+ and conversion, HSN, tax, batch / expiry, shelf life,
+ preferred vendor, last rate
+
+ Categories and sub-categories with inventory and
+ consumption GL accounts
+
+ Units of measure and conversions
+
+ Stores and department sub-stores (with responsible
+ person)
+
+ Reorder level, minimum, maximum, par per store
+
+ Valuation method and negative stock rule
+
+ Tolerances (receipt, count variance)
+
+ Numbering and month-close settings
+
+1.3 Conventions used in this document
+
+Item             Meaning
+
+Screen code      STS-nn main screens; STS-nn-n sub-screens (tabs, steps, panels); STS-Pnn pop-up windows;
+                 STS-Xnn background (off-screen) processes; STS-Rnn reports; STS-Onn outputs (prints, PDFs,
+                 messages). Codes are proposed and can be renumbered.
+
+Req.             M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                 automatic (system-filled, read-only).
+
+Field types      Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                 Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                 master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                 upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date    The hotel's working date set by the night audit. All "today" checks use the business date, not
+                 the computer clock.
+
+Web app          The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                 and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role                  Typical person                     Main use of the module
+                                                         Items, stores, levels
+Stores Manager        Stores                             Categories, GL mapping, tolerances
+                                                         Valuation, month close
+Cost Controller       Cost control
+
+Financial Controller  Finance
+
+The full permission matrix is in section 9.
+
+                                             Page 3 of 15
+                                                              Stores Setup - Functional Specification
+
+1.5 Related modules
+
+Module                    What is shared
+
+Stores (ST), Purchase     Use the item master.
+(PR), Cost Control (CC),
+Minibar (MB), Linen &
+Amenities (LN),
+Engineering (MT)
+
+General Ledger Setup      GL accounts for categories.
+(ACS)
+
+Tax Setup (TXS)           HSN and GST rates.
+
+                                                Page 4 of 15
+                                                          Stores Setup - Functional Specification
+
+2. Screen Inventory
+
+The Stores Setup has 6 main screens, 0 sub-screens, 1 pop-up windows, 1 background processes and 0
+reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                 Type        Purpose                            Opened from
+STS-01   Item Master            Setup list  Items used across the hotel.       Menu
+STS-P01  Item Form              Pop-up      Create or edit an item.            STS-01
+STS-02   Categories & GL        Setup list  Item categories with GL accounts.  Menu
+         Mapping
+STS-03   Units & Conversions    Setup list  Units of measure.                  Menu
+STS-04   Stores & Sub-stores    Setup list  Stores and department sub-stores.  Menu
+STS-05   Reorder & Par Levels   Setup list  Levels per store and item.         Menu
+STS-06   Valuation, Tolerances  Setup       Valuation and closing rules.       Menu
+         & Close                form
+
+2.1 Background (off-screen) processes
+
+Code     Process                Runs when   What it does
+
+STS-X01 Item validation         Item save   HSN, category, units present; duplicate name warning
+
+                                            Page 5 of 15
+                                                                                                                                           Stores Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Stores Setup connect. The sidebar menu is on the left;
+arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                           Figure 1. Stores Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item          Screen  Sub-items
+
+Items              STS-01  Item master; STS-P01
+
+Categories         STS-02  Categories and GL mapping
+
+Units              STS-03  Units and conversions
+
+Stores             STS-04  Stores and sub-stores
+
+Levels             STS-05  Reorder, min, max, par
+
+Valuation & Close  STS-06  Valuation, tolerances, numbering, close
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 15
+                                                 Stores Setup - Functional Specification
+
+4. Workflows
+
+4.1 Item
+
+                                 Figure 2. Item
+
+Status    Meaning                                Set by          Can move to
+Active    Usable                                 Stores Manager  Inactive
+Inactive  Not for new documents                  Stores Manager  Active
+
+4.2 Setting up stores
+
+1. Categories with GL mapping (STS-02) and units (STS-03) are created first.
+2. Items are imported (STS-01); stores and sub-stores created (STS-04); levels set (STS-05).
+3. Valuation and close settings approved (STS-06); opening stock is entered through a verification
+
+     (ST-07).
+
+Screen path: STS-02  STS-03  STS-01  STS-04  STS-05  STS-06  ST-07
+
+                                 Page 7 of 15
+                                                                          Stores Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+STS-01 Item Master
+
+Type             Setup list
+
+Purpose          Items used across the hotel.
+
+Used by          Stores Manager, Cost Controller
+
+Opened from      Menu: Items
+
+Leads to         STS-P01
+
+Field                  Type      Req  Rules / validation                           Default / source
+                                 .
+Item code / name       Text      M    Unique code                                  --
+                       Dropdown  M    STS-02                                       --
+Category /
+sub-category           Dropdown  M    e.g. purchase case of 24 bottles = 24 units  --
+                       / Number
+Stock unit / purchase  Lookup    M    Tax Setup                                    --
+unit / conversion      Toggle    O    --                                           Food: On
+
+HSN / tax class        Number    O    --                                           --
+                       Lookup /  O    --                                           --
+Batch / expiry         Display
+tracked                Dropdown  O    Dry, Chilled, Frozen, Bar, Engineering       --
+                       Toggle    M    --                                           On
+Shelf life (days)
+
+Preferred vendor /
+last rate
+
+Storage
+
+Active
+
+Buttons and options (action flow)
+
+                 STS-01 Item Master: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                             Goes to
+Add item               Opens STS-P01 Item Form                                                  STS-P01
+Import                 Imports from Excel                                                       --
+
+Sub-screens and pop-ups
+
+Code      Name                   Type             Purpose
+                                 Pop-up           Create or edit an item
+STS-P01   Item Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Item code / name; Category / sub-category; Stock unit / purchase unit / conversion; HSN /
+                 tax class; Batch / expiry tracked; Shelf life (days); Preferred vendor / last rate; Storage...
+
+Sends to         STS-P01
+
+                                                  Page 8 of 15
+                                                                            Stores Setup - Functional Specification
+
+STS-P01 Item Form
+
+Type             Pop-up
+Purpose          Create or edit an item.
+Used by          Stores Manager
+Part of          STS-01 Item Master
+Opened from      STS-01
+
+Field                Type        Req      Rules / validation                              Default / source
+Fields               Form        .        As listed on the parent screen                  --
+
+                                 M                                                             Goes to
+                                                                                               --
+Buttons and options (action flow)                                                              --
+
+Button / option      What happens
+
+Save                 Saves the record
+
+Cancel               Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Fields
+
+Sends to         --
+
+STS-02 Categories & GL Mapping
+
+Type             Setup list
+Purpose          Item categories with GL accounts.
+Used by          Cost Controller
+Opened from      Menu: Categories
+
+Field                Type        Req      Rules / validation                              Default / source
+Category             Text        .                                                        --
+                                 M        Food (meat, seafood, vegetables, fruits,
+Inventory GL /       Lookup               dairy, grocery), Beverage (soft, liquor, beer,  --
+consumption GL                   M        wine), Tobacco, Housekeeping supplies,          --
+Cost type                                 Guest amenities, Linen, Engineering spares,
+                                          Printing & stationery, Fuel
+
+                                          ACS chart of accounts
+
+                     Dropdown M           Food cost, Beverage cost, Operating
+                                          supplies, Repairs & maintenance
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                         Goes to
+                                                                                          --
+Add                  Adds a row                                                           --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Category; Inventory GL / consumption GL; Cost type
+
+Sends to         --
+
+                                            Page 9 of 15
+                                                                     Stores Setup - Functional Specification
+
+STS-03 Units & Conversions
+
+Type              Setup list
+Purpose           Units of measure.
+Used by           Stores Manager
+Opened from       Menu: Units
+
+Field                 Type           Req   Rules / validation                             Default / source
+Unit                  Text           .                                                    --
+Conversion            Grid           M     kg, g, litre, ml, nos, bottle, case, packet,   --
+                                           dozen, box
+                                     O     From  to factor                                     Goes to
+                                                                                               --
+Buttons and options (action flow)                                                              --
+
+Button / option       What happens
+
+Add                   Adds a row
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Unit; Conversion
+
+Sends to          --
+
+STS-04 Stores & Sub-stores
+
+Type              Setup list
+Purpose           Stores and department sub-stores.
+Used by           Stores Manager
+Opened from       Menu: Stores
+
+Field                 Type           Req   Rules / validation                             Default / source
+Store                 Text           .                                                    --
+                                     M     Main store, Kitchen store, Bar store, Minibar
+Type                  Dropdown             store, Engineering store, Housekeeping /       --
+Responsible           Lookup         M     linen store                                    --
+Tracked as stock      Toggle         M     Main, Sub-store (department)                   Main: On
+                                     M     --
+                                           Sub-store stock tracked, or issues expensed
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                        Goes to
+                                                                                          --
+Add                   Adds a row                                                          --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Store; Type; Responsible; Tracked as stock
+
+Sends to          --
+
+                                           Page 10 of 15
+                                                                                   Stores Setup - Functional Specification
+
+STS-05 Reorder & Par Levels
+
+Type               Setup list
+Purpose            Levels per store and item.
+Used by            Stores Manager
+Opened from        Menu: Levels
+
+Field                  Type        Req         Rules / validation                         Default / source
+Store × item           Grid        .                                                      --
+Lead time (days)       Number      M           Reorder level, minimum, maximum, par (for  --
+                                               outlet / bar)
+                                   O           --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               --
+Add                    Adds a row                                                              --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Store × item; Lead time (days)
+
+Sends to           --
+
+STS-06 Valuation, Tolerances & Close
+
+Type               Setup form
+Purpose            Valuation and closing rules.
+Used by            Financial Controller, Cost Controller
+Opened from        Menu: Valuation & Close
+
+Field                  Type        Req         Rules / validation                         Default / source
+                                   .
+Valuation method       Radio       M           Weighted average, FIFO                     Weighted average
+Negative stock         Radio       M           Block, Allow with warning                  Block
+Receipt tolerance      Number      M           --                                         0
+(%)
+Count variance         Number      M           --                                         1
+tolerance (%)
+Numbering              Text        M           MR, GRN, ISS, TRF, RTV, ADJ series         --
+Month close day        Number
+                                   M           Day of next month by which the close is done 5
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               --
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Valuation method; Negative stock; Receipt tolerance (%); Count variance tolerance (%);
+                   Numbering; Month close day
+
+Sends to           --
+
+                                                   Page 11 of 15
+                                                                         Stores Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                    Figure 3. Stores Setup data flow with other modules
+
+From                To                 Data passed                                       When
+General Ledger      Stores Setup       GL accounts                                       On change
+Setup
+Tax Setup           Stores Setup       HSN, tax classes                                  On change
+Stores Setup                           Items, units, stores, levels                      On save
+                    Stores, Purchase,
+                    Cost Control,
+                    Minibar, Linen,
+                    Engineering
+
+Event               Data written                                     Who uses it
+Item saved          Item                                             All users of items
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Item / Category / Unit / Store / Level
+
+Inventory masters.
+
+Field               Type               Notes
+
+Item                record             code, name, category, units, conversion, hsn, tax_class, batch,
+                                       shelf_life, vendor, storage, active
+
+Category            record             name, parent, inventory_gl, consumption_gl, cost_type
+
+Store               record             name, type, responsible, tracked
+
+Level               record             store, item, reorder, min, max, par, lead_time
+
+                                        Page 12 of 15
+                                                                             Stores Setup - Functional Specification
+
+7. Business Rules
+
+No.      Rule
+BR-01    Item codes are unique and never reused.
+BR-02    Every item category maps to inventory and consumption GL accounts.
+BR-03    Valuation method changes only at financial year start.
+
+8. Notifications and Messages
+
+Trigger            Who is notified                                           Channel
+--                 --                                                        --
+
+                   Page 13 of 15
+                                                     Stores Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action               Stores Mgr      Cost Ctrl       Fin. Ctrl       Admin
+Items
+Categories and GL                                                 R               
+Stores and levels                 R                                               
+Valuation and close                               R               R               
+                                  R               R                               
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Item list, stores, valuation method, GL mapping.
+
+                                     Page 14 of 15
+                                             Stores Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                  Where it comes from    How it is covered here
+Stores and inventory  Presentation slide 13  ST uses STS
+
+                      Page 15 of 15
+

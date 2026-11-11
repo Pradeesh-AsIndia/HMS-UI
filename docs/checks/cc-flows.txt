@@ -1,0 +1,13 @@
+# CC F1 – python tools/flow-check.py docs/checks/cc-flows.txt
+F1a Setup to recipes: /cost-control-setup/ccs-01-targets-and-tolerances/ -> /cost-control/cc-02-recipe-cards/ -> #cc-p01-rc-karimeen
+F1b Recost all: /cost-control/cc-01-cost-control-dashboard/ -> /cost-control/cc-02-recipe-cards/#recosted
+F1c New recipe: /cost-control/cc-02-recipe-cards/ -> #cc-p01 -> #added
+F1d Recipe card print: /cost-control/cc-02-recipe-cards/ -> /cost-control/cc-o01-recipe-card/rc-stew.html -> #exported
+F1e Daily cost: /cost-control/cc-01-cost-control-dashboard/ -> /cost-control/cc-03-daily-fandb-cost/ -> #day-1020 -> #finalised
+F1f Credits: /cost-control/cc-03-daily-fandb-cost/ -> /cost-control/cc-07-wastage-staff-meals-and-transfers/ -> #ap-0167
+F1g Reject a credit: /cost-control/cc-07-wastage-staff-meals-and-transfers/ -> #rj-0166
+F1h Variance drill-down: /cost-control/cc-01-cost-control-dashboard/ -> /cost-control/cc-05-consumption-variance/#drill-st-msf-011 -> #saved
+F1i Monthly cost: /cost-control/cc-07-wastage-staff-meals-and-transfers/ -> /cost-control/cc-04-monthly-fandb-cost/ -> #posted
+F1j Beverage count: /cost-control/cc-04-monthly-fandb-cost/ -> /cost-control/cc-06-beverage-control/ -> #count -> #counted
+F1k Menu engineering and expenses: /cost-control/cc-06-beverage-control/ -> /cost-control/cc-08-menu-engineering/ -> /cost-control/cc-09-expense-analysis/ -> #dd-5101
+F1l Reports: /cost-control/cc-03-daily-fandb-cost/ -> /cost-control/cc-r01-daily-fandb-cost/ -> #exported

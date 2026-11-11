@@ -1,0 +1,11 @@
+# HRS – HR & Payroll Setup workflows (Part F) – python tools/flow-check.py docs/checks/hrs-flows.txt
+F1a Registrations: /hr-and-payroll-setup/hrs-01-establishment/ -> /hr-and-payroll-setup/hrs-01-establishment/#added -> /hr-and-payroll-setup/hrs-01-establishment/#saved
+F1b hrs-02-organisation: /hr-and-payroll-setup/hrs-01-establishment/ -> /hr-and-payroll-setup/hrs-02-organisation/ -> /hr-and-payroll-setup/hrs-02-organisation/#added
+F1c hrs-03-pay-components-and-structures: /hr-and-payroll-setup/hrs-02-organisation/ -> /hr-and-payroll-setup/hrs-03-pay-components-and-structures/ -> /hr-and-payroll-setup/hrs-03-pay-components-and-structures/#added
+F1d hrs-04-statutory-settings: /hr-and-payroll-setup/hrs-03-pay-components-and-structures/ -> /hr-and-payroll-setup/hrs-04-statutory-settings/ -> /hr-and-payroll-setup/hrs-04-statutory-settings/#saved
+F1e hrs-05-shifts-and-attendance: /hr-and-payroll-setup/hrs-04-statutory-settings/ -> /hr-and-payroll-setup/hrs-05-shifts-and-attendance/ -> /hr-and-payroll-setup/hrs-05-shifts-and-attendance/#added
+F1f hrs-06-leave-and-holidays: /hr-and-payroll-setup/hrs-05-shifts-and-attendance/ -> /hr-and-payroll-setup/hrs-06-leave-and-holidays/ -> /hr-and-payroll-setup/hrs-06-leave-and-holidays/#added
+F1g hrs-07-overtime-advances-and-approvals: /hr-and-payroll-setup/hrs-06-leave-and-holidays/ -> /hr-and-payroll-setup/hrs-07-overtime-advances-and-approvals/ -> /hr-and-payroll-setup/hrs-07-overtime-advances-and-approvals/#added
+F1h hrs-08-documents-templates-and-numbering: /hr-and-payroll-setup/hrs-07-overtime-advances-and-approvals/ -> /hr-and-payroll-setup/hrs-08-documents-templates-and-numbering/ -> /hr-and-payroll-setup/hrs-08-documents-templates-and-numbering/#added
+F1i Structure sheet: /hr-and-payroll-setup/hrs-03-pay-components-and-structures/ -> /hr-and-payroll-setup/hrs-o01-salary-structure-sheet/ -> #exported
+F1j CTC preview: /hr-and-payroll-setup/hrs-03-pay-components-and-structures/ -> #preview

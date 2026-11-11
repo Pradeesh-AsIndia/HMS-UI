@@ -1,4 +1,4 @@
-/* hks-01-housekeeping-setup-home.css: Housekeeping Setup Home – progress band, setup cards, go-live checks and the import pop-up. Built on the shared setup-home styles in css/aviv/fds.css. */
+/* hks-01-housekeeping-setup-home.css: Housekeeping Setup Home – progress band, setup cards, go-live checks and the import pop-up. Built on the shared setup-home styles in css/zeno/fds.css. */
 
 /* progress band */
 .hks-top {
@@ -157,7 +157,6 @@
 
 .hks-check--fail {
   background: var(--warn-bg);
-  box-shadow: inset 3px 0 0 var(--st-cancelled);
 }
 
 .hks-check--fail .hks-check__i {
@@ -208,4 +207,60 @@ body:has(#validated:target) .hks-ready {
   .hks-top {
     grid-template-columns: 1fr;
   }
+}
+
+/* hero design: the shapes are here, every colour is a --hx-* variable of setup-home.css, so the hero follows the colour theme and the
+   Light / Dark banner setting like the hero of every other setup module (data-tone="dark" on the section) */
+.sh__hero[data-code="HKS-01-progress"] .sh__hero-main {
+  color: var(--hx-fg);
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__ring {
+  width: 72px;
+  height: 72px;
+  box-shadow: 0 10px 20px -12px rgb(0 0 0 / 0.5);
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__ring::after {
+  inset: 7px;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__ring-num {
+  font-size: 19px;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__ring-sub {
+  margin-top: 0;
+  font-size: 8.5px;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__stats {
+  display: flex;
+  gap: 8px;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__stat {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__stat-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__stat-txt {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sh__hero[data-code="HKS-01-progress"] .sh__stat-txt b {
+  font-size: 18px;
 }

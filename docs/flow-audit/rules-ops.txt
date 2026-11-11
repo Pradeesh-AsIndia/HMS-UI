@@ -1,0 +1,445 @@
+# Front Desk, Housekeeping and department setups → their operating screens and shared modules.
+# ---- FDS Front Desk Setup
+FDS-02 | Room status list | fd-06, fd-32, hk-02, rs-09 | t | vacant|occupied
+FDS-02 | Inspection required before Ready | hk-08, fd-06 | t | inspect
+FDS-02 | Out of order reason mandatory | hk-11, fd-06 | ft | reason
+FDS-03 | Floors and blocks | fd-06, hk-02, rs-09 | ft | floor
+FDS-03 | Feature category / feature | fd-06, rs-09, fd-09, hk-03 | t | feature|balcony|view
+FDS-03 | Upsell charge per night | fd-03 | t | upsell|upgrade charge
+FDS-04 | Early check-in from / charge | fd-03, fd-08 | t | early check-in
+FDS-04 | Late check-out until / charge | fd-14, fd-15, fd-08 | t | late check-out
+FDS-04 | Grace minutes | fd-03 | t | grace
+FDS-04 | Day-use window | fd-04, fd-08 | t | day.use
+FDS-04 | Minimum age of primary guest | fd-03, fd-04 | t | \b18\b|minimum age
+FDS-04 | House policy text | fd-o01, fd-03 | t | house (rule|polic)
+FDS-04 | Max guests per room enforced | fd-03, fd-04 | t | max(imum)? (\d )?(guests|occupancy|adults)|up to \d
+FDS-04 | Queue rooms | fd-02, hk-14 | t | queue
+FDS-04 | Notify guest when room is ready | fd-02, hk-14 | t | notify|room is ready|room ready
+FDS-04 | Upgrade needs reason | fd-03, fd-09 | ft | reason
+FDS-04 | Keys per room | fd-03 | t | key
+FDS-04 | Deposit rule by type | fd-03, fd-04 | t | deposit
+FDS-04 | Incidental deposit | fd-03, fd-04 | t | incidental
+FDS-04 | Pre-authorisation | fd-03, fd-08, fd-15 | t | pre-?auth
+FDS-04 | Cancel check-in window | fd-07 | t | cancel check-in|undo check-in
+FDS-04 | Reinstate check-out | fd-14 | t | reinstate
+FDS-04 | Post-stay charges | fd-34 | t | post-stay|late charge
+FDS-04 | Feedback at check-out | fd-15, fd-38 | t | feedback
+FDS-05 | Card title and numbering | fd-o01 | t | registration card|GRC|REG
+FDS-05 | House rules text | fd-o01 | t | house rule
+FDS-05 | Data consent text | fd-o01, fd-03 | t | consent
+FDS-05 | Guest photo | fd-o01, fd-03 | t | photo
+FDS-05 | Form III section | fd-o01, fd-o08 | t | form (iii|c)
+FDS-06 | ID types | fd-03, fd-04, rs-18 | ot | aadhaar|passport
+FDS-06 | Masking rule | fd-o01, fd-03, rs-18 | t | x{2,}|•{2,}|last 4|masked
+FDS-06 | Retention of ID images | sy-03 | t | retention|retain|keep
+FDS-07 | e-FRRO accommodation ID | fd-20, fd-o08 | t | frro
+FDS-07 | Departure report due | fd-20, fd-21 | t | departure report|24 hours|form c
+FDS-07 | Block check-out if not submitted | fd-15, fd-14, fd-20 | t | form c|form iii|arrival report
+FDS-08 | Charge code | fd-08, fd-37, acs-03, fds-29, rts-02, las-04, mbs-02 | t | \bRM\b|\bBF\b|LND|\bMB\b|TRV|SPA-|ROOM
+FDS-08 | SAC / HSN | fd-o03, txs-03 | t | SAC|HSN|9963|9963\d
+FDS-08 | Default bill window | fd-08 | t | window
+FDS-08 | Revenue type | fds-29, fd-21, an-03 | t | revenue
+FDS-08 | Allow paying at the outlet | rt-05 | t | direct|outlet|settle
+FDS-09 | Allowance codes | fd-08, fd-22 | ot | allowance
+FDS-09 | Paid-out codes | fd-13, fd-o06 | t | paid.?out
+FDS-09 | Maximum per transaction | fd-13 | t | max|limit
+FDS-09 | Receipt mandatory | fd-13 | t | receipt|bill
+FDS-10 | Bill windows | fd-08, fd-15, fd-o02 | t | window
+FDS-10 | Routing templates | fd-08, fd-03, rs-05 | t | routing|route
+FDS-10 | Paymaster types | fd-33 | t | paymaster
+FDS-11 | Supplier legal / GSTIN | fd-o03, fd-o04 | t | GSTIN
+FDS-11 | Invoice series | fd-16, fd-o03 | t | INV|invoice no
+FDS-11 | Credit note series | fd-16, fd-o04 | t | CN-|credit note no|credit note number
+FDS-11 | Receipt series | fd-o05 | t | R[CT]+-|receipt no
+FDS-11 | Advance receipt series | fd-o16, fd-35 | t | AR-|ADV|advance receipt
+FDS-11 | Paid-out voucher series | fd-o06 | t | PO-|PV-|voucher no
+FDS-11 | Place of supply rule | fd-o03 | t | place of supply
+FDS-11 | Reverse charge statement | fd-o03 | t | reverse charge
+FDS-11 | E-invoicing + QR | fd-o03, tx-06 | t | IRN|QR
+FDS-11 | Terms and declaration | fd-o03 | t | declar|terms
+FDS-12 | Payment modes | fd-08, fd-18, fd-35, fd-36, rs-10 | ot | cash
+FDS-12 | Card types | fd-08 | t | visa|card type|mastercard
+FDS-12 | Card machines (TID) | fd-08, fd-18 | t | terminal|TID|machine|EDC
+FDS-12 | Card last 4 digits | fd-08, rs-10 | t | last 4
+FDS-13 | Counters | fd-18, fd-36, fd-o17 | t | counter|Front Desk 1
+FDS-13 | Shifts | fd-18, fd-o18 | t | shift
+FDS-13 | Opening float | fd-18, fn-08, fns-02 | t | float
+FDS-13 | Blind cash count | fd-18 | t | blind|count
+FDS-13 | Denominations | fd-18, fd-o17 | t | ₹500|500|denomination
+FDS-13 | Variance allowed | fd-18 | t | variance|difference
+FDS-14 | FX licence no | fd-o07, fd-19 | t | licen[cs]e|authoris
+FDS-14 | Passport mandatory | fd-19 | ft | passport
+FDS-14 | Limit per stay (USD) | fd-19 | t | limit
+FDS-14 | Encashment certificate numbering | fd-19, fd-o07 | t | certificate
+FDS-14 | Rate per currency | fd-19, fd-08 | t | USD
+FDS-15 | Lock system | fd-03, fd-06, in-0 | t | lock|key card
+FDS-15 | Max keys | fd-03 | t | key
+FDS-15 | Mobile key | fd-03 | t | mobile key
+FDS-16 | Devices (scanner, printer) | fd-03, fd-04 | t | scan
+FDS-17 | Request types | fd-11 | ot | housekeeping|maintenance|towel
+FDS-17 | Severity | fd-11 | t | severity|minor|major
+FDS-17 | Escalation levels | fd-11 | t | escalat
+FDS-17 | Compensation allowed | fd-11 | t | compensat
+FDS-17 | Guest callback | fd-11 | t | callback
+FDS-18 | Wake-up alert and retry | fd-12, fd-o09 | t | wake-up
+FDS-18 | Recurring wake-up | fd-12 | t | recurring|every day|daily
+FDS-19 | Room move reason | fd-09 | o | .
+FDS-19 | Early departure reason | fd-10 | ot | early departure|change of plan
+FDS-19 | Rate change reason | fd-07 | o | .
+FDS-19 | Reason note required | fd-09, fd-10 | ft | note|remark
+FDS-20 | Audit steps / checks | fd-21 | t | check
+FDS-20 | Report pack keep/download | fd-21 | t | download|pack
+FDS-21 | Outlets and timings | fd-o10, fd-01 | t | Travancore
+FDS-21 | Wi-Fi network | fd-o10, fd-01 | t | wi-?fi
+FDS-21 | Local information | fd-30, fd-01 | t | local|tour|attraction
+FDS-21 | Emergency contacts | fd-01, cm-04 | t | contact|extension|ext\.
+FDS-22 | Allowance limit | fd-08, da-03 | t | limit|allowance
+FDS-22 | Refund limit | fd-15, fd-08 | t | refund
+FDS-22 | Paid-out limit | fd-13 | t | limit
+FDS-22 | Cash difference limit | fd-18 | t | difference|variance
+FDS-22 | Free upgrade limit | fd-03, fd-09 | t | upgrade
+FDS-22 | Dirty room override | fd-03 | t | dirty
+FDS-22 | Check-in without deposit | fd-03 | t | deposit
+FDS-22 | Credit limit override | fd-08, fd-07 | t | credit limit
+FDS-22 | Re-open settled bill | fd-16, fd-34 | t | re-?open
+FDS-22 | Escalation time | da-03, fd-08 | t | escalat|approval
+FDS-23 | Report distribution | fd-22, fd-21 | t | sent|email|e-mail|distribution
+FDS-24 | Lost and found numbering | fd-23, lf-02, fd-o11 | t | LF-
+FDS-24 | Luggage tag numbering | fd-24, fd-o12 | t | tag
+FDS-24 | Luggage free days, charge | fd-24 | t | free|charge
+FDS-24 | Locker number, charge | fd-25, fd-o13 | t | locker
+FDS-25 | Visiting hours | fd-26 | t | visiting hours|hours
+FDS-25 | Visitor ID | fd-26 | ft | ID
+FDS-25 | Pass numbering | fd-26, fd-o14 | t | pass
+FDS-25 | Max visitors, overdue alert | fd-26 | t | overdue|max
+FDS-25 | Log book categories | fd-27 | ot | .
+FDS-26 | Transport vendors | fd-30, fd-o15 | t | vendor|driver|cab|taxi
+FDS-26 | Guest prices | fd-30, fd-o15 | t | ₹|price
+FDS-26 | Tours | fd-30 | t | tour
+FDS-27 | Programme and tiers | fd-31, rs-18, rs-05, fd-02 | t | Zeno Club|gold
+FDS-27 | Member number | fd-31, rs-18 | t | member|ZC-
+FDS-27 | Enrolment at desk | fd-31 | t | enrol
+FDS-27 | Priority in assignment | rs-09, rs-25 | t | Zeno Club|priority
+FDS-28 | Online check-in | fd-29, fd-02, rs-11 | t | online check-in
+FDS-28 | Accept ID upload / pay online | fd-29 | t | ID|pay
+FDS-29 | Finance account code | fd-21, ac-02, fd-37 | t | account|\b\d{4}\b
+FDS-29 | Cost centre | ac-02, ac-06 | t | department|cost cent
+# ---- HKS Housekeeping Setup
+HKS-02 | Status list and rules | hk-02, hk-03, fd-06, fd-32 | t | dirty|clean|inspected
+HKS-02 | Pickup status | hk-02, fd-06 | t | pickup
+HKS-02 | Occupied Inspected | hk-08, hk-02 | t | inspect
+HKS-02 | Spot-check rate | hk-08, hk-09 | t | spot
+HKS-02 | Who can change status | hk-03, hk-02 | t | status
+HKS-03 | Sections | hk-02, hk-04, hk-05, hk-07 | t | section|S-?\d
+HKS-03 | Credits full house | hk-04, hk-18 | t | credit
+HKS-04 | Staff, role, skill | hk-04, hk-05, hk-07, hk-20, hr-03 | t | attendant
+HKS-04 | Shifts | hk-07, hk-05, hk-18 | t | shift|morning
+HKS-04 | Languages | hk-04 | t | language|malayalam
+HKS-04 | Agency staff | hk-07 | t | agency
+HKS-05 | Task type credits | hk-04, hk-05, hk-20 | t | credit
+HKS-05 | Standard minutes | hk-06, hk-20, hk-r06 | t | minutes|min\b|standard
+HKS-05 | Extra credits (VIP / extra bed) | hk-04 | t | VIP
+HKS-05 | Linen change every, towels | hk-06, ln-0 | t | linen
+HKS-06 | Deep cleaning jobs and cycle | hk-16, hk-r09 | t | deep
+HKS-06 | Needs room out of service | hk-16, hk-11 | t | out of service
+HKS-07 | Public areas + QR | hk-15, hk-o07 | t | lobby
+HKS-07 | Schedules, photo | hk-15 | t | photo|schedule
+HKS-08 | Checklists + pass mark | hk-09, hk-08 | t | pass|score
+HKS-08 | Critical items | hk-09, hk-o06 | t | critical
+HKS-09 | Room standards | hk-03, hk-06, ln-03 | t | towel|standard|linen
+HKS-09 | VIP amenities | hk-23, fd-02, rt-06 | t | amenit|VIP
+HKS-09 | Turndown | hk-13, hk-o02 | t | turndown
+HKS-10 | Max credits, floors | hk-04 | t | credit|max
+HKS-10 | Language match | hk-04 | t | language
+HKS-11 | Discrepancy / reason codes | hk-10, hk-11, hk-17 | ot | .
+HKS-12 | Keys | hk-22, hk-r12 | t | key
+HKS-13 | Cleaning steps | hk-06 | t | step|tick|bath|bed
+HKS-14 | Minibar / laundry / found from app | hk-06 | t | minibar|laundry|found|work order
+HKS-15 | DND + green choice | hk-12, hk-r11 | t | DND|do not disturb
+HKS-15 | Green choice reward | hk-12 | t | green
+HKS-16 | Floor plans | hk-02 | t | plan|floor
+HKS-17 | Alerts and escalation | hk-01, da-05 | t | alert
+# ---- LAS Laundry Setup
+LAS-02 | Service types (express, same-day) | la-02, la-03, la-o01 | t | express
+LAS-02 | Cut-off time | la-02, la-03, la-05 | t | cut-?off|\d\d:\d\d
+LAS-03 | Item + price | la-03, la-o01 | t | shirt
+LAS-04 | Charge code | la-03, la-o01, fd-08, acs-03 | t | LND|laundry
+LAS-05 | Liability limit + terms | la-03, la-o01, las-o01 | t | liabil|limit|not responsible
+LAS-06 | Vendor rate card | la-08, la-o03, pr-08 | t | rate|vendor
+LAS-07 | Machines | la-07, la-10, mt-07 | t | machine|washer|AS-LDY
+LAS-08 | Wash programmes | la-07 | t | programme
+LAS-08 | Chemical dose | la-07, st-0 | t | chemical|detergent
+LAS-09 | Linen exchange locations | la-06, la-o05 | t | location|floor|pantry
+LAS-10 | Order number format | la-02, la-o01 | t | LN?D?-?\d|LO-|order
+LAS-10 | Challan number format | la-08, la-o03 | t | challan|DC-
+LAS-10 | Guest departing alert | la-01, fd-14 | t | depart
+# ---- MBS Minibar Setup
+MBS-02 | Items and prices | mb-02, mb-03, mb-o01, fd-08 | t | water|minibar
+MBS-02 | Store item link | st-06, mb-05, mb-04 | t | ST-|store
+MBS-02 | Charge code | mb-03, mb-o01, fd-08 | t | \bMB\b|minibar
+MBS-03 | Layouts and par | mb-02, mb-04, mb-o02, mb-o03 | t | par
+MBS-04 | Grace / late charge | mb-03, fd-14 | t | late|grace|minibar
+MBS-04 | Departure check | mb-02, fd-14, hk-06 | t | departure|minibar
+MBS-04 | Write-off limit | mb-03 | t | write.?off|waive|limit
+MBS-05 | Complimentary rules | mb-02, mb-03 | t | complimentary|comp\b
+MBS-06 | Min max stock | mb-05, st-06 | t | min|reorder
+MBS-06 | Expiry warning | mb-06 | t | expir
+MBS-06 | Count frequency | mb-08, mb-o03 | t | count
+MBS-07 | Auto-lock, alcohol-free | mb-07 | t | lock|alcohol
+# ---- LNS Linen Setup
+LNS-02 | Linen items | ln-02, ln-03, la-06, hk-06, ln-05 | t | bed sheet|towel
+LNS-02 | Wash life | ln-05, la-06 | t | wash.?life|wash
+LNS-02 | Unit cost | ln-05, ln-11 | t | ₹|cost
+LNS-03 | Amenity items | ln-04, ln-09, hks-13 | t | shampoo|soap
+LNS-04 | Stock locations | ln-02, ln-03, ln-06 | t | pantry|linen room
+LNS-05 | Par levels | ln-03, ln-07, ln-o01 | t | par
+LNS-05 | Reorder point, lead time | ln-07, st-06 | t | reorder|lead
+LNS-06 | Discard reasons | ln-05, ln-o03 | t | stain|tear|worn
+LNS-06 | Count frequency, tolerance | ln-06 | t | count|variance
+LNS-07 | Uniform items | ln-10, la-09 | t | uniform
+LNS-07 | Entitlement + replacement | ln-10 | t | entitle|replace
+LNS-07 | Lost-uniform deduction | ln-10, hr-09, hr-08 | t | deduct|uniform
+# ---- LFS Lost & Found Setup
+LFS-02 | Categories | lf-02, lf-03, lf-04, fd-23 | t | electronics|jewellery|mobile
+LFS-02 | Retention | lf-03, lf-07, lf-06 | t | retention|retain|due|kept
+LFS-02 | Value class | lf-02, lf-08 | t | valuable
+LFS-03 | Storage locations | lf-02, lf-06, lf-08 | t | store room|bin|safe
+LFS-04 | Disposal methods | lf-07, lf-o03 | t | donat|destroy|auction
+LFS-05 | Verification | lf-03, lf-o02 | t | verif|ID
+LFS-05 | Courier partners | lf-03 | t | blue dart|dtdc|courier
+LFS-05 | Handling fee | lf-03, fd-08 | t | handling|courier
+LFS-06 | Templates | lf-03, lf-o04 | t | item found|message
+LFS-06 | Numbering | lf-02, lf-04, fd-23 | t | LF-2026|LR-2026
+# ---- MTS Engineering Setup
+MTS-02 | Trades | mt-02, mt-04, mts-04 | t | electrical|plumbing
+MTS-02 | Problem codes + priority | mt-03, mt-02, hk-03, fd-11 | t | problem|AC not cooling|priority|leak
+MTS-03 | SLA | mt-02, mt-03, mt-13 | t | SLA|due|response
+MTS-03 | Hold reasons (guest asked to wait, DND, parts) | mt-03 | t | waiting parts|DND|on hold|hold
+MTS-04 | Technicians | mt-02, mt-03, mt-12 | t | Rajeev|Manoj|Sajan
+MTS-04 | Labour rate | mt-03, mt-o01 | t | labou?r
+MTS-05 | Locations | mt-03, mt-07, mt-02 | t | lobby|main kitchen|DG room
+MTS-06 | Assets | mt-07, mt-08, mt-05, mt-03 | t | AS-|DG set
+MTS-06 | AMC link | mt-08, mt-10 | t | AMC
+MTS-06 | Fixed asset link | mt-08, ac-09 | t | fixed asset|FA-
+MTS-06 | Warranty | mt-08 | t | warranty
+MTS-07 | PM schedules | mt-05, mt-o03, mts-o02 | t | schedule|PM
+MTS-07 | Checklist with normal range | mt-05, mt-o03 | t | range|checklist
+MTS-08 | Guest room PM | mt-06, rs-17, fd-06 | t | room PM|guest room|PM
+MTS-09 | Meters + tariff | mt-09 | t | KSEB|tariff
+MTS-09 | Meter threshold | mt-09 | t | abnormal|threshold
+MTS-10 | Contracts | mt-10, pr-08 | t | contract|AMC
+MTS-11 | Compliance items | mt-11, tx-0 | t | fire|licen[cs]e|compliance|GST
+MTS-12 | Contractor job limit | mt-03, da-03 | t | contractor|approval
+# ---- RTS Restaurant POS Setup
+RTS-02 | Outlets | rt-01, rt-02, rt-03, rt-05, rt-09, rt-10, rt-11, fd-08, cc-03, kts-01 | t | Travancore|\bTRV\b
+RTS-02 | Hours / meal periods | rt-01, fd-o10, fds-21 | t | breakfast|\d\d:\d\d
+RTS-02 | Licence no | rt-o02, mt-11 | t | FSSAI|licen[cs]e
+RTS-02 | Room posting | rt-05, rt-06 | t | room post|post to room
+RTS-03 | Menu items | rt-03, rt-06, rt-07, kt-02, kt-05, cc-02, cc-08 | t | appam|karimeen|masala|chicken
+RTS-03 | Veg / non-veg | rt-03, kt-02 | t | veg
+RTS-03 | Allergens | rt-03, kt-02 | t | nut|gluten|allerg
+RTS-03 | Tax class / HSN | rt-o02, rt-05, tx-02 | t | HSN|SAC|CGST
+RTS-03 | Station | rt-03, kt-02, rt-o01 | t | hot kitchen|station|tandoor
+RTS-03 | Recipe link | cc-02, rts-03 | t | REC-
+RTS-03 | Available today | rt-03, kt-05 | t | available|86
+RTS-04 | Modifiers | rt-03, kt-02, rt-o01 | t | spice|modifier|medium
+RTS-05 | Price levels | rt-03, rt-06 | t | happy hour|price level|room service
+RTS-06 | Sections and tables | rt-02, rt-08, rt-03 | t | table|T\d
+RTS-07 | Printers / KOT routing | rt-o01, rt-03 | t | KOT
+RTS-08 | Discounts + limits | rt-05, cc-07, rt-11 | t | discount|complimentary
+RTS-09 | Payment modes per outlet | rt-05, rt-10 | t | card
+RTS-09 | Tips | rt-05, rt-10 | t | tip
+RTS-10 | Invoice series | rt-05, rt-o02, rt-10 | t | TRV/|TRV-|INV|invoice|bill no
+RTS-10 | Opening float | rt-10, rt-01, fn-08 | t | float
+RTS-10 | Service charge | rt-05, rt-o02 | t | service charge
+RTS-10 | Day close time | rt-10 | t | day close
+# ---- KTS Kitchen Display Setup
+KTS-01 | Stations | kt-02, kt-04, rt-o01, rts-07 | t | hot kitchen|tandoor|grill
+KTS-02 | Routing | kt-02, kt-03 | t | expo|station
+KTS-03 | Amber / red timers | kt-02, kt-08 | t | amber|red|late|min
+KTS-03 | Target minutes by course | kt-08 | t | target|starter|main
+KTS-03 | Recall window | kt-07 | t | recall
+# ---- BQS Banquet Setup
+BQS-01 | Venues + capacity | bq-02, bq-03, bq-05, bq-06, bq-o01, rs-14 | t | Periyar
+BQS-01 | Set-up styles | bq-02, bq-05, bq-06 | t | theatre|classroom|rounds|set.?up
+BQS-01 | Buffers | bq-03 | t | buffer|set.?up
+BQS-02 | Sessions | bq-02, bq-03, bq-05 | t | lunch|dinner|hi-tea
+BQS-02 | Rental rates | bq-02, bq-05, bq-o01, bq-08 | t | rental|hall
+BQS-02 | Muhurtham / weekend day type | bq-02, bq-05, bq-03 | t | muhurtham|weekend
+BQS-03 | Packages + per-plate | bq-02, bq-05, bq-o01, cc-02, kt-06 | t | package|per plate|menu
+BQS-03 | Minimum pax | bq-02, bq-05 | t | min|pax
+BQS-04 | Extras | bq-05, bq-o01, bq-08 | t | stage|DJ|LED|extra
+BQS-04 | Outside vendor fee | bq-05, bq-08 | t | vendor
+BQS-05 | Advance instalments | bq-05, bq-o02 | t | advance|instal
+BQS-05 | Option period | bq-03, bq-02, bq-04, bq-05 | t | option
+BQS-05 | Guarantee cut-off | bq-05, bq-06, kt-06 | t | guarantee
+BQS-05 | Over-set | bq-06, bq-05 | t | over-?set|set for
+BQS-05 | Cancellation charges | bq-05, bq-o02 | t | cancellation
+BQS-06 | Proposal / contract text | bq-o01, bq-o02 | t | proposal|contract
+BQS-06 | BEO recipients | bq-06, bq-o03 | t | recipient|acknowledg|kitchen|engineering
+BQS-07 | Numbering (EVT, BEO) | bq-04, bq-06, bq-08 | t | EVT-|BEO-|BQ
+BQS-07 | Charge code + SAC | bq-08, bq-o05, acs-03 | t | SAC|BANQ|banquet
+# ---- PRS Purchase Setup
+PRS-01 | Vendor | pr-06, pr-07, pr-05, st-03, fn-05, tx-03, la-08, mt-10 | t | V-10\d\d|vendor
+PRS-01 | Vendor GSTIN | pr-o02, fn-05, tx-03 | t | GSTIN
+PRS-01 | PAN, TDS section | fn-05, tx-07 | t | PAN|TDS|194
+PRS-01 | Bank details | fn-06, fn-o04 | t | IFSC|bank
+PRS-01 | MSME | pr-o02, fn-05, fn-09 | t | MSME
+PRS-01 | Payment terms | pr-07, pr-o02, fn-05 | t | net \d|days|terms
+PRS-01 | Vendor status (hold, blacklist) | pr-05, pr-06 | t | on hold|blacklist|approved
+PRS-02 | Vendor categories | prs-01 | t | fresh produce|dairy|category
+PRS-03 | Approval matrix | pr-03, pr-04, pr-07, da-03 | t | level|approver
+PRS-03 | Delegate | pr-04, da-07 | t | delegate
+PRS-04 | Minimum quotations | pr-05, pr-03 | t | quot
+PRS-04 | Price tolerance | pr-07, st-03 | t | tolerance
+PRS-04 | GRN over-receipt tolerance | st-03 | t | tolerance|over-?receipt
+PRS-05 | Terms on PO | pr-o02 | t | delivery|rejection|quality
+PRS-05 | Numbering | pr-02, pr-06, pr-o02 | t | PR-2026|PO-2026
+# ---- STS Stores Setup
+STS-01 | Item master | st-02, st-03, st-04, st-06, pr-03, pr-07, mbs-02, lns-02, cc-02, mt-03 | t | ST-[A-Z]+-\d|item
+STS-01 | Stock / purchase unit + conversion | st-03, pr-07, st-06 | t | unit|\bkg\b
+STS-01 | HSN + tax | pr-o02, st-o01, tx-03 | t | HSN
+STS-01 | Batch and expiry | st-03, st-06 | t | batch|expiry
+STS-01 | Preferred vendor | pr-05, pr-03, st-06 | t | vendor|preferred
+STS-02 | Categories | st-06, mbs-02, lns-03 | t | category
+STS-02 | GL mapping | ac-02, st-10 | t | \b[1-6]\d{3}\b
+STS-03 | Units | st-03, st-06 | t | litre|\bkg\b
+STS-04 | Stores | st-02, st-04, st-05, st-06, st-07, ln-08, mb-05 | t | main store|kitchen store|store
+STS-05 | Reorder levels | st-06, st-01, pr-10 | t | reorder|minimum|below
+STS-06 | Valuation | st-06, st-10 | t | weighted|average|rate
+STS-06 | Block negative issue | st-04 | t | block|available|stock
+STS-06 | Count variance | st-07 | t | variance
+STS-06 | Series formats | st-03, st-04, st-05, st-09 | t | GRN-|ISS-|TRF-|MR-
+STS-06 | Month close day | st-10 | t | close
+# ---- CCS Cost Control Setup
+CCS-01 | Cost targets | cc-01, cc-03, cc-04 | t | target
+CCS-01 | Tolerance | cc-05 | t | tolerance|variance
+CCS-02 | Yield | cc-02, cc-o01 | t | yield
+CCS-03 | Credit types | cc-07, cc-04 | t | staff meal|credit
+CCS-04 | Peg and bottle sizes | cc-06 | t | peg|30 ml
+CCS-05 | Periods | cc-04, cc-03 | t | period|Oct
+CCS-05 | Store mapping | cc-04, cc-05 | t | kitchen store|bar store|store
+# ---- FNS Finance Setup
+FNS-01 | Bank accounts | fn-06, fn-07, fn-04, ac-03 | t | HDFC
+FNS-01 | Bank GL account | fn-07, ac-06 | t | \b1\d{3}\b
+FNS-01 | Statement import format | fn-07 | t | import|statement
+FNS-01 | Payment file format | fn-06 | t | file|bank file
+FNS-01 | Settlement of card / UPI | fn-07, fd-18 | t | card|UPI
+FNS-02 | Cash and imprest | fn-08, st-08 | t | imprest|petty|float
+FNS-02 | Limit + custodian | fn-08 | t | limit|custodian
+FNS-03 | Credit terms and limit | fn-02, fn-03, rs-19, fd-17 | t | credit limit|credit
+FNS-03 | Warn / block | fn-02, rs-05, fd-17, rs-19 | t | hold|block|warn
+FNS-03 | Dunning steps | fn-03 | t | reminder|dunning|follow
+FNS-04 | Tolerances | fn-05 | t | tolerance|match
+FNS-04 | Payment approvers | fn-06, da-03 | t | approv
+FNS-04 | Payment run day | fn-06 | t | payment run|run
+FNS-05 | Credit note limits | fn-03 | t | credit note
+FNS-05 | Series | fn-04, fn-06, fn-o02 | t | RCT-|PAY-|series
+FNS-06 | Opening balances | ac-07 | t | opening
+# ---- ACS General Ledger Setup
+ACS-01 | Chart of accounts | ac-04, ac-06, ac-07, ms-05, acs-03, fns-01 | t | \b[1-6]\d{3}\b
+ACS-01 | USALI line | ms-05, ac-07, mss-01 | t | USALI|rooms|department
+ACS-02 | Departments | ac-04, ac-06, ms-03, ms-05, acs-03 | t | department|rooms|F&B
+ACS-03 | Posting rules | ac-02, fd-21, fds-29 | t | account|posting
+ACS-04 | Voucher types + limits | ac-03, ac-04 | t | journal|payment|contra
+ACS-04 | Attachment required above | ac-04 | t | attach
+ACS-04 | Periods | ac-10, ac-11 | t | period|lock
+ACS-05 | Asset classes | ac-09, ac-o03 | t | building|plant|furniture
+ACS-05 | Export mapping | ac-12 | t | tally|export
+# ---- TXS Tax Setup
+TXS-01 | GST registrations | tx-02, tx-04, fd-o03, rt-o02, bq-o05, pr-o02 | t | 32AACCE1226H1Z9
+TXS-02 | Tax classes | tx-02, tx-03, sts-01, rts-03, fds-08 | t | GST|CGST|tax
+TXS-03 | HSN / SAC | tx-02, fd-o03, st-o01, rt-o02, bq-o05 | t | HSN|SAC|996
+TXS-04 | Room slabs | rss-06, fd-o03 | t | 7,?500|5 ?%|18 ?%
+TXS-04 | Blocked credits | tx-03, tx-05 | t | blocked|ineligible|17\(5\)|ITC
+TXS-05 | E-invoice settings | tx-06, fd-16, fd-o03 | t | IRN|IRP|e-invoice
+TXS-06 | TDS sections | tx-07, prs-01, fn-05, hr-09 | t | 194
+TXS-07 | Compliance calendar | tx-01 | t | GSTR|due
+# ---- HRS HR Setup
+HRS-01 | Establishment numbers | hr-10, hr-o04, tx-o02 | t | PF|ESI|TAN
+HRS-02 | Departments | hr-02, hr-05, hr-09, mss-03 | t | front office|housekeeping
+HRS-02 | Designations + grades | hr-02, hr-03, hr-04, hks-04 | t | attendant|grade
+HRS-03 | Pay components | hr-09, hr-o01, hr-03 | t | basic|HRA
+HRS-03 | GL heads | hr-09, acs-03, ac-02 | t | 56\d\d|payroll|salary
+HRS-04 | PF / ESI / PT | hr-10, hr-o01, hr-09 | t | PF|ESI|PT
+HRS-04 | Tax regime | hr-11, hr-03 | t | regime
+HRS-04 | Bonus / gratuity | hr-09, hr-10 | t | bonus|gratuity
+HRS-05 | Shifts | hr-05, hr-06, hks-04, mts-04 | t | morning|M\b|shift
+HRS-05 | Grace, late, half day | hr-06 | t | late|half day
+HRS-05 | Geofence, selfie | hr-06, hr-11 | t | geofence|selfie|phone
+HRS-05 | Minimum staff | hr-05 | t | minimum|short
+HRS-06 | Leave types | hr-07, hr-11, hr-03 | t | casual|CL|EL
+HRS-06 | Holidays | hr-05, hr-06, hr-11 | t | holiday|diwali|onam
+HRS-07 | Overtime | hr-06, hr-09 | t | overtime|OT\b
+HRS-07 | Advances | hr-08, hr-11 | t | advance
+HRS-07 | Approval chain | hr-07, hr-08, da-03 | t | approv
+HRS-08 | Document types | hr-03, hr-04 | t | document|aadhaar|PAN
+HRS-08 | Letter templates | hr-o03 | t | letter
+HRS-08 | Employee number format | hr-02, hr-03 | t | EMP-
+# ---- RVS Revenue Setup
+RVS-01 | Segment groups | rv-02, rv-03, rv-12 | t | segment
+RVS-01 | Channel groups | rv-02, rv-03, an-05 | t | channel|OTA
+RVS-02 | Competitor set | rv-08, rv-11 | t | competitor|Grand|Taj|Marriott|Hyatt|Le Meridien|Crowne
+RVS-02 | Rate shopper | rv-08 | t | shop
+RVS-03 | Events calendar | rv-05, rv-04, hk-18 | t | onam|event|diwali
+RVS-04 | Floor and ceiling | rv-06, rv-11 | t | floor|ceiling
+RVS-05 | Pricing rules | rv-11 | t | rule
+RVS-06 | Forecast method, horizon | rv-04 | t | forecast
+RVS-06 | Group wash | rv-10, rv-04 | t | wash
+RVS-06 | Overbooking suggestion | rv-07, rss-11 | t | overbook
+RVS-07 | KPI definition | rv-01, rv-12 | t | RevPAR|ADR
+RVS-07 | Alerts | rv-01, da-05 | t | alert|parity|pickup
+# ---- DAS Dashboards Setup
+DAS-01 | Approval types | da-03, da-04, da-09 | t | rate override|discount
+DAS-01 | Night routing + escalation | da-03, da-04 | t | escalat
+DAS-01 | Delegation | da-07 | t | delegat
+DAS-02 | Widgets by role | da-01, da-02 | t | occupancy|arrivals
+DAS-03 | KPI targets | da-06, da-02 | t | target
+DAS-04 | Alert rules | da-05 | t | critical|warning
+DAS-04 | Briefing | da-08, da-o01 | t | briefing
+# ---- ANS Analytics Setup
+ANS-01 | Report registry | an-01, an-02 | t | report
+ANS-02 | Report access | an-01, an-02, lg-05 | t | access|role|permission
+ANS-03 | Distribution lists | an-09, fds-23 | t | list|schedule
+ANS-04 | Layout + branding | an-o01, an-o02 | t | The Zeno Kochi
+ANS-05 | Data sets | an-10 | t | data set|reservations
+ANS-05 | Export rules | an-02, an-10 | t | export|watermark
+# ---- MSS MIS Setup
+MSS-01 | Statement lines | ms-05, ms-08, ms-o01 | t | revenue
+MSS-02 | Budget templates + drivers | ms-03, ms-02 | t | driver|method
+MSS-03 | Allocations | ms-05, ms-08 | t | alloc|undistributed|A&G
+MSS-04 | Ratios | ms-07, ms-01 | t | ratio|GOP
+MSS-04 | Budget calendar | ms-02 | t | deadline|milestone|submission
+MSS-05 | Pack sections + recipients | ms-08, ms-o01 | t | section|recipient|cover
+# ---- OWS Owner Setup
+OWS-01 | Property groups | ow-08, ow-09, ow-o01 | t | Kerala|group|Zeno Hotels
+OWS-02 | Owner users | ow-01, lg-02 | t | owner
+OWS-03 | Owner approvals | ow-05, da-03 | t | approv
+OWS-03 | Owner alerts | ow-06 | t | alert
+OWS-04 | App tiles | ow-01 | t | occupancy|ADR
+OWS-05 | Sharing | ow-08, ad-05 | t | shar|group
+OWS-05 | Consolidation currency | ow-08, ow-09 | t | INR|₹
+# ---- Admin: property administration, access, integrations, system
+AD-02 | Property form | ows-01, ow-08, cm-05 | t | Kochi
+AD-03 | Property parameters | rss-02, fds-04 | t | check-in|time zone|currency
+AD-04 | Modules and licence | sy-07, lg-05 | t | licen[cs]e|module
+AD-05 | Common masters | rss-18, in-03 | t | countries|code|state
+AD-06 | Number series | rss-22, fds-11, las-10, fns-05 | t | series|prefix|format
+AD-07 | Template library | rss-21, fd-38, lfs-06 | t | template
+LG-02 | Users | lg-03, rss-24, fd-18, sy-02, cm-05 | t | Vikram|Meera|Anita|user
+LG-04 | Roles | lg-05, lg-06, rss-24, ans-02 | t | front office manager|general manager|FO Manager
+LG-06 | Limits by role | rss-25, fds-22, prs-03, fns-05, acs-04, das-01 | t | limit|level|from
+LG-07 | Login policy | cm-01, lg-03 | t | password|OTP|PIN
+LG-08 | Devices | hks-14, lg-09 | t | device
+IN-02 | Channel manager connection | rss-16, rs-23, rss-02 | t | channel manager
+IN-02 | Payment gateway | rs-10, rss-23 | t | gateway|payment link
+IN-02 | E-invoice connection | tx-06, txs-05 | t | IRP|e-invoice
+IN-02 | Door lock connection | fds-15, fd-03 | t | lock
+IN-02 | Messaging connection | rss-21, fd-38 | t | whatsapp
+IN-03 | Code mappings | rss-16, in-05 | t | mapping|code
+IN-06 | Error queue | in-04, rs-23 | t | error|failed|retry
+SY-02 | Audit log | an-08, hks-o01, fds-o06 | t | old|changed
+SY-03 | Retention schedules | fds-06, rss-02 | t | retention|keep|retain
+SY-04 | Privacy centre | rs-18 | t | privacy|consent|anonymis
+SY-06 | Scheduled jobs | fd-21, an-09 | t | night audit|schedule|scheduled
+SY-08 | Announcements | cm-06, cm-04, da-01 | t | announcement|help|alert

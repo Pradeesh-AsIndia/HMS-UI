@@ -1,0 +1,638 @@
+HOTEL PMS / HMS
+
+Revenue Management Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Revenue Management Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   RVS (setup for RV)
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                   Revenue Management Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Rule / limit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up revenue management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    RVS-01 Segments & Channel Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    RVS-02 Competitor Set & Rate Shopper . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    RVS-03 Events Calendar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    RVS-04 BAR Floors & Ceilings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    RVS-05 Pricing Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    RVS-06 Forecast & Overbooking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    RVS-07 KPIs & Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 15
+
+                                                                                         Page 2 of 15
+                                                           Revenue Management Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Revenue Management Setup module: segments and channel grouping for
+analysis, competitor set and rate shopper connection, BAR floors and ceilings, pricing rules, events
+calendar, forecast settings, overbooking limits, KPI definitions and alert thresholds used by Revenue
+Management (RV).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                      Out of scope (other modules, interfaces only)
+                                                          Rate plans and rate calendar (Reservation Setup)
+ In scope (Revenue Management Setup)
+ Analysis groupings: market segments and channel
+ groups (mapped from RSS codes)
+ Competitor set and rate shopper connection
+ BAR floor and ceiling per room type and season
+ Pricing rules (occupancy, lead time, pickup, competitor
+ triggers) with actions
+ Events and demand calendar master
+ Forecast settings (history window, method, group wash
+ %)
+ Overbooking limits and approval
+ KPI definitions (occupancy basis, revenue net of tax,
+ TRevPAR scope)
+ Alerts and briefing recipients
+
+1.3 Conventions used in this document
+
+Item             Meaning
+
+Screen code      RVS-nn main screens; RVS-nn-n sub-screens (tabs, steps, panels); RVS-Pnn pop-up windows;
+                 RVS-Xnn background (off-screen) processes; RVS-Rnn reports; RVS-Onn outputs (prints, PDFs,
+                 messages). Codes are proposed and can be renumbered.
+
+Req.             M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                 automatic (system-filled, read-only).
+
+Field types      Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                 Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                 master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                 upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date    The hotel's working date set by the night audit. All "today" checks use the business date, not
+                 the computer clock.
+
+Web app          The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                 and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role             Typical person                           Main use of the module
+                                                          All settings
+Revenue Manager  Revenue                                  Approves floors / ceilings, overbooking limits, pricing rules
+                                                          Rate shopper connection
+GM               General Manager
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+                                             Page 3 of 15
+                                                      Revenue Management Setup - Functional Specification
+
+1.5 Related modules
+
+Module              What is shared
+
+Revenue Management  Uses all settings.
+(RV)
+
+Reservation Setup (RSS) Segment, source, channel and rate plan codes mapped here.
+
+                                        Page 4 of 15
+                                                           Revenue Management Setup - Functional Specification
+
+2. Screen Inventory
+
+The Revenue Management Setup has 7 main screens, 0 sub-screens, 0 pop-up windows, 2 background
+processes and 0 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                 Type          Purpose                             Opened from
+RVS-01  Segments & Channel     Setup list    Analysis groupings.                 Menu
+        Groups
+RVS-02                         Setup list    Comp set and shopping.              Menu
+        Competitor Set & Rate
+RVS-03  Shopper                Setup list    Demand events.                      Menu
+RVS-04                         Setup list    Price limits.                       Menu
+RVS-05  Events Calendar        Setup list    Recommendation rules.               Menu
+RVS-06                         Setup list    Forecast and overbooking settings.  Menu
+        BAR Floors & Ceilings
+RVS-07                         Setup list    Definitions and alerts.             Menu
+        Pricing Rules
+
+        Forecast &
+        Overbooking
+
+        KPIs & Alerts
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when     What it does
+
+RVS-X01 Mapping check          Daily         Every RSS segment / channel code mapped to a group
+
+RVS-X02 Setup audit logger     Every change  Old and new values
+
+                                             Page 5 of 15
+                                                                                                                   Revenue Management Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Revenue Management Setup connect. The sidebar
+menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with each
+screen in section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+               Figure 1. Revenue Management Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Groupings      RVS-01  Segments and channel groups
+
+Comp Set       RVS-02  Competitors and rate shopper
+
+Events         RVS-03  Events calendar
+
+Rate Limits    RVS-04  Floors and ceilings
+
+Pricing Rules  RVS-05  Rules
+
+Forecast &     RVS-06  Forecast and overbooking settings
+Overbooking
+
+KPIs & Alerts  RVS-07  Definitions and alerts
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                              Page 6 of 15
+                                           Revenue Management Setup - Functional Specification
+
+4. Workflows
+
+4.1 Rule / limit
+
+                   Figure 2. Rule / limit
+
+Status    Meaning                          Set by           Can move to
+Draft     Edited                           Revenue Manager  Pending approval
+Pending   Waiting                          System           Active
+approval
+Active    In use                           GM               Inactive
+Inactive  Off                              Revenue Manager  Active
+
+4.2 Setting up revenue management
+
+1. Segments and channels are grouped (RVS-01); comp set and shopper set (RVS-02); events entered
+     (RVS-03).
+
+2. Floors and ceilings (RVS-04) and pricing rules (RVS-05) are approved by the GM.
+3. Forecast, overbooking and KPI settings complete the setup (RVS-06, RVS-07).
+
+Screen path: RVS-01  RVS-02  RVS-03  RVS-04  RVS-05  RVS-06  RVS-07
+
+                   Page 7 of 15
+                                                           Revenue Management Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+RVS-01 Segments & Channel Groups
+
+Type              Setup list
+Purpose           Analysis groupings.
+Used by           Revenue Manager
+Opened from       Menu: Groupings
+
+Field                 Type        Req  Rules / validation                           Default / source
+Segment group         Text        .                                                 --
+                                       Transient retail, Transient discount,
+Mapped RSS                        M    Corporate, Government, Groups (corporate /   --
+segments                               leisure / MICE / wedding), Crew, Long stay,  --
+Channel group         Multi-selec M    Complimentary                                --
+                      t                RSS market segment codes
+Mapped sources /
+channels              Text        M    Direct (walk-in, phone, email), Brand.com /
+                                       booking engine, OTA, GDS / CRS, Travel
+                      Multi-selec M    agent, Corporate
+                      t                --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Add                   Adds a row                                                        --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Segment group; Mapped RSS segments; Channel group; Mapped sources / channels
+
+Sends to          --
+
+RVS-02 Competitor Set & Rate Shopper
+
+Type              Setup list
+Purpose           Comp set and shopping.
+Used by           Revenue Manager, Administrator
+Opened from       Menu: Comp Set
+
+Field                 Type        Req  Rules / validation                           Default / source
+Competitor hotels                 .
+Rate shopper          Grid        M    Name, star, distance, comparable room type,  --
+API key / schedule                     weight
+Shop parameters       Dropdown    O                                                 Manual
+                      Secure /    C    Provider / manual entry                      --
+                      Text
+                      Grid        M    e.g. 07:00 and 15:00; 90 days ahead
+
+                                       LOS 1, 2 adults, room only and breakfast     --
+
+                                       Page 8 of 15
+                                                                Revenue Management Setup - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                             Goes to
+                                                                                              --
+Add                  Adds a row                                                               --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Competitor hotels; Rate shopper; API key / schedule; Shop parameters
+
+Sends to         --
+
+RVS-03 Events Calendar
+
+Type             Setup list
+Purpose          Demand events.
+Used by          Revenue Manager, Sales
+Opened from      Menu: Events
+
+Field                Type        Req     Rules / validation                       Default / source
+                                 .                                                --
+Event                Text        M       --                                       --
+Dates                Date        M       --
+                     range                                                        --
+Impact               Dropdown    M       Low, Medium, High, Very high             --
+Recurring            Toggle      O       Yearly festivals
+                                                                                       Goes to
+Buttons and options (action flow)                                                      --
+                                                                                       --
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Event; Impact; Recurring
+
+Sends to         --
+
+RVS-04 BAR Floors & Ceilings
+
+Type             Setup list
+Purpose          Price limits.
+Used by          Revenue Manager (edit), GM (approve)
+Opened from      Menu: Rate Limits
+
+Field                Type        Req     Rules / validation                       Default / source
+                                 .
+Room type × season   Grid                Floor and ceiling BAR                    --
+Daily change limit               M       Max change per publish without approval  20
+                     Number
+                     (%)         O
+
+Buttons and options (action flow)
+
+                                                  Page 9 of 15
+                                                                      Revenue Management Setup - Functional Specification
+
+Button / option        What happens                                                 Goes to
+Add                    Adds a row                                                   --
+Save                   Saves                                                        --
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Room type × season; Daily change limit
+
+Sends to           --
+
+RVS-05 Pricing Rules
+
+Type               Setup list
+Purpose            Recommendation rules.
+Used by            Revenue Manager (edit), GM (approve)
+Opened from        Menu: Pricing Rules
+
+Field                  Type        Req  Rules / validation                          Default / source
+Rule                   Text        .                                                --
+Condition              Builder     M    --                                          --
+                                   M    Occupancy OTB %, days before arrival,
+Action                 Builder          pickup vs pace %, competitor median gap %,  --
+Priority / active      Number /    M    day of week, event impact                   --
+                       Toggle           Change BAR by % / amount; set MLOS; close
+                                   M    channel; open discount plan
+                                        --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                 Goes to
+                                                                                    --
+Add                    Adds a row                                                   --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Rule; Condition; Action; Priority / active
+
+Sends to           --
+
+RVS-06 Forecast & Overbooking
+
+Type               Setup list
+Purpose            Forecast and overbooking settings.
+Used by            Revenue Manager
+Opened from        Menu: Forecast & Overbooking
+
+Field                  Type        Req  Rules / validation                          Default / source
+                                   .    --                                          8
+History window         Number                                                       15
+                       (weeks)     M                                                3
+Group wash %           Number
+No-show /              Number      M    Expected unpicked block share
+cancellation %
+                                   M    Used for suggested overbooking
+
+                                        Page 10 of 15
+                                                                Revenue Management Setup - Functional Specification
+
+Field                  Type        Req      Rules / validation                       Default / source
+                                   .        --                                       2
+Overbooking limit      Number
+without approval       (rooms      M
+                       per night)
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                  Goes to
+                                                                                     --
+Add                    Adds a row                                                    --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: History window; Group wash %; No-show / cancellation %; Overbooking limit without
+                   approval
+
+Sends to           --
+
+RVS-07 KPIs & Alerts
+
+Type               Setup list
+Purpose            Definitions and alerts.
+Used by            Revenue Manager, GM
+Opened from        Menu: KPIs & Alerts
+
+Field                  Type        Req      Rules / validation                       Default / source
+Occupancy basis        Radio       .
+                                            Rooms available (excluding OOO), Total   Excluding OOO
+                                   M        rooms
+                                            Net of tax                               Net of tax
+Revenue basis          Radio       M        Included / excluded in occupancy         Excluded
+
+Complimentary /        Radio       M        Low pickup %, high demand %, competitor  --
+                                            move %, parity tolerance 
+house use                                   --                                       GM, Revenue Manager
+                                                                                     08:00
+Alert thresholds       Grid        M
+
+Briefing recipients /  Multi-selec M
+time                   t / Time
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                  Goes to
+                                                                                     --
+Add                    Adds a row                                                    --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Occupancy basis; Revenue basis; Complimentary / house use; Alert thresholds; Briefing
+                   recipients / time
+
+Sends to           --
+
+                                            Page 11 of 15
+                                                                                                                   Revenue Management Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 3. Revenue Management Setup data flow with other modules
+
+From              To            Data passed                                        When
+Reservation                     Segment, source, channel codes                     On change
+Setup             Revenue
+                  Management    Groupings, comp set, rules, limits, settings       On save
+Revenue           Setup
+Management
+Setup             Revenue
+                  Management
+
+Event             Data written                 Who uses it
+Rule activated    Rule                         RV-X03
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+SegmentGroup / Competitor / Event / RateLimit / PricingRule / RVSettings
+
+Revenue masters.
+
+Field             Type          Notes
+
+PricingRule       record        name, conditions (json), action (json), priority, active
+
+RateLimit         record        room_type, season, floor, ceiling
+
+                                Page 12 of 15
+                                                              Revenue Management Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Floors / ceilings and pricing rules need GM approval.
+
+8. Notifications and Messages
+
+Trigger                     Who is notified                   Channel
+Unmapped segment / channel  Revenue Manager                   In-app
+
+                            Page 13 of 15
+                                                           Revenue Management Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                  Rev. Mgr            GM                    Admin
+Groupings, events
+Comp set, shopper                                             R                     R
+Limits, rules                                                 R                     
+Forecast, KPIs, alerts                                   Approve                    --
+                                                              R                     --
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Comp set; floors / ceilings; overbooking limit; rate shopper.
+
+                                            Page 14 of 15
+                                           Revenue Management Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                Where it comes from    How it is covered here
+                    Presentation slide 15  RV uses RVS
+Rate shopper, BOB,
+pickup, forecast
+
+                    Page 15 of 15
+

@@ -1,0 +1,364 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Analytics & Reports Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   AN
+Module group:  Management
+Application:   Hotel PMS web application
+                                                           Screen Inventory & Flows · Analytics & Reports Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Analytics & Reports Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Analytics & Reports Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance            Main     Sub-scre  Pop-up     Off-screen                    Outputs &  Total
+                             screens  ens       windows    processes                     reports    24
+ Module
+                             10       0         2          3                             9
+ Analytics & Reports Module
+ (AN)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           AN-01
+Main screen      A full page opened from the menu or another screen. Has its own address   AN-01-1
+                 in the web app.                                                           AN-P01
+                                                                                           AN-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  AN-O01 / AN-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+AN               Analytics & Reports Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                             Page 2 of 11
+                                                                                                                   Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Analytics & Reports Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                      When
+                        Operational data                                 Night audit / hourly
+All modules  Analytics  Budgets                                          On change
+& Reports               Audit log                                        Live
+
+MIS & Budgeting         Definitions, lists, access                       On change
+Analytics & Reports
+                        Scheduled reports                                Schedule
+Super Admin - System &
+Audit  Analytics &                                  Who uses it
+Reports                                             Audit
+                                                    AN-09
+Analytics & Reports
+Setup  Analytics &
+Reports
+
+Analytics & Reports 
+Managers / owner
+
+Events and the data they write
+
+Event            Data written
+
+Report exported  Export log
+
+Schedule sent    Delivery log
+
+                                Page 3 of 11
+                                                          Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who           What happens            Data written  Next
+1     AN-X02         System        Data refreshed          --            AN-X01
+2     AN-X01         System        Scheduled reports sent  Delivery log  Recipients
+3     AN-01 / AN-02  Managers      Run, drill, export      Export log    --
+4     AN-08          Auditor / FC  Audit reports           --            --
+
+                                   Page 4 of 11
+                                                                                                                   Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 3
+
+Analytics & Reports Module - screen flow
+
+10 main screens · 0 sub-screens · 2 pop-up windows · 3 off-screen processes · 9 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Scheduled report delivery
+
+Status     Meaning                              Set by            Can move to
+Scheduled  Waiting for time                     AN-X01            Running
+Running    Generating                           AN-X01            Sent, Failed
+Sent       Delivered                            AN-X01            --
+Failed     Error (retry 3 times)                AN-X01            Running
+
+Workflows                   Screen path
+                            FD-21  AN-X02  AN-X01  AN-03 / AN-02
+ Workflow
+
+ Daily reports after night
+ audit
+
+                                  Page 5 of 11
+                                               Screen Inventory & Flows · Analytics & Reports Module
+
+Daily reports after night audit
+
+                                 Page 6 of 11
+                                                            Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                          Writes                       Sends to
+AN-01 Report Library  Shows: Report card             Nothing (view only)          AN-02, AN-P02
+AN-02 Report Viewer   --                                                          AN-P01, AN-P02
+                                                     Saves: Layout; Columns;
+AN-P01 Save View      --                             Saved view                   --
+AN-P02 Report         Shows: Report / view                                        --
+Schedule                                             Saves: Name; Share with
+AN-03 Flash Report    Shows: Rooms; Revenue by                                    --
+                      department; F&B;               Saves: Frequency; Time;
+AN-04 Manager's       Movement; Money;               Format; Recipients; Channel
+Report                Tomorrow
+AN-05 Occupancy &     Shows: Lines                   Nothing (view only)
+Revenue Statistics
+AN-06 Guest           Shows: Measures                Saves: Date                  --
+Statistics                                           Nothing (view only)          --
+AN-07 Collections &   Shows: Measures                Nothing (view only)          --
+Outstanding                                          Nothing (view only)          FN-03, FD-08
+AN-08 Audit Trail     Shows: Collections;            Saves: Report                --
+Reports               Outstanding                    Nothing (view only)          AN-P02
+AN-09 My Scheduled    Shows: Lines
+Reports                                              Saves: Data set; Rows /      --
+                      Shows: Schedule / report /
+AN-10 Ad-hoc          frequency / recipients / last
+Analysis              sent / status
+                      --
+
+                                                     columns / values / filters;
+
+                                                     Chart
+
+                                          Page 7 of 11
+                                                                                                                   Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+AN-01 Report Library
+
+Button / option     What happens                                  Goes to
+Open                Opens AN-02 Report Viewer                     AN-02 Report Viewer
+Favourite           Adds to favourites                            stays on screen
+Schedule            Opens AN-P02 Report Schedule                  AN-P02 Report Schedule
+
+AN-02 Report Viewer
+
+Button / option     What happens                                  Goes to
+Run                 Shows the report                              stays on screen
+Drill down          Opens the source record or a sub-report       stays on screen
+Export              PDF / Excel / CSV (logged)                    stays on screen
+Save view           Opens AN-P01 Save View                        AN-P01 Save View
+Schedule            Opens AN-P02 Report Schedule                  AN-P02 Report Schedule
+
+AN-P01 Save View    What happens                                  Goes to
+                    Saves the record                              stays on screen
+ Button / option    Closes without saving                         stays on screen
+ Save
+ Cancel                                                           Goes to
+                                                                  AN-X01 Report scheduler
+AN-P02 Report Schedule
+                                                                  Goes to
+Button / option     What happens                                  stays on screen
+
+Save                Creates the schedule (AN-X01)
+
+AN-03 Flash Report
+
+Button / option     What happens
+
+Export / send       PDF; send now to the flash distribution list
+
+AN-04 Manager's Report
+
+                                           Page 8 of 11
+                                                     Screen Inventory & Flows · Analytics & Reports Module
+
+Button / option  What happens                                       Goes to
+Export           PDF / Excel                                        stays on screen
+
+AN-05 Occupancy & Revenue Statistics                                Goes to
+                                                                    stays on screen
+Button / option  What happens                                       stays on screen
+
+Chart            Toggle chart                                       Goes to
+                                                                    stays on screen
+Export           Excel
+
+AN-06 Guest Statistics
+
+Button / option  What happens
+
+Export           Excel (guest-level export needs permission and is
+                 logged)
+
+AN-07 Collections & Outstanding
+
+Button / option  What happens                                       Goes to
+Drill down       Opens FN-03 / FD-08                                FN-03, FD-08
+
+AN-08 Audit Trail Reports                                           Goes to
+                                                                    stays on screen
+Button / option  What happens
+                                                                    Goes to
+Export           PDF / Excel (logged)                               AN-P02 Report Schedule
+                                                                    stays on screen
+AN-09 My Scheduled Reports                                          stays on screen
+
+Button / option  What happens                                       Goes to
+Edit             Opens AN-P02 Report Schedule                       stays on screen
+Pause / delete   --                                                 stays on screen
+Send now         Sends immediately                                  stays on screen
+
+AN-10 Ad-hoc Analysis
+
+Button / option  What happens
+
+Run              Builds the analysis
+
+Save as report   Saves to the library (permission)
+
+Export           Excel
+
+                                       Page 9 of 11
+                                                          Screen Inventory & Flows · Analytics & Reports Module
+
+SECTION 6
+
+Full lists
+
+Main screens (10)
+
+Code    Screen               Purpose                                  Opened from          Leads to
+                                                                      Menu: Library        AN-02, AN-P02
+AN-01   Report Library       All reports the user may run, by                              AN-P01, AN-P02
+                             category.                                Menu: Viewer;        --
+AN-02   Report Viewer                                                 AN-01                --
+                             Run a report with filters, view,         Menu: Flash Report
+AN-03   Flash Report         drill-down and export.                                        --
+                                                                      Menu: Manager's      --
+AN-04   Manager's Report     One-page daily summary after the         Report               FN-03, FD-08
+                             night audit.                                                  --
+AN-05   Occupancy &                                                   Menu: Statistics     AN-P02
+AN-06   Revenue Statistics   Day, month-to-date and year-to-date                           --
+AN-07   Guest Statistics     against budget and last year by
+AN-08   Collections &        department.
+AN-09   Outstanding
+AN-10   Audit Trail Reports  Statistics by any dimension and period.
+
+        My Scheduled         Who our guests are.                      Menu: Guests
+        Reports              Money received and owed.                 Menu: Collections
+        Ad-hoc Analysis
+                             Who did what: changes, overrides,        Menu: Audit Trail
+                             logins and exports.                      Menu: Schedules
+                                                                      Menu: Analysis
+                             Schedules created by or sent to the
+                             user.
+
+                             Pivot-style analysis on approved data
+                             sets.
+
+Pop-up windows (2)
+
+Code    Pop-up                   Opened from           Purpose
+                                                       Save filters and layout as a view.
+AN-P01  Save View                AN-02                 Send a report automatically.
+
+AN-P02  Report Schedule          AN-01, AN-02,
+                                 AN-09
+
+Off-screen processes (3)
+
+Code    Process              Runs when                 What it does
+                                                       Runs and sends scheduled reports; retries; logs
+AN-X01  Report scheduler     Schedule time / after     delivery
+                             night audit               Refreshes reporting tables for fast reports
+
+AN-X02  Report data mart     Night audit and hourly    Logs user, report, filters, rows, time
+        refresh
+
+AN-X03  Export logger        Every export
+
+Outputs and reports (9)
+
+Code    Name                 Content                                  Format / filters
+AN-O01  Flash report         Daily flash                              PDF / email / WhatsApp
+                                                                      PDF
+AN-O02  Manager's report     Daily / monthly                          Date
+                                                                      Date
+AN-R01  Flash report         --                                       Period
+                                                                      Period
+AN-R02  Manager's report     --
+
+AN-R03  Statistics           --
+
+AN-R04  Guest statistics     --
+
+                                           Page 10 of 11
+Code    Name             Content        Screen Inventory & Flows · Analytics & Reports Module
+AN-R05  Collections and  --
+        outstanding                                                       Format / filters
+AN-R06  Audit trail set  --                                               Date
+AN-R07  Report usage     Who runs what
+                                                                          Period
+                                                                          Period
+
+                         Page 11 of 11
+

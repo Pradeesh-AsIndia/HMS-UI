@@ -1,3 +1,5 @@
+/* checked-out.css – styles of FD-14-2 Departures – the “checked out” tab / step (laptop rules; phone rules sit in max-width media queries). */
+
 .cotab:has(.fd-after:target) .fd-empty-row {
   display: none;
 }

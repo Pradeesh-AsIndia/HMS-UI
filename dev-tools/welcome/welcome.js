@@ -8,7 +8,7 @@ import { system } from "/js/services/index.js";
 initBasicChrome();
 
 const SWATCHES = [
-  ["Forest Green", "#1F3D33", "--c-aviv"],
+  ["Forest Green", "#1F3D33", "--c-zeno"],
   ["Deep Ink", "#0E1A2B", "--c-ink"],
   ["Champagne Gold", "#C8A96A", "--c-gold"],
   ["Ivory", "#F7F4EE", "--c-ivory"],

@@ -1,0 +1,1078 @@
+# Setup fields of `housekeeping-setup` and how far each label travels
+
+
+## coming-next
+
+
+## hks-01-housekeeping-setup-home
+
+- **Show: All areas** [radio] → engineering-setup:1, front-desk-setup:1, laundry-setup:1, linen-and-amenities-setup:1, lost-and-found-setup:1, minibar-setup:1
+- **Show: Warning** [radio] → NOWHERE
+- **Show: Missing** [radio] → NOWHERE
+- **Show: Complete** [radio] → NOWHERE
+- **Template *** [select] {Choose a template / Sections and rooms / Staff profiles / Credits matrix / Checklists / PA areas and schedules / Deep-clean jobs / Amenity standards} → hr-and-payroll:188, user-and-access-management:35, lost-and-found:22, purchase:18, front-desk-setup:15, hr-and-payroll-setup:9
+- **File *** [file] → hr-and-payroll:217, general-ledger:111, receivables-payables-and-banking:38, cost-control:32, integrations:28, user-and-access-management:24
+- **Add new only** [radio] = add → NOWHERE
+- **Add and update** [radio] = update → NOWHERE
+
+## hks-02-housekeeping-status-rules
+
+- **Use Inspected status Needs approval** [checkbox] → NOWHERE
+- **Spot-check rate for stayovers (%) * Needs approval** [number] = 20 → NOWHERE
+- **All rooms** [checkbox] = All rooms → engineering-and-maintenance:6, front-desk:5, housekeeping-setup:2, dashboards-and-approvals:1, housekeeping:1, minibar:1
+- **Departures** [checkbox] = Departures → front-desk:17, user-and-access-management:9, housekeeping:8, reservation:6, housekeeping-setup:5, analytics-and-reports:4
+- **Arrivals today** [checkbox] = Arrivals today → front-desk:4, housekeeping:4, reservation:4, housekeeping-setup:3, dashboards-and-approvals:1
+- **VIP rooms** [checkbox] = VIP rooms → housekeeping-setup:6, housekeeping:4, linen-and-amenities:1
+- **Suites** [checkbox] = Suites → housekeeping-setup:6, housekeeping:3, linen-and-amenities-setup:3, laundry:2, linen-and-amenities:2, revenue-management:2
+- **Spot check of stayovers** [checkbox] = Spot check of stayovers → NOWHERE
+- **Use Pickup / touch-up status** [checkbox] → housekeeping-setup:1
+- **Use Occupied Inspected** [checkbox] → housekeeping-setup:1
+- **Occupied rooms at night audit become *** [select] {Occupied Dirty / No change} → housekeeping-setup:1
+- **Number of days** [number] = 3 → engineering-setup:1
+- **Status after those days** [select] {Pickup / Dirty} → NOWHERE
+- **Rooms of no-show reservations become *** [select] {No change / Dirty / Pickup} → housekeeping-setup:1
+- **Day-use rooms at check-out become *** [select] {Dirty / Pickup} → housekeeping-setup:1
+- **Dirty** [checkbox] = Dirty → housekeeping:16, front-desk:15, front-desk-setup:8, dashboards-and-approvals:4, minibar:3, reservation:3
+- **Clean** [checkbox] = Clean → housekeeping:31, purchase:26, laundry:20, housekeeping-setup:16, front-desk:14, stores-and-inventory:14
+- **Inspected** [checkbox] = Inspected → housekeeping:15, front-desk:8, housekeeping-setup:4, analytics-and-reports:2, dashboards-and-approvals:2, front-desk-setup:2
+- **Pickup** [checkbox] = Pickup → revenue-management:10, front-desk:8, dashboards-and-approvals:5, reservation:5, user-and-access-management:4, analytics-and-reports:3
+- **Out of order** [checkbox] = Out of order → housekeeping:15, user-and-access-management:13, engineering-and-maintenance:10, front-desk:10, reservation:7, analytics-and-reports:6
+- **Out of service** [checkbox] = Out of service → engineering-and-maintenance:30, housekeeping:14, user-and-access-management:8, front-desk:7, housekeeping-setup:3, reservation:3
+- **Moving backwards** [checkbox] = Moving backwards → housekeeping:1, housekeeping-setup:1
+- **Non-housekeeping user** [checkbox] = Non-housekeeping user → housekeeping-setup:2
+- **Past date** [checkbox] = Past date → hr-and-payroll:187, housekeeping-setup:1
+- **Executive Housekeeper** [checkbox] = Executive Housekeeper → user-and-access-management:218, lost-and-found:29, housekeeping-setup:8, housekeeping:5, laundry:5, lost-and-found-setup:5
+- **Assistant Housekeeper** [checkbox] = Assistant Housekeeper → housekeeping-setup:3, hr-and-payroll:3, housekeeping:2, user-and-access-management:2
+- **Floor Supervisor** [checkbox] = Floor Supervisor → user-and-access-management:217, hr-and-payroll:5, housekeeping-setup:4, housekeeping:2, system-and-audit:2, hr-and-payroll-setup:1
+- **Rooms Division Manager** [checkbox] = Rooms Division Manager → housekeeping-setup:4, engineering-setup:1
+- **General Manager** [checkbox] = General Manager → hr-and-payroll:190, user-and-access-management:40, dashboards-and-approvals:12, front-desk:10, front-desk-setup:7, setup:6
+- **Maximum hold time (hours) *** [number] = 24 → housekeeping-setup:1
+- **Show room condition at check-in** [checkbox] → housekeeping-setup:1
+
+## hks-03-sections
+
+Table columns: Section code · name Section code · name; Floor / block Floor / block; Rooms Rooms; Credits (full house) Credits (full house); Home attendants Home attendants; Supervisor Supervisor; Status; Room Room; Room type Room type; Floor; Suggested section
+
+- **Floor All floors F1 · First floor F2 · Second floor F3 · Third floor F** [select] {All floors / F1 · First floor / F2 · Second floor / F3 · Third floor / F4 · Fourth floor / F5 · Fifth floor} → NOWHERE
+- **Supervisor All supervisors Beena Thomas Joseph Paul Latha Nathan** [select] {All supervisors / Beena Thomas / Joseph Paul / Latha Nathan} → NOWHERE
+- **Status All statuses Active Inactive** [select] {All statuses / Active / Inactive} → housekeeping-setup:2, setup:1
+- **Sort by Section code · name, lowest or A first** [radio] → NOWHERE
+- **Sort by Section code · name, highest or Z first** [radio] → NOWHERE
+- **Sort by Floor / block, lowest or A first** [radio] → NOWHERE
+- **Sort by Floor / block, highest or Z first** [radio] → NOWHERE
+- **Sort by Rooms, lowest or A first** [radio] → reservation:6, housekeeping:3, front-desk:2, front-desk-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Rooms, highest or Z first** [radio] → reservation:6, housekeeping:3, front-desk:2, front-desk-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Credits (full house), lowest or A first** [radio] → NOWHERE
+- **Sort by Credits (full house), highest or Z first** [radio] → NOWHERE
+- **Sort by Home attendants, lowest or A first** [radio] → NOWHERE
+- **Sort by Home attendants, highest or Z first** [radio] → NOWHERE
+- **Sort by Supervisor, lowest or A first** [radio] → NOWHERE
+- **Sort by Supervisor, highest or Z first** [radio] → NOWHERE
+- **Sort by Room, lowest or A first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:1, setup:1
+- **Sort by Room, highest or Z first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:1, setup:1
+- **Sort by Room type, lowest or A first** [radio] → reservation:11, front-desk:5, setup:2
+- **Sort by Room type, highest or Z first** [radio] → reservation:11, front-desk:5, setup:2
+- **Section code *** [text] → NOWHERE
+- **Section name *** [text] → NOWHERE
+- **Floor / block *** [select] {Choose a floor / F1 · First floor (Main building) / F2 · Second floor (Main building) / F3 · Third floor (Main building) / F4 · Fourth floor (Main bui} → housekeeping:1
+- **Supervisor** [select] {None / Beena Thomas / Joseph Paul / Latha Nathan} → user-and-access-management:217, hr-and-payroll:190, engineering-and-maintenance:14, front-desk:11, housekeeping:11, housekeeping-setup:9
+- **101 S1** [checkbox] = 101 → NOWHERE
+- **102 S1** [checkbox] = 102 → NOWHERE
+- **103 S1** [checkbox] = 103 → NOWHERE
+- **104 S1** [checkbox] = 104 → NOWHERE
+- **105 S1** [checkbox] = 105 → NOWHERE
+- **106 S1** [checkbox] = 106 → NOWHERE
+- **107 S1** [checkbox] = 107 → NOWHERE
+- **108 S1** [checkbox] = 108 → NOWHERE
+- **109 S1** [checkbox] = 109 → NOWHERE
+- **110 S1** [checkbox] = 110 → NOWHERE
+- **111 S1** [checkbox] = 111 → NOWHERE
+- **112 S1** [checkbox] = 112 → NOWHERE
+- **113 S1** [checkbox] = 113 → NOWHERE
+- **114 S2** [checkbox] = 114 → NOWHERE
+- **115 S2** [checkbox] = 115 → NOWHERE
+- **116 S2** [checkbox] = 116 → NOWHERE
+- **117 S2** [checkbox] = 117 → NOWHERE
+- **118 S2** [checkbox] = 118 → NOWHERE
+- **119 S2** [checkbox] = 119 → NOWHERE
+- **201 S2** [checkbox] = 201 → NOWHERE
+- **202 S2** [checkbox] = 202 → NOWHERE
+- **203 S2** [checkbox] = 203 → NOWHERE
+- **204 S2** [checkbox] = 204 → NOWHERE
+- **205 S2** [checkbox] = 205 → NOWHERE
+- **206 S2** [checkbox] = 206 → NOWHERE
+- **207 S2** [checkbox] = 207 → NOWHERE
+- **208 S3** [checkbox] = 208 → NOWHERE
+- **209 S3** [checkbox] = 209 → NOWHERE
+- **210 S3** [checkbox] = 210 → NOWHERE
+- **211 S3** [checkbox] = 211 → NOWHERE
+- **212 S3** [checkbox] = 212 → NOWHERE
+- **213 S3** [checkbox] = 213 → NOWHERE
+- **214 S3** [checkbox] = 214 → NOWHERE
+- **215 S3** [checkbox] = 215 → NOWHERE
+- **216 S3** [checkbox] = 216 → NOWHERE
+- **217 S3** [checkbox] = 217 → NOWHERE
+- **218 S3** [checkbox] = 218 → NOWHERE
+- **219 S3** [checkbox] = 219 → NOWHERE
+- **301 S3** [checkbox] = 301 → NOWHERE
+- **302 S4** [checkbox] = 302 → NOWHERE
+- **303 S4** [checkbox] = 303 → NOWHERE
+- **304 S4** [checkbox] = 304 → NOWHERE
+- **305 S4** [checkbox] = 305 → NOWHERE
+- **306 S4** [checkbox] = 306 → NOWHERE
+- **307 S4** [checkbox] = 307 → NOWHERE
+- **308 S4** [checkbox] = 308 → NOWHERE
+- **309 S4** [checkbox] = 309 → NOWHERE
+- **310 S4** [checkbox] = 310 → NOWHERE
+- **311 S4** [checkbox] = 311 → NOWHERE
+- **312 S4** [checkbox] = 312 → NOWHERE
+- **313 S4** [checkbox] = 313 → NOWHERE
+- **314 S4** [checkbox] = 314 → NOWHERE
+- **315 S5** [checkbox] = 315 → NOWHERE
+- **316 S5** [checkbox] = 316 → NOWHERE
+- **317 S5** [checkbox] = 317 → NOWHERE
+- **318 S5** [checkbox] = 318 → NOWHERE
+- **319 S5** [checkbox] = 319 → NOWHERE
+- **401 S5** [checkbox] = 401 → NOWHERE
+- **402 S5** [checkbox] = 402 → NOWHERE
+- **403 S5** [checkbox] = 403 → NOWHERE
+- **404 S5** [checkbox] = 404 → NOWHERE
+- **405 S5** [checkbox] = 405 → NOWHERE
+- **406 S5** [checkbox] = 406 → NOWHERE
+- **407 S5** [checkbox] = 407 → NOWHERE
+- **408 S5** [checkbox] = 408 → NOWHERE
+- **409 S6** [checkbox] = 409 → NOWHERE
+- **410 S6** [checkbox] = 410 → NOWHERE
+- **411 S6** [checkbox] = 411 → NOWHERE
+- **412 S6** [checkbox] = 412 → NOWHERE
+- **413 S6** [checkbox] = 413 → NOWHERE
+- **414 S6** [checkbox] = 414 → NOWHERE
+- **415 S6** [checkbox] = 415 → NOWHERE
+- **416 S6** [checkbox] = 416 → NOWHERE
+- **417 S6** [checkbox] = 417 → NOWHERE
+- **418 S6** [checkbox] = 418 → NOWHERE
+- **501 S6** [checkbox] = 501 → NOWHERE
+- **502 S6** [checkbox] = 502 → NOWHERE
+- **503 S6** [checkbox] = 503 → NOWHERE
+- **504 S7** [checkbox] = 504 → NOWHERE
+- **505 S7** [checkbox] = 505 → NOWHERE
+- **506 S7** [checkbox] = 506 → NOWHERE
+- **507 S7** [checkbox] = 507 → NOWHERE
+- **508 S7** [checkbox] = 508 → NOWHERE
+- **509 S7** [checkbox] = 509 → NOWHERE
+- **510 S7** [checkbox] = 510 → NOWHERE
+- **511 S7** [checkbox] = 511 → NOWHERE
+- **512 S7** [checkbox] = 512 → NOWHERE
+- **513 S7** [checkbox] = 513 → NOWHERE
+- **514 S7** [checkbox] = 514 → NOWHERE
+- **515 DLXS** [checkbox] = 515 → housekeeping:6, front-desk:4, reservation:3, housekeeping-setup:1
+- **516 DLXS** [checkbox] = 516 → housekeeping:6, front-desk:4, reservation:2, housekeeping-setup:1
+- **517 PRMS** [checkbox] = 517 → housekeeping:6, front-desk:4, reservation:2, housekeeping-setup:1
+- **Sort order** [number] = 8 → front-desk-setup:1, housekeeping-setup:1, laundry-setup:1
+- **Inactive from** [date] → linen-and-amenities-setup:1
+- **Inactive to** [date] → stores-setup:1, user-and-access-management:1
+- **101** [checkbox] = 101 → front-desk:70, general-ledger:34, hr-and-payroll:25, reservation:20, stores-and-inventory:19, laundry:14
+- **102** [checkbox] = 102 → front-desk:68, general-ledger:34, housekeeping:22, laundry:22, reservation:22, purchase:21
+- **103** [checkbox] = 103 → front-desk:33, purchase:19, general-ledger:18, reservation:14, housekeeping:9, lost-and-found:8
+- **104** [checkbox] = 104 → front-desk:42, hr-and-payroll:17, reservation:14, housekeeping:12, general-ledger:11, linen-and-amenities:11
+- **105** [checkbox] = 105 → front-desk:47, general-ledger:12, housekeeping:12, reservation:12, hr-and-payroll:10, lost-and-found:9
+- **106** [checkbox] = 106 → front-desk:41, reservation:15, hr-and-payroll:12, general-ledger:8, housekeeping:7, lost-and-found:7
+- **107** [checkbox] = 107 → front-desk:49, lost-and-found:14, reservation:13, hr-and-payroll:12, housekeeping:9, laundry:9
+- **108** [checkbox] = 108 → front-desk:57, reservation:16, hr-and-payroll:15, housekeeping:12, lost-and-found:10, minibar:8
+- **109** [checkbox] = 109 → front-desk:38, housekeeping:12, reservation:12, hr-and-payroll:11, lost-and-found:8, linen-and-amenities:5
+- **110** [checkbox] = 110 → front-desk:47, general-ledger:38, reservation:18, hr-and-payroll:14, lost-and-found:12, housekeeping:9
+- **111** [checkbox] = 111 → front-desk:32, housekeeping:19, reservation:14, hr-and-payroll:8, lost-and-found:8, linen-and-amenities:7
+- **112** [checkbox] = 112 → front-desk:30, reservation:14, general-ledger:12, stores-and-inventory:12, housekeeping:11, hr-and-payroll:11
+- **113** [checkbox] = 113 → front-desk:39, reservation:15, housekeeping:9, hr-and-payroll:8, linen-and-amenities:7, laundry:5
+- **114** [checkbox] = 114 → front-desk:39, reservation:12, general-ledger:10, hr-and-payroll:10, housekeeping:9, mis-and-budgeting:7
+- **115** [checkbox] = 115 → front-desk:36, reservation:16, hr-and-payroll:13, housekeeping:11, linen-and-amenities:6, engineering-and-maintenance:4
+- **116** [checkbox] = 116 → front-desk:40, reservation:16, hr-and-payroll:15, general-ledger:12, housekeeping:9, mis-and-budgeting:5
+- **117** [checkbox] = 117 → front-desk:31, reservation:13, housekeeping:12, hr-and-payroll:11, general-ledger:10, engineering-and-maintenance:7
+- **118** [checkbox] = 118 → front-desk:38, general-ledger:16, housekeeping:14, reservation:14, hr-and-payroll:11, lost-and-found:9
+- **119** [checkbox] = 119 → front-desk:40, general-ledger:21, reservation:12, hr-and-payroll:10, housekeeping:9, mis-and-budgeting:7
+- **201** [checkbox] = 201 → hr-and-payroll:123, front-desk:51, general-ledger:47, engineering-and-maintenance:27, purchase:25, reservation:17
+- **202** [checkbox] = 202 → hr-and-payroll:221, general-ledger:141, front-desk:96, stores-and-inventory:93, purchase:70, engineering-and-maintenance:51
+- **203** [checkbox] = 203 → hr-and-payroll:77, front-desk:61, purchase:22, reservation:20, general-ledger:16, setup:12
+- **204** [checkbox] = 204 → front-desk:30, purchase:21, reservation:15, hr-and-payroll:11, housekeeping:5, laundry:5
+- **205** [checkbox] = 205 → front-desk:56, housekeeping:15, reservation:12, hr-and-payroll:10, general-ledger:7, stores-and-inventory:6
+- **206** [checkbox] = 206 → front-desk:16, hr-and-payroll:12, reservation:6, housekeeping:5, laundry:5, cost-control:4
+- **207** [checkbox] = 207 → front-desk:33, housekeeping:16, hr-and-payroll:11, reservation:10, laundry:7, mis-and-budgeting:6
+- **208** [checkbox] = 208 → front-desk:43, reservation:13, housekeeping:10, hr-and-payroll:8, laundry:8, general-ledger:6
+- **209** [checkbox] = 209 → housekeeping:14, reservation:13, hr-and-payroll:12, front-desk:9, laundry:5, mis-and-budgeting:5
+- **210** [checkbox] = 210 → general-ledger:28, lost-and-found:26, front-desk:20, housekeeping:15, hr-and-payroll:11, reservation:11
+- **211** [checkbox] = 211 → front-desk:42, reservation:13, housekeeping:12, general-ledger:10, hr-and-payroll:8, laundry:7
+- **212** [checkbox] = 212 → front-desk:44, hr-and-payroll:18, reservation:13, general-ledger:9, housekeeping:9, purchase:4
+- **213** [checkbox] = 213 → front-desk:40, reservation:11, housekeeping:9, hr-and-payroll:9, mis-and-budgeting:5, general-ledger:4
+- **214** [checkbox] = 214 → front-desk:20, receivables-payables-and-banking:14, housekeeping:13, engineering-and-maintenance:12, general-ledger:9, hr-and-payroll:8
+- **215** [checkbox] = 215 → general-ledger:10, housekeeping:10, reservation:10, hr-and-payroll:9, front-desk:8, cost-control:4
+- **216** [checkbox] = 216 → front-desk:51, housekeeping:14, reservation:13, hr-and-payroll:11, engineering-and-maintenance:9, laundry:7
+- **217** [checkbox] = 217 → front-desk:30, housekeeping:12, reservation:11, hr-and-payroll:9, laundry:4, mis-and-budgeting:3
+- **218** [checkbox] = 218 → front-desk:32, engineering-and-maintenance:13, reservation:12, housekeeping:9, hr-and-payroll:9, receivables-payables-and-banking:7
+- **219** [checkbox] = 219 → front-desk:37, engineering-and-maintenance:16, housekeeping:14, reservation:12, hr-and-payroll:11, tax-and-compliance:5
+- **301** [checkbox] = 301 → user-and-access-management:188, purchase:38, front-desk:34, general-ledger:31, hr-and-payroll:19, stores-and-inventory:16
+- **302** [checkbox] = 302 → front-desk:31, purchase:26, general-ledger:24, stores-and-inventory:17, reservation:14, hr-and-payroll:7
+- **303** [checkbox] = 303 → front-desk:37, general-ledger:25, housekeeping:14, purchase:12, reservation:10, hr-and-payroll:7
+- **304** [checkbox] = 304 → front-desk:38, purchase:31, general-ledger:26, housekeeping:12, reservation:12, stores-and-inventory:11
+- **305** [checkbox] = 305 → front-desk:43, general-ledger:21, reservation:12, housekeeping:10, purchase:10, engineering-and-maintenance:9
+- **306** [checkbox] = 306 → front-desk:30, general-ledger:21, housekeeping:12, reservation:12, hr-and-payroll:7, mis-and-budgeting:7
+- **307** [checkbox] = 307 → general-ledger:20, front-desk:13, purchase:9, hr-and-payroll:7, reservation:7, housekeeping:6
+- **308** [checkbox] = 308 → general-ledger:21, housekeeping:16, front-desk:15, hr-and-payroll:8, purchase:8, reservation:8
+- **309** [checkbox] = 309 → front-desk:25, general-ledger:21, housekeeping:16, reservation:11, purchase:10, hr-and-payroll:7
+- **310** [checkbox] = 310 → general-ledger:30, front-desk:28, housekeeping:14, reservation:13, hr-and-payroll:8, purchase:8
+- **311** [checkbox] = 311 → front-desk:19, mis-and-budgeting:14, general-ledger:10, reservation:9, hr-and-payroll:8, purchase:7
+- **312** [checkbox] = 312 → front-desk:29, hr-and-payroll:7, reservation:7, housekeeping:6, mis-and-budgeting:6, banquets-and-events:5
+- **313** [checkbox] = 313 → front-desk:33, housekeeping:14, reservation:12, minibar:6, laundry:3, analytics-and-reports:2
+- **314** [checkbox] = 314 → front-desk:26, reservation:14, housekeeping:7, banquets-and-events:6, general-ledger:5, mis-and-budgeting:4
+- **315** [checkbox] = 315 → front-desk:16, housekeeping:12, reservation:8, general-ledger:5, mis-and-budgeting:5, banquets-and-events:3
+- **316** [checkbox] = 316 → front-desk:28, reservation:13, housekeeping:9, general-ledger:7, hr-and-payroll:4, stores-and-inventory:4
+- **317** [checkbox] = 317 → front-desk:23, reservation:9, housekeeping:7, housekeeping-setup:2, hr-and-payroll:2, common:1
+- **318** [checkbox] = 318 → front-desk:31, reservation:13, housekeeping:9, minibar:9, hr-and-payroll:5, cost-control:2
+- **319** [checkbox] = 319 → front-desk:30, housekeeping:11, reservation:11, minibar:5, housekeeping-setup:2, hr-and-payroll:2
+- **401** [checkbox] = 401 → front-desk:39, general-ledger:29, hr-and-payroll:20, housekeeping:11, reservation:11, stores-and-inventory:7
+- **402** [checkbox] = 402 → front-desk:27, general-ledger:20, housekeeping:14, reservation:12, restaurant-pos:12, hr-and-payroll:11
+- **403** [checkbox] = 403 → front-desk:40, reservation:12, restaurant-pos:12, housekeeping:9, general-ledger:8, hr-and-payroll:7
+- **404** [checkbox] = 404 → front-desk:28, reservation:12, general-ledger:11, restaurant-pos:10, housekeeping:9, hr-and-payroll:9
+- **405** [checkbox] = 405 → general-ledger:17, front-desk:15, housekeeping:11, restaurant-pos:11, purchase:10, receivables-payables-and-banking:8
+- **406** [checkbox] = 406 → front-desk:31, general-ledger:15, restaurant-pos:11, housekeeping:9, reservation:9, hr-and-payroll:7
+- **407** [checkbox] = 407 → front-desk:29, housekeeping:12, reservation:12, restaurant-pos:12, hr-and-payroll:8, purchase:7
+- **408** [checkbox] = 408 → front-desk:26, reservation:11, housekeeping:10, laundry:8, purchase:7, mis-and-budgeting:4
+- **409** [checkbox] = 409 → front-desk:40, reservation:13, housekeeping:10, general-ledger:9, laundry:8, lost-and-found:8
+- **410** [checkbox] = 410 → hr-and-payroll:28, front-desk:23, general-ledger:22, engineering-and-maintenance:14, reservation:11, housekeeping:9
+- **411** [checkbox] = 411 → front-desk:24, hr-and-payroll:21, laundry:10, housekeeping:9, lost-and-found:8, restaurant-pos:8
+- **412** [checkbox] = 412 → front-desk:26, hr-and-payroll:19, receivables-payables-and-banking:19, housekeeping:11, analytics-and-reports:10, reservation:9
+- **413** [checkbox] = 413 → front-desk:23, reservation:7, housekeeping:6, purchase:6, mis-and-budgeting:4, property-administration:3
+- **414** [checkbox] = 414 → front-desk:15, housekeeping:6, purchase:6, general-ledger:4, receivables-payables-and-banking:4, owner-app-and-multi-property:3
+- **415** [checkbox] = 415 → front-desk:31, purchase:11, reservation:10, housekeeping:9, general-ledger:7, mis-and-budgeting:6
+- **416** [checkbox] = 416 → front-desk:30, reservation:12, housekeeping:9, purchase:6, mis-and-budgeting:5, laundry:4
+- **417** [checkbox] = 417 → front-desk:32, general-ledger:12, housekeeping:9, reservation:9, purchase:8, stores-and-inventory:8
+- **418** [checkbox] = 418 → purchase:17, housekeeping:11, banquets-and-events:8, front-desk:8, general-ledger:8, reservation:7
+- **501** [checkbox] = 501 → front-desk:28, general-ledger:15, housekeeping:13, reservation:11, hr-and-payroll:8, general-ledger-setup:4
+- **502** [checkbox] = 502 → general-ledger:15, front-desk:12, housekeeping:11, reservation:9, hr-and-payroll:8, general-ledger-setup:4
+- **503** [checkbox] = 503 → front-desk:29, general-ledger:13, reservation:11, housekeeping:9, hr-and-payroll:7, lost-and-found:5
+- **504** [checkbox] = 504 → front-desk:34, general-ledger:23, housekeeping:16, reservation:12, hr-and-payroll:9, laundry:6
+- **505** [checkbox] = 505 → front-desk:41, general-ledger:20, reservation:15, housekeeping:11, hr-and-payroll:7, mis-and-budgeting:5
+- **506** [checkbox] = 506 → front-desk:32, housekeeping:15, general-ledger:14, reservation:12, hr-and-payroll:10, engineering-and-maintenance:5
+- **507** [checkbox] = 507 → front-desk:34, housekeeping:11, reservation:10, general-ledger:7, mis-and-budgeting:7, housekeeping-setup:2
+- **508** [checkbox] = 508 → front-desk:24, reservation:12, housekeeping:10, mis-and-budgeting:7, general-ledger:5, hr-and-payroll:5
+- **509** [checkbox] = 509 → front-desk:28, general-ledger:9, housekeeping:9, reservation:9, receivables-payables-and-banking:3, stores-and-inventory:3
+- **510** [checkbox] = 510 → front-desk:33, general-ledger:31, reservation:13, housekeeping:9, hr-and-payroll:5, purchase:5
+- **511** [checkbox] = 511 → front-desk:27, general-ledger:9, housekeeping:9, reservation:9, receivables-payables-and-banking:5, hr-and-payroll:4
+- **512** [checkbox] = 512 → front-desk:30, housekeeping:15, reservation:13, lost-and-found:8, general-ledger:7, minibar:5
+- **513** [checkbox] = 513 → housekeeping:11, general-ledger:10, front-desk:9, engineering-and-maintenance:7, reservation:6, analytics-and-reports:3
+- **514 DLXS** [checkbox] = 514 → housekeeping:7, front-desk:4, reservation:2, housekeeping-setup:1
+- **Section *** [select] {Choose a section / S1 · Floor 1 east / S2 · Floors 1–2 link / S3 · Floor 2 west / S4 · Floor 3 east / S5 · Floors 3–4 link / S6 · Floor 4 west / S7 · } → hr-and-payroll:188, housekeeping:20, housekeeping-setup:8, front-desk:7, tax-and-compliance:6, front-desk-setup:5
+- **All rooms of this section are Out of Order or Out of Service for these** [checkbox] → NOWHERE
+
+## hks-04-housekeeping-staff-and-shifts
+
+Table columns: Staff Staff; HK role HK role; Skill level Skill level; Languages Languages; Home section Home section; Default shift Default shift; Mobile login Mobile login; Inspection right Inspection right; Max credits override Max credits override; Code · name Code · name; Start – end Start – end; Break Break; Working time Working time; Counts as working Counts as working; Colour Colour; Staff (default shift) Staff (default shift)
+
+- **HK role All roles Room attendant Senior attendant PA attendant Housema** [select] {All roles / Room attendant / Senior attendant / PA attendant / Houseman / Turndown attendant / Linen room attendant / Floor supervisor / Assistant hou} → NOWHERE
+- **Home section All sections No home section S1 S2 S3 S4 S5 S6 S7** [select] {All sections / No home section / S1 / S2 / S3 / S4 / S5 / S6 / S7} → NOWHERE
+- **Mobile login All Active Not set** [select] {All / Active / Not set} → NOWHERE
+- **Inspection right All Yes No** [select] {All / Yes / No} → NOWHERE
+- **Sort by Staff, lowest or A first** [radio] → front-desk:1, housekeeping:1
+- **Sort by Staff, highest or Z first** [radio] → front-desk:1, housekeeping:1
+- **Sort by HK role, lowest or A first** [radio] → NOWHERE
+- **Sort by HK role, highest or Z first** [radio] → NOWHERE
+- **Sort by Skill level, lowest or A first** [radio] → NOWHERE
+- **Sort by Skill level, highest or Z first** [radio] → NOWHERE
+- **Sort by Languages, lowest or A first** [radio] → NOWHERE
+- **Sort by Languages, highest or Z first** [radio] → NOWHERE
+- **Sort by Home section, lowest or A first** [radio] → NOWHERE
+- **Sort by Home section, highest or Z first** [radio] → NOWHERE
+- **Sort by Default shift, lowest or A first** [radio] → NOWHERE
+- **Sort by Default shift, highest or Z first** [radio] → NOWHERE
+- **Sort by Mobile login, lowest or A first** [radio] → NOWHERE
+- **Sort by Mobile login, highest or Z first** [radio] → NOWHERE
+- **Sort by Inspection right, lowest or A first** [radio] → NOWHERE
+- **Sort by Inspection right, highest or Z first** [radio] → NOWHERE
+- **Sort by Max credits override, lowest or A first** [radio] → NOWHERE
+- **Sort by Max credits override, highest or Z first** [radio] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:7, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **HK role *** [select] {Room attendant / Senior attendant / PA attendant / Houseman / Turndown attendant / Linen room attendant / Floor supervisor / Assistant housekeeper / E} → NOWHERE
+- **Skill level *** [select] {Level 1 / Level 2 / Level 3 – VIP and suite rooms} → housekeeping-setup:2, housekeeping:1
+- **Home section** [select] {No home section / S1 / S2 / S3 / S4 / S5 / S6 / S7} → housekeeping:2, housekeeping-setup:2
+- **Default shift *** [select] {M · Morning 07:00–15:30 / E · Evening 15:00–23:30 / N · Night 23:00–07:30 / G · General 09:00–18:00} → engineering-setup:1
+- **English** [checkbox] = English → user-and-access-management:181, front-desk-setup:3, property-administration:3, housekeeping-setup:2, setup:2, system-and-audit:2
+- **Malayalam** [checkbox] = Malayalam → user-and-access-management:181, property-administration:13, housekeeping-setup:3, setup:2, system-and-audit:2, banquets-and-events:1
+- **Hindi** [checkbox] = Hindi → user-and-access-management:181, housekeeping-setup:3, front-desk:2, setup:2, common:1, front-desk-setup:1
+- **Tamil** [checkbox] = Tamil → property-administration:9, owner-app-and-multi-property-setup:3, front-desk:2, reservation:2, analytics-and-reports:1, banquets-and-events:1
+- **Arabic** [checkbox] = Arabic → property-administration:1
+- **Other** [checkbox] = Other → hr-and-payroll:199, purchase:37, lost-and-found:26, mis-and-budgeting:24, front-desk:23, housekeeping-setup:16
+- **Inspection right** [checkbox] → housekeeping:2, housekeeping-setup:2
+- **Max credits override** [number] → NOWHERE
+- **Agency staff** [checkbox] → hr-and-payroll-setup:2, hr-and-payroll:1
+- **Agency name** [text] → common:1
+- **Contract end date** [date] → hr-and-payroll:1
+- **Counts as working All Yes No** [select] {All / Yes / No} → NOWHERE
+- **Sort by Code · name, lowest or A first** [radio] → front-desk-setup:4, housekeeping-setup:1
+- **Sort by Code · name, highest or Z first** [radio] → front-desk-setup:4, housekeeping-setup:1
+- **Sort by Start – end, lowest or A first** [radio] → laundry:1
+- **Sort by Start – end, highest or Z first** [radio] → laundry:1
+- **Sort by Break, lowest or A first** [radio] → NOWHERE
+- **Sort by Break, highest or Z first** [radio] → NOWHERE
+- **Sort by Working time, lowest or A first** [radio] → NOWHERE
+- **Sort by Working time, highest or Z first** [radio] → NOWHERE
+- **Sort by Counts as working, lowest or A first** [radio] → NOWHERE
+- **Sort by Counts as working, highest or Z first** [radio] → NOWHERE
+- **Sort by Colour, lowest or A first** [radio] → NOWHERE
+- **Sort by Colour, highest or Z first** [radio] → NOWHERE
+- **Sort by Staff (default shift), lowest or A first** [radio] → NOWHERE
+- **Sort by Staff (default shift), highest or Z first** [radio] → NOWHERE
+- **Counts as working** [checkbox] → NOWHERE
+- **Start time *** [time] → engineering-and-maintenance:1, front-desk-setup:1, housekeeping-setup:1
+- **End time *** [time] → housekeeping-setup:3, housekeeping:1
+- **Break minutes** [number] = 30 → NOWHERE
+- **Colour** [color] = #2F855A → lost-and-found:22, laundry:5, front-desk-setup:3, laundry-setup:3, linen-and-amenities:3, dashboards-and-approvals:2
+
+## hks-05-task-types-and-credits
+
+Table columns: Code · name Code · name; Applies when Applies when; Priority order Priority order; Cleaning steps Cleaning steps; Inspection checklist Inspection checklist; Status; Room type; DEP Departure clean credits · min; STY Stayover credits · min; TCH Touch-up credits · min; ARR Arrival check credits · min; DCL Deep clean credits · min; TDN Turndown credits · min; LCH Linen change credits · min; GDLX Garden Deluxe Room 48 rooms; Task Task; How it is calculated How it is calculated; Shift Shift; Credits Credits
+
+- **Sort by Code · name, lowest or A first** [radio] → front-desk-setup:4, housekeeping-setup:1
+- **Sort by Code · name, highest or Z first** [radio] → front-desk-setup:4, housekeeping-setup:1
+- **Sort by Applies when, lowest or A first** [radio] → NOWHERE
+- **Sort by Applies when, highest or Z first** [radio] → NOWHERE
+- **Sort by Priority order, lowest or A first** [radio] → NOWHERE
+- **Sort by Priority order, highest or Z first** [radio] → NOWHERE
+- **Sort by Cleaning steps, lowest or A first** [radio] → NOWHERE
+- **Sort by Cleaning steps, highest or Z first** [radio] → NOWHERE
+- **Sort by Inspection checklist, lowest or A first** [radio] → NOWHERE
+- **Sort by Inspection checklist, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:8, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Credits, Garden Deluxe Room, Departure clean** [number] = 1.0 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Departure clean** [number] = 30 → NOWHERE
+- **Credits, Garden Deluxe Room, Stayover** [number] = 0.6 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Stayover** [number] = 18 → NOWHERE
+- **Credits, Garden Deluxe Room, Touch-up** [number] = 0.2 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Touch-up** [number] = 6 → NOWHERE
+- **Credits, Garden Deluxe Room, Arrival check** [number] = 0.2 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Arrival check** [number] = 6 → NOWHERE
+- **Credits, Garden Deluxe Room, Deep clean** [number] = 1.5 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Deep clean** [number] = 45 → NOWHERE
+- **Credits, Garden Deluxe Room, Turndown** [number] = 0.2 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Turndown** [number] = 6 → NOWHERE
+- **Credits, Garden Deluxe Room, Linen change** [number] = 0.2 → NOWHERE
+- **Standard minutes, Garden Deluxe Room, Linen change** [number] = 6 → NOWHERE
+- **Credits, Pool Deluxe Room, Departure clean** [number] = 1.0 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Departure clean** [number] = 30 → NOWHERE
+- **Credits, Pool Deluxe Room, Stayover** [number] = 0.6 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Stayover** [number] = 18 → NOWHERE
+- **Credits, Pool Deluxe Room, Touch-up** [number] = 0.2 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Touch-up** [number] = 6 → NOWHERE
+- **Credits, Pool Deluxe Room, Arrival check** [number] = 0.2 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Arrival check** [number] = 6 → NOWHERE
+- **Credits, Pool Deluxe Room, Deep clean** [number] = 1.5 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Deep clean** [number] = 45 → NOWHERE
+- **Credits, Pool Deluxe Room, Turndown** [number] = 0.2 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Turndown** [number] = 6 → NOWHERE
+- **Credits, Pool Deluxe Room, Linen change** [number] = 0.2 → NOWHERE
+- **Standard minutes, Pool Deluxe Room, Linen change** [number] = 6 → NOWHERE
+- **Credits, Deluxe Suite, Departure clean** [number] = 2.0 → NOWHERE
+- **Standard minutes, Deluxe Suite, Departure clean** [number] = 60 → NOWHERE
+- **Credits, Deluxe Suite, Stayover** [number] = 1.2 → NOWHERE
+- **Standard minutes, Deluxe Suite, Stayover** [number] = 36 → NOWHERE
+- **Credits, Deluxe Suite, Touch-up** [number] = 0.4 → NOWHERE
+- **Standard minutes, Deluxe Suite, Touch-up** [number] = 12 → NOWHERE
+- **Credits, Deluxe Suite, Arrival check** [number] = 0.4 → NOWHERE
+- **Standard minutes, Deluxe Suite, Arrival check** [number] = 12 → NOWHERE
+- **Credits, Deluxe Suite, Deep clean** [number] = 3.0 → NOWHERE
+- **Standard minutes, Deluxe Suite, Deep clean** [number] = 90 → NOWHERE
+- **Credits, Deluxe Suite, Turndown** [number] = 0.4 → NOWHERE
+- **Standard minutes, Deluxe Suite, Turndown** [number] = 12 → NOWHERE
+- **Credits, Deluxe Suite, Linen change** [number] = 0.4 → NOWHERE
+- **Standard minutes, Deluxe Suite, Linen change** [number] = 12 → NOWHERE
+- **Credits, Premium Suite, Departure clean** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Departure clean** [number] → NOWHERE
+- **Credits, Premium Suite, Stayover** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Stayover** [number] → NOWHERE
+- **Credits, Premium Suite, Touch-up** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Touch-up** [number] → NOWHERE
+- **Credits, Premium Suite, Arrival check** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Arrival check** [number] → NOWHERE
+- **Credits, Premium Suite, Deep clean** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Deep clean** [number] → NOWHERE
+- **Credits, Premium Suite, Turndown** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Turndown** [number] → NOWHERE
+- **Credits, Premium Suite, Linen change** [number] → NOWHERE
+- **Standard minutes, Premium Suite, Linen change** [number] → NOWHERE
+- **Extra credits for a VIP room, Departure clean** [number] = 0.5 → NOWHERE
+- **Extra credits for a VIP room, Stayover** [number] = 0.3 → NOWHERE
+- **Extra credits for a VIP room, Touch-up** [number] = 0.0 → NOWHERE
+- **Extra credits for a VIP room, Arrival check** [number] = 0.2 → NOWHERE
+- **Extra credits for a VIP room, Deep clean** [number] = 0.0 → NOWHERE
+- **Extra credits for a VIP room, Turndown** [number] = 0.1 → NOWHERE
+- **Extra credits for a VIP room, Linen change** [number] = 0.0 → NOWHERE
+- **Extra credits for an extra bed or cot, Departure clean** [number] = 0.2 → NOWHERE
+- **Extra credits for an extra bed or cot, Stayover** [number] = 0.2 → NOWHERE
+- **Extra credits for an extra bed or cot, Touch-up** [number] = 0.0 → NOWHERE
+- **Extra credits for an extra bed or cot, Arrival check** [number] = 0.0 → NOWHERE
+- **Extra credits for an extra bed or cot, Deep clean** [number] = 0.0 → NOWHERE
+- **Extra credits for an extra bed or cot, Turndown** [number] = 0.1 → NOWHERE
+- **Extra credits for an extra bed or cot, Linen change** [number] = 0.0 → NOWHERE
+- **Stayover linen change every (nights) *** [number] = 3 → NOWHERE
+- **Towels change *** [select] {Daily / On guest request (towel on floor) / Every N nights} → front-desk-setup:1
+- **Towels every (nights)** [number] = 2 → NOWHERE
+- **Change on request** [checkbox] → housekeeping-setup:1
+- **Sort by Task, lowest or A first** [radio] → housekeeping:2, front-desk:1
+- **Sort by Task, highest or Z first** [radio] → housekeeping:2, front-desk:1
+- **Sort by How it is calculated, lowest or A first** [radio] → NOWHERE
+- **Sort by How it is calculated, highest or Z first** [radio] → NOWHERE
+- **Sort by Shift, lowest or A first** [radio] → front-desk:2, housekeeping-setup:1
+- **Sort by Shift, highest or Z first** [radio] → front-desk:2, housekeeping-setup:1
+- **Sort by Credits, lowest or A first** [radio] → housekeeping:4
+- **Sort by Credits, highest or Z first** [radio] → housekeeping:4
+- **Trigger *** [select] {Choose a trigger / Departure / In-house / Vacant pickup / Arrival today / Deep-clean due / Evening eligible / Manual only} → NOWHERE
+- **Priority *** [number] = 8 → engineering-and-maintenance:30, purchase:17, front-desk:8, user-and-access-management:8, housekeeping:6, setup:5
+- **Checklist (cleaning steps)** [select] {None / Departure clean steps / Arrival check steps / Touch-up steps / Stayover steps / Linen change steps / Deep clean steps / Turndown steps} → front-desk-setup:13, housekeeping-setup:9, front-desk:7, user-and-access-management:7, housekeeping:5, property-administration:5
+- **Inspection checklist** [select] {None – by inspection rule / Standard room departure / Standard room stayover / Suite departure / VIP check (VIP rooms) / Public area inspection} → housekeeping-setup:7, user-and-access-management:3, housekeeping:2
+- **Copy from *** [select] {GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite} → housekeeping-setup:1, reservation:1, setup:1, user-and-access-management:1
+- **Copy to *** [select] {GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → housekeeping-setup:1, restaurant-pos-setup:1
+
+## hks-06-deep-cleaning-rotation
+
+Table columns: Job Job; Frequency (days) Frequency (days); Room types / areas Room types / areas; Minutes per room Minutes per room; Needs room out of service Needs room out of service; Done by Done by; Rooms covered Rooms covered; Rooms a week Rooms a week; Status; Rooms Rooms; Cycle (days) Cycle (days); Rooms a day Rooms a day; First due dates (calculated)
+
+- **Done by All In-house Contractor** [select] {All / In-house / Contractor} → NOWHERE
+- **Needs room out of service All Yes No** [select] {All / Yes / No} → NOWHERE
+- **Status All statuses Active Inactive** [select] {All statuses / Active / Inactive} → housekeeping-setup:2, setup:1
+- **Sort by Job, lowest or A first** [radio] → housekeeping:1, system-and-audit:1
+- **Sort by Job, highest or Z first** [radio] → housekeeping:1, system-and-audit:1
+- **Sort by Frequency (days), lowest or A first** [radio] → NOWHERE
+- **Sort by Frequency (days), highest or Z first** [radio] → NOWHERE
+- **Sort by Room types / areas, lowest or A first** [radio] → NOWHERE
+- **Sort by Room types / areas, highest or Z first** [radio] → NOWHERE
+- **Sort by Minutes per room, lowest or A first** [radio] → NOWHERE
+- **Sort by Minutes per room, highest or Z first** [radio] → NOWHERE
+- **Sort by Needs room out of service, lowest or A first** [radio] → NOWHERE
+- **Sort by Needs room out of service, highest or Z first** [radio] → NOWHERE
+- **Sort by Done by, lowest or A first** [radio] → NOWHERE
+- **Sort by Done by, highest or Z first** [radio] → NOWHERE
+- **Sort by Rooms covered, lowest or A first** [radio] → NOWHERE
+- **Sort by Rooms covered, highest or Z first** [radio] → NOWHERE
+- **Sort by Rooms a week, lowest or A first** [radio] → NOWHERE
+- **Sort by Rooms a week, highest or Z first** [radio] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:8, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Job name *** [text] → NOWHERE
+- **Frequency (days) *** [number] = 90 → engineering-setup:4, analytics-and-reports:3, engineering-and-maintenance:2, analytics-and-reports-setup:1, front-desk:1, housekeeping:1
+- **Minutes per room *** [number] = 60 → NOWHERE
+- **GDLX · Garden Deluxe Room (48)** [checkbox] = GDLX → reservation:6, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **PDLX · Pool Deluxe Room (40)** [checkbox] = PDLX → reservation:6, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **DLXS · Deluxe Suite (3)** [checkbox] = DLXS → reservation:7, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **PRMS · Premium Suite (1)** [checkbox] = PRMS → reservation:7, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **Rooms with a balcony (9)** [checkbox] = BALCONY → NOWHERE
+- **Lobby** [checkbox] = Lobby → housekeeping:14, engineering-and-maintenance:12, front-desk:12, general-ledger:9, lost-and-found:7, front-desk-setup:6
+- **Front desk** [checkbox] = Front desk → user-and-access-management:222, front-desk:102, front-desk-setup:36, lost-and-found:33, receivables-payables-and-banking:19, housekeeping:17
+- **Lifts** [checkbox] = Lifts → engineering-and-maintenance:10, engineering-setup:5, housekeeping:5, lost-and-found:5, front-desk:3, housekeeping-setup:3
+- **Corridors** [checkbox] = Corridors → housekeeping:5, housekeeping-setup:3, receivables-payables-and-banking:1
+- **Restaurant** [checkbox] = Restaurant → general-ledger:99, user-and-access-management:75, restaurant-pos:36, front-desk:17, restaurant-pos-setup:11, analytics-and-reports:9
+- **Bar** [checkbox] = Bar → general-ledger:98, front-desk:80, user-and-access-management:79, stores-and-inventory:33, purchase:28, restaurant-pos:20
+- **Banquet halls** [checkbox] = Banquet halls → housekeeping:3, housekeeping-setup:3, general-ledger:1
+- **Pre-function** [checkbox] = Pre-function → banquets-and-events:4, housekeeping-setup:3, housekeeping:2, banquets-and-events-setup:1
+- **Public washrooms** [checkbox] = Public washrooms → housekeeping:4, housekeeping-setup:3
+- **Gym** [checkbox] = Gym → engineering-setup:3, housekeeping-setup:3, engineering-and-maintenance:2, front-desk:2, front-desk-setup:2, housekeeping:2
+- **Pool deck** [checkbox] = Pool deck → engineering-and-maintenance:5, lost-and-found:5, housekeeping:4, engineering-setup:3, housekeeping-setup:3, owner-app-and-multi-property:2
+- **Spa** [checkbox] = Spa → hr-and-payroll:197, user-and-access-management:184, general-ledger:98, purchase:24, engineering-and-maintenance:19, stores-and-inventory:14
+- **Business centre** [checkbox] = Business centre → front-desk-setup:5, housekeeping-setup:3, housekeeping:2, engineering-setup:1, front-desk:1, laundry-setup:1
+- **Staff cafeteria** [checkbox] = Staff cafeteria → engineering-setup:3, housekeeping-setup:3, engineering-and-maintenance:2, housekeeping:2
+- **Locker rooms** [checkbox] = Locker rooms → engineering-setup:3, housekeeping-setup:3, engineering-and-maintenance:2, housekeeping:2
+- **Back-of-house corridors** [checkbox] = Back-of-house corridors → housekeeping-setup:3, housekeeping:2
+- **Staircases** [checkbox] = Staircases → housekeeping-setup:3, housekeeping:2
+- **Car park** [checkbox] = Car park → engineering-setup:3, housekeeping-setup:3, banquets-and-events:2, engineering-and-maintenance:2, housekeeping:2, general-ledger:1
+- **Entrance and porch** [checkbox] = Entrance and porch → housekeeping-setup:3, housekeeping:2
+- **Needs room out of service** [checkbox] → NOWHERE
+- **Hours out of service** [number] → engineering-setup:1
+- **In-house** [radio] = In-house → front-desk:32, restaurant-pos:10, engineering-and-maintenance:9, front-desk-setup:4, analytics-and-reports:3, restaurant-pos-setup:3
+- **Contractor** [radio] = Contractor {Choose a vendor / Kochi Facade Care / Malabar Cleaning Services / Other vendor (Purchase)} → engineering-and-maintenance:42, user-and-access-management:5, engineering-setup:4, purchase:3, purchase-setup:3, tax-setup:2
+- **Chemicals / equipment** [text] → NOWHERE
+- **First due date from *** [date] = 2026-10-23 → NOWHERE
+- **Replace due dates that already exist** [checkbox] → NOWHERE
+- **Sort by Rooms, lowest or A first** [radio] → reservation:6, housekeeping:3, front-desk:2, front-desk-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Rooms, highest or Z first** [radio] → reservation:6, housekeeping:3, front-desk:2, front-desk-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Cycle (days), lowest or A first** [radio] → NOWHERE
+- **Sort by Cycle (days), highest or Z first** [radio] → NOWHERE
+- **Sort by Rooms a day, lowest or A first** [radio] → NOWHERE
+- **Sort by Rooms a day, highest or Z first** [radio] → NOWHERE
+
+## hks-07-public-areas-and-schedules
+
+Table columns: Area · QR code Area · QR code; Group Group; Location / floor Location / floor; Photo required Photo required; Schedules Schedules; QR label; Status; Area task · area Area task · area; Frequency Frequency; Shift Shift; Standard minutes Standard minutes; Tasks per day Tasks per day; Checklist Checklist; Task · area; Shift; Start times; Tasks; Minutes
+
+- **Group All groups Front of house Back of house F&B Washrooms Outdoor** [select] {All groups / Front of house / Back of house / F&B / Washrooms / Outdoor} → NOWHERE
+- **Photo required All Yes No** [select] {All / Yes / No} → NOWHERE
+- **Status All statuses Active Inactive** [select] {All statuses / Active / Inactive} → housekeeping-setup:2, setup:1
+- **Sort by Area · QR code, lowest or A first** [radio] → NOWHERE
+- **Sort by Area · QR code, highest or Z first** [radio] → NOWHERE
+- **Sort by Group, lowest or A first** [radio] → reservation:2, setup:2, general-ledger-setup:1
+- **Sort by Group, highest or Z first** [radio] → reservation:2, setup:2, general-ledger-setup:1
+- **Sort by Location / floor, lowest or A first** [radio] → NOWHERE
+- **Sort by Location / floor, highest or Z first** [radio] → NOWHERE
+- **Sort by Photo required, lowest or A first** [radio] → NOWHERE
+- **Sort by Photo required, highest or Z first** [radio] → NOWHERE
+- **Sort by Schedules, lowest or A first** [radio] → NOWHERE
+- **Sort by Schedules, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:7, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Area name *** [text] = Lobby → NOWHERE
+- **Group *** [select] {Front of house / Back of house / F&B / Washrooms / Outdoor / Choose a group} → user-and-access-management:199, hr-and-payroll:188, front-desk:21, reservation:17, setup:15, owner-app-and-multi-property:14
+- **Floor / location** [select] {Not set / Entrance level / F1 · First floor / F2 · Second floor / F3 · Third floor / F4 · Fourth floor / F5 · Fifth floor / All floors (F1–F5) / Outdo} → NOWHERE
+- **Photo required on completion** [checkbox] → NOWHERE
+- **Area All areas Lobby Front desk Lifts Corridors Business centre Gym Sp** [select] {All areas / Lobby / Front desk / Lifts / Corridors / Business centre / Gym / Spa / Staircases / Restaurant} → NOWHERE
+- **Shift All shifts Morning Evening Night** [select] {All shifts / Morning / Evening / Night} → NOWHERE
+- **Frequency type All Every N hours Daily at times Weekly on days Monthly** [select] {All / Every N hours / Daily at times / Weekly on days / Monthly on date} → NOWHERE
+- **Sort by Area task · area, lowest or A first** [radio] → NOWHERE
+- **Sort by Area task · area, highest or Z first** [radio] → NOWHERE
+- **Sort by Frequency, lowest or A first** [radio] → NOWHERE
+- **Sort by Frequency, highest or Z first** [radio] → NOWHERE
+- **Sort by Shift, lowest or A first** [radio] → front-desk:2, housekeeping-setup:1
+- **Sort by Shift, highest or Z first** [radio] → front-desk:2, housekeeping-setup:1
+- **Sort by Standard minutes, lowest or A first** [radio] → NOWHERE
+- **Sort by Standard minutes, highest or Z first** [radio] → NOWHERE
+- **Sort by Tasks per day, lowest or A first** [radio] → NOWHERE
+- **Sort by Tasks per day, highest or Z first** [radio] → NOWHERE
+- **Sort by Checklist, lowest or A first** [radio] → NOWHERE
+- **Sort by Checklist, highest or Z first** [radio] → NOWHERE
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **Area *** [select] {Choose an area / Lobby / Front desk / Lifts / Corridors / Business centre / Gym / Spa / Staircases / Restaurant} → housekeeping:14, lost-and-found:13, user-and-access-management:13, front-desk:10, housekeeping-setup:8, engineering-and-maintenance:7
+- **Task *** [text] → housekeeping:17, housekeeping-setup:11, user-and-access-management:10, minibar:4, analytics-and-reports:1, analytics-and-reports-setup:1
+- **Every N hours** [radio] = N → NOWHERE
+- **Daily at times** [radio] = D → NOWHERE
+- **Weekly on days** [radio] = W → NOWHERE
+- **Monthly on date** [radio] = M → NOWHERE
+- **Interval (hours)** [number] = 2 → front-desk-setup:1
+- **Times** [text] = 09:00 → engineering-and-maintenance:23, banquets-and-events:6, housekeeping:5, housekeeping-setup:5, setup:4, analytics-and-reports:3
+- **Mon** [checkbox] = Mon → hr-and-payroll:208, user-and-access-management:169, front-desk:48, mis-and-budgeting:32, purchase:26, reservation:24
+- **Tue** [checkbox] = Tue → hr-and-payroll:189, front-desk:14, reservation:14, revenue-management:12, housekeeping:5, engineering-and-maintenance:4
+- **Wed** [checkbox] = Wed → hr-and-payroll:190, user-and-access-management:40, banquets-and-events:35, front-desk:32, front-desk-setup:31, cost-control:24
+- **Thu** [checkbox] = Thu → hr-and-payroll:197, front-desk:29, housekeeping:20, reservation:19, laundry:12, revenue-management:12
+- **Fri** [checkbox] = Fri → hr-and-payroll:189, front-desk:24, engineering-and-maintenance:17, reservation:16, revenue-management:11, housekeeping:6
+- **Sat** [checkbox] = Sat → user-and-access-management:216, hr-and-payroll:198, front-desk:24, lost-and-found:20, reservation:18, engineering-and-maintenance:16
+- **Sun** [checkbox] = Sun → hr-and-payroll:208, lost-and-found:20, reservation:20, stores-and-inventory:20, front-desk:18, housekeeping:15
+- **Day of the month** [number] → hr-and-payroll:1, mis-and-budgeting-setup:1
+- **Shift *** [select] {Morning / Evening / Night} → hr-and-payroll:195, front-desk:21, engineering-and-maintenance:20, user-and-access-management:18, housekeeping:14, front-desk-setup:11
+- **Minutes *** [number] = 15 → front-desk:14, housekeeping:11, front-desk-setup:7, housekeeping-setup:7, dashboards-and-approvals:6, engineering-and-maintenance:5
+- **Checklist** [select] {None / Public area inspection} → front-desk-setup:13, housekeeping-setup:9, front-desk:7, user-and-access-management:7, housekeeping:5, property-administration:5
+- **Date *** [date] = 2026-10-23 → hr-and-payroll:211, user-and-access-management:194, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
+
+## hks-08-inspection-checklists-and-rules
+
+Table columns: Checklist · version Checklist · version; Applies to Applies to; Items Items; Pass mark; Status Status; No. No.; Area Area; Item Item; Weight Weight; Critical Critical; Photo on fail Photo on fail; Area; Priority Priority; Rule Rule; When When; Inspection Inspection; Random % Random %; Status
+
+- **Type All types Room inspection PA inspection VIP check** [select] {All types / Room inspection / PA inspection / VIP check} → NOWHERE
+- **Status All statuses Active Draft Retired** [select] {All statuses / Active / Draft / Retired} → NOWHERE
+- **Room type All room types GDLX PDLX DLXS PRMS** [select] {All room types / GDLX / PDLX / DLXS / PRMS} → reservation:2, front-desk:1, housekeeping-setup:1, minibar:1, revenue-management:1, setup:1
+- **Sort by Checklist · version, lowest or A first** [radio] → NOWHERE
+- **Sort by Checklist · version, highest or Z first** [radio] → NOWHERE
+- **Sort by Applies to, lowest or A first** [radio] → front-desk-setup:3, setup:1
+- **Sort by Applies to, highest or Z first** [radio] → front-desk-setup:3, setup:1
+- **Sort by Items, lowest or A first** [radio] → laundry:3, stores-and-inventory:3
+- **Sort by Items, highest or Z first** [radio] → laundry:3, stores-and-inventory:3
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:7, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by No., lowest or A first** [radio] → housekeeping:4, front-desk:2, cost-control:1
+- **Sort by No., highest or Z first** [radio] → housekeeping:4, front-desk:2, cost-control:1
+- **Sort by Area, lowest or A first** [radio] → housekeeping:1
+- **Sort by Area, highest or Z first** [radio] → housekeeping:1
+- **Sort by Item, lowest or A first** [radio] → front-desk:3, reservation:2, cost-control:1, front-desk-setup:1, housekeeping:1, laundry-setup:1
+- **Sort by Item, highest or Z first** [radio] → front-desk:3, reservation:2, cost-control:1, front-desk-setup:1, housekeeping:1, laundry-setup:1
+- **Sort by Weight, lowest or A first** [radio] → NOWHERE
+- **Sort by Weight, highest or Z first** [radio] → NOWHERE
+- **Sort by Critical, lowest or A first** [radio] → NOWHERE
+- **Sort by Critical, highest or Z first** [radio] → NOWHERE
+- **Sort by Photo on fail, lowest or A first** [radio] → NOWHERE
+- **Sort by Photo on fail, highest or Z first** [radio] → NOWHERE
+- **Room inspection** [radio] = Room inspection → user-and-access-management:8, housekeeping:3, dashboards-and-approvals:1, dashboards-and-approvals-setup:1, housekeeping-setup:1
+- **PA inspection** [radio] = PA inspection → housekeeping-setup:1
+- **VIP check** [radio] = VIP check → housekeeping:4, housekeeping-setup:3, front-desk:1
+- **GDLX · Garden Deluxe Room** [checkbox] = GDLX → reservation:6, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **PDLX · Pool Deluxe Room** [checkbox] = PDLX → reservation:6, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **DLXS · Deluxe Suite** [checkbox] = DLXS → reservation:7, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **PRMS · Premium Suite** [checkbox] = PRMS → reservation:7, housekeeping-setup:5, setup:3, front-desk:2, housekeeping:1
+- **DEP · Departure clean** [checkbox] = DEP → housekeeping-setup:3
+- **STY · Stayover** [checkbox] = STY → housekeeping-setup:3
+- **TCH · Touch-up** [checkbox] = TCH → housekeeping-setup:3
+- **ARR · Arrival check** [checkbox] = ARR → housekeeping-setup:3
+- **DCL · Deep clean** [checkbox] = DCL → housekeeping-setup:3
+- **TDN · Turndown** [checkbox] = TDN → housekeeping-setup:3
+- **LCH · Linen change** [checkbox] = LCH → housekeeping-setup:3
+- **Pass mark (%) * Needs approval** [number] = 85 → NOWHERE
+- **Area *** [select] {Entrance / Bedroom / Bathroom / Wardrobe / Minibar & amenities / Windows & balcony / Technical / Public areas / Choose an area} → housekeeping:14, lost-and-found:13, user-and-access-management:13, front-desk:10, housekeeping-setup:9, engineering-and-maintenance:7
+- **Weight *** [number] = 1 → stores-and-inventory:55, cost-control-setup:3, housekeeping:2, revenue-management:2, revenue-management-setup:2, stores-setup:2
+- **Item text *** [text] = Door, lock and peephole clean  → NOWHERE
+- **Malayalam (optional)** [text] → user-and-access-management:181, property-administration:13, housekeeping-setup:3, setup:2, system-and-audit:2, banquets-and-events:1
+- **Hindi (optional)** [text] → user-and-access-management:181, housekeeping-setup:3, front-desk:2, setup:2, common:1, front-desk-setup:1
+- **Critical** [checkbox] → engineering-and-maintenance:17, engineering-setup:5, housekeeping:4, dashboards-and-approvals:3, front-desk:3, front-desk-setup:2
+- **Photo on fail *** [select] {Required / Optional} → NOWHERE
+- **Sort order** [number] = 1 → front-desk-setup:1, housekeeping-setup:1, laundry-setup:1
+- **Checklist to copy *** [select] {Standard room departure v2 / Standard room stayover v1 / Suite departure v1 / VIP check v1 / Public area inspection v1} → NOWHERE
+- **Inspection All Full checklist Spot check Not required** [select] {All / Full checklist / Spot check / Not required} → NOWHERE
+- **Sort by Priority, lowest or A first** [radio] → front-desk:4, front-desk-setup:1
+- **Sort by Priority, highest or Z first** [radio] → front-desk:4, front-desk-setup:1
+- **Sort by Rule, lowest or A first** [radio] → NOWHERE
+- **Sort by Rule, highest or Z first** [radio] → NOWHERE
+- **Sort by When, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, property-administration:1, setup:1
+- **Sort by When, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, property-administration:1, setup:1
+- **Sort by Inspection, lowest or A first** [radio] → housekeeping:3
+- **Sort by Inspection, highest or Z first** [radio] → housekeeping:3
+- **Sort by Random %, lowest or A first** [radio] → NOWHERE
+- **Sort by Random %, highest or Z first** [radio] → NOWHERE
+- **Rule name *** [text] = New joiners – every room → setup:1
+- **Task type** [checkbox] = Task type → housekeeping-setup:6, housekeeping:3, user-and-access-management:3
+- **VIP level** [checkbox] = VIP level → housekeeping-setup:7, front-desk:2, housekeeping:2, reservation:2, setup:2, analytics-and-reports:1
+- **Room type** [checkbox] = Room type → front-desk:20, reservation:20, setup:12, property-administration:9, housekeeping:8, housekeeping-setup:8
+- **Arrival today** [checkbox] = Arrival today → housekeeping:7, housekeeping-setup:2, front-desk:1, reservation:1
+- **Attendant skill level / new joiner (first 30 days)** [checkbox] = Attendant skill level / new jo → NOWHERE
+- **Full checklist** [radio] = Full checklist → housekeeping:3
+- **Spot check** [radio] = Spot check → housekeeping:6, housekeeping-setup:3
+- **Not required** [radio] = Not required → reservation:4, housekeeping:2, front-desk-setup:1, housekeeping-setup:1
+- **Random %** [number] = 20 → housekeeping-setup:1
+- **Priority *** [number] = 1 → engineering-and-maintenance:30, purchase:17, front-desk:8, user-and-access-management:8, housekeeping:6, setup:5
+
+## hks-09-room-standards-vip-amenities-and-turndown
+
+Table columns: Item (Linen & Amenities); Quantity; Per; Replenish; Prepared by; GDLX · Garden Deluxe Room · 48 rooms · 10 lines; VIP level VIP level; Amenity Amenity; Per · replenish; Prepared by Prepared by; Status Status
+
+- **Room type All room types GDLX PDLX DLXS PRMS** [select] {All room types / GDLX / PDLX / DLXS / PRMS} → reservation:2, front-desk:1, housekeeping-setup:1, minibar:1, revenue-management:1, setup:1
+- **Replenish All Daily On use Departure only Arrival only** [select] {All / Daily / On use / Departure only / Arrival only} → NOWHERE
+- **Prepared by All Housekeeping F&B** [select] {All / Housekeeping / F&B} → NOWHERE
+- **Room type** [radio] = Room type {Choose a room type / GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → front-desk:20, reservation:20, setup:12, property-administration:9, housekeeping:8, housekeeping-setup:7
+- **VIP level** [radio] = VIP level {Choose a VIP level / VIP1 / VIP2 / VIP3} → housekeeping-setup:6, front-desk:2, housekeeping:2, reservation:2, setup:2, analytics-and-reports:1
+- **Item *** [select] {LN-101 · Bath towel / LN-102 · Hand towel / LN-103 · Bath mat / LN-104 · Shampoo / LN-105 · Conditioner / LN-106 · Body wash / LN-107 · Soap / LN-108 } → stores-and-inventory:87, purchase:45, lost-and-found:42, front-desk:26, cost-control:24, restaurant-pos:22
+- **Quantity *** [number] = 1 → purchase:54, cost-control:25, stores-and-inventory:23, engineering-and-maintenance:12, minibar:7, dashboards-and-approvals:6
+- **Room** [radio] = Room → user-and-access-management:224, general-ledger:101, front-desk:96, engineering-and-maintenance:59, housekeeping:43, lost-and-found:33
+- **Guest** [radio] = Guest → user-and-access-management:122, front-desk:91, engineering-and-maintenance:43, lost-and-found:36, front-desk-setup:29, housekeeping:25
+- **Night** [radio] = Night → user-and-access-management:225, hr-and-payroll:190, front-desk:57, reservation:25, housekeeping:24, integrations:22
+- **Replenish *** [select] {Daily / On use / Departure only / Arrival only} → stores-and-inventory:8, minibar:6, user-and-access-management:6, housekeeping-setup:2, receivables-payables-and-banking:1
+- **Prepared by *** [select] {Housekeeping / F&B} → cost-control:20, general-ledger:19, purchase:19, housekeeping:2, front-desk-setup:1, minibar-setup:1
+- **Copy from *** [select] {GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → housekeeping-setup:1, reservation:1, setup:1, user-and-access-management:1
+- **Copy to *** [select] {GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → housekeeping-setup:1, restaurant-pos-setup:1
+- **VIP1** [checkbox] = VIP1 → housekeeping-setup:2
+- **VIP2** [checkbox] = VIP2 → housekeeping-setup:2
+- **VIP3** [checkbox] = VIP3 → housekeeping-setup:2
+- **GDLX · Garden Deluxe Room** [checkbox] = GDLX → reservation:6, housekeeping-setup:3, setup:3, front-desk:2, housekeeping:1
+- **PDLX · Pool Deluxe Room** [checkbox] = PDLX → reservation:6, housekeeping-setup:3, setup:3, front-desk:2, housekeeping:1
+- **DLXS · Deluxe Suite** [checkbox] = DLXS → reservation:7, housekeeping-setup:3, setup:3, front-desk:2, housekeeping:1
+- **PRMS · Premium Suite** [checkbox] = PRMS → reservation:7, housekeeping-setup:3, setup:3, front-desk:2, housekeeping:1
+- **BAR-CP** [checkbox] = BAR-CP → front-desk:12, reservation:11, setup:6, revenue-management:3, dashboards-and-approvals:2, integrations:2
+- **BAR-EP** [checkbox] = BAR-EP → front-desk:11, reservation:10, setup:5, revenue-management:2, analytics-and-reports:1, integrations:1
+- **BAR-MAP** [checkbox] = BAR-MAP → reservation:9, front-desk:4, setup:4, integrations:1
+- **BAR-AP** [checkbox] = BAR-AP → front-desk:10, reservation:7, setup:4
+- **CLUB** [checkbox] = CLUB → front-desk:29, reservation:16, setup:9, restaurant-pos:5, front-desk-setup:4, analytics-and-reports:3
+- **ADV15** [checkbox] = ADV15 → reservation:11, front-desk:10, setup:4, revenue-management:3, analytics-and-reports:1, revenue-management-setup:1
+- **CORP** [checkbox] = CORP → purchase:23, receivables-payables-and-banking:20, reservation:17, front-desk:12, property-administration:11, restaurant-pos:11
+- **AGENT** [checkbox] = AGENT → user-and-access-management:218, front-desk:26, reservation:18, setup:11, receivables-payables-and-banking:9, mis-and-budgeting:8
+- **GROUP** [checkbox] = GROUP → user-and-access-management:199, hr-and-payroll:188, front-desk:21, reservation:17, setup:15, owner-app-and-multi-property:14
+- **PKG-AYUR** [checkbox] = PKG-AYUR → reservation:3, setup:3, analytics-and-reports:1, front-desk:1, minibar-setup:1, revenue-management:1
+- **On guest request** [checkbox] → housekeeping-setup:2, minibar:1, reservation:1
+- **List generated at *** [time] = 17:00 → NOWHERE
+- **Chocolate** [checkbox] = Chocolate → minibar:15, minibar-setup:6, housekeeping:4, stores-and-inventory:4, stores-setup:4, housekeeping-setup:2
+- **Breakfast door-knob card** [checkbox] = Breakfast door-knob card → housekeeping:3
+- **Water** [checkbox] = Water → user-and-access-management:182, engineering-and-maintenance:34, stores-and-inventory:16, owner-app-and-multi-property:13, minibar:12, mis-and-budgeting:12
+- **Slippers on bath mat** [checkbox] = Slippers on bath mat → NOWHERE
+- **VIP level All levels VIP1 VIP2 VIP3** [select] {All levels / VIP1 / VIP2 / VIP3} → NOWHERE
+- **Status All Active Pending GM approval** [select] {All / Active / Pending GM approval} → NOWHERE
+- **Sort by VIP level, lowest or A first** [radio] → housekeeping:1
+- **Sort by VIP level, highest or Z first** [radio] → housekeeping:1
+- **Sort by Amenity, lowest or A first** [radio] → NOWHERE
+- **Sort by Amenity, highest or Z first** [radio] → NOWHERE
+- **Sort by Prepared by, lowest or A first** [radio] → NOWHERE
+- **Sort by Prepared by, highest or Z first** [radio] → NOWHERE
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+
+## hks-10-allocation-rules
+
+- **By section** [radio] = By section → housekeeping:3, housekeeping-setup:1, restaurant-pos-setup:1, tax-and-compliance:1
+- **By credits** [radio] = By credits → housekeeping:6, housekeeping-setup:2
+- **Mixed** [radio] = Mixed → housekeeping-setup:2, laundry:2, tax-and-compliance:2, banquets-and-events-setup:1, housekeeping:1, laundry-setup:1
+- **Maximum credits per attendant *** [number] = 16 → NOWHERE
+- **Block publishing above (%) *** [number] = 120 → housekeeping-setup:1
+- **Floor travel credit** [number] = 0.5 → housekeeping-setup:1
+- **Maximum floors per attendant** [number] = 2 → housekeeping:1
+- **Credit value (minutes) *** [number] = 30 → NOWHERE
+- **Departures with arrivals first** [checkbox] → housekeeping:1
+- **VIP rooms to skill level** [select] {Off / Level 2+ / Level 3} → NOWHERE
+- **Language matching** [checkbox] → NOWHERE
+- **Keep attendant on same rooms during a guest’s stay** [checkbox] → NOWHERE
+- **Auto-generate time** [time] = 07:00 → housekeeping-setup:1
+
+## hks-11-housekeeping-codes
+
+Table columns: Code Code; Description Description; Needs note Needs note; Status Status; Default for OOO Default for OOO; Status; Needs note
+
+- **Sort by Code, lowest or A first** [radio] → setup:10, front-desk:1, front-desk-setup:1, general-ledger-setup:1, property-administration:1, reservation:1
+- **Sort by Code, highest or Z first** [radio] → setup:10, front-desk:1, front-desk-setup:1, general-ledger-setup:1, property-administration:1, reservation:1
+- **Sort by Description, lowest or A first** [radio] → front-desk:6, user-and-access-management:1
+- **Sort by Description, highest or Z first** [radio] → front-desk:6, user-and-access-management:1
+- **Sort by Needs note, lowest or A first** [radio] → NOWHERE
+- **Sort by Needs note, highest or Z first** [radio] → NOWHERE
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Default for OOO, lowest or A first** [radio] → NOWHERE
+- **Sort by Default for OOO, highest or Z first** [radio] → NOWHERE
+- **Needs note** [checkbox] → NOWHERE
+- **Default for OOO** [checkbox] → NOWHERE
+
+## hks-12-key-register
+
+Table columns: Key no. Key no.; Type Type; Opens Opens; Physical / card Physical / card; Holder role (allowed) Holder role (allowed); Status · holder Status · holder
+
+- **Type All types Floor master Section master Grand master Store key Line** [select] {All types / Floor master / Section master / Grand master / Store key / Linen room key} → NOWHERE
+- **Status All statuses Available Issued Lost Retired** [select] {All statuses / Available / Issued / Lost / Retired} → NOWHERE
+- **Physical / card All Physical key Key card** [select] {All / Physical key / Key card} → NOWHERE
+- **Sort by Key no., lowest or A first** [radio] → NOWHERE
+- **Sort by Key no., highest or Z first** [radio] → NOWHERE
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Opens, lowest or A first** [radio] → housekeeping:2
+- **Sort by Opens, highest or Z first** [radio] → housekeeping:2
+- **Sort by Physical / card, lowest or A first** [radio] → NOWHERE
+- **Sort by Physical / card, highest or Z first** [radio] → NOWHERE
+- **Sort by Holder role (allowed), lowest or A first** [radio] → NOWHERE
+- **Sort by Holder role (allowed), highest or Z first** [radio] → NOWHERE
+- **Sort by Status · holder, lowest or A first** [radio] → NOWHERE
+- **Sort by Status · holder, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:18, reservation:11, housekeeping-setup:8, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Key no. *** [text] = FM-F1 → front-desk:2
+- **Type *** [select] {Floor master / Section master / Grand master / Store key / Linen room key} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Floor F1** [checkbox] = Floor F1 → housekeeping:2, housekeeping-setup:2
+- **Floor F2** [checkbox] = Floor F2 → housekeeping:3, housekeeping-setup:3
+- **Floor F3** [checkbox] = Floor F3 → housekeeping:3, housekeeping-setup:3
+- **Floor F4** [checkbox] = Floor F4 → housekeeping:3, housekeeping-setup:3
+- **Floor F5** [checkbox] = Floor F5 → housekeeping:3, housekeeping-setup:3
+- **Section S1** [checkbox] = Section S1 → housekeeping:5, housekeeping-setup:2, laundry:1, linen-and-amenities:1
+- **Section S2** [checkbox] = Section S2 → housekeeping:4, housekeeping-setup:2, linen-and-amenities:1
+- **Section S3** [checkbox] = Section S3 → housekeeping:6, housekeeping-setup:2
+- **Section S4** [checkbox] = Section S4 → housekeeping:5, housekeeping-setup:2
+- **Section S5** [checkbox] = Section S5 → housekeeping:6, housekeeping-setup:2
+- **Section S6** [checkbox] = Section S6 → housekeeping:5, housekeeping-setup:2
+- **Section S7** [checkbox] = Section S7 → housekeeping:4, housekeeping-setup:4, linen-and-amenities:1
+- **Housekeeping store** [checkbox] = Housekeeping store → front-desk:4, housekeeping:2, front-desk-setup:1, lost-and-found:1, lost-and-found-setup:1, receivables-payables-and-banking:1
+- **Linen room** [checkbox] = Linen room → linen-and-amenities:11, housekeeping:5, hr-and-payroll:4, engineering-setup:3, housekeeping-setup:3, linen-and-amenities-setup:3
+- **Physical key** [radio] = Physical key → setup:1
+- **Key card** [radio] = Key card → front-desk:9, stores-setup:4, front-desk-setup:3, integrations:3, property-administration:2, common:1
+- **Room attendant** [checkbox] = Room attendant → user-and-access-management:219, hr-and-payroll:16, housekeeping:6, housekeeping-setup:3, hr-and-payroll-setup:1, laundry:1
+- **Senior attendant** [checkbox] = Senior attendant → housekeeping:4, hr-and-payroll:4, housekeeping-setup:2, user-and-access-management:2
+- **PA attendant** [checkbox] = PA attendant → hr-and-payroll:6, housekeeping:3, housekeeping-setup:2
+- **Houseman** [checkbox] = Houseman → hr-and-payroll:4, housekeeping:3, housekeeping-setup:1
+- **Turndown attendant** [checkbox] = Turndown attendant → hr-and-payroll:4, user-and-access-management:2, housekeeping:1, housekeeping-setup:1
+- **Linen room attendant** [checkbox] = Linen room attendant → hr-and-payroll:4, user-and-access-management:2, housekeeping-setup:1, linen-and-amenities:1, linen-and-amenities-setup:1
+- **Floor supervisor** [checkbox] = Floor supervisor → user-and-access-management:217, hr-and-payroll:5, housekeeping-setup:4, housekeeping:2, system-and-audit:2, hr-and-payroll-setup:1
+- **Assistant housekeeper** [checkbox] = Assistant housekeeper → housekeeping-setup:3, hr-and-payroll:3, housekeeping:2, user-and-access-management:2
+- **Executive housekeeper** [checkbox] = Executive housekeeper → user-and-access-management:218, lost-and-found:29, housekeeping-setup:8, housekeeping:5, laundry:5, lost-and-found-setup:5
+
+## hks-13-attendant-cleaning-steps
+
+Table columns: Step Step; Instruction on the phone Instruction on the phone; Mandatory tick Mandatory tick; Count entry Count entry; Photo Photo; Count entry; Photo
+
+- **Task type All task types DEP ARR TCH STY LCH DCL TDN** [select] {All task types / DEP / ARR / TCH / STY / LCH / DCL / TDN} → NOWHERE
+- **Mandatory tick All Yes No** [select] {All / Yes / No} → NOWHERE
+- **Count entry All Asks for a count No count** [select] {All / Asks for a count / No count} → NOWHERE
+- **Photo All None Optional Required** [select] {All / None / Optional / Required} → NOWHERE
+- **Sort by Step, lowest or A first** [radio] → front-desk:1, front-desk-setup:1, setup:1
+- **Sort by Step, highest or Z first** [radio] → front-desk:1, front-desk-setup:1, setup:1
+- **Sort by Instruction on the phone, lowest or A first** [radio] → NOWHERE
+- **Sort by Instruction on the phone, highest or Z first** [radio] → NOWHERE
+- **Sort by Mandatory tick, lowest or A first** [radio] → NOWHERE
+- **Sort by Mandatory tick, highest or Z first** [radio] → NOWHERE
+- **Sort by Count entry, lowest or A first** [radio] → NOWHERE
+- **Sort by Count entry, highest or Z first** [radio] → NOWHERE
+- **Sort by Photo, lowest or A first** [radio] → NOWHERE
+- **Sort by Photo, highest or Z first** [radio] → NOWHERE
+- **Task type *** [select] {DEP · Departure clean / ARR · Arrival check / TCH · Touch-up / STY · Stayover / LCH · Linen change / DCL · Deep clean / TDN · Turndown} → housekeeping-setup:7, housekeeping:3, user-and-access-management:3
+- **Step text *** [text] = Knock, announce “Housekeeping” → NOWHERE
+- **Malayalam (optional)** [text] → user-and-access-management:181, property-administration:13, housekeeping-setup:3, setup:2, system-and-audit:2, banquets-and-events:1
+- **Hindi (optional)** [text] → user-and-access-management:181, housekeeping-setup:3, front-desk:2, setup:2, common:1, front-desk-setup:1
+- **Mandatory tick** [checkbox] → NOWHERE
+- **Bath towel** [checkbox] = Bath towel → linen-and-amenities:13, laundry:9, laundry-setup:4, linen-and-amenities-setup:4, housekeeping-setup:3, stores-and-inventory:3
+- **Hand towel** [checkbox] = Hand towel → linen-and-amenities:13, laundry:6, housekeeping-setup:4, linen-and-amenities-setup:3, stores-setup:3, housekeeping:2
+- **Bath mat** [checkbox] = Bath mat → linen-and-amenities:11, laundry:5, housekeeping-setup:4, linen-and-amenities-setup:3, stores-setup:2, stores-and-inventory:1
+- **Bed linen set** [checkbox] = Bed linen set → housekeeping:1, housekeeping-setup:1
+- **Pillow case** [checkbox] = Pillow case → linen-and-amenities:13, laundry:6, linen-and-amenities-setup:3, stores-setup:3, housekeeping-setup:1, purchase:1
+- **Shampoo** [checkbox] = Shampoo → stores-and-inventory:10, linen-and-amenities:9, housekeeping:7, engineering-and-maintenance:5, housekeeping-setup:4, stores-setup:4
+- **Conditioner** [checkbox] = Conditioner → linen-and-amenities:4, stores-setup:4, housekeeping-setup:3, linen-and-amenities-setup:1, stores-and-inventory:1
+- **Body wash** [checkbox] = Body wash → linen-and-amenities:4, housekeeping-setup:3, stores-setup:2, linen-and-amenities-setup:1, stores-and-inventory:1, tax-setup:1
+- **Soap** [checkbox] = Soap → linen-and-amenities:9, stores-and-inventory:8, housekeeping-setup:4, linen-and-amenities-setup:4, stores-setup:3, tax-setup:2
+- **Dental kit** [checkbox] = Dental kit → stores-and-inventory:11, linen-and-amenities:10, purchase:5, stores-setup:4, linen-and-amenities-setup:3, housekeeping-setup:2
+- **Water bottle** [checkbox] = Water bottle → linen-and-amenities:10, housekeeping:4, housekeeping-setup:4, linen-and-amenities-setup:3, stores-and-inventory:1, stores-setup:1
+- **Tea / coffee sachets** [checkbox] = Tea / coffee sachets → linen-and-amenities:8, housekeeping-setup:3, linen-and-amenities-setup:1
+- **Bathrobe** [checkbox] = Bathrobe → linen-and-amenities:11, housekeeping-setup:4, laundry:4, linen-and-amenities-setup:4, housekeeping:2, stores-setup:2
+- **Slippers** [checkbox] = Slippers → linen-and-amenities:6, housekeeping:5, housekeeping-setup:5, stores-and-inventory:5, stores-setup:4, purchase:3
+- **Chocolate** [checkbox] = Chocolate → minibar:15, minibar-setup:6, housekeeping:4, housekeeping-setup:4, stores-and-inventory:4, stores-setup:4
+- **Photo *** [select] {None / Optional / Required} → hr-and-payroll:188, lost-and-found:28, cost-control:21, purchase:16, engineering-and-maintenance:14, front-desk:9
+- **Step to move *** [select] {DEP 1 · Knock, announce “Housekeeping” and enter / DEP 2 · Open curtains and windows to air the room / DEP 3 · Check for guest belongings; report any } → NOWHERE
+- **New position *** [number] = 1 → NOWHERE
+
+## hks-14-mobile-app-settings
+
+- **Minibar count from app** [checkbox] → NOWHERE
+- **Laundry pickup from app** [checkbox] → NOWHERE
+- **Found item from app** [checkbox] → NOWHERE
+- **Raise work order from app** [checkbox] → NOWHERE
+- **Linen / amenity counts *** [select] {Off / Per room / End of shift} → NOWHERE
+- **Occupancy check times** [text] = 11:00, 17:00 → NOWHERE
+- **Start requires scanning room QR / NFC tag** [checkbox] → NOWHERE
+- **Show guest name to attendants** [checkbox] → NOWHERE
+- **Photos stored for (days) *** [number] = 90 → NOWHERE
+- **Offline queue limit (hours) *** [number] = 8 → NOWHERE
+- **English** [checkbox] = English → user-and-access-management:181, front-desk-setup:3, property-administration:3, housekeeping-setup:2, setup:2, system-and-audit:2
+- **Malayalam** [checkbox] = Malayalam → user-and-access-management:181, property-administration:13, housekeeping-setup:3, setup:2, system-and-audit:2, banquets-and-events:1
+- **Hindi** [checkbox] = Hindi → user-and-access-management:181, housekeeping-setup:3, front-desk:2, setup:2, common:1, front-desk-setup:1
+- **Hotel devices only** [radio] = Hotel devices only → NOWHERE
+- **Personal phones allowed** [radio] = Personal phones allowed → NOWHERE
+- **Device *** [select] {Phone 08 · Anitha P / Phone 09 · Remya K / Phone 10 · Divya M / Phone 06 · Mariamma Varghese / Phone 11 · Shiny Joseph / Phone 03 · Beena Thomas / Pho} → user-and-access-management:15, integrations:8, front-desk-setup:5, housekeeping:3, hr-and-payroll:3, common:2
+
+## hks-15-guest-service-settings
+
+- **DND check time * Needs approval** [time] = 14:00 → NOWHERE
+- **DND welfare check after (hours) * Needs approval** [number] = 24 → NOWHERE
+- **Duty Manager** [checkbox] = Duty Manager → user-and-access-management:218, front-desk-setup:8, dashboards-and-approvals:3, dashboards-and-approvals-setup:2, engineering-setup:2, front-desk:2
+- **Security** [checkbox] = Security → hr-and-payroll:198, user-and-access-management:183, engineering-and-maintenance:10, housekeeping:8, front-desk:7, lost-and-found:6
+- **Executive Housekeeper** [checkbox] = Executive Housekeeper → user-and-access-management:218, lost-and-found:29, housekeeping-setup:8, housekeeping:5, laundry:5, lost-and-found-setup:5
+- **Latest time** [time] = 18:00 → NOWHERE
+- **Green choice offered Needs approval** [checkbox] → NOWHERE
+- **Maximum nights without service** [number] = 3 → NOWHERE
+- **Green choice reward Needs approval** [select] {None / Loyalty points / F&B voucher / Donation} → NOWHERE
+- **Reward value** [number] → NOWHERE
+
+## hks-16-floor-plans
+
+Table columns: Floor Floor; Plan image; Rooms placed; Room Room; Row Row; Column Column
+
+- **Sort by Floor, lowest or A first** [radio] → housekeeping:1, setup:1
+- **Sort by Floor, highest or Z first** [radio] → housekeeping:1, setup:1
+- **Sort by Room, lowest or A first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:1, setup:1
+- **Sort by Room, highest or Z first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:1, setup:1
+- **Sort by Row, lowest or A first** [radio] → NOWHERE
+- **Sort by Row, highest or Z first** [radio] → NOWHERE
+- **Sort by Column, lowest or A first** [radio] → NOWHERE
+- **Sort by Column, highest or Z first** [radio] → NOWHERE
+- **Row of room 101** [number] = 1 → NOWHERE
+- **Column of room 101** [number] = 1 → NOWHERE
+- **Row of room 102** [number] = 1 → NOWHERE
+- **Column of room 102** [number] = 2 → NOWHERE
+- **Row of room 103** [number] = 1 → NOWHERE
+- **Column of room 103** [number] = 3 → NOWHERE
+- **Row of room 104** [number] = 1 → NOWHERE
+- **Column of room 104** [number] = 4 → NOWHERE
+- **Row of room 105** [number] = 1 → NOWHERE
+- **Column of room 105** [number] = 5 → NOWHERE
+- **Row of room 106** [number] = 1 → NOWHERE
+- **Column of room 106** [number] = 6 → NOWHERE
+- **Row of room 107** [number] = 1 → NOWHERE
+- **Column of room 107** [number] = 7 → NOWHERE
+- **Row of room 108** [number] = 1 → NOWHERE
+- **Column of room 108** [number] = 8 → NOWHERE
+- **Row of room 109** [number] = 1 → NOWHERE
+- **Column of room 109** [number] = 9 → NOWHERE
+- **Row of room 110** [number] = 1 → NOWHERE
+- **Column of room 110** [number] = 10 → NOWHERE
+- **Row of room 111** [number] = 3 → NOWHERE
+- **Column of room 111** [number] = 1 → NOWHERE
+- **Row of room 112** [number] = 3 → NOWHERE
+- **Column of room 112** [number] = 2 → NOWHERE
+- **Row of room 113** [number] = 3 → NOWHERE
+- **Column of room 113** [number] = 3 → NOWHERE
+- **Row of room 114** [number] = 3 → NOWHERE
+- **Column of room 114** [number] = 4 → NOWHERE
+- **Row of room 115** [number] = 3 → NOWHERE
+- **Column of room 115** [number] = 5 → NOWHERE
+- **Row of room 116** [number] = 3 → NOWHERE
+- **Column of room 116** [number] = 6 → NOWHERE
+- **Row of room 117** [number] = 3 → NOWHERE
+- **Column of room 117** [number] = 7 → NOWHERE
+- **Row of room 118** [number] = 3 → NOWHERE
+- **Column of room 118** [number] = 8 → NOWHERE
+- **Row of room 119** [number] = 3 → NOWHERE
+- **Column of room 119** [number] = 9 → NOWHERE
+- **Row of room 201** [number] = 1 → NOWHERE
+- **Column of room 201** [number] = 1 → NOWHERE
+- **Row of room 202** [number] = 1 → NOWHERE
+- **Column of room 202** [number] = 2 → NOWHERE
+- **Row of room 203** [number] = 1 → NOWHERE
+- **Column of room 203** [number] = 3 → NOWHERE
+- **Row of room 204** [number] = 1 → NOWHERE
+- **Column of room 204** [number] = 4 → NOWHERE
+- **Row of room 205** [number] = 1 → NOWHERE
+- **Column of room 205** [number] = 5 → NOWHERE
+- **Row of room 206** [number] = 1 → NOWHERE
+- **Column of room 206** [number] = 6 → NOWHERE
+- **Row of room 207** [number] = 1 → NOWHERE
+- **Column of room 207** [number] = 7 → NOWHERE
+- **Row of room 208** [number] = 1 → NOWHERE
+- **Column of room 208** [number] = 8 → NOWHERE
+- **Row of room 209** [number] = 1 → NOWHERE
+- **Column of room 209** [number] = 9 → NOWHERE
+- **Row of room 210** [number] = 1 → NOWHERE
+- **Column of room 210** [number] = 10 → NOWHERE
+- **Row of room 211** [number] = 3 → NOWHERE
+- **Column of room 211** [number] = 1 → NOWHERE
+- **Row of room 212** [number] = 3 → NOWHERE
+- **Column of room 212** [number] = 2 → NOWHERE
+- **Row of room 213** [number] = 3 → NOWHERE
+- **Column of room 213** [number] = 3 → NOWHERE
+- **Row of room 214** [number] = 3 → NOWHERE
+- **Column of room 214** [number] = 4 → NOWHERE
+- **Row of room 215** [number] = 3 → NOWHERE
+- **Column of room 215** [number] = 5 → NOWHERE
+- **Row of room 216** [number] = 3 → NOWHERE
+- **Column of room 216** [number] = 6 → NOWHERE
+- **Row of room 217** [number] = 3 → NOWHERE
+- **Column of room 217** [number] = 7 → NOWHERE
+- **Row of room 218** [number] = 3 → NOWHERE
+- **Column of room 218** [number] = 8 → NOWHERE
+- **Row of room 219** [number] = 3 → NOWHERE
+- **Column of room 219** [number] = 9 → NOWHERE
+- **Row of room 301** [number] = 1 → NOWHERE
+- **Column of room 301** [number] = 1 → NOWHERE
+- **Row of room 302** [number] = 1 → NOWHERE
+- **Column of room 302** [number] = 2 → NOWHERE
+- **Row of room 303** [number] = 1 → NOWHERE
+- **Column of room 303** [number] = 3 → NOWHERE
+- **Row of room 304** [number] = 1 → NOWHERE
+- **Column of room 304** [number] = 4 → NOWHERE
+- **Row of room 305** [number] = 1 → NOWHERE
+- **Column of room 305** [number] = 5 → NOWHERE
+- **Row of room 306** [number] = 1 → NOWHERE
+- **Column of room 306** [number] = 6 → NOWHERE
+- **Row of room 307** [number] = 1 → NOWHERE
+- **Column of room 307** [number] = 7 → NOWHERE
+- **Row of room 308** [number] = 1 → NOWHERE
+- **Column of room 308** [number] = 8 → NOWHERE
+- **Row of room 309** [number] = 1 → NOWHERE
+- **Column of room 309** [number] = 9 → NOWHERE
+- **Row of room 310** [number] = 1 → NOWHERE
+- **Column of room 310** [number] = 10 → NOWHERE
+- **Row of room 311** [number] = 3 → NOWHERE
+- **Column of room 311** [number] = 1 → NOWHERE
+- **Row of room 312** [number] = 3 → NOWHERE
+- **Column of room 312** [number] = 2 → NOWHERE
+- **Row of room 313** [number] = 3 → NOWHERE
+- **Column of room 313** [number] = 3 → NOWHERE
+- **Row of room 314** [number] = 3 → NOWHERE
+- **Column of room 314** [number] = 4 → NOWHERE
+- **Row of room 315** [number] = 3 → NOWHERE
+- **Column of room 315** [number] = 5 → NOWHERE
+- **Row of room 316** [number] = 3 → NOWHERE
+- **Column of room 316** [number] = 6 → NOWHERE
+- **Row of room 317** [number] = 3 → NOWHERE
+- **Column of room 317** [number] = 7 → NOWHERE
+- **Row of room 318** [number] = 3 → NOWHERE
+- **Column of room 318** [number] = 8 → NOWHERE
+- **Row of room 319** [number] = 3 → NOWHERE
+- **Column of room 319** [number] = 9 → NOWHERE
+- **Row of room 401** [number] = 1 → NOWHERE
+- **Column of room 401** [number] = 1 → NOWHERE
+- **Row of room 402** [number] = 1 → NOWHERE
+- **Column of room 402** [number] = 2 → NOWHERE
+- **Row of room 403** [number] = 1 → NOWHERE
+- **Column of room 403** [number] = 3 → NOWHERE
+- **Row of room 404** [number] = 1 → NOWHERE
+- **Column of room 404** [number] = 4 → NOWHERE
+- **Row of room 405** [number] = 1 → NOWHERE
+- **Column of room 405** [number] = 5 → NOWHERE
+- **Row of room 406** [number] = 1 → NOWHERE
+- **Column of room 406** [number] = 6 → NOWHERE
+- **Row of room 407** [number] = 1 → NOWHERE
+- **Column of room 407** [number] = 7 → NOWHERE
+- **Row of room 408** [number] = 1 → NOWHERE
+- **Column of room 408** [number] = 8 → NOWHERE
+- **Row of room 409** [number] = 1 → NOWHERE
+- **Column of room 409** [number] = 9 → NOWHERE
+- **Row of room 410** [number] = 3 → NOWHERE
+- **Column of room 410** [number] = 1 → NOWHERE
+- **Row of room 411** [number] = 3 → NOWHERE
+- **Column of room 411** [number] = 2 → NOWHERE
+- **Row of room 412** [number] = 3 → NOWHERE
+- **Column of room 412** [number] = 3 → NOWHERE
+- **Row of room 413** [number] = 3 → NOWHERE
+- **Column of room 413** [number] = 4 → NOWHERE
+- **Row of room 414** [number] = 3 → NOWHERE
+- **Column of room 414** [number] = 5 → NOWHERE
+- **Row of room 415** [number] = 3 → NOWHERE
+- **Column of room 415** [number] = 6 → NOWHERE
+- **Row of room 416** [number] = 3 → NOWHERE
+- **Column of room 416** [number] = 7 → NOWHERE
+- **Row of room 417** [number] = 3 → NOWHERE
+- **Column of room 417** [number] = 8 → NOWHERE
+- **Row of room 418** [number] = 3 → NOWHERE
+- **Column of room 418** [number] = 9 → NOWHERE
+- **Row of room 501** [number] = 1 → NOWHERE
+- **Column of room 501** [number] = 1 → NOWHERE
+- **Row of room 502** [number] = 1 → NOWHERE
+- **Column of room 502** [number] = 2 → NOWHERE
+- **Row of room 503** [number] = 1 → NOWHERE
+- **Column of room 503** [number] = 3 → NOWHERE
+- **Row of room 504** [number] = 1 → NOWHERE
+- **Column of room 504** [number] = 4 → NOWHERE
+- **Row of room 505** [number] = 1 → NOWHERE
+- **Column of room 505** [number] = 5 → NOWHERE
+- **Row of room 506** [number] = 1 → NOWHERE
+- **Column of room 506** [number] = 6 → NOWHERE
+- **Row of room 507** [number] = 1 → NOWHERE
+- **Column of room 507** [number] = 7 → NOWHERE
+- **Row of room 508** [number] = 1 → NOWHERE
+- **Column of room 508** [number] = 8 → NOWHERE
+- **Row of room 509** [number] = 1 → NOWHERE
+- **Column of room 509** [number] = 9 → NOWHERE
+- **Row of room 510** [number] = 3 → NOWHERE
+- **Column of room 510** [number] = 1 → NOWHERE
+- **Row of room 511** [number] = 3 → NOWHERE
+- **Column of room 511** [number] = 2 → NOWHERE
+- **Row of room 512** [number] = 3 → NOWHERE
+- **Column of room 512** [number] = 3 → NOWHERE
+- **Row of room 513** [number] = 3 → NOWHERE
+- **Column of room 513** [number] = 4 → NOWHERE
+- **Row of room 514** [number] = 3 → NOWHERE
+- **Column of room 514** [number] = 5 → NOWHERE
+- **Row of room 515** [number] = 3 → NOWHERE
+- **Column of room 515** [number] = 6 → NOWHERE
+- **Row of room 516** [number] = 3 → NOWHERE
+- **Column of room 516** [number] = 7 → NOWHERE
+- **Row of room 517** [number] = 3 → NOWHERE
+- **Column of room 517** [number] = 8 → NOWHERE
+- **Plan image *** [file] → NOWHERE
+
+## hks-17-housekeeping-alerts-and-escalation
+
+- **Threshold *** [number] = 50 → mis-and-budgeting-setup:5, mis-and-budgeting:4, revenue-management:2, revenue-management-setup:2, tax-setup:2, user-and-access-management:2
+- **Escalate after (minutes)** [number] = 15 → dashboards-and-approvals:2, dashboards-and-approvals-setup:1, housekeeping:1, housekeeping-setup:1, setup:1
+- **In-app** [checkbox] = In-app → purchase-setup:2, banquets-and-events:1, common:1, front-desk:1, front-desk-setup:1
+- **Mobile push** [checkbox] = Mobile push → NOWHERE
+- **SMS** [checkbox] = SMS → user-and-access-management:183, integrations:29, lost-and-found:20, front-desk:7, front-desk-setup:5, reservation:5
+- **Email** [checkbox] = Email → hr-and-payroll:187, user-and-access-management:183, purchase:39, integrations:29, lost-and-found:29, front-desk:24
+- **Floor supervisor** [checkbox] = Floor supervisor → user-and-access-management:217, hr-and-payroll:5, housekeeping-setup:4, housekeeping:2, system-and-audit:2, hr-and-payroll-setup:1
+- **Assistant housekeeper** [checkbox] = Assistant housekeeper → housekeeping-setup:3, hr-and-payroll:3, housekeeping:2, user-and-access-management:2
+- **Executive housekeeper** [checkbox] = Executive housekeeper → user-and-access-management:218, lost-and-found:29, housekeeping-setup:8, housekeeping:5, laundry:5, lost-and-found-setup:5
+- **Duty Manager** [checkbox] = Duty Manager → user-and-access-management:218, front-desk-setup:8, dashboards-and-approvals:3, dashboards-and-approvals-setup:2, engineering-setup:2, front-desk:2
+- **Front Office Manager** [checkbox] = Front Office Manager → front-desk:21, front-desk-setup:15, dashboards-and-approvals:14, reservation:9, setup:8, hr-and-payroll:4
+- **Rooms Division Manager** [checkbox] = Rooms Division Manager → housekeeping-setup:4, engineering-setup:1
+- **Chief Engineer** [checkbox] = Chief Engineer → user-and-access-management:217, integrations:20, engineering-and-maintenance:16, engineering-setup:4, hr-and-payroll:3, purchase-setup:2
+- **General Manager** [checkbox] = General Manager → hr-and-payroll:190, user-and-access-management:40, dashboards-and-approvals:12, front-desk:10, front-desk-setup:7, setup:6
+
+## hks-o01-settings-audit-report
+
+Table columns: Code; Setup area; Status; Summary; Needed for go-live; Screen; Setting; Value; Last changed; By; When; User; Old value; New value; Settings; Sent to; Result
+
+- **Setup screen All screens HKS-02 HKS-03 HKS-04 HKS-05 HKS-06 HKS-07 HKS** [select] {All screens / HKS-02 / HKS-03 / HKS-04 / HKS-05 / HKS-06 / HKS-07 / HKS-08 / HKS-09 / HKS-10} → NOWHERE
+- **Changed by Anyone Sunita Ranjan Meera Prem Vikram Nathan System Admin** [select] {Anyone / Sunita Ranjan / Meera Prem / Vikram Nathan / System Admin} → NOWHERE
+
+## hks-o02-checklist-print
+
+Table columns: No.; Item; Weight; Critical; Result; Photo; Comment; Entrance; Public areas; Step; Must tick; Count to enter; Done
+
+
+## hks-o03-area-qr-labels

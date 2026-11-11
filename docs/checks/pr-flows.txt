@@ -1,0 +1,20 @@
+# PR F1 / F2 – python tools/flow-check.py docs/checks/pr-flows.txt
+F1a Raise a PR and submit it: /purchase/pr-03-purchase-requisition/ -> /purchase/pr-02-purchase-requisitions/#added
+F1b Approve a PR (Financial Controller): /purchase/pr-04-my-approvals/ -> #ok-00417
+F1c Reject with comment: /purchase/pr-04-my-approvals/ -> #rj-00417 -> #rjd-00417
+F1d Send back for changes: /purchase/pr-04-my-approvals/ -> #rj-00417 -> #sb-00417
+F1e Approve with change: /purchase/pr-04-my-approvals/ -> #chg-00417
+F1f PR list to RFQ and comparison: /purchase/pr-02-purchase-requisitions/ -> /purchase/pr-05-quotations-and-comparison/ -> /purchase/pr-07-purchase-order/po-2026-00312.html
+F1g RFQ document: /purchase/pr-05-quotations-and-comparison/ -> /purchase/pr-o01-request-for-quotation/ -> #sent
+F1h Approved PO is sent: /purchase/pr-06-purchase-orders/ -> /purchase/pr-07-purchase-order/po-2026-00311.html -> /purchase/pr-o02-purchase-order/po-2026-00311.html -> #sent
+F1i Draft PO is submitted: /purchase/pr-07-purchase-order/po-2026-00305.html -> #submitted
+F1j Amend an ordered PO: /purchase/pr-07-purchase-order/po-2026-00307.html -> #pr-p02 -> #amended
+F1k Short-close: /purchase/pr-07-purchase-order/po-2026-00301.html -> #pr-p07c -> #closed
+F1l Delivery reminder from the list: /purchase/pr-06-purchase-orders/ -> #rem-00301
+F1m New PO from the list: /purchase/pr-06-purchase-orders/ -> /purchase/pr-07-purchase-order/ -> #submitted
+F2a Certify the service: /purchase/pr-09-service-billing/ -> #cert-00303
+F2b Service PO to certificate: /purchase/pr-07-purchase-order/po-2026-00303.html -> /purchase/pr-09-service-billing/
+F3a Rate contract: /purchase/pr-08-rate-contracts/ -> #added
+F3b Compare market and renew: /purchase/pr-08-rate-contracts/ -> #cmp-012
+F3c Status to PO: /purchase/pr-10-pr-mr-po-status/ -> /purchase/pr-07-purchase-order/po-2026-00306.html
+F4a Analysis to a report: /purchase/pr-11-purchase-analysis/ -> /purchase/pr-r01-purchase-register/ -> #exported

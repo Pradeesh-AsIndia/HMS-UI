@@ -1,0 +1,274 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Tax Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   TXS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                        Screen Inventory & Flows · Tax Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Tax Setup, with the screen flow, action flow, workflows and data flow between them. It is
+built from the Tax Setup Functional Specification and the GM approval document, and uses the same
+codes.
+
+Count at a glance           Main     Sub-scre  Pop-up   Off-screen                       Outputs &  Total
+                            screens  ens       windows  processes                        reports    10
+ Module
+                            7        0         0        2                                1
+ Tax Setup (TXS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           TXS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   TXS-01-1
+                 in the web app.                                                           TXS-P01
+                                                                                           TXS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  TXS-O01 / TXS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+TXS              Tax Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                     Page 2 of 8
+                                                                                                                                              Screen Inventory & Flows · Tax Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Tax Setup reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                             When
+                        Tax classes and rates                                   Effective date
+Tax Setup  All billing                                                          On save
+modules                 Registrations, sections, calendar
+                                                           Who uses it
+Tax Setup  Tax &                                           All billing
+Compliance
+
+Events and the data they write
+
+Event                   Data written
+
+Rate activated          Active rate
+
+                                      Page 3 of 8
+                                                                Screen Inventory & Flows · Tax Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who           What happens              Data written     Next
+1     TXS-01            FC            Registrations             --               TXS-02
+2     TXS-02 / 03 / 04  FC +          Rates, codes, rules       Confirmed rates  TXS-05
+                        practitioner
+3     TXS-05 / 06 / 07  FC / Admin    E-invoice, TDS, calendar  Settings         Billing
+                                                                                 go-live
+
+                                      Page 4 of 8
+                                                                                                                                              Screen Inventory & Flows · Tax Setup
+
+SECTION 3
+
+Tax Setup - screen flow
+
+7 main screens · 0 sub-screens · 0 pop-up windows · 2 off-screen processes · 1 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Rate row
+
+Status      Meaning                                  Set by          Can move to
+Draft       Entered                                  FC              Confirmed
+Confirmed   Practitioner confirmed                   FC              Active
+Active      In use from effective date               TXS-X01         Superseded
+Superseded  Replaced                                 TXS-X01         --
+
+Workflows                  Screen path
+                           TXS-02  TXS-03  TXS-04  TXS-O01  TXS-X01
+ Workflow
+
+ Setting and changing tax
+ rates
+
+                                        Page 5 of 8
+                                                                      Screen Inventory & Flows · Tax Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads                   Writes                         Sends to
+                    --                                                     --
+TXS-01 GST                                  Saves: GSTIN / legal name /
+Registrations                               trade name / state code;       --
+                                            Registration type; E-invoice   --
+TXS-02 Tax Classes  --                      applicable                     --
+& Rates
+                    Shows: Mapped charge    Saves: Tax class; Rate rows;   --
+TXS-03 HSN / SAC    codes / items           Confirmed by                   --
+Codes               Shows: Place of supply
+                                            Saves: Code; Description /     --
+TXS-04 Tax Rules                            tax class
+
+TXS-05 E-invoice    --                      Saves: Room tariff slabs;
+                                            Restaurant in hotel rule;
+Settings                                    Blocked credits; RCM
+                                            services
+TXS-06 TDS / TCS    --
+                                            Saves: IRP / GSP provider;
+Sections                                    Credentials; Applies to; Test
+                                            mode
+TXS-07 Compliance --
+Calendar                                    Saves: Section; Rate
+                                            (individual / others) /
+                                            threshold; No-PAN rate;
+                                            Lower-deduction certificates
+
+                                            Saves: Item; Reminder days;
+                                            Owner
+
+                                            Page 6 of 8
+                                                                         Screen Inventory & Flows · Tax Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+TXS-01 GST Registrations
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Add               Adds a row                                             stays on screen
+
+Save              Saves
+
+TXS-02 Tax Classes & Rates
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Add rate row      Adds a new rate from a future date; old rate kept for
+                  history                                                stays on screen
+
+Confirm           Records the practitioner confirmation
+
+TXS-03 HSN / SAC Codes
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Add               Adds a row                                             stays on screen
+
+Save              Saves
+
+TXS-04 Tax Rules  What happens                                           Goes to
+                  Saves after practitioner confirmation                  stays on screen
+ Button / option
+ Save
+
+TXS-05 E-invoice Settings
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Test connection   Sends a test request
+
+TXS-06 TDS / TCS Sections
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Add               Adds a row                                             stays on screen
+
+Save              Saves
+
+TXS-07 Compliance Calendar
+
+Button / option   What happens                                           Goes to
+                                                                         stays on screen
+Add               Adds a row                                             stays on screen
+
+Save              Saves
+
+                                        Page 7 of 8
+                                                                            Screen Inventory & Flows · Tax Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (7)
+
+Code     Screen              Purpose                                  Opened from          Leads to
+                             Hotel GST registrations.                 Menu: Registrations  --
+TXS-01 GST Registrations     Tax classes with rates and effective     Menu: Tax Classes    --
+                             dates.                                   & Rates
+TXS-02   Tax Classes &       HSN and SAC codes and mapping.           Menu: HSN / SAC      --
+         Rates               Rules that change rates by value or      Menu: Rules          --
+                             place.
+TXS-03 HSN / SAC Codes       Invoice Registration Portal connection.
+                             Sections, rates and thresholds.
+TXS-04 Tax Rules             Due dates.
+
+TXS-05   E-invoice Settings                                           Menu: E-invoice      --
+TXS-06
+TXS-07   TDS / TCS Sections                                           Menu: TDS / TCS      --
+
+         Compliance                                                   Menu: Calendar       --
+         Calendar
+
+Off-screen processes (2)
+
+Code     Process             Runs when                    What it does
+
+TXS-X01 Rate switch          Effective date               New rates apply to documents dated on or after the
+                                                          effective date
+TXS-X02 Setup audit logger   Every change
+                                                          Old and new values
+
+Outputs and reports (1)
+
+Code     Name                Content                                                   Format / filters
+                                                                                       PDF
+TXS-O01  Tax configuration   Classes, rates, codes, rules for practitioner
+         summary             sign-off
+
+                                             Page 8 of 8
+

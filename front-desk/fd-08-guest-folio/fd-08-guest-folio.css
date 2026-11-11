@@ -1,3 +1,5 @@
+/* fd-08-guest-folio.css – styles of FD-08 Guest Folio (laptop rules; phone rules sit in max-width media queries). */
+
 .fo:has(.fo-ws--1:checked) .fl:not(.w1) {
   display: none;
 }
@@ -193,7 +195,7 @@
 .fo:has(.fd-after[id^="paid-"]:target) .stabs__list label:nth-child(2) {
   background: var(--em-700) !important;
   color: #fff !important;
-  box-shadow: 0 6px 14px -6px rgb(31 61 51 / 0.65) !important;
+  box-shadow: 0 6px 14px -6px rgb(var(--forest-rgb, 31 61 51) / 0.65) !important;
   font-weight: 600 !important;
 }
 

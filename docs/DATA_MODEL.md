@@ -1,4 +1,4 @@
-# Data model – Aviv PMS (Reservation Setup + Reservation)
+# Data model – Zeno PMS (Reservation Setup + Reservation)
 
 Source of truth in code: `js/domain/schemas.js` (rules), `js/domain/models.js` (editor types, generated from the schemas), `js/domain/validators.js` (field rules and booking rules), `js/domain/integrity.js` (whole-database check).
 The demo data is built by `js/data/seed.js` from `js/data/seed/*.js` with a seeded random generator – the same business date always gives exactly the same data.

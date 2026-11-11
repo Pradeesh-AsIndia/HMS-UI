@@ -39,6 +39,15 @@ body:has(#added:target) .la-new {
   display: table-row;
 }
 
+/* the list is a sortable grid table (.srt): its rows are grid rows */
+table.srt > tbody > tr.la-new {
+  display: none;
+}
+
+body:has(#added:target) table.srt > tbody > tr.la-new {
+  display: grid;
+}
+
 body:has(#added:target) .la-new > td,
 body:has(#added:target) .la-new {
   background: var(--ok-bg);

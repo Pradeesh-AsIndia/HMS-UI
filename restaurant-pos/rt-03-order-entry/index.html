@@ -3,33 +3,40 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Order · check 4609 · Aviv PMS</title>
+    <title>Order · check 4609 · Zeno PMS</title>
     <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/aviv/aviv.css">
-    <link rel="stylesheet" href="/css/aviv/fd.css">
-    <link rel="stylesheet" href="/css/aviv/fds.css">
-    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
-    <link rel="stylesheet" href="/css/aviv/choices.css">
-    <link rel="stylesheet" href="/css/aviv/laundry.css">
-    <link rel="stylesheet" href="/css/aviv/linen.css">
-    <link rel="stylesheet" href="/css/aviv/lostfound.css">
-    <link rel="stylesheet" href="/css/aviv/engineering.css">
-    <link rel="stylesheet" href="/css/aviv/restaurant.css">
+    <script src="/js/theme/theme-boot.js"></script>
+    <link rel="stylesheet" href="/css/zeno/zeno.css">
+    <link rel="stylesheet" href="/css/zeno/fd.css">
+    <link rel="stylesheet" href="/css/zeno/fds.css">
+    <link rel="stylesheet" href="/css/zeno/housekeeping.css">
+    <link rel="stylesheet" href="/css/zeno/choices.css">
+    <link rel="stylesheet" href="/css/zeno/laundry.css">
+    <link rel="stylesheet" href="/css/zeno/linen.css">
+    <link rel="stylesheet" href="/css/zeno/lostfound.css">
+    <link rel="stylesheet" href="/css/zeno/engineering.css">
+    <link rel="stylesheet" href="/css/zeno/restaurant.css">
     <link rel="stylesheet" href="rt-03-order-entry.css">
-    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+    <link rel="stylesheet" href="/css/zeno/refresh.css">
+    <link rel="stylesheet" href="/css/zeno/responsive.css">
+    <link rel="stylesheet" href="/css/zeno/theme.css">
+    <script src="/js/theme/theme-studio.js" defer></script>
+    <link rel="stylesheet" href="/css/zeno/print.css" media="print">
   </head>
   <body data-screen="RT-03" data-code="RT-03" data-static="1">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="app">
+      <input class="navtoggle" type="checkbox" id="nav-toggle" aria-label="Menu">
       <!-- Sidebar: module navigation (the current screen carries .is-active) -->
       <aside class="sidebar" aria-label="Sidebar">
         <div class="sidebar__brand">
-          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Zeno PMS home">
             <span class="sidebar__mark">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
             </span>
-            <span class="sidebar__name">Aviv PMS</span>
+            <span class="sidebar__name">Zeno PMS</span>
           </a>
+          <label class="sidebar__close" for="nav-toggle" title="Close the menu" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></label>
         </div>
         <nav class="nav" aria-label="Main">
           <div class="nav__section">
@@ -44,6 +51,10 @@
             <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
             <div class="nav__list">
+<a class="nav__item" href="/common/cm-07-home-launcher-setup/" data-nav="CM-07" title="Home Launcher Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#image"/></svg>
+                <span class="nav__label">Home Launcher Setup</span>
+              </a>
               <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
                 <span class="nav__label">Reservation Setup</span>
@@ -87,6 +98,54 @@
               <a class="nav__item" href="/banquets-and-events-setup/bqs-01-venues-and-set-ups/" data-nav="BQS-01" title="Banquets & Events Setup – Venues">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
                 <span class="nav__label">Banquets Setup</span>
+              </a>
+              <a class="nav__item" href="/purchase-setup/prs-01-vendor-master/" data-nav="PRS-01" title="Purchase Setup – Vendors">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+                <span class="nav__label">Purchase Setup</span>
+              </a>
+              <a class="nav__item" href="/stores-setup/sts-01-item-master/" data-nav="STS-01" title="Stores Setup – Items">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#warehouse"/></svg>
+                <span class="nav__label">Stores Setup</span>
+              </a>
+              <a class="nav__item" href="/cost-control-setup/ccs-01-targets-and-tolerances/" data-nav="CCS-01" title="Cost Control Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+                <span class="nav__label">Cost Control Setup</span>
+              </a>
+              <a class="nav__item" href="/finance-setup/fns-01-bank-accounts/" data-nav="FNS-01" title="Finance Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Finance Setup</span>
+              </a>
+              <a class="nav__item" href="/general-ledger-setup/acs-01-chart-of-accounts/" data-nav="ACS-01" title="General Ledger Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">General Ledger Setup</span>
+              </a>
+              <a class="nav__item" href="/tax-setup/txs-01-gst-registrations/" data-nav="TXS-01" title="Tax Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+                <span class="nav__label">Tax Setup</span>
+              </a>
+              <a class="nav__item" href="/hr-and-payroll-setup/hrs-01-establishment/" data-nav="HRS-01" title="HR &amp; Payroll Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">HR &amp; Payroll Setup</span>
+              </a>
+              <a class="nav__item" href="/revenue-management-setup/rvs-01-segments-and-channel-groups/" data-nav="RVS-01" title="Revenue Management Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+                <span class="nav__label">Revenue Setup</span>
+              </a>
+              <a class="nav__item" href="/dashboards-and-approvals-setup/das-01-approval-types-and-escalation/" data-nav="DAS-01" title="Dashboards & Approvals Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Approvals Setup</span>
+              </a>
+              <a class="nav__item" href="/analytics-and-reports-setup/ans-01-report-registry/" data-nav="ANS-01" title="Analytics & Reports Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+                <span class="nav__label">Reports Setup</span>
+              </a>
+              <a class="nav__item" href="/mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/" data-nav="MSS-01" title="MIS & Budgeting Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">MIS Setup</span>
+              </a>
+              <a class="nav__item" href="/owner-app-and-multi-property-setup/ows-01-property-groups/" data-nav="OWS-01" title="Owner App & Multi-property Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Owner App Setup</span>
               </a>
             </div>
           </details>
@@ -141,6 +200,10 @@
             <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
               <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-24-shift-handover/" data-nav="HK-24" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
             </a>
             <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
@@ -368,6 +431,10 @@
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
               <span class="nav__label">Shift Log</span>
             </a>
+            <a class="nav__item" href="/engineering-and-maintenance/mt-15-shift-handover/" data-nav="MT-15" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
+            </a>
             <a class="nav__item" href="/engineering-and-maintenance/mt-13-engineering-reports/" data-nav="MT-13" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
               <span class="nav__label">Reports</span>
@@ -414,6 +481,10 @@
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
               <span class="nav__label">Day Close</span>
             </a>
+            <a class="nav__item" href="/restaurant-pos/rt-12-shift-handover/" data-nav="RT-12" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
+            </a>
             <a class="nav__item" href="/restaurant-pos/rt-11-outlet-reports/" data-nav="RT-11" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
               <span class="nav__label">Reports</span>
@@ -454,6 +525,724 @@
             </a>
             </div>
           </details>
+          <details class="nav__sub" data-group="banquets">
+            <summary class="nav__item nav__group">Banquets<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/banquets-and-events/bq-01-banquet-dashboard/" data-nav="BQ-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-02-enquiries/" data-nav="BQ-02" title="Enquiries">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+              <span class="nav__label">Enquiries</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-03-venue-diary/" data-nav="BQ-03" title="Diary">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Diary</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-04-event-bookings/" data-nav="BQ-04" title="Bookings">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Bookings</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-06-banquet-event-orders/" data-nav="BQ-06" title="BEO">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">BEO</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-07-event-day-sheet/" data-nav="BQ-07" title="Event Day">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Event Day</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-08-banquet-billing/" data-nav="BQ-08" title="Billing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">Billing</span>
+            </a>
+            <a class="nav__item" href="/banquets-and-events/bq-09-banquet-reports/" data-nav="BQ-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="purchase">
+            <summary class="nav__item nav__group">Purchase<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/purchase/pr-01-purchase-dashboard/" data-nav="PR-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-02-purchase-requisitions/" data-nav="PR-02" title="Requisitions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Requisitions</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-04-my-approvals/" data-nav="PR-04" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-05-quotations-and-comparison/" data-nav="PR-05" title="Quotations">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#columns"/></svg>
+              <span class="nav__label">Quotations</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-06-purchase-orders/" data-nav="PR-06" title="Purchase Orders">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Purchase Orders</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-08-rate-contracts/" data-nav="PR-08" title="Rate Contracts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#tag"/></svg>
+              <span class="nav__label">Rate Contracts</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-09-service-billing/" data-nav="PR-09" title="Service Billing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Service Billing</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-10-pr-mr-po-status/" data-nav="PR-10" title="Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Status</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-11-purchase-analysis/" data-nav="PR-11" title="Analysis">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Analysis</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="stores">
+            <summary class="nav__item nav__group">Stores<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/stores-and-inventory/st-01-stores-dashboard/" data-nav="ST-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-02-material-requisitions/" data-nav="ST-02" title="Requisitions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Requisitions</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-03-goods-received-note/" data-nav="ST-03" title="Goods Received">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Goods Received</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-04-issue/" data-nav="ST-04" title="Issues">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Issues</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-05-transfers-and-returns/" data-nav="ST-05" title="Transfers &amp; Returns">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Transfers &amp; Returns</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-06-stock-on-hand/" data-nav="ST-06" title="Stock">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Stock</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-07-physical-verification/" data-nav="ST-07" title="Verification">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Verification</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-08-stores-cash-book/" data-nav="ST-08" title="Cash Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Cash Book</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-09-document-detail-view/" data-nav="ST-09" title="Documents">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Documents</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-10-inventory-month-close/" data-nav="ST-10" title="Month Close">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Month Close</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cost-control">
+            <summary class="nav__item nav__group">Cost Control<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/cost-control/cc-01-cost-control-dashboard/" data-nav="CC-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-02-recipe-cards/" data-nav="CC-02" title="Recipes">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Recipes</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-03-daily-fandb-cost/" data-nav="CC-03" title="Daily Cost">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Daily Cost</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-04-monthly-fandb-cost/" data-nav="CC-04" title="Monthly Cost">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Monthly Cost</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-05-consumption-variance/" data-nav="CC-05" title="Variance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Variance</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-06-beverage-control/" data-nav="CC-06" title="Beverage">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Beverage</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-07-wastage-staff-meals-and-transfers/" data-nav="CC-07" title="Wastage &amp; Meals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+              <span class="nav__label">Wastage &amp; Meals</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-08-menu-engineering/" data-nav="CC-08" title="Menu Engineering">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+              <span class="nav__label">Menu Engineering</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-09-expense-analysis/" data-nav="CC-09" title="Expenses">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Expenses</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="finance">
+            <summary class="nav__item nav__group">Finance<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-01-finance-dashboard/" data-nav="FN-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-02-city-ledger/" data-nav="FN-02" title="City Ledger">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">City Ledger</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-04-receipt/" data-nav="FN-04" title="Receipts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">Receipts</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-05-bill-passing/" data-nav="FN-05" title="Bill Passing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Bill Passing</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-06-payments/" data-nav="FN-06" title="Payments">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Payments</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-07-bank-reconciliation/" data-nav="FN-07" title="Banking">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Banking</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-08-petty-cash-and-cash-handovers/" data-nav="FN-08" title="Petty Cash">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Petty Cash</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-09-ageing/" data-nav="FN-09" title="Ageing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Ageing</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-10-finance-reports/" data-nav="FN-10" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="general-ledger">
+            <summary class="nav__item nav__group">General Ledger<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/general-ledger/ac-01-gl-dashboard/" data-nav="AC-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-02-automatic-postings/" data-nav="AC-02" title="Postings">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+              <span class="nav__label">Postings</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-03-vouchers/" data-nav="AC-03" title="Vouchers">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Vouchers</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-05-ledger-adjustments/" data-nav="AC-05" title="Adjustments">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Adjustments</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-06-account-ledger-summary/" data-nav="AC-06" title="Ledgers">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Ledgers</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-07-trial-balance/" data-nav="AC-07" title="Trial Balance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#columns"/></svg>
+              <span class="nav__label">Trial Balance</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-08-day-book-cash-book-and-bank-book/" data-nav="AC-08" title="Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Books</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-09-fixed-asset-register/" data-nav="AC-09" title="Fixed Assets">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span class="nav__label">Fixed Assets</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-10-transaction-lock-and-month-close/" data-nav="AC-10" title="Period Lock">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Period Lock</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-11-financial-year-closing/" data-nav="AC-11" title="Year End">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Year End</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-12-export-to-external-package/" data-nav="AC-12" title="Export">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#upload"/></svg>
+              <span class="nav__label">Export</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tax">
+            <summary class="nav__item nav__group">Tax & Compliance<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/tax-and-compliance/tx-01-tax-dashboard/" data-nav="TX-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-02-gst-outward-register/" data-nav="TX-02" title="GST Sales">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">GST Sales</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-03-gst-inward-register/" data-nav="TX-03" title="GST Purchases">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">GST Purchases</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-04-gstr-1-and-gstr-3b-data/" data-nav="TX-04" title="GSTR-1 / 3B">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">GSTR-1 / 3B</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/" data-nav="TX-05" title="ITC Reconciliation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">ITC Reconciliation</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-06-e-invoice-register/" data-nav="TX-06" title="E-invoices">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#qr-code"/></svg>
+              <span class="nav__label">E-invoices</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-07-tds-deducted-challans-and-returns/" data-nav="TX-07" title="TDS">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+              <span class="nav__label">TDS</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-08-tds-receivable-26as-ais/" data-nav="TX-08" title="TDS Receivable">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+              <span class="nav__label">TDS Receivable</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-09-tax-reports/" data-nav="TX-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="hr">
+            <summary class="nav__item nav__group">HR & Payroll<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/hr-and-payroll/hr-01-hr-dashboard/" data-nav="HR-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-02-employees/" data-nav="HR-02" title="Employees">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Employees</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-04-joining-and-exit/" data-nav="HR-04" title="Joining & Exit">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-plus"/></svg>
+              <span class="nav__label">Joining & Exit</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-05-duty-roster/" data-nav="HR-05" title="Roster">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Roster</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-06-attendance/" data-nav="HR-06" title="Attendance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Attendance</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-07-leave/" data-nav="HR-07" title="Leave">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Leave</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-08-advances-and-loans/" data-nav="HR-08" title="Advances">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Advances</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-09-payroll-run/" data-nav="HR-09" title="Payroll">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Payroll</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-10-statutory/" data-nav="HR-10" title="Statutory">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Statutory</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-11-employee-self-service/" data-nav="HR-11" title="Self-service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smartphone"/></svg>
+              <span class="nav__label">Self-service</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-12-hr-reports/" data-nav="HR-12" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="rv">
+            <summary class="nav__item nav__group">Revenue Management<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/revenue-management/rv-01-revenue-dashboard/" data-nav="RV-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-02-business-on-the-books/" data-nav="RV-02" title="On the Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">On the Books</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-03-pickup-and-pace/" data-nav="RV-03" title="Pickup & Pace">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Pickup & Pace</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-04-forecast/" data-nav="RV-04" title="Forecast">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Forecast</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-05-demand-calendar/" data-nav="RV-05" title="Demand Calendar">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Demand Calendar</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-06-rate-grid/" data-nav="RV-06" title="Rate Grid">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Rate Grid</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-07-restrictions-and-overbooking/" data-nav="RV-07" title="Restrictions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Restrictions</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-08-competitor-rates/" data-nav="RV-08" title="Competitors">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Competitors</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-09-rate-parity/" data-nav="RV-09" title="Parity">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Parity</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-10-group-evaluation/" data-nav="RV-10" title="Group Evaluation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Group Evaluation</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-11-pricing-recommendations/" data-nav="RV-11" title="Recommendations">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sparkles"/></svg>
+              <span class="nav__label">Recommendations</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-12-revenue-reports/" data-nav="RV-12" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="da">
+            <summary class="nav__item nav__group">Dashboards & Approvals<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/dashboards-and-approvals/da-01-my-dashboard/" data-nav="DA-01" title="My Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">My Dashboard</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-02-gm-dashboard/" data-nav="DA-02" title="GM Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">GM Dashboard</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-03-approvals-inbox/" data-nav="DA-03" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-05-alerts/" data-nav="DA-05" title="Alerts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Alerts</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-06-kpi-scorecards/" data-nav="DA-06" title="Scorecards">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Scorecards</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-07-delegation/" data-nav="DA-07" title="Delegation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Delegation</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-08-daily-management-briefing/" data-nav="DA-08" title="Briefing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#mail"/></svg>
+              <span class="nav__label">Briefing</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-09-approval-reports/" data-nav="DA-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="an">
+            <summary class="nav__item nav__group">Analytics & Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/analytics-and-reports/an-01-report-library/" data-nav="AN-01" title="Library">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"/></svg>
+              <span class="nav__label">Library</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-02-report-viewer/" data-nav="AN-02" title="Viewer">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Viewer</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-03-flash-report/" data-nav="AN-03" title="Flash Report">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sparkles"/></svg>
+              <span class="nav__label">Flash Report</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-04-manager-s-report/" data-nav="AN-04" title="Manager's Report">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+              <span class="nav__label">Manager's Report</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-05-occupancy-and-revenue-statistics/" data-nav="AN-05" title="Statistics">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Statistics</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-06-guest-statistics/" data-nav="AN-06" title="Guests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Guests</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-07-collections-and-outstanding/" data-nav="AN-07" title="Collections">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+              <span class="nav__label">Collections</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-08-audit-trail-reports/" data-nav="AN-08" title="Audit Trail">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Audit Trail</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-09-my-scheduled-reports/" data-nav="AN-09" title="Schedules">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Schedules</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-10-ad-hoc-analysis/" data-nav="AN-10" title="Analysis">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Analysis</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ms">
+            <summary class="nav__item nav__group">MIS & Budgeting<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/mis-and-budgeting/ms-01-mis-dashboard/" data-nav="MS-01" title="MIS Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">MIS Dashboard</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-02-budget-versions/" data-nav="MS-02" title="Budget">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Budget</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-04-reforecast/" data-nav="MS-04" title="Reforecast">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Reforecast</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-05-financial-statements/" data-nav="MS-05" title="Statements">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Statements</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-06-budget-vs-actual/" data-nav="MS-06" title="Variance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Variance</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-07-kpi-ratios/" data-nav="MS-07" title="Ratios">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+              <span class="nav__label">Ratios</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-08-monthly-mis-pack/" data-nav="MS-08" title="MIS Pack">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">MIS Pack</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ow">
+            <summary class="nav__item nav__group">Owner App<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-01-owner-home/" data-nav="OW-01" title="Owner Home">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+              <span class="nav__label">Owner Home</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-02-revenue-and-statistics/" data-nav="OW-02" title="Revenue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Revenue</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-03-business-on-the-books/" data-nav="OW-03" title="On the Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">On the Books</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-04-money/" data-nav="OW-04" title="Money">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Money</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-05-owner-approvals/" data-nav="OW-05" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-06-owner-alerts/" data-nav="OW-06" title="Alerts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Alerts</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-07-owner-pack-and-documents/" data-nav="OW-07" title="Owner Pack">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"/></svg>
+              <span class="nav__label">Owner Pack</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-08-portfolio-view/" data-nav="OW-08" title="Portfolio">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Portfolio</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-09-group-reports/" data-nav="OW-09" title="Group Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Group Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="lg">
+            <summary class="nav__item nav__group">User & Access<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/user-and-access-management/lg-01-super-admin-home/" data-nav="LG-01" title="Super Admin Home">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield"/></svg>
+              <span class="nav__label">Super Admin Home</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-02-users/" data-nav="LG-02" title="Users">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Users</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-04-roles/" data-nav="LG-04" title="Roles">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Roles</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-06-limits-by-role/" data-nav="LG-06" title="Limits">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Limits</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-07-login-policy/" data-nav="LG-07" title="Login Policy">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Login Policy</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-08-devices/" data-nav="LG-08" title="Devices">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smartphone"/></svg>
+              <span class="nav__label">Devices</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-09-active-sessions/" data-nav="LG-09" title="Sessions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#monitor"/></svg>
+              <span class="nav__label">Sessions</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-10-access-review/" data-nav="LG-10" title="Access Review">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Access Review</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-11-login-and-activity-history/" data-nav="LG-11" title="Activity">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Activity</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ad">
+            <summary class="nav__item nav__group">Property Admin<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/property-administration/ad-01-properties/" data-nav="AD-01" title="Properties">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Properties</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-03-property-parameters/" data-nav="AD-03" title="Parameters">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Parameters</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-04-modules-and-licence/" data-nav="AD-04" title="Modules">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Modules</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-05-common-masters/" data-nav="AD-05" title="Common Masters">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Common Masters</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-06-number-series-registry/" data-nav="AD-06" title="Number Series">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#hash"/></svg>
+              <span class="nav__label">Number Series</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-07-template-library/" data-nav="AD-07" title="Templates">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Templates</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-08-go-live-checklist/" data-nav="AD-08" title="Go-live">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Go-live</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-09-data-import-centre/" data-nav="AD-09" title="Data Import">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#upload"/></svg>
+              <span class="nav__label">Data Import</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="in">
+            <summary class="nav__item nav__group">Integrations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/integrations/in-01-integration-catalogue/" data-nav="IN-01" title="Catalogue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Catalogue</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-02-connection-setup/" data-nav="IN-02" title="Connection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#link"/></svg>
+              <span class="nav__label">Connection</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-03-code-mappings/" data-nav="IN-03" title="Mappings">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Mappings</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-04-integration-health/" data-nav="IN-04" title="Health">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Health</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-05-message-log/" data-nav="IN-05" title="Message Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Message Log</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-06-error-queue/" data-nav="IN-06" title="Error Queue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Error Queue</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-07-api-keys-and-webhooks/" data-nav="IN-07" title="API & Webhooks">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>
+              <span class="nav__label">API & Webhooks</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="sy">
+            <summary class="nav__item nav__group">System & Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/system-and-audit/sy-01-system-dashboard/" data-nav="SY-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#monitor"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-02-audit-log-search/" data-nav="SY-02" title="Audit Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Audit Log</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-03-retention-schedules/" data-nav="SY-03" title="Retention">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span class="nav__label">Retention</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-04-privacy-centre/" data-nav="SY-04" title="Privacy">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Privacy</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-05-backups/" data-nav="SY-05" title="Backups">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"/></svg>
+              <span class="nav__label">Backups</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-06-scheduled-jobs/" data-nav="SY-06" title="Jobs">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#timer"/></svg>
+              <span class="nav__label">Jobs</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-07-licence-and-releases/" data-nav="SY-07" title="Licence & Releases">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>
+              <span class="nav__label">Licence & Releases</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-08-announcements/" data-nav="SY-08" title="Announcements">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Announcements</span>
+            </a>
+            </div>
+          </details>
           <details class="nav__sub" data-group="front-desk">
             <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
@@ -489,6 +1278,10 @@
               <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
                 <span class="nav__label">Log Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-39-shift-handover/" data-nav="FD-39" title="Shift Handover">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+                <span class="nav__label">Shift Handover</span>
               </a>
             </div>
           </details>
@@ -612,6 +1405,14 @@
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
                 <span class="nav__label">Reservations</span>
               </a>
+              <a class="nav__item" href="/reservation/rs-26-expected-arrivals/" data-nav="RS-26" title="Expected Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Expected Arrivals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-25-room-allocation/" data-nav="RS-25" title="Room Allocation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door-open"/></svg>
+                <span class="nav__label">Room Allocation</span>
+              </a>
               <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
                 <span class="nav__label">Availability</span>
@@ -652,6 +1453,14 @@
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
                 <span class="nav__label">Corporate</span>
               </a>
+              <a class="nav__item" href="/reservation/rs-28-shift-handover/" data-nav="RS-28" title="Shift Handover">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+                <span class="nav__label">Shift Handover</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-27-pick-up-performance/" data-nav="RS-27" title="Pick-up Performance">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+                <span class="nav__label">Pick-up Performance</span>
+              </a>
               <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
                 <span class="nav__label">Reports</span>
@@ -674,12 +1483,14 @@
           </details>
         </nav>
       </aside>
+      <label class="nav-scrim" for="nav-toggle" aria-hidden="true"></label>
       <div class="app__body">
         <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
         <header class="topbar">
-          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+          <label class="topbar__menu" for="nav-toggle" title="Menu" aria-hidden="true"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#menu"/></svg></label>
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Zeno Kochi. Switch property">
             <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
-            <span>The Aviv Kochi</span>
+            <span>The Zeno Kochi</span>
             <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
           </button>
           <div class="topbar__date" title="Business date – the hotel's working date">
@@ -696,12 +1507,6 @@
             <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
             <span>New</span>
           </button>
-          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
-            <span class="topbar__shift-dot" aria-hidden="true">
-            </span>
-            <span>Open · Counter 1</span>
-          </a>
           <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
             <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
@@ -709,16 +1514,16 @@
           <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
           </a>
-          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Mohan">
             <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
-            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Mohan</span><span class="topbar__user-role">Reservation Manager</span></span>
           </button>
           <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
             <p class="pv__title">Property</p>
             <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
               <span>
-                <strong>The Aviv Kochi</strong>
+                <strong>The Zeno Kochi</strong>
                 <small>Bristow Road, Willingdon Island · 92 rooms</small>
               </span>
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
@@ -753,6 +1558,10 @@
             <a class="pv__item" href="/lost-and-found/lf-02-found-items-register/#lf-p01">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
               <span>Found Item</span>
+            </a>
+            <a class="pv__item" href="/purchase/pr-03-purchase-requisition/" data-leads-to="PR-03">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span>Purchase Requisition</span>
             </a>
           </div>
           <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
@@ -790,7 +1599,7 @@
             </a>
           </div>
           <div class="pv pv--user" id="pv-user" popover>
-            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <p class="pv__title">Anita Mohan · Reservation Manager</p>
             <a class="pv__item" href="/common/cm-05-my-profile/">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
               <span>My Profile</span>
@@ -837,7 +1646,7 @@
               <span class="code-chip" title="Screen code">RT-03</span>
               <div class="page-header__actions"><a class="btn " href="/restaurant-pos/rt-02-table-layout/" data-leads-to="RT-02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>Tables</a><a class="btn btn--primary" href="/restaurant-pos/rt-05-bill-and-settlement/check-4609.html" data-leads-to="RT-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>Print bill</a></div>
             </div>
-          </header>
+          </header><p class="field__hint" data-flow="rt03-sp">Spice level, cooking level and other choices open when the item has a modifier group (RTS-04).</p>
           <div class="law oew">
             <div class="hb-mks" aria-hidden="true"><i class="pm" id="opened"></i><i class="pm" id="sent"></i><i class="pm" id="held"></i><i class="pm" id="fired"></i><i class="pm" id="reprinted"></i><i class="pm" id="voided"></i><i class="pm" id="discounted"></i><i class="pm" id="split"></i><i class="pm" id="add-mn-095"></i><i class="pm" id="add-mn-096"></i><i class="pm" id="add-mn-097"></i><i class="pm" id="add-mn-098"></i><i class="pm" id="add-mn-180"></i><i class="pm" id="add-mn-181"></i><i class="pm" id="add-mn-182"></i></div>
             <div class="oe">
@@ -845,7 +1654,7 @@
                 <nav class="lf-tabs oe-cats" aria-label="Categories"><a href="#cat-breakfast" data-c="0">Breakfast</a><a href="#cat-soups" data-c="1">Soups</a><a href="#cat-starters" data-c="2">Starters</a><a href="#cat-mains---kerala" data-c="3">Mains – Kerala</a><a href="#cat-mains---indian" data-c="4">Mains – Indian</a><a href="#cat-mains---continental" data-c="5">Mains – Continental</a><a href="#cat-breads" data-c="6">Breads</a><a href="#cat-rice" data-c="7">Rice</a><a href="#cat-desserts" data-c="8">Desserts</a><a href="#cat-beverages" data-c="9">Beverages</a><a href="#cat-liquor" data-c="10">Liquor</a></nav><div class="lf-panels"><section class="lf-panel" id="cat-breakfast"><div class="ib-g"><a class="ibtn" href="#add-mn-095" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>Breakfast buffet (non-resident)</b><small>₹799.00</small></a><a class="ibtn" href="#mod-mn-096" title=""><span class="rd rd--egg" title="Egg"><i></i></span><b>Masala omelette</b><small>₹220.00</small></a><a class="ibtn" href="#add-mn-097" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>Idli and vada</b><small>₹240.00</small></a><a class="ibtn" href="#add-mn-098" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>Puttu and kadala curry</b><small>₹260.00</small></a></div></section><section class="lf-panel" id="cat-soups"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Tomato rasam soup</b><small>₹320.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Kozhi clear soup</b><small>₹360.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-starters"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Kerala beef fry</b><small>₹520.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Chilli paneer</b><small>₹460.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-mains---kerala"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Karimeen pollichathu</b><small>₹780.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Kerala chicken stew</b><small>₹540.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Malabar fish curry</b><small>₹620.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Vegetable stew</b><small>₹420.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Kerala sadya (Sunday lunch)</b><small>₹950.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-mains---indian"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Paneer butter masala</b><small>₹480.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Butter chicken</b><small>₹560.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-mains---continental"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Grilled chicken, herb jus</b><small>₹640.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Spaghetti aglio olio</b><small>₹460.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-breads"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Malabar parotta</b><small>₹90.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Appam (2)</b><small>₹120.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Butter naan</b><small>₹110.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-rice"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Kerala matta rice</b><small>₹180.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--nonveg" title="Non-veg"><i></i></span><b>Thalassery chicken biryani</b><small>₹620.00 · Lunch menu from 12:30</small></a></div></section><section class="lf-panel" id="cat-desserts"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>Palada payasam</b><small>₹280.00 · Lunch menu from 12:30</small></a><a class="ibtn ibtn--off" href="#main" title="86’d today"><span class="rd rd--veg" title="Veg"><i></i></span><b>Tender coconut pudding</b><small>₹320.00 · 86’d today</small></a></div></section><section class="lf-panel" id="cat-beverages"><div class="ib-g"><a class="ibtn" href="#add-mn-180" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>Fresh lime soda</b><small>₹180.00</small></a><a class="ibtn" href="#mod-mn-181" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>South Indian filter coffee</b><small>₹150.00</small></a><a class="ibtn" href="#mod-mn-182" title=""><span class="rd rd--veg" title="Veg"><i></i></span><b>Masala chai</b><small>₹130.00</small></a></div></section><section class="lf-panel" id="cat-liquor"><div class="ib-g"><a class="ibtn ibtn--off" href="#main" title="Lunch menu from 12:30"><span class="rd rd--veg" title="Veg"><i></i></span><b>House red wine (glass)</b><small>₹650.00 · Lunch menu from 12:30</small></a></div></section></div>
                 <p class="ln-k"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#info"/></svg>Only the breakfast menu is open now; lunch items open at 12:30. Greyed items are 86’d. Open items need permission (name, price, tax class).</p></section>
               <section class="lf-card oe-chk" data-code="RT-03-check"><div class="oe-h"><b>Check 4609</b><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pen-line"/></svg>Open</span></div>
-                <p class="oe-m">Table T4 · 2 covers · steward Joseph K · In-house guest · Room 305 · Mr Srinivas Mehta · opened 09:30</p>
+                <p class="oe-m">Table T4 · 2 covers · steward Joseph K · In-house guest · Room 305 · Mr Srinivas Manav · opened 09:30</p>
                 <ul class="chk-ls"><li class="chk-l chk-l--sent"><span>1 ×</span><b><span class="rd rd--egg" title="Egg"><i></i></span> Masala omelette</b><span class="num">₹220.00</span><small>Egg style: scrambled</small></li><li class="chk-l chk-l--sent"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Idli and vada</b><span class="num">₹240.00</span><small>No coconut chutney – allergy</small></li><li class="chk-l chk-l--sent"><span>2 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Masala chai</b><span class="num">₹260.00</span></li><li class="chk-l chk-new chk-new--mn-095"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Breakfast buffet (non-resident)</b><span class="num">₹799.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-096"><span>1 ×</span><b><span class="rd rd--egg" title="Egg"><i></i></span> Masala omelette</b><span class="num">₹220.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-097"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Idli and vada</b><span class="num">₹240.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-098"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Puttu and kadala curry</b><span class="num">₹260.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-180"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Fresh lime soda</b><span class="num">₹180.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-181"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> South Indian filter coffee</b><span class="num">₹150.00</span><small>new – not sent</small></li><li class="chk-l chk-new chk-new--mn-182"><span>1 ×</span><b><span class="rd rd--veg" title="Veg"><i></i></span> Masala chai</b><span class="num">₹130.00</span><small>new – not sent</small></li></ul><dl class="chk-tot"><dt>Sub-total</dt><dd>₹720.00</dd><dt>Service charge</dt><dd>not added</dd><dt>CGST 2.5 %</dt><dd>₹18.00</dd><dt>SGST 2.5 %</dt><dd>₹18.00</dd><dt>Round-off</dt><dd>₹0.00</dd><dt class="chk-total">Total</dt><dd class="chk-total">₹756.00</dd></dl>
                 <div class="oe-a"><a class="btn btn--primary" href="#sent" data-leads-to="RT-X01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Send KOT</a><a class="btn" href="#held"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg>Hold course</a><a class="btn" href="#fired"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#play"/></svg>Fire</a>
                   <a class="btn" href="/restaurant-pos/rt-05-bill-and-settlement/check-4609.html" data-leads-to="RT-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>Print bill</a></div>
@@ -853,7 +1662,7 @@
                   <a class="btn btn--sm" href="#reprinted">Reprint KOT</a><a class="btn btn--sm" href="/restaurant-pos/rt-02-table-layout/" data-leads-to="RT-02">Back to tables</a></div></section>
             </div>
             <details class="hk-sys"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#cog"/></svg>System – what runs automatically on this screen</summary><ul><li><b>RT-X01 KOT router</b> – Send KOT sends each new line to its station (KDS screen and / or printer, RTS-07); the backup printer prints when the KDS is offline. KOTs appear on the kitchen display (KT-02, next module).</li><li>Lines sent to the kitchen are locked – changes after KOT go through Cancel item (RT-P03).</li></ul></details>
-            <div class="modal modal--lg" id="mod-mn-096" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-096-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-096" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-096-t">Masala omelette · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Egg style <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Fried" checked required><span class="check__box"></span>Fried</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Omelette" required><span class="check__box"></span>Omelette</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Scrambled" required><span class="check__box"></span>Scrambled</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Poached" required><span class="check__box"></span>Poached</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-096">Note to kitchen</label><input class="field__input" id="mn-MN-096" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field "><label class="field__label" for="mc-MN-096">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-096" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field "><label class="field__label" for="ms-MN-096">Seat</label><input class="field__input" id="ms-MN-096" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="mod-mn-181" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-181-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-181" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-181-t">South Indian filter coffee · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Milk choice</legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Regular" checked><span class="check__box"></span>Regular</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Oat milk"><span class="check__box"></span>Oat milk +₹60.00</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Almond milk"><span class="check__box"></span>Almond milk +₹80.00</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-181">Note to kitchen</label><input class="field__input" id="mn-MN-181" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field "><label class="field__label" for="mc-MN-181">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-181" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field "><label class="field__label" for="ms-MN-181">Seat</label><input class="field__input" id="ms-MN-181" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="mod-mn-182" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-182-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-182" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-182-t">Masala chai · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Milk choice</legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Regular" checked><span class="check__box"></span>Regular</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Oat milk"><span class="check__box"></span>Oat milk +₹60.00</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Almond milk"><span class="check__box"></span>Almond milk +₹80.00</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-182">Note to kitchen</label><input class="field__input" id="mn-MN-182" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field "><label class="field__label" for="mc-MN-182">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-182" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field "><label class="field__label" for="ms-MN-182">Seat</label><input class="field__input" id="ms-MN-182" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="rt-p03" data-code="RT-P03" role="dialog" aria-modal="true" aria-labelledby="rt-p03-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#voided" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p03-t">Void / cancel item · check 4609 <span class="code-chip">RT-P03</span></h2><p class="modal__desc">Before KOT items are removed freely; after KOT a reason and a manager PIN are needed and the kitchen gets a cancellation KOT.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Lines <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-096" checked><span class="check__box"></span>1 × Masala omelette</label><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-097"><span class="check__box"></span>1 × Idli and vada</label><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-182"><span class="check__box"></span>2 × Masala chai</label></div></fieldset><div class="field "><label class="field__label" for="p03-q-4609">Quantity <span class="field__req" title="Required">*</span></label><input class="field__input" id="p03-q-4609" name="qty" type="number" value="1" required min="1" max="10"></div><div class="field "><label class="field__label" for="p03-r-4609">Reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p03-r-4609" name="reason" required><option value="" selected disabled>Choose</option><option>Guest changed mind</option><option>Wrong order</option><option>Kitchen delay</option><option>Quality complaint</option><option>Out of stock</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Prepared already <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="prepared" value="yes" required><span class="check__box"></span>Yes – record wastage</label><label class="check check--radio"><input class="check__input" type="radio" name="prepared" value="no" checked required><span class="check__box"></span>No</label></div><span class="field__hint">After KOT only</span></fieldset><div class="field "><label class="field__label" for="p03-p-4609">Approver PIN</label><input class="field__input" id="p03-p-4609" name="pin" type="password" value="" inputmode="numeric" maxlength="6" autocomplete="off"><span class="field__hint">After KOT – Outlet Manager or above</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Confirm</button></div></form></div><div class="modal modal--lg" id="rt-p04" data-code="RT-P04" role="dialog" aria-modal="true" aria-labelledby="rt-p04-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#discounted" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p04-t">Discount / complimentary · check 4609 <span class="code-chip">RT-P04</span></h2><p class="modal__desc">GST is recalculated on the discounted value; logged with the approver. Above the limit it can go to remote approval (DA-03).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Type <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Guest goodwill" checked required><span class="check__box"></span>Guest goodwill</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Corporate" required><span class="check__box"></span>Corporate</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Loyalty member (Aviv Club)" required><span class="check__box"></span>Loyalty member (Aviv Club)</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Staff meal" required><span class="check__box"></span>Staff meal</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="House use" required><span class="check__box"></span>House use</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Management comp" required><span class="check__box"></span>Management comp</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Happy hour" required><span class="check__box"></span>Happy hour</label></div></fieldset><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Applies to <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="bill" checked required><span class="check__box"></span>Whole bill</label><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="items" required><span class="check__box"></span>Selected items</label><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="cat" required><span class="check__box"></span>Category (food / beverage)</label></div></fieldset><div class="field "><label class="field__label" for="p04-v-4609">Value (%)</label><input class="field__input" id="p04-v-4609" name="value" type="number" value="10" min="0" max="100"><span class="field__hint">Captain 10 % · Outlet Manager 20 % · F&B Manager 30 % · GM any – above your limit an approver PIN or remote approval</span></div><div class="field "><label class="field__label" for="p04-r-4609">Reason / authorised by <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p04-r-4609" name="reason" required><option value="" selected disabled>Discount reasons (RTS-08)</option><option>Guest goodwill – Kiran Pillai</option><option>Corporate agreement – Kiran Pillai</option><option>Aviv Club member</option><option>Service recovery – Farhan Ali</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p04-p-4609">Approver PIN</label><input class="field__input" id="p04-p-4609" name="pin" type="password" value="" inputmode="numeric" maxlength="6" autocomplete="off"><span class="field__hint">Only above your limit</span></div></div></div><div class="modal__foot"><a class="btn" href="/reservation/rs-20-approvals/" data-leads-to="RS-20">Ask remote approval</a><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Apply</button></div></form></div><div class="modal modal--lg" id="rt-p05" data-code="RT-P05" role="dialog" aria-modal="true" aria-labelledby="rt-p05-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#split" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p05-t">Split bill · check 4609 <span class="code-chip">RT-P05</span></h2><p class="modal__desc">Split by seat, by item, into equal parts or by amount – separate checks under the same table.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Method <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="method" value="seat" required><span class="check__box"></span>By seat</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="item" checked required><span class="check__box"></span>By item</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="equal" required><span class="check__box"></span>Equal parts</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="amount" required><span class="check__box"></span>By amount</label></div></fieldset><div class="field "><label class="field__label" for="p05-n-4609">Parts <span class="field__req" title="Required">*</span></label><input class="field__input" id="p05-n-4609" name="parts" type="number" value="2" required min="2" max="8"><span class="field__hint">Resulting checks</span></div><div class="field field--ro"><span class="field__label">Result</span><span class="la-ro">4609-A and 4609-B under table T4 – ₹378.00 each (equal parts)</span><span class="field__hint">Shown before applying</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Apply</button></div></form></div>
+            <div class="modal modal--lg" id="mod-mn-096" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-096-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-096" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-096-t">Masala omelette · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Egg style <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Fried" checked required><span class="check__box"></span>Fried</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Omelette" required><span class="check__box"></span>Omelette</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Scrambled" required><span class="check__box"></span>Scrambled</label><label class="check check--radio"><input class="check__input" type="radio" name="m_egg-style" value="Poached" required><span class="check__box"></span>Poached</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-096">Note to kitchen</label><input class="field__input" id="mn-MN-096" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field " data-fw="s"><label class="field__label" for="mc-MN-096">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-096" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field " data-fw="x"><label class="field__label" for="ms-MN-096">Seat</label><input class="field__input" id="ms-MN-096" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="mod-mn-181" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-181-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-181" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-181-t">South Indian filter coffee · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Milk choice</legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Regular" checked><span class="check__box"></span>Regular</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Oat milk"><span class="check__box"></span>Oat milk +₹60.00</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Almond milk"><span class="check__box"></span>Almond milk +₹80.00</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-181">Note to kitchen</label><input class="field__input" id="mn-MN-181" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field " data-fw="s"><label class="field__label" for="mc-MN-181">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-181" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field " data-fw="x"><label class="field__label" for="ms-MN-181">Seat</label><input class="field__input" id="ms-MN-181" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="mod-mn-182" data-code="RT-03-modifiers" role="dialog" aria-modal="true" aria-labelledby="mod-mn-182-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#add-mn-182" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="mod-mn-182-t">Masala chai · choices <span class="code-chip">RT-03-modifiers</span></h2><p class="modal__desc">Mandatory groups must be answered before the KOT is sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Milk choice</legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Regular" checked><span class="check__box"></span>Regular</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Oat milk"><span class="check__box"></span>Oat milk +₹60.00</label><label class="check check--radio"><input class="check__input" type="radio" name="m_milk-choice" value="Almond milk"><span class="check__box"></span>Almond milk +₹80.00</label></div></fieldset><div class="field field--wide "><label class="field__label" for="mn-MN-182">Note to kitchen</label><input class="field__input" id="mn-MN-182" name="note" type="text" value="" maxlength="60"><span class="field__hint">Allergy, no onion, Jain</span></div><div class="field " data-fw="s"><label class="field__label" for="mc-MN-182">Course</label><div class="field__wrap"><select class="field__input field__input--select" id="mc-MN-182" name="course"><option>Starter</option><option>Main</option><option>Dessert</option><option>Beverage</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Item default – fire later with Hold</span></div><div class="field " data-fw="x"><label class="field__label" for="ms-MN-182">Seat</label><input class="field__input" id="ms-MN-182" name="seat" type="number" value="" min="1" max="12"><span class="field__hint">For split by seat</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Add to check</button></div></form></div><div class="modal modal--lg" id="rt-p03" data-code="RT-P03" role="dialog" aria-modal="true" aria-labelledby="rt-p03-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#voided" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p03-t">Void / cancel item · check 4609 <span class="code-chip">RT-P03</span></h2><p class="modal__desc">Before KOT items are removed freely; after KOT a reason and a manager PIN are needed and the kitchen gets a cancellation KOT.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Lines <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-096" checked><span class="check__box"></span>1 × Masala omelette</label><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-097"><span class="check__box"></span>1 × Idli and vada</label><label class="check"><input class="check__input" type="checkbox" name="lines" value="MN-182"><span class="check__box"></span>2 × Masala chai</label></div></fieldset><div class="field " data-fw="x"><label class="field__label" for="p03-q-4609">Quantity <span class="field__req" title="Required">*</span></label><input class="field__input" id="p03-q-4609" name="qty" type="number" value="1" required min="1" max="10"></div><div class="field " data-fw="s"><label class="field__label" for="p03-r-4609">Reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p03-r-4609" name="reason" required><option value="" selected disabled>Choose</option><option>Guest changed mind</option><option>Wrong order</option><option>Kitchen delay</option><option>Quality complaint</option><option>Out of stock</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Prepared already <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="prepared" value="yes" required><span class="check__box"></span>Yes – record wastage</label><label class="check check--radio"><input class="check__input" type="radio" name="prepared" value="no" checked required><span class="check__box"></span>No</label></div><span class="field__hint">After KOT only</span></fieldset><div class="field "><label class="field__label" for="p03-p-4609">Approver PIN</label><input class="field__input" id="p03-p-4609" name="pin" type="password" value="" inputmode="numeric" maxlength="6" autocomplete="off"><span class="field__hint">After KOT – Outlet Manager or above</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Confirm</button></div></form></div><div class="modal modal--lg" id="rt-p04" data-code="RT-P04" role="dialog" aria-modal="true" aria-labelledby="rt-p04-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#discounted" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p04-t">Discount / complimentary · check 4609 <span class="code-chip">RT-P04</span></h2><p class="modal__desc">GST is recalculated on the discounted value; logged with the approver. Above the limit it can go to remote approval (DA-03).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Type <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Guest goodwill" checked required><span class="check__box"></span>Guest goodwill</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Corporate" required><span class="check__box"></span>Corporate</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Loyalty member (Zeno Club)" required><span class="check__box"></span>Loyalty member (Zeno Club)</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Staff meal" required><span class="check__box"></span>Staff meal</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="House use" required><span class="check__box"></span>House use</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Management comp" required><span class="check__box"></span>Management comp</label><label class="check check--radio"><input class="check__input" type="radio" name="type" value="Happy hour" required><span class="check__box"></span>Happy hour</label></div></fieldset><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Applies to <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="bill" checked required><span class="check__box"></span>Whole bill</label><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="items" required><span class="check__box"></span>Selected items</label><label class="check check--radio"><input class="check__input" type="radio" name="applies" value="cat" required><span class="check__box"></span>Category (food / beverage)</label></div></fieldset><div class="field " data-fw="x"><label class="field__label" for="p04-v-4609">Value (%)</label><input class="field__input" id="p04-v-4609" name="value" type="number" value="10" min="0" max="100"><span class="field__hint">Captain 10 % · Outlet Manager 20 % · F&B Manager 30 % · GM any – above your limit an approver PIN or remote approval</span></div><div class="field "><label class="field__label" for="p04-r-4609">Reason / authorised by <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p04-r-4609" name="reason" required><option value="" selected disabled>Discount reasons (RTS-08)</option><option>Guest goodwill – Kiran Prem</option><option>Corporate agreement – Kiran Prem</option><option>Zeno Club member</option><option>Service recovery – Farhan Ali</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p04-p-4609">Approver PIN</label><input class="field__input" id="p04-p-4609" name="pin" type="password" value="" inputmode="numeric" maxlength="6" autocomplete="off"><span class="field__hint">Only above your limit</span></div></div></div><div class="modal__foot"><a class="btn" href="/reservation/rs-20-approvals/" data-leads-to="RS-20">Ask remote approval</a><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Apply</button></div></form></div><div class="modal modal--lg" id="rt-p05" data-code="RT-P05" role="dialog" aria-modal="true" aria-labelledby="rt-p05-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#split" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="rt-p05-t">Split bill · check 4609 <span class="code-chip">RT-P05</span></h2><p class="modal__desc">Split by seat, by item, into equal parts or by amount – separate checks under the same table.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Method <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="method" value="seat" required><span class="check__box"></span>By seat</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="item" checked required><span class="check__box"></span>By item</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="equal" required><span class="check__box"></span>Equal parts</label><label class="check check--radio"><input class="check__input" type="radio" name="method" value="amount" required><span class="check__box"></span>By amount</label></div></fieldset><div class="field " data-fw="x"><label class="field__label" for="p05-n-4609">Parts <span class="field__req" title="Required">*</span></label><input class="field__input" id="p05-n-4609" name="parts" type="number" value="2" required min="2" max="8"><span class="field__hint">Resulting checks</span></div><div class="field field--ro"><span class="field__label">Result</span><span class="la-ro">4609-A and 4609-B under table T4 – ₹378.00 each (equal parts)</span><span class="field__hint">Shown before applying</span></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Apply</button></div></form></div>
             <div class="fd-toast" id="t-opened" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus-circle"/></svg><div class="fd-toast__text">Check 4609 opened<small>Table T4 – add items and send the KOT.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
             <div class="fd-toast" id="t-sent" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg><div class="fd-toast__text">KOT sent<small>KOT HOT-261022-049 to KDS-HOT / KP-01 and BEV to BL-TRV-2 (RT-X01). <a class="fd-link" href="/restaurant-pos/rt-o01-kot-bot/#k4609">KOT</a> · <a class="fd-link" href="/kitchen-display/kt-02-station-display/">kitchen display</a></small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
             <div class="fd-toast" id="t-held" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#pause"/></svg><div class="fd-toast__text">Course held<small>Mains are held – press Fire when the guests are ready.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>

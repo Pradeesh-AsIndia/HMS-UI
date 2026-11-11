@@ -1,0 +1,345 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+MIS & Budgeting Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   MS
+Module group:  Management
+Application:   Hotel PMS web application
+                                                       Screen Inventory & Flows · MIS & Budgeting Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the MIS & Budgeting Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the MIS & Budgeting Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance        Main            Sub-scre  Pop-up   Off-screen                   Outputs &  Total
+                         screens         ens       windows  processes                    reports    24
+ Module
+                         8               5         0        4                            7
+ MIS & Budgeting Module
+ (MS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           MS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   MS-01-1
+                 in the web app.                                                           MS-P01
+                                                                                           MS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  MS-O01 / MS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+MS               MIS & Budgeting Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                         Page 2 of 12
+                                                                                                                        Screen Inventory & Flows · MIS & Budgeting Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the MIS & Budgeting Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                When
+                        Balances by account and department                         Month lock / live
+General Ledger  MIS &   Statistics forecast                                        On save
+Budgeting               Headcount and payroll cost                                 Monthly
+                        Line mapping, templates, allocations                       On change
+Revenue Management      Budgets and targets                                        On lock
+MIS & Budgeting
+                        MIS pack and figures                                       On publish
+HR & Payroll  MIS &
+Budgeting                                                     Who uses it
+                                                              DA, RV, PR
+MIS & Budgeting Setup                                         Owner
+MIS & Budgeting
+
+MIS & Budgeting 
+Dashboards / Revenue /
+Purchase
+
+MIS & Budgeting 
+Owner App
+
+Events and the data they write
+
+Event           Data written
+
+Budget locked   Budget
+
+Pack published  Pack
+
+                                Page 3 of 12
+                                                          Screen Inventory & Flows · MIS & Budgeting Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen          Who         What happens            Data written  Next
+1     MS-02 / MS-03   FC / HODs   Budget                  Versions      DA-03
+2     DA-03           GM / Owner  Approve                 Approval      MS-02 lock
+3     AC-10 / MS-X01  System      Monthly statements      Statements    MS-06
+4     MS-06           HODs        Comments                Comments      MS-08
+5     MS-08           FC / GM     Pack                    Pack          OW
+6     MS-04           FC          Reforecast              Version       DA / RV
+
+                                  Page 4 of 12
+                                                                                                                        Screen Inventory & Flows · MIS & Budgeting Module
+SECTION 3
+
+MIS & Budgeting Module - screen flow
+
+8 main screens · 5 sub-screens · 0 pop-up windows · 4 off-screen processes · 7 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Budget version
+
+Status          Meaning                                   Set by       Can move to
+Draft           Being prepared by HODs                    FC           Submitted
+Submitted       Consolidated, under review                FC           Approved (GM), Draft
+Approved (GM)   GM approved                               GM           Approved (Owner),
+                                                                       Draft
+Approved        Owner approved                            Owner        Locked
+(Owner)         Official budget
+                                                          FC           --
+Locked
+
+Workflows       Screen path
+                MS-02  MS-03  DA-03  MS-02 lock  DAS-03 / RV / PR-X02
+ Workflow       AC-10  MS-X01  MS-06  MS-08  MS-04
+ Annual budget
+ Monthly MIS
+
+                                            Page 5 of 12
+                             Screen Inventory & Flows · MIS & Budgeting Module
+
+Annual budget
+
+               Page 6 of 12
+                                                            Screen Inventory & Flows · MIS & Budgeting Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen             Reads                      Writes                      Sends to
+MS-01 MIS                                     Nothing (view only)         MS-05, MS-06
+Dashboard          Shows: Revenue / GOP /
+                   GOP % / GOPPAR;            Nothing (view only)         MS-03, DA-03
+MS-02 Budget       Departmental profit;
+Versions           Undistributed; Variances   Saves: Drivers; Headcount   MS-03-1, MS-03-2, MS-03-3,
+                   needing comment; Status    and cost; Expense lines;    MS-03-4, MS-03-5
+MS-03 Department                              Projects; Comments          --
+Budget             Shows: Financial year /    Saves: Months               AC-06
+                   version / type (original,  Saves: Statement            --
+                   revised) / status / total  Saves: Comment              --
+                   revenue / GOP              Nothing (view only)         --
+                                              Saves: Month; Sections; GM
+                   --                         commentary
+
+MS-04 Reforecast   --
+                   Shows: Lines
+MS-05 Financial
+Statements         Shows: Lines
+
+MS-06 Budget vs    Shows: Ratios
+Actual             --
+
+MS-07 KPI Ratios
+
+MS-08 Monthly MIS
+Pack
+
+                                              Page 7 of 12
+                                                                                                                        Screen Inventory & Flows · MIS & Budgeting Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+MS-01 MIS Dashboard
+
+Button / option      What happens                                            Goes to
+Open statement       Opens MS-05 Financial Statements                        MS-05 Financial Statements
+Variance             Opens MS-06 Budget vs Actual                            MS-06 Budget vs Actual
+
+MS-02 Budget Versions
+
+Button / option      What happens                                            Goes to
+New budget           Creates a version from template or copy of last year /  stays on screen
+                     last version
+Open department      Opens MS-03 Department Budget                           MS-03 Department Budget
+Consolidate          Builds the hotel budget from department budgets         stays on screen
+Submit for approval  GM then Owner (DA-03)                                   DA-03
+Lock                 Locks approved version; becomes the target for DA       stays on screen
+                     scorecards and RV pace
+
+                       Page 8 of 12
+                                                        Screen Inventory & Flows · MIS & Budgeting Module
+
+MS-03 Department Budget
+
+Button / option   What happens                          Goes to
+Calculate         Applies drivers                       stays on screen
+Submit            Sends to FC for review                stays on screen
+
+MS-04 Reforecast  What happens                          Goes to
+                  Saves the reforecast (monthly)        stays on screen
+ Button / option
+ Save version
+
+MS-05 Financial Statements
+
+Button / option   What happens                          Goes to
+Drill down        Opens AC-06 ledger behind a line      AC-06
+Export            PDF / Excel                           stays on screen
+
+MS-06 Budget vs Actual
+
+                                          Page 9 of 12
+                                                                Screen Inventory & Flows · MIS & Budgeting Module
+
+Button / option   What happens                                  Goes to
+Request comments  Notifies HODs                                 stays on screen
+Save comments     Stored for the MIS pack                       stays on screen
+
+MS-07 KPI Ratios  What happens                                  Goes to
+                  Shows 13-month trend                          stays on screen
+ Button / option
+ Trend                                                          Goes to
+                                                                stays on screen
+MS-08 Monthly MIS Pack                                          stays on screen
+
+Button / option   What happens
+
+Preview           Builds the PDF
+
+Approve and publish Sends to the owner list and Owner App (OW)
+
+                                           Page 10 of 12
+                                                                      Screen Inventory & Flows · MIS & Budgeting Module
+
+SECTION 6
+
+Full lists
+
+Main screens (8)
+
+Code     Screen              Purpose                                  Opened from        Leads to
+                                                                      Menu: Dashboard    MS-05, MS-06
+MS-01    MIS Dashboard       Month and year to date against           Menu: Budget
+                             budget.                                  MS-02              MS-03, DA-03
+MS-02    Budget Versions
+                             Annual budget versions and their                            MS-03-1, MS-03-2,
+MS-03    Department          status.                                                     MS-03-3, MS-03-4,
+         Budget                                                                          MS-03-5
+                             Monthly budget of one department:                           --
+                             statistics, revenue, payroll, expenses.
+                                                                                         AC-06
+MS-04    Reforecast          Latest estimate for remaining months,    Menu: Reforecast
+                             starting from actuals.                                      --
+MS-05    Financial                                                    Menu: Statements;
+         Statements          USALI summary operating statement,       MS-01              --
+                             departmental schedules, operational                         --
+MS-06    Budget vs Actual    P&L, balance sheet, cash flow.           Menu: Variance;
+                                                                      MS-01
+MS-07    KPI Ratios          Variances with explanations from         Menu: Ratios
+MS-08    Monthly MIS Pack    HODs.                                    Menu: MIS Pack
+
+                             Profitability and productivity ratios.
+
+                             Assemble and publish the monthly
+                             pack.
+
+Sub-screens - tabs, steps, sections, panels (5)
+
+Code     Sub-screen              Inside        Purpose
+
+MS-03-1  Statistics tab          MS-03         Drivers
+
+MS-03-2  Revenue tab             MS-03         Revenue lines
+
+MS-03-3  Payroll tab             MS-03         Headcount and cost
+
+MS-03-4  Expenses tab            MS-03         Expenses
+
+MS-03-5  Capex tab               MS-03         Capital projects
+
+Off-screen processes (4)
+
+Code     Process             Runs when                   What it does
+                                                         Maps GL balances to USALI lines using MSS
+MS-X01   Statement builder   GL month lock / on
+                             demand                      Calculates revenue and expense lines from drivers
+                                                         Requests HOD comments for variances above
+MS-X02   Driver calculator   Budget edit                 threshold
+                                                         Generates and distributes the MIS pack
+MS-X03   Variance notifier   After month lock
+
+MS-X04   Pack publisher      Publish
+
+Outputs and reports (7)
+
+Code     Name                Content                                  Format / filters
+MS-O01   Monthly MIS pack    Summary, statements, KPIs, comments      PDF
+                                                                      PDF / Excel
+MS-O02   Annual budget book  Approved budget                          Month / YTD
+
+MS-R01   Summary operating   USALI                                    Month
+         statement
+                                                                      Month
+MS-R02   Departmental        --
+
+         schedules
+
+MS-R03   Budget vs actual    --
+
+                                          Page 11 of 12
+Code    Name                    Content                 Screen Inventory & Flows · MIS & Budgeting Module
+MS-R04                          --
+MS-R05  KPI ratio trends        --                                                    Format / filters
+                                                                                      13 months
+        Balance sheet and cash                                                        Month
+        flow
+
+                                         Page 12 of 12
+

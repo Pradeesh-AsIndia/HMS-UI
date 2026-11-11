@@ -1,0 +1,1057 @@
+HOTEL PMS / HMS
+
+Stores & Inventory Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Stores & Inventory Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   ST
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                      Stores & Inventory Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Material requisition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Receiving goods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.3 Requisition and issue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.4 Month close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    ST-01 Stores Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    ST-02 Material Requisitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    ST-P01 Material Requisition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    ST-03 Goods Received Note . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    ST-04 Issue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    ST-05 Transfers & Returns . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    ST-06 Stock on Hand . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    ST-P02 Item Ledger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    ST-07 Physical Verification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    ST-08 Stores Cash Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    ST-09 Document Detail View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    ST-10 Inventory Month Close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+                                                                                         Page 2 of 22
+                                                                                                                      Stores & Inventory Module - Functional Specification
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 22
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 22
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+                                                                                         Page 3 of 22
+                                                           Stores & Inventory Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Stores & Inventory module: material requisitions (MR) from departments,
+goods received notes (GRN) against purchase orders with quality check, issues to departments and
+outlets, inter-store transfers, returns to vendor and from departments, stock on hand by store and
+batch with expiry, physical verification, stock adjustments, the stores cash book (petty purchases),
+document detail view, and the month closing of inventory.
+
+Items, units, stores, reorder levels, valuation method and closing settings come from Stores Setup
+(STS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+                                                           Purchase requisitions and POs (Purchase); vendor bills
+ In scope (Stores & Inventory Module)                      (FN)
+ Stores dashboard                                          Recipes and food cost (Cost Control)
+
+ Material requisition from departments / outlets (with     Item masters (Stores Setup)
+ approval)
+ Goods received note (GRN) against PO, with quality
+ check, batch, expiry, rejection
+ Issue to department against MR (and direct issue with
+ permission)
+ Transfers between stores (main store  kitchen store,
+ bar store, minibar store, engineering store)
+ Return to vendor (with debit note request) and return
+ from department
+ Stock on hand by store, item, batch; valuation (weighted
+ average / FIFO)
+ Physical verification and adjustments with approval
+ Stores cash book for petty / market purchases
+ Document detail view (any stores document)
+ Inventory month closing and opening for next month
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    ST-nn main screens; ST-nn-n sub-screens (tabs, steps, panels); ST-Pnn pop-up windows; ST-Xnn
+               background (off-screen) processes; ST-Rnn reports; ST-Onn outputs (prints, PDFs, messages).
+               Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                        Page 4 of 22
+                                                           Stores & Inventory Module - Functional Specification
+
+Item                Meaning
+Shared screens
+                    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                    profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                    specified.
+
+1.4 Users and roles
+
+Role                     Typical person      Main use of the module
+                                             GRN, issues, transfers, returns, counts
+Stores Keeper            Stores              Material requisitions, receive issues
+
+Department Requester     Kitchen, bar,       Approves MRs
+                         housekeeping,       Quality check at receipt
+                         engineering
+                                             Verification, adjustments approval, month close
+HOD                      Department head     Close approval, valuation
+
+Receiving Clerk /        Receiving / chef
+Quality Checker
+
+Cost Controller          Cost control
+
+Financial Controller     Finance
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Purchase (PR)            GRN against PO; reorder PRs.
+
+Receivables, Payables &  GRN for 3-way match; debit notes for returns.
+Banking (FN)
+
+Cost Control (CC)        Issues and closing stock for food and beverage cost.
+
+Departments (LN, MB,     Requisitions and receipts into their stores.
+MT, RT, KT)
+
+General Ledger (AC)      Inventory and consumption postings at month close.
+
+Stores Setup (STS)       Items, units, stores, reorder, valuation, closing.
+
+                                             Page 5 of 22
+                                                             Stores & Inventory Module - Functional Specification
+
+2. Screen Inventory
+
+The Stores & Inventory Module has 10 main screens, 0 sub-screens, 2 pop-up windows, 4 background
+processes and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                 Type          Purpose                                     Opened from
+ST-01   Stores Dashboard       Dashboar                                                  Menu
+ST-02   Material Requisitions  d             Stores work today.                          ST-01
+ST-P01  Material Requisition   List                                                      ST-02
+ST-03   Goods Received Note                  Department requests for items from          ST-01
+ST-04   Issue                  Pop-up        stores.                                     ST-02
+ST-05   Transfers & Returns    Form                                                      ST-03
+ST-06   Stock on Hand                        Request items from stores.                  ST-01
+ST-P02  Item Ledger            Form                                                      ST-06
+ST-07   Physical Verification                Receive goods against a PO with quality     Menu
+ST-08   Stores Cash Book       Form          check and batch / expiry.                   Menu
+ST-09   Document Detail View                                                             ST-P02
+ST-10   Inventory Month Close  List          Issue items to a department against an      Menu
+                               Pop-up        MR.
+
+                               Form          Transfers between stores, returns from
+                                             departments and returns to vendors.
+                               List / Form
+                                             Stock by store, item and batch with value.
+                               View
+                                             Every movement of an item with running
+                               Wizard        balance and value.
+
+                                             Count stock and post approved
+                                             adjustments.
+
+                                             Petty and market purchases paid in cash
+                                             from the stores imprest.
+
+                                             Any stores document with lines, approvals,
+                                             links and print.
+
+                                             Close the month's inventory: checks,
+                                             valuation, postings, lock.
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when              What it does
+
+ST-X01  Valuation engine       Every receipt / issue  Weighted average (or FIFO) cost per store
+
+ST-X02  Reorder monitor        Daily                  Items below reorder  PR-X05 draft PRs
+
+ST-X03  Expiry monitor         Daily                  Items expiring; FEFO suggestion at issue
+
+ST-X04  Month-end poster       Month close            Posts closing stock and consumption to GL
+
+2.2 Outputs and reports
+
+Code    Name                   Content                                          Format / filters
+ST-O01  GRN                    Goods received                                   Print / PDF
+                                                                                Print
+ST-O02  Issue slip             Items issued                                     Print / PDF
+                                                                                Report: Month
+ST-O03  Return to vendor note Items returned
+                                                                                Report: Period
+ST-R01  Stock summary          Opening, receipts, issues, closing by store and
+                               category                                         Report: Period
+                                                                                Report: Date
+ST-R02  Consumption by         Issues at cost                                   Report: Count
+        department                                                              Report: Date
+                                                                                Report: Period
+ST-R03  GRN register           Receipts by vendor
+
+ST-R04  Expiry and slow-moving Value
+
+ST-R05  Variance (verification) By store
+
+ST-R06  Reorder report         Items to order
+
+ST-R07  Stores cash book       Cash purchases
+
+                                               Page 6 of 22
+                                                                                                                      Stores & Inventory Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Stores & Inventory Module connect. The sidebar menu
+is on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                            Figure 1. Stores & Inventory Module screen flow
+
+3.1 Main menu of the module
+
+Menu item            Screen  Sub-items
+
+Dashboard            ST-01   Receipts due, MRs pending, low stock, expiry
+
+Requisitions         ST-02   Material requisitions; ST-P01
+
+Goods Received       ST-03   GRN
+
+Issues               ST-04   Issues to departments
+
+Transfers & Returns  ST-05   Transfers, returns
+
+Stock                ST-06   Stock on hand
+
+Verification         ST-07   Physical count and adjustments
+
+Cash Book            ST-08   Stores cash book
+
+Documents            ST-09   Document detail view
+
+Month Close          ST-10   Inventory closing
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                                  Page 7 of 22
+                                    Stores & Inventory Module - Functional Specification
+
+4. Workflows
+
+4.1 Material requisition
+
+Status           Meaning            Figure 2. Material requisition                         Can move to
+Draft            Prepared                                                       Set by     Submitted
+Submitted        Waiting HOD                                                    Requester  Approved, Rejected
+Approved         Ready to issue                                                 Requester  Part issued, Issued
+Part issued      Some items issued                                              HOD        Issued, Closed
+Issued / Closed  End                                                            Stores     --
+/ Rejected                                                                      --
+
+4.2 Receiving goods
+
+                                                                             Figure 3. Receiving goods
+
+1. The vendor delivers with invoice / DC; the receiving clerk opens the PO in ST-03.
+2. Quantities are counted; perishables are checked for quality and temperature (chef present for food).
+3. Rejected items go back with the vendor (return note); accepted items enter stock with batch and
+
+     expiry.
+4. The GRN is available to Accounts for bill passing (3-way match: PO - GRN - invoice).
+
+Screen path: PR-07  ST-03  ST-05  FN
+
+4.3 Requisition and issue
+
+1. Departments raise MRs (ST-P01), approved by the HOD.
+2. Stores issue items (ST-04) with FEFO batches; consumption is charged to the department.
+3. Items not in stock are converted to PRs.
+
+Screen path: ST-P01  ST-04  CC
+
+                                                                                         Page 8 of 22
+                                                                                                                      Stores & Inventory Module - Functional Specification
+
+4.4 Month close
+
+1. Physical verification is done (ST-07) and adjustments approved.
+2. The close wizard (ST-10) checks pending documents, values closing stock and posts the journal; the
+
+     month is locked.
+
+Screen path: ST-07  ST-10  AC
+
+                                                                                         Page 9 of 22
+                                                                Stores & Inventory Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+ST-01 Stores Dashboard
+
+Type             Dashboard
+Purpose          Stores work today.
+Used by          Stores Keeper, Cost Controller
+Opened from      Menu: Dashboard
+Leads to         ST-03, ST-02, ST-06
+
+Item                  What it shows / does
+Deliveries due today  POs expected
+MRs pending issue     By department and age
+Below reorder level   Items
+Expiring in 30 days   Items and value
+Slow / non-moving     No issue in 90 days
+
+Buttons and options (action flow)
+
+                 ST-01 Stores Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                  Goes to
+Tile click            Opens ST-03, ST-02, ST-06 filtered
+                                                                                                    ST-03, ST-02,
+                                                                                                    ST-06
+
+Data flow of this screen
+
+Reads            Shows: Deliveries due today; MRs pending issue; Below reorder level; Expiring in 30 days; Slow /
+                 non-moving
+
+Writes           Nothing (view only)
+
+Sends to         ST-03, ST-02, ST-06
+
+                                                 Page 10 of 22
+                                                                   Stores & Inventory Module - Functional Specification
+
+ST-02 Material Requisitions
+
+Type             List
+Purpose          Department requests for items from stores.
+Used by          Requester, HOD, Stores Keeper
+Opened from      Menu: Requisitions; ST-01
+Leads to         ST-P01, ST-04, PR-03
+
+Field                 Type      Req    Rules / validation                        Default / source
+                                .                                                --
+MR no. / date /       Display          Draft, Submitted, Approved, Part issued,
+department / store /            A      Issued, Rejected
+items / status
+
+Buttons and options (action flow)
+
+                 ST-02 Material Requisitions: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                               Goes to
+New MR                Opens ST-P01 Material Requisition                          ST-P01
+Issue                 Opens ST-04 Issue for the MR                               ST-04
+Convert to PR         Creates a PR (PR-03) for items not in stock                PR-03
+
+Sub-screens and pop-ups
+
+Code      Name                         Type    Purpose
+                                       Pop-up  Request items from stores
+ST-P01    Material Requisition
+
+Data flow of this screen
+
+Reads            Shows: MR no. / date / department / store / items / status
+
+Writes           Nothing (view only)
+
+Sends to         ST-P01, ST-04, PR-03
+
+ST-P01 Material Requisition
+
+Type             Pop-up
+Purpose          Request items from stores.
+Used by          Requester
+Part of          ST-02 Material Requisitions
+Opened from      ST-02
+
+Field                 Type      Req    Rules / validation                        Default / source
+MR no.                Auto      .      MR-YYYY-nnnnn                             Generated
+
+                                A
+
+                                               Page 11 of 22
+                                                                   Stores & Inventory Module - Functional Specification
+
+Field                    Type       Req  Rules / validation                                Default / source
+                         Dropdown   .    --                                                User's
+Department / cost                                                                          Tomorrow
+centre / store                      M                                                      --
+Required by                                                                                Off
+Lines                    Date       M    --
+                         Grid
+Par-based                           M    Item, quantity, unit, stock available shown,
+                         Toggle
+                                         purpose (e.g. banquet EVT no.)
+
+                                    O    Fills quantities to the department's par
+
+                                         (outlet bar par, kitchen par)
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                          Goes to
+                                                                                               --
+Submit                   Sends to HOD for approval (setting); then to stores                   --
+
+Save draft               Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Department / cost centre / store; Required by; Lines; Par-based
+
+Sends to           --
+
+ST-03 Goods Received Note
+
+Type               Form
+
+Purpose            Receive goods against a PO with quality check and batch / expiry.
+
+Used by            Stores Keeper, Receiving Clerk, Chef (quality)
+
+Opened from        Menu: Goods Received; ST-01
+
+Leads to           ST-O01, ST-05
+
+Header                   Type       Req  Rules / validation                                Default / source
+                                    .
+ Field                              A
+                                    C
+GRN no.                  Auto            GRN-YYYY-nnnnn                                    Generated
+PO                       Lookup     M                                                      --
+                                         Open POs of the vendor; direct GRN only with
+Vendor / invoice no. /   Lookup /   M    permission                                        --
+invoice date / DC no.    Text /
+                         Date            Invoice no. unique per vendor
+Store
+                         Dropdown        --                                                PO location
+
+Lines                    Type       Req  Rules / validation                                Default / source
+                                    .    From PO                                           --
+ Field                   Display /                                                         --
+                         Lookup     M
+ Item                    Number
+                                    M    Received  ordered + tolerance
+ Ordered / received /
+ accepted / rejected     Dropdown C      Quality, Short shelf life, Damaged, Wrong         --
+ Rejection reason
+                                         item, Temperature
+ Rate / tax
+                         Display    A    From PO (invoice rate differences flagged for --
+                                         bill passing)
+
+                                                Page 12 of 22
+                                                               Stores & Inventory Module - Functional Specification
+
+Field              Type     Req          Rules / validation                            Default / source
+                            .            For items with batch / expiry tracking        --
+Batch /            Text /                                                              --
+manufacturing /    Date     C
+expiry date
+Quality check      Radio    C            Pass / Fail for perishables (temperature for
+
+                                         chilled / frozen)
+
+Buttons and options (action flow)
+
+                 ST-03 Goods Received Note: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option    What happens                                                        Goes to
+Save GRN           Adds accepted stock at cost; PO received quantities updated; GRN    --
+                   available for bill passing (FN)
+Print GRN          Prints ST-O01                                                       ST-O01
+Return rejected    Creates a return to vendor (ST-05) for rejected quantities          ST-05
+
+Data flow of this screen
+
+Reads              PO (PR), items (STS)
+
+Writes             GRN, stock, batches
+
+Sends to           PR-06 status, FN bill passing, CC
+
+ST-04 Issue        Form
+                   Issue items to a department against an MR.
+ Type              Stores Keeper
+ Purpose           Menu: Issues; ST-02
+ Used by           ST-O02
+ Opened from
+ Leads to
+
+Field              Type     Req          Rules / validation                            Default / source
+                            .
+Issue no.          Auto     A            ISS-YYYY-nnnnn                                Generated
+MR                 Lookup   C            Approved MRs; direct issue with permission    --
+Department / cost  Display  A            --                                            --
+centre
+Lines              Grid     M            Item, requested, issued ( stock), batch       --
+                                         (FEFO suggested), unit cost
+Received by        Signature M                                                         --
+                                         --
+
+                                         Page 13 of 22
+                                                               Stores & Inventory Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option     ST-04 Issue: opened from (left) and leads to (right). Dashed = pop-up.   Goes to
+Issue                                                                                        --
+                     What happens
+Print                Reduces store stock; increases department sub-store stock (if           ST-O02
+                     tracked) or charges consumption to the department; MR status
+                     updated
+
+                     Prints ST-O02 Issue slip
+
+Data flow of this screen
+
+Reads            Shows: Department / cost centre
+
+Writes           Saves: MR; Lines; Received by
+
+Sends to         ST-O02
+
+ST-05 Transfers & Returns
+
+Type             Form
+Purpose          Transfers between stores, returns from departments and returns to vendors.
+Used by          Stores Keeper
+Opened from      Menu: Transfers & Returns; ST-03
+Leads to         ST-O03
+
+Field               Type      Req  Rules / validation                                       Default / source
+                              .
+Type                Radio     M    Store transfer, Return from department,                  --
+                                   Return to vendor
+From / to           Dropdown  M    Stores / department / vendor                             --
+Lines               Grid      M    Item, quantity, batch, reason                            --
+Debit note request  Toggle    C    For return to vendor; sent to FN                         On
+
+Buttons and options (action flow)
+
+                 ST-05 Transfers & Returns: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                             Goes to
+Save                Moves stock; vendor return prints ST-O03 and requests a debit note       ST-O03
+
+                                                Page 14 of 22
+                                                                    Stores & Inventory Module - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Type; From / to; Lines; Debit note request
+
+Sends to         ST-O03
+
+ST-06 Stock on Hand
+
+Type             List
+Purpose          Stock by store, item and batch with value.
+Used by          Stores Keeper, Cost Controller, Purchase
+Opened from      Menu: Stock; ST-01
+Leads to         ST-P02
+
+Field                    Type     Req  Rules / validation               Default / source
+                                  .    --                               --
+Store / item /           Display
+category / quantity /             A
+unit / batch / expiry /
+average cost / value
+/ reorder level /
+status
+
+Buttons and options (action flow)
+
+                 ST-06 Stock on Hand: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                            Goes to
+Item ledger              Opens ST-P02 Item Ledger                                                ST-P02
+Create PR                Creates a PR for items below reorder                                    --
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  All movements of an item
+ST-P02    Item Ledger
+
+Data flow of this screen
+
+Reads            Shows: Store / item / category / quantity / unit / batch / expiry / average cost / value / reorder
+                 level / status
+
+Writes           Nothing (view only)
+
+Sends to         ST-P02
+
+                                              Page 15 of 22
+                                                                Stores & Inventory Module - Functional Specification
+
+ST-P02 Item Ledger
+
+Type                Pop-up
+Purpose             Every movement of an item with running balance and value.
+Used by             Stores Keeper, Cost Controller
+Part of             ST-06 Stock on Hand
+Opened from         ST-06
+Leads to            ST-09
+
+Field                      Type     Req  Rules / validation                                Default / source
+                                    .
+Period / store             Filters       --                                                This month
+Movements                  Display  M    Date, document, type, in, out, balance, rate,     --
+                                         value
+                                    A
+
+Buttons and options (action flow)
+
+Button / option            What happens                                                    Goes to
+                                                                                           ST-09
+Open document              Opens ST-09 Document Detail
+
+Data flow of this screen
+
+Reads               Shows: Movements
+
+Writes              Nothing (view only)
+
+Sends to            ST-09
+
+ST-07 Physical Verification
+
+Type                Form
+Purpose             Count stock and post approved adjustments.
+Used by             Stores Keeper, Cost Controller
+Opened from         Menu: Verification
+
+Field                      Type     Req  Rules / validation                                Default / source
+                           Mixed    .    Full, category, cycle count                       --
+Count no. / date /                                                                         --
+store / scope                       M                                                      --
+Freeze                                                                                     --
+Lines                      Display  A    System quantity snapshot at start
+
+Reason                     Grid     M    Item, batch, system, counted, variance,
+                                         value
+                           Dropdown C
+                                         Breakage, Expiry, Spoilage, Theft suspected,
+                                         Count error, Unit error
+
+Buttons and options (action flow)
+
+Button / option            What happens                                                    Goes to
+                                                                                           --
+Submit                     Sends variances above tolerance to Cost Controller / Financial
+                           Controller approval                                             --
+
+Post adjustment            After approval adjusts stock and posts to the GL
+
+Data flow of this screen
+
+Reads               Shows: Freeze
+
+Writes              Saves: Count no. / date / store / scope; Lines; Reason
+
+Sends to            --
+
+                                         Page 16 of 22
+                                                          Stores & Inventory Module - Functional Specification
+
+ST-08 Stores Cash Book
+
+Type             List / Form
+Purpose          Petty and market purchases paid in cash from the stores imprest.
+Used by          Stores Keeper, Accounts
+Opened from      Menu: Cash Book
+
+Field                Type     Req        Rules / validation                             Default / source
+                              .                                                         --
+Imprest balance      Display  A          --                                             --
+Entry                Grid     M          Date, vendor / shop, item, quantity, amount,   On
+                                         bill photo, GST (if any)
+Received into stock Toggle    O          Creates a cash GRN
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                       Goes to
+                                                                                        --
+Add entry            Adds a cash purchase                                               --
+
+Replenishment        Sends the imprest replenishment to Accounts (FN) with bills
+request
+
+Data flow of this screen
+
+Reads            Shows: Imprest balance
+
+Writes           Saves: Entry; Received into stock
+
+Sends to         --
+
+ST-09 Document Detail View
+
+Type             View
+Purpose          Any stores document with lines, approvals, links and print.
+Used by          Stores, Accounts, Cost Control
+Opened from      Menu: Documents; ST-P02
+
+Field                Type     Req        Rules / validation                             Default / source
+Document             Display  .                                                         --
+                                         MR, GRN, issue, transfer, return, adjustment,
+                              A          cash purchase with linked PO, bill, MR
+
+Buttons and options (action flow)
+
+                 ST-09 Document Detail View: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                       Goes to
+Print / export       Prints or exports                                                  --
+Open linked          Opens the linked document                                          --
+
+                                           Page 17 of 22
+                                                             Stores & Inventory Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Document
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+ST-10 Inventory Month Close
+
+Type             Wizard
+
+Purpose          Close the month's inventory: checks, valuation, postings, lock.
+
+Used by          Cost Controller, Financial Controller
+
+Opened from      Menu: Month Close
+
+Step 1 - Checks      Type           Req  Rules / validation                          Default / source
+                                    .    Must be resolved or acknowledged            --
+ Field
+                                    A
+Pending GRNs         Display
+without bills /
+unposted documents
+/ negative stock /
+pending counts
+
+Step 2 - Valuation   Type           Req  Rules / validation                          Default / source
+                                    .    Valuation method (weighted average / FIFO)  --
+ Field
+                                    A
+Closing stock by     Display
+store and category   Display        A    Issues at cost                              --
+
+Consumption by
+department
+
+Step 3 - Post and lock
+
+Field                Type           Req  Rules / validation                          Default / source
+                                    .                                                --
+Journal              Display             Inventory, consumption by department and
+                                    A    cost centre
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                        Goes to
+                                                                                         --
+Post                 Posts the inventory journal to GL (AC)                              --
+
+Lock month           Locks stores documents for the month
+
+Data flow of this screen
+
+Reads            Shows: Pending GRNs without bills / unposted documents / negative stock / pending counts;
+                 Closing stock by store and category; Consumption by department; Journal
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                         Page 18 of 22
+                                                        Stores & Inventory Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 4. Stores & Inventory Module data flow with other modules
+
+From             To                  Data passed                                         When
+Purchase                             POs to receive                                      On approval
+Departments      Stores & Inventory  Material requisitions                               On submit
+Stores &                             GRNs for bill passing, debit note requests          On save
+Inventory        Stores & Inventory
+                                     Issues, transfers, closing stock                    Daily / month end
+Stores &         Receivables,                                                            Month close
+Inventory        Payables &                                                              Daily
+Stores &         Banking
+Inventory
+Stores &         Cost Control
+Inventory
+                 General Ledger      Inventory and consumption journal
+
+                 Purchase            Reorder PRs
+
+Event            Data written                                           Who uses it
+GRN saved        Stock in, cost                                         FN, CC
+Issue saved      Stock out, consumption                                 CC, departments
+Month closed     Journal                                                GL
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+GRN / Issue / Transfer / Return / StockBalance / Batch / Count / CashPurchase
+
+Stores records.
+
+Field                      Type      Notes
+
+GRN                        record    no, po_id, vendor_id, invoice_no, invoice_date, store, lines (item,
+
+                                     ordered, received, accepted, rejected, reason, rate, tax, batch,
+
+                                     expiry)
+
+Issue                      record    no, mr_id, department, store, lines (item, qty, batch, cost),
+                                     received_by
+
+StockBalance               record    store, item, batch, qty, avg_cost, expiry
+
+Count                      record    no, store, scope, lines (item, batch, system, counted, variance,
+                                     reason), status
+
+CashPurchase               record    date, shop, lines, amount, bill_file, grn_id
+
+                                         Page 19 of 22
+                                               Stores & Inventory Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Receipts only against approved POs (direct GRN by permission); received  ordered + tolerance.
+BR-02  Issues only against approved MRs (direct issue by permission); never below zero stock.
+BR-03  FEFO is suggested for batch items; expired stock cannot be issued.
+BR-04  Valuation by weighted average per store (setting).
+BR-05  Adjustments only through verification with approval; closed months cannot be changed.
+BR-06  Invoice number per vendor must be unique.
+
+8. Notifications and Messages
+
+Trigger                         Who is notified          Channel
+MR waiting approval             HOD                      In-app
+Items below reorder / expiring  Stores Keeper, Purchase  In-app
+Variance above tolerance        Cost Controller          In-app
+
+                                Page 20 of 22
+                                                          Stores & Inventory Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                        Requester    HOD            Stores           Cost Ctrl         Fin. Ctrl
+MR
+Approve MR                                                                           R                 R
+GRN, issue, transfer, return           --                          --               --                --
+Verification / approve                 --           --                               R                 R
+adjustments                            --           --           / --              / L               / 
+Cash book
+Month close                            --           --                               R                
+                                       --           --             --                                 
+
+10. Reports
+
+Code    Report                Content                                      Filters / format  Used by
+ST-R01  Stock summary         Opening, receipts, issues, closing by store  Month             Cost Controller,
+                              and category                                                   FC
+ST-R02  Consumption by        Issues at cost                               Period            GM, HODs
+        department
+ST-R03                        Receipts by vendor                           Period            Accounts
+ST-R04  GRN register          Value                                        Date              Cost Controller
+
+ST-R05  Expiry and            By store                                     Count             Cost Controller
+        slow-moving
+ST-R06                        Items to order                               Date              Purchase
+ST-R07  Variance              Cash purchases                               Period            Accounts
+        (verification)
+
+        Reorder report
+
+        Stores cash book
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+                their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                                           Page 21 of 22
+                                                         Stores & Inventory Module - Functional Specification
+
+Area          Requirement
+
+Integrations  APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+ready         call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Stores (main, kitchen, bar, engineering, housekeeping); valuation method; batch / expiry tracking
+     items; cash purchase limit.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from           How it is covered here
+                           Presentation slide 13 (ST     ST-P01, ST-03, ST-04, ST-05, ST-06, ST-07, ST-10
+Material requisition,      module)
+GRN, issues and                                          ST-08, ST-09
+transfers, stock on hand,  Presentation slide 13         ST-P01
+physical verification and
+month closing              SetupMyHotel bar requisition
+                           SOP
+Key screens incl. stores
+cash book and document
+detail view
+
+Store requisition SOP
+
+13.1 Research sources
+
+� SetupMyHotel - Store Requisition and Inventory (Bar) - https://setupmyhotel.com/?p=2172
+� NCHM - F&B Control - https://nchm.nic.in/sites/default/files/2020-05/FB_Control.pdf
+
+                           Page 22 of 22
+

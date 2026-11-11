@@ -1,0 +1,337 @@
+# Setup fields of `dashboards-and-approvals-setup` and how far each label travels
+
+
+## das-01-approval-types-and-escalation
+
+Table columns: Type · module; Limits defined in; Approval levels; Escalate after; Night routing; Quick approve; Delegation; Type; Limit; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Approval type *** [text] = Spa package discount → dashboards-and-approvals-setup:3, user-and-access-management:2, owner-app-and-multi-property-setup:1
+- **Module *** [select] {Spa / Reservations / Front Desk / Banquets & Events / Purchase / Other} → user-and-access-management:218, dashboards-and-approvals:16, property-administration:16, system-and-audit:8, front-desk:7, minibar-setup:5
+- **Escalate after *** [number] = 24 → dashboards-and-approvals:2, housekeeping-setup:2, housekeeping:1, setup:1
+- **Unit *** [select] {minutes / hours} → hr-and-payroll:38, stores-and-inventory:36, lost-and-found:20, linen-and-amenities:14, housekeeping:11, purchase:11
+- **Delegation allowed** [checkbox] → NOWHERE
+- **Escalate Rate override after** [number] = 30 → NOWHERE
+- **Unit of Rate override** [select] {min / h} → NOWHERE
+- **Night routing of Rate override** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Escalate Discount after** [number] = 30 → NOWHERE
+- **Unit of Discount** [select] {min / h} → NOWHERE
+- **Night routing of Discount** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Complimentary room nights after** [number] = 30 → NOWHERE
+- **Unit of Complimentary room nights** [select] {min / h} → NOWHERE
+- **Night routing of Complimentary room nights** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Room upgrade after** [number] = 30 → NOWHERE
+- **Unit of Room upgrade** [select] {min / h} → NOWHERE
+- **Night routing of Room upgrade** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Refund after** [number] = 30 → NOWHERE
+- **Unit of Refund** [select] {min / h} → NOWHERE
+- **Night routing of Refund** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Allowance / rebate after** [number] = 30 → NOWHERE
+- **Unit of Allowance / rebate** [select] {min / h} → NOWHERE
+- **Night routing of Allowance / rebate** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Void / cancel bill after** [number] = 30 → NOWHERE
+- **Unit of Void / cancel bill** [select] {min / h} → NOWHERE
+- **Night routing of Void / cancel bill** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Penalty / fee waiver after** [number] = 30 → NOWHERE
+- **Unit of Penalty / fee waiver** [select] {min / h} → NOWHERE
+- **Night routing of Penalty / fee waiver** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Write-off after** [number] = 24 → NOWHERE
+- **Unit of Write-off** [select] {min / h} → NOWHERE
+- **Night routing of Write-off** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Purchase requisition after** [number] = 24 → NOWHERE
+- **Unit of Purchase requisition** [select] {min / h} → NOWHERE
+- **Night routing of Purchase requisition** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Purchase order after** [number] = 24 → NOWHERE
+- **Unit of Purchase order** [select] {min / h} → NOWHERE
+- **Night routing of Purchase order** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Payment after** [number] = 24 → NOWHERE
+- **Unit of Payment** [select] {min / h} → NOWHERE
+- **Night routing of Payment** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Out-of-order room after** [number] = 30 → NOWHERE
+- **Unit of Out-of-order room** [select] {min / h} → NOWHERE
+- **Night routing of Out-of-order room** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Overbooking above the limit after** [number] = 30 → NOWHERE
+- **Unit of Overbooking above the limit** [select] {min / h} → NOWHERE
+- **Night routing of Overbooking above the limit** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Rate change beyond the daily limit after** [number] = 24 → NOWHERE
+- **Unit of Rate change beyond the daily limit** [select] {min / h} → NOWHERE
+- **Night routing of Rate change beyond the daily limit** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Setup change after** [number] = 24 → NOWHERE
+- **Unit of Setup change** [select] {min / h} → NOWHERE
+- **Night routing of Setup change** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Salary advance after** [number] = 24 → NOWHERE
+- **Unit of Salary advance** [select] {min / h} → NOWHERE
+- **Night routing of Salary advance** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Payroll after** [number] = 24 → NOWHERE
+- **Unit of Payroll** [select] {min / h} → mis-and-budgeting-setup:1
+- **Night routing of Payroll** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Banquet discount after** [number] = 24 → NOWHERE
+- **Unit of Banquet discount** [select] {min / h} → NOWHERE
+- **Night routing of Banquet discount** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Laundry claim after** [number] = 30 → NOWHERE
+- **Unit of Laundry claim** [select] {min / h} → NOWHERE
+- **Night routing of Laundry claim** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Minibar reversal after** [number] = 30 → NOWHERE
+- **Unit of Minibar reversal** [select] {min / h} → NOWHERE
+- **Night routing of Minibar reversal** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate Stock adjustment / write-off after** [number] = 24 → NOWHERE
+- **Unit of Stock adjustment / write-off** [select] {min / h} → NOWHERE
+- **Night routing of Stock adjustment / write-off** [select] {None / Duty Manager / General Manager} → NOWHERE
+- **Escalate guest-facing requests after (minutes) *** [number] = 30 → NOWHERE
+- **Escalate all other requests after (hours) *** [number] = 24 → NOWHERE
+- **Night routing from *** [time] = 23:00 → NOWHERE
+- **Night routing until *** [time] = 07:00 → NOWHERE
+- **Night duty approver** [select] {Meera Prem – Duty Manager} → NOWHERE
+- **When the last level does not answer *** [select] {Remind every hour and tell the General Manager / Move to the Duty Manager / Auto-reject after 72 hours} → NOWHERE
+
+## das-02-dashboards-and-widgets
+
+Table columns: Role; Widgets in order; Widgets; Default period; Code; Widget; Kind; Source; Used by; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Role *** [select] {General Manager / Financial Controller / Front Office Manager / Duty Manager / Executive Housekeeper / Chief Engineer / F&B Manager / Revenue Manager } → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
+- **Default period *** [select] {Today / MTD / YTD} → NOWHERE
+- **Occupancy and ADR today** [checkbox] = Occupancy and ADR today → dashboards-and-approvals:1
+- **Arrivals and departures** [checkbox] = Arrivals and departures → reservation:2, analytics-and-reports:1, dashboards-and-approvals:1, front-desk-setup:1
+- **In-house and VIP guests** [checkbox] = In-house and VIP guests → dashboards-and-approvals:1
+- **Rooms ready, dirty, inspected** [checkbox] = Rooms ready, dirty, inspected → dashboards-and-approvals:1
+- **Pending approvals by module** [checkbox] = Pending approvals by module → dashboards-and-approvals:1
+- **Latest alerts** [checkbox] = Latest alerts → dashboards-and-approvals:1
+- **Revenue yesterday and month to date** [checkbox] = Revenue yesterday and month to → dashboards-and-approvals:2
+- **On the books next 30 days** [checkbox] = On the books next 30 days → dashboards-and-approvals:1
+- **Collections and outstanding** [checkbox] = W-09 → analytics-and-reports:2, analytics-and-reports-setup:1, dashboards-and-approvals:1
+- **Open work orders by priority** [checkbox] = W-10 → dashboards-and-approvals:1
+- **Covers, average check, food cost** [checkbox] = W-11 → dashboards-and-approvals:1
+- **Staff present and absent** [checkbox] = W-12 → dashboards-and-approvals:1
+- **Guest requests and complaints** [checkbox] = W-13 → dashboards-and-approvals:2
+- **Guest reviews** [checkbox] = W-14 → analytics-and-reports:2, dashboards-and-approvals:2, owner-app-and-multi-property-setup:1
+- **Cash difference and handovers** [checkbox] = W-15 → dashboards-and-approvals:1
+- **Pickup and pace** [checkbox] = W-16 → revenue-management:2, dashboards-and-approvals:1
+- **Banquet events this week** [checkbox] = W-17 → dashboards-and-approvals:1
+- **Stock below minimum** [checkbox] = W-18 → dashboards-and-approvals:1, dashboards-and-approvals-setup:1
+- **Default period of General Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Financial Controller** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Front Office Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Duty Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Executive Housekeeper** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Chief Engineer** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of F&B Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Revenue Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Director of Sales** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of HR Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Purchase Manager** [select] {Today / MTD / YTD} → NOWHERE
+- **Default period of Owner** [select] {Today / MTD / YTD} → NOWHERE
+
+## das-03-kpi-definitions-and-targets
+
+Table columns: KPI; Department; Direction; Apr; May; Jun; Jul; Aug; Sep; Oct; Nov; Dec; Jan; Feb; Mar; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **KPI *** [text] = Spa revenue per treatment room → revenue-management-setup:7, owner-app-and-multi-property:6, user-and-access-management:6, mis-and-budgeting:4, dashboards-and-approvals-setup:3, revenue-management:3
+- **Department *** [select] {Rooms / Housekeeping / Engineering / Food & Beverage / Finance / HR / Spa / Sales} → user-and-access-management:215, hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, mis-and-budgeting:29, purchase:26
+- **Definition / formula and source *** [text] = treatment revenue ÷ treatment  → NOWHERE
+- **Higher is better** [radio] = Higher is better → dashboards-and-approvals:1
+- **Lower is better** [radio] = Lower is better → dashboards-and-approvals:1, mis-and-budgeting:1
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Occupancy Apr** [number] = 62 → mis-and-budgeting:1
+- **Occupancy May** [number] = 58 → mis-and-budgeting:1
+- **Occupancy Jun** [number] = 48 → mis-and-budgeting:1
+- **Occupancy Jul** [number] = 46 → mis-and-budgeting:1
+- **Occupancy Aug** [number] = 52 → mis-and-budgeting:1
+- **Occupancy Sep** [number] = 60 → mis-and-budgeting:1
+- **Occupancy Oct** [number] = 74 → mis-and-budgeting:2
+- **Occupancy Nov** [number] = 69 → mis-and-budgeting:2, revenue-management:1
+- **Occupancy Dec** [number] = 79 → mis-and-budgeting:2
+- **Occupancy Jan** [number] = 81 → mis-and-budgeting:2
+- **Occupancy Feb** [number] = 76 → mis-and-budgeting:2
+- **Occupancy Mar** [number] = 70 → mis-and-budgeting:2
+- **ADR (net of tax) Apr** [number] = 7800 → NOWHERE
+- **ADR (net of tax) May** [number] = 7700 → NOWHERE
+- **ADR (net of tax) Jun** [number] = 6900 → NOWHERE
+- **ADR (net of tax) Jul** [number] = 6800 → NOWHERE
+- **ADR (net of tax) Aug** [number] = 7200 → NOWHERE
+- **ADR (net of tax) Sep** [number] = 7800 → NOWHERE
+- **ADR (net of tax) Oct** [number] = 8400 → mis-and-budgeting:1
+- **ADR (net of tax) Nov** [number] = 8700 → mis-and-budgeting:1
+- **ADR (net of tax) Dec** [number] = 10900 → mis-and-budgeting:1
+- **ADR (net of tax) Jan** [number] = 10200 → mis-and-budgeting:1
+- **ADR (net of tax) Feb** [number] = 9100 → mis-and-budgeting:1
+- **ADR (net of tax) Mar** [number] = 8600 → mis-and-budgeting:1
+- **RevPAR Apr** [number] = 4836 → NOWHERE
+- **RevPAR May** [number] = 4466 → NOWHERE
+- **RevPAR Jun** [number] = 3312 → NOWHERE
+- **RevPAR Jul** [number] = 3128 → NOWHERE
+- **RevPAR Aug** [number] = 3744 → NOWHERE
+- **RevPAR Sep** [number] = 4680 → NOWHERE
+- **RevPAR Oct** [number] = 6216 → NOWHERE
+- **RevPAR Nov** [number] = 6003 → NOWHERE
+- **RevPAR Dec** [number] = 8611 → NOWHERE
+- **RevPAR Jan** [number] = 8262 → NOWHERE
+- **RevPAR Feb** [number] = 6916 → NOWHERE
+- **RevPAR Mar** [number] = 6020 → NOWHERE
+- **Guest satisfaction score Apr** [number] = 4.4 → NOWHERE
+- **Guest satisfaction score May** [number] = 4.4 → NOWHERE
+- **Guest satisfaction score Jun** [number] = 4.4 → NOWHERE
+- **Guest satisfaction score Jul** [number] = 4.4 → NOWHERE
+- **Guest satisfaction score Aug** [number] = 4.4 → NOWHERE
+- **Guest satisfaction score Sep** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Oct** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Nov** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Dec** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Jan** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Feb** [number] = 4.5 → NOWHERE
+- **Guest satisfaction score Mar** [number] = 4.5 → NOWHERE
+- **Rooms cleaned per attendant Apr** [number] = 14 → NOWHERE
+- **Rooms cleaned per attendant May** [number] = 14 → NOWHERE
+- **Rooms cleaned per attendant Jun** [number] = 14 → NOWHERE
+- **Rooms cleaned per attendant Jul** [number] = 14 → NOWHERE
+- **Rooms cleaned per attendant Aug** [number] = 14 → NOWHERE
+- **Rooms cleaned per attendant Sep** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Oct** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Nov** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Dec** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Jan** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Feb** [number] = 15 → NOWHERE
+- **Rooms cleaned per attendant Mar** [number] = 15 → NOWHERE
+- **Room inspection score Apr** [number] = 88 → NOWHERE
+- **Room inspection score May** [number] = 88 → NOWHERE
+- **Room inspection score Jun** [number] = 88 → NOWHERE
+- **Room inspection score Jul** [number] = 90 → NOWHERE
+- **Room inspection score Aug** [number] = 90 → NOWHERE
+- **Room inspection score Sep** [number] = 90 → NOWHERE
+- **Room inspection score Oct** [number] = 90 → NOWHERE
+- **Room inspection score Nov** [number] = 90 → NOWHERE
+- **Room inspection score Dec** [number] = 90 → NOWHERE
+- **Room inspection score Jan** [number] = 92 → NOWHERE
+- **Room inspection score Feb** [number] = 92 → NOWHERE
+- **Room inspection score Mar** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Apr** [number] = 90 → NOWHERE
+- **Work orders closed within SLA May** [number] = 90 → NOWHERE
+- **Work orders closed within SLA Jun** [number] = 90 → NOWHERE
+- **Work orders closed within SLA Jul** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Aug** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Sep** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Oct** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Nov** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Dec** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Jan** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Feb** [number] = 92 → NOWHERE
+- **Work orders closed within SLA Mar** [number] = 92 → NOWHERE
+- **Preventive maintenance compliance Apr** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance May** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Jun** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Jul** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Aug** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Sep** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Oct** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Nov** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Dec** [number] = 95 → NOWHERE
+- **Preventive maintenance compliance Jan** [number] = 96 → NOWHERE
+- **Preventive maintenance compliance Feb** [number] = 96 → NOWHERE
+- **Preventive maintenance compliance Mar** [number] = 96 → NOWHERE
+- **Food cost Apr** [number] = 30 → mis-and-budgeting:1, mis-and-budgeting-setup:1
+- **Food cost May** [number] = 30 → mis-and-budgeting:1
+- **Food cost Jun** [number] = 30 → mis-and-budgeting:1
+- **Food cost Jul** [number] = 30 → mis-and-budgeting:1
+- **Food cost Aug** [number] = 30 → mis-and-budgeting:1
+- **Food cost Sep** [number] = 30 → mis-and-budgeting:1
+- **Food cost Oct** [number] = 30 → mis-and-budgeting:1
+- **Food cost Nov** [number] = 30 → mis-and-budgeting:1
+- **Food cost Dec** [number] = 30 → mis-and-budgeting:1
+- **Food cost Jan** [number] = 30 → mis-and-budgeting:1
+- **Food cost Feb** [number] = 30 → mis-and-budgeting:1
+- **Food cost Mar** [number] = 30 → mis-and-budgeting:1
+- **Average check – restaurants Apr** [number] = 1350 → NOWHERE
+- **Average check – restaurants May** [number] = 1350 → NOWHERE
+- **Average check – restaurants Jun** [number] = 1350 → NOWHERE
+- **Average check – restaurants Jul** [number] = 1350 → NOWHERE
+- **Average check – restaurants Aug** [number] = 1350 → NOWHERE
+- **Average check – restaurants Sep** [number] = 1400 → NOWHERE
+- **Average check – restaurants Oct** [number] = 1400 → NOWHERE
+- **Average check – restaurants Nov** [number] = 1400 → NOWHERE
+- **Average check – restaurants Dec** [number] = 1450 → NOWHERE
+- **Average check – restaurants Jan** [number] = 1450 → NOWHERE
+- **Average check – restaurants Feb** [number] = 1450 → NOWHERE
+- **Average check – restaurants Mar** [number] = 1450 → NOWHERE
+- **Debtor days Apr** [number] = 38 → NOWHERE
+- **Debtor days May** [number] = 38 → NOWHERE
+- **Debtor days Jun** [number] = 36 → NOWHERE
+- **Debtor days Jul** [number] = 36 → NOWHERE
+- **Debtor days Aug** [number] = 35 → NOWHERE
+- **Debtor days Sep** [number] = 35 → NOWHERE
+- **Debtor days Oct** [number] = 35 → NOWHERE
+- **Debtor days Nov** [number] = 35 → NOWHERE
+- **Debtor days Dec** [number] = 35 → NOWHERE
+- **Debtor days Jan** [number] = 34 → NOWHERE
+- **Debtor days Feb** [number] = 34 → NOWHERE
+- **Debtor days Mar** [number] = 34 → NOWHERE
+- **Staff attrition (12 months) Apr** [number] = 3.5 → NOWHERE
+- **Staff attrition (12 months) May** [number] = 3.5 → NOWHERE
+- **Staff attrition (12 months) Jun** [number] = 3.5 → NOWHERE
+- **Staff attrition (12 months) Jul** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Aug** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Sep** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Oct** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Nov** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Dec** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Jan** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Feb** [number] = 3 → NOWHERE
+- **Staff attrition (12 months) Mar** [number] = 3 → NOWHERE
+- **Overtime hours Apr** [number] = 70 → NOWHERE
+- **Overtime hours May** [number] = 70 → NOWHERE
+- **Overtime hours Jun** [number] = 60 → NOWHERE
+- **Overtime hours Jul** [number] = 60 → NOWHERE
+- **Overtime hours Aug** [number] = 60 → NOWHERE
+- **Overtime hours Sep** [number] = 60 → NOWHERE
+- **Overtime hours Oct** [number] = 60 → NOWHERE
+- **Overtime hours Nov** [number] = 60 → NOWHERE
+- **Overtime hours Dec** [number] = 70 → NOWHERE
+- **Overtime hours Jan** [number] = 70 → NOWHERE
+- **Overtime hours Feb** [number] = 60 → NOWHERE
+- **Overtime hours Mar** [number] = 60 → NOWHERE
+
+## das-04-alert-rules-and-briefing
+
+Table columns: Event; Condition; Severity; Recipients; Channels; On; Section; Time; Channel; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Event *** [text] = Stock below minimum for a kitc → user-and-access-management:52, banquets-and-events:42, integrations:24, front-desk:9, banquets-and-events-setup:8, dashboards-and-approvals:7
+- **Condition *** [text] = more than 3 items → engineering-and-maintenance:40, purchase:27, housekeeping-setup:9, general-ledger:8, receivables-payables-and-banking:7, tax-and-compliance:5
+- **Severity *** [select] {Information / Warning / Critical} → dashboards-and-approvals:1, front-desk:1, front-desk-setup:1, revenue-management-setup:1
+- **Recipients *** [text] = Stores Manager, Executive Chef → integrations:22, analytics-and-reports:3, engineering-setup:3, front-desk:3, housekeeping-setup:3, front-desk-setup:2
+- **App** [checkbox] = App → user-and-access-management:226, hr-and-payroll:203, general-ledger:137, stores-and-inventory:70, purchase:64, front-desk:62
+- **Email** [checkbox] = Email → hr-and-payroll:187, user-and-access-management:183, purchase:39, integrations:29, lost-and-found:29, front-desk:24
+- **WhatsApp** [checkbox] = WhatsApp → lost-and-found:29, integrations:28, front-desk:20, purchase:19, reservation:11, restaurant-pos:10
+- **Push** [checkbox] = Push → engineering-and-maintenance:25, property-administration:11, restaurant-pos-setup:5, owner-app-and-multi-property:4, mis-and-budgeting:2, setup:2
+- **Condition of Cash difference at shift close** [text] = above ₹500 → NOWHERE
+- **Severity of Cash difference at shift close** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Cash difference at shift close** [text] = General Manager, Front Office  → NOWHERE
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Condition of Parity breach** [text] = any channel cheaper than our w → NOWHERE
+- **Severity of Parity breach** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Parity breach** [text] = General Manager, Revenue Manag → NOWHERE
+- **Condition of VIP room not ready** [text] = 1 hour before arrival → NOWHERE
+- **Severity of VIP room not ready** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of VIP room not ready** [text] = Front Office Manager, Executiv → NOWHERE
+- **Condition of Room out of order** [text] = more than 3 nights → NOWHERE
+- **Severity of Room out of order** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Room out of order** [text] = General Manager, Chief Enginee → NOWHERE
+- **Condition of Company overdue** [text] = more than 60 days → NOWHERE
+- **Severity of Company overdue** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Company overdue** [text] = Financial Controller, General  → NOWHERE
+- **Condition of Food cost** [text] = month to date above target by  → NOWHERE
+- **Severity of Food cost** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Food cost** [text] = F&B Manager, Executive Chef, G → NOWHERE
+- **Condition of Low pickup** [text] = 20 % or more behind pace withi → NOWHERE
+- **Severity of Low pickup** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Low pickup** [text] = Revenue Manager, General Manag → NOWHERE
+- **Condition of Approval waiting** [text] = unanswered after the escalatio → NOWHERE
+- **Severity of Approval waiting** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Approval waiting** [text] = next approver → NOWHERE
+- **Condition of Guest review below 3 stars** [text] = any new review → NOWHERE
+- **Severity of Guest review below 3 stars** [select] {Information / Warning / Critical} → NOWHERE
+- **Recipients of Guest review below 3 stars** [text] = General Manager, Front Office  → NOWHERE
+- **Section** [text] = Yesterday's KPIs → hr-and-payroll:188, housekeeping:20, housekeeping-setup:9, front-desk:7, tax-and-compliance:6, front-desk-setup:5
+- **Time** [time] = 08:00 → hr-and-payroll:221, user-and-access-management:197, general-ledger:140, stores-and-inventory:59, front-desk:43, receivables-payables-and-banking:42
+- **Channel** [select] {Email / Email, WhatsApp / WhatsApp / App} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, setup:11, revenue-management:10

@@ -1,0 +1,676 @@
+HOTEL PMS / HMS
+
+Tax Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Tax Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   TXS (setup for TX)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                                Tax Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Rate row . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting and changing tax rates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TXS-01 GST Registrations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TXS-02 Tax Classes & Rates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TXS-03 HSN / SAC Codes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    TXS-04 Tax Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    TXS-05 E-invoice Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    TXS-06 TDS / TCS Sections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    TXS-07 Compliance Calendar . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+                                                                                         Page 2 of 17
+                                                                                                                                                Tax Setup - Functional Specification
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 17
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+                                                                                         Page 3 of 17
+                                                                                     Tax Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Tax Setup module: GST registrations, tax classes and rates with effective
+dates, HSN / SAC codes, rules for rates that depend on value (e.g. room tariff slabs) and on place of
+supply, blocked-credit rules, reverse-charge services, e-invoice settings, TDS / TCS sections with rates
+and thresholds, and the compliance calendar. All rates must be confirmed by the hotel's tax
+practitioner before go-live and on every change notified by the government.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+
+ In scope (Tax Setup)                                      Tax computation logic in each module (uses these
+ GST registrations (GSTIN, state, legal name, e-invoice    settings)
+ applicability)
+
+ Tax classes and rates with effective-from dates (history
+ kept)
+
+ HSN / SAC master and mapping to charge codes and
+ items
+
+ Value-based rate rules (room tariff slabs; restaurant in
+ hotel rule) - configurable, to confirm
+
+ Place of supply rules (intra-state CGST + SGST;
+ inter-state IGST)
+
+ Blocked credits (sec. 17(5)) and RCM services
+
+ E-invoice settings (IRP credentials, threshold flag)
+
+ TDS / TCS sections, rates, thresholds, PAN rules
+
+ Compliance calendar
+
+1.3 Conventions used in this document
+
+Item              Meaning
+
+Screen code       TXS-nn main screens; TXS-nn-n sub-screens (tabs, steps, panels); TXS-Pnn pop-up windows;
+                  TXS-Xnn background (off-screen) processes; TXS-Rnn reports; TXS-Onn outputs (prints, PDFs,
+                  messages). Codes are proposed and can be renumbered.
+
+Req.              M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                  automatic (system-filled, read-only).
+
+Field types       Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                  master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                  upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date     The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+Web app           The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                  Typical person                       Main use of the module
+                                                           All settings
+Financial Controller  Finance head                         Review and confirm rates
+
+Tax Practitioner      External
+
+                                      Page 4 of 17
+                                                                                 Tax Setup - Functional Specification
+
+Role                     Typical person              Main use of the module
+                                                     E-invoice credentials
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+All billing modules      Use tax classes and rates.
+
+Tax & Compliance (TX)    Uses registrations, calendar, sections.
+
+Front Desk Setup FDS-08  Charge codes and invoice settings link to tax classes.
+/ FDS-11
+
+                                             Page 5 of 17
+                                                                               Tax Setup - Functional Specification
+
+2. Screen Inventory
+
+The Tax Setup has 7 main screens, 0 sub-screens, 0 pop-up windows, 2 background processes and 1
+reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen               Type            Purpose                                      Opened from
+TXS-01   GST Registrations    Setup list      Hotel GST registrations.                     Menu
+TXS-02   Tax Classes & Rates  Setup list      Tax classes with rates and effective dates.  Menu
+TXS-03   HSN / SAC Codes      Setup list      HSN and SAC codes and mapping.               Menu
+TXS-04   Tax Rules            Setup           Rules that change rates by value or place.   Menu
+                              form
+TXS-05   E-invoice Settings   Setup           Invoice Registration Portal connection.      Menu
+                              form
+TXS-06   TDS / TCS Sections   Setup list      Sections, rates and thresholds.              Menu
+TXS-07   Compliance Calendar  Setup list      Due dates.                                   Menu
+
+2.1 Background (off-screen) processes
+
+Code     Process              Runs when       What it does
+
+TXS-X01 Rate switch           Effective date  New rates apply to documents dated on or after the
+                                              effective date
+
+TXS-X02 Setup audit logger    Every change    Old and new values
+
+2.2 Outputs and reports
+
+Code     Name                 Content                                          Format / filters
+                                                                               PDF
+TXS-O01  Tax configuration    Classes, rates, codes, rules for practitioner
+         summary              sign-off
+
+                                              Page 6 of 17
+                                                                                                                                                Tax Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Tax Setup connect. The sidebar menu is on the left;
+arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                             Figure 1. Tax Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item            Screen  Sub-items
+
+Registrations        TXS-01  GSTINs
+
+Tax Classes & Rates  TXS-02  Classes, rates, history
+
+HSN / SAC            TXS-03  Codes and mapping
+
+Rules                TXS-04  Value-based rates, place of supply, blocked credits, RCM
+
+E-invoice            TXS-05  IRP settings
+
+TDS / TCS            TXS-06  Sections and rates
+
+Calendar             TXS-07  Due dates
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                                     Page 7 of 17
+                                                                     Tax Setup - Functional Specification
+
+4. Workflows
+
+4.1 Rate row
+
+                                        Figure 2. Rate row
+
+Status      Meaning                                         Set by   Can move to
+Draft       Entered                                         FC       Confirmed
+Confirmed   Practitioner confirmed                          FC       Active
+Active      In use from effective date                      TXS-X01  Superseded
+Superseded  Replaced                                        TXS-X01  --
+
+4.2 Setting and changing tax rates
+
+1. The FC enters tax classes, rates, SAC / HSN and rules (TXS-02 to TXS-04).
+2. The configuration summary (TXS-O01) is signed off by the tax practitioner; rows become Confirmed.
+3. On a government rate change, a new row is added with the effective date; TXS-X01 switches
+
+     automatically.
+
+Screen path: TXS-02  TXS-03  TXS-04  TXS-O01  TXS-X01
+
+                                        Page 8 of 17
+                                                                                   Tax Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+TXS-01 GST Registrations
+
+Type             Setup list
+Purpose          Hotel GST registrations.
+Used by          Financial Controller
+Opened from      Menu: Registrations
+
+Field                 Type        Req      Rules / validation                              Default / source
+                      Text        .        32AACCE1226H1Z9 (Kerala, state 32)              --
+GSTIN / legal name /
+trade name / state                M                                                        Regular
+code                                                                                       --
+Registration type     Dropdown M           Regular
+E-invoice applicable
+                      Toggle      M        As per aggregate turnover notification (to
+                                           confirm)
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                             Goes to
+                                                                                               --
+Add                   Adds a row                                                               --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: GSTIN / legal name / trade name / state code; Registration type; E-invoice applicable
+
+Sends to         --
+
+TXS-02 Tax Classes & Rates
+
+Type             Setup list
+Purpose          Tax classes with rates and effective dates.
+Used by          Financial Controller (edit), Tax Practitioner (confirm)
+Opened from      Menu: Tax Classes & Rates
+
+Field                 Type        Req      Rules / validation                              Default / source
+Tax class             Text        .
+                                  M        e.g. Room accommodation, Restaurant             --
+Rate rows             Grid
+Confirmed by          Text +      M        service, Outdoor catering / banquet, Laundry,
+                      Date        M
+                                           Alcoholic liquor (outside GST - state excise /
+
+                                           VAT), Goods (by HSN), Exempt
+
+                                           Effective from, CGST %, SGST %, IGST %,         --
+
+                                           cess %
+
+                                           Practitioner's confirmation before use          --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                             Goes to
+                                                                                               --
+Add rate row          Adds a new rate from a future date; old rate kept for history
+
+                                           Page 9 of 17
+                                                               Tax Setup - Functional Specification
+
+Button / option        What happens                                                 Goes to
+Confirm                Records the practitioner confirmation                        --
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Tax class; Rate rows; Confirmed by
+
+Sends to           --
+
+TXS-03 HSN / SAC Codes
+
+Type               Setup list
+Purpose            HSN and SAC codes and mapping.
+Used by            Financial Controller
+Opened from        Menu: HSN / SAC
+
+Field                  Type        Req  Rules / validation                          Default / source
+                       Text        .                                                --
+Code                               M    e.g. SAC 996311 accommodation, 996331
+                       Text /           restaurant services, 996334 banquet /       --
+Description / tax      Lookup      M    catering, 9971xx laundry (to confirm exact  --
+class                  Display          codes)
+Mapped charge                           --                                               Goes to
+codes / items                                                                            --
+                                   A    From FDS-08, RTS, STS                            --
+
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Add                    Adds a row
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              Shows: Mapped charge codes / items
+
+Writes             Saves: Code; Description / tax class
+
+Sends to           --
+
+TXS-04 Tax Rules
+
+Type               Setup form
+Purpose            Rules that change rates by value or place.
+Used by            Financial Controller, Tax Practitioner
+Opened from        Menu: Rules
+
+Field                  Type        Req  Rules / validation                          Default / source
+Room tariff slabs      Grid        .                                                --
+                                   M    Value per unit per day ranges × tax class;  --
+Restaurant in hotel    Grid             based on transaction value (to confirm
+rule                               O    current slabs)
+                                        Rate depends on whether the hotel has
+                                        rooms above a declared tariff (to confirm)
+
+                                        Page 10 of 17
+                                                                                Tax Setup - Functional Specification
+
+Field                Type         Req    Rules / validation                              Default / source
+Place of supply      Display      .                                                      --
+Blocked credits                          Accommodation: location of the hotel; B2B       --
+                                  A      inter-state customer for other services as per
+RCM services                             rules                                           --
+                     Multi-selec M
+                     t                   Food & beverages, outdoor catering, club
+                                         memberships, motor vehicles, personal
+                     Multi-selec M       consumption, works contract for immovable
+                     t                   property (as applicable)
+
+                                         GTA, legal services, security (from non-body
+                                         corporate), renting of motor vehicle (as
+                                         applicable)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                        Goes to
+                                                                                         --
+Save                 Saves after practitioner confirmation
+
+Data flow of this screen
+
+Reads            Shows: Place of supply
+
+Writes           Saves: Room tariff slabs; Restaurant in hotel rule; Blocked credits; RCM services
+
+Sends to         --
+
+TXS-05 E-invoice Settings
+
+Type             Setup form
+Purpose          Invoice Registration Portal connection.
+Used by          System Administrator, Financial Controller
+Opened from      Menu: E-invoice
+
+Field                Type         Req    Rules / validation                              Default / source
+IRP / GSP provider                .      --                                              --
+Credentials          Dropdown     M      Stored encrypted                                --
+Applies to           Secure       M      B2B invoices, credit / debit notes              B2B, notes
+Test mode            fields              --                                              On until go-live
+                     Multi-selec  M
+                     t                                                                        Goes to
+                     Toggle       O                                                           --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Test connection      Sends a test request
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: IRP / GSP provider; Credentials; Applies to; Test mode
+
+Sends to         --
+
+                                           Page 11 of 17
+                                                                               Tax Setup - Functional Specification
+
+TXS-06 TDS / TCS Sections
+
+Type             Setup list
+Purpose          Sections, rates and thresholds.
+Used by          Financial Controller
+Opened from      Menu: TDS / TCS
+
+Field                Type        Req   Rules / validation                             Default / source
+                     Text        .                                                    --
+Section                          M     192 (salary), 194C (contractors), 194J
+                     Number /          (professional / technical), 194I (rent), 194H  --
+Rate (individual /   Currency    M     (commission), 194Q (purchase of goods),        20
+others) / threshold  Number            194O (e-commerce) and others as needed         --
+No-PAN rate          Grid              As per current Finance Act (to confirm)
+Lower-deduction
+certificates                     M     Sec. 206AA
+
+                                 O     Vendor, section, rate, limit, validity
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                     Goes to
+                                                                                      --
+Add                  Adds a row                                                       --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Section; Rate (individual / others) / threshold; No-PAN rate; Lower-deduction certificates
+
+Sends to         --
+
+TXS-07 Compliance Calendar
+
+Type             Setup list
+Purpose          Due dates.
+Used by          Financial Controller
+Opened from      Menu: Calendar
+
+Field                Type        Req   Rules / validation                             Default / source
+Item                 Text        .                                                    --
+                                 M     GSTR-1 (11th), GSTR-3B (20th), TDS
+Reminder days        Number            payment (7th; March by 30 April), TDS          5, 2
+Owner                list        M     returns (31 Jul, 31 Oct, 31 Jan, 31 May),      Tax Accountant
+                     Lookup            annual GSTR-9 / 9C
+                                       --                                                  Goes to
+                                                                                           --
+                                 M     --                                                  --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+                                                  Page 12 of 17
+                                             Tax Setup - Functional Specification
+
+Data flow of this screen
+
+Reads     --
+
+Writes    Saves: Item; Reminder days; Owner
+
+Sends to  --
+
+                          Page 13 of 17
+                                                                        Tax Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                Figure 3. Tax Setup data flow with other modules
+
+From            To                   Data passed                                           When
+Tax Setup       All billing modules  Tax classes and rates                                 Effective date
+Tax Setup       Tax & Compliance     Registrations, sections, calendar                     On save
+
+Event           Data written                                            Who uses it
+Rate activated  Active rate                                             All billing
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Registration / TaxClass / RateRow / SacHsn / TaxRule / TDSSection
+
+Tax masters.
+
+Field           Type                 Notes
+
+TaxClass        record               name, rows (effective_from, cgst, sgst, igst, cess), confirmed_by,
+                                     confirmed_on
+
+SacHsn          record               code, description, tax_class
+
+TaxRule         record               type, slabs (json), conditions
+
+TDSSection      record               section, rates, threshold, no_pan_rate, certificates
+
+                                     Page 14 of 17
+                                                                                 Tax Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  No rate is used for billing until it is confirmed.
+BR-02  Rates are never overwritten; new rows with effective dates keep history.
+
+8. Notifications and Messages
+
+Trigger                  Who is notified                                         Channel
+Rate effective tomorrow  FC, front office, F&B                                   In-app
+
+                         Page 15 of 17
+                                                                  Tax Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                 Fin. Ctrl            Practitioner          Admin
+Classes and rates
+Rules                                                    Confirm                    R
+E-invoice credentials                                    Confirm                    R
+TDS sections                             R                                          
+                                                              --                    R
+                                                              R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Current GST rates and room tariff slabs applicable (to be confirmed by the practitioner); e-invoice
+     applicability; TDS sections.
+
+                                            Page 16 of 17
+                                                                  Tax Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from                      How it is covered here
+                         Presentation slide 14                    TXS
+HSN / SAC codes, GST,
+e-invoice
+
+Charge codes with SAC /  FDS-08                                   Linked to tax classes
+GST
+
+13.1 Research sources
+
+· CBIC GST portal (rate notifications) - https://cbic-gst.gov.in
+
+                                 Page 17 of 17
+

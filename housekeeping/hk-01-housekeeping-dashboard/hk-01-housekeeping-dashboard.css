@@ -22,10 +22,10 @@
   padding: 28px 32px;
   border-radius: 22px;
   background:
-    radial-gradient(55% 130% at 100% 0%, rgb(200 169 106 / 0.24), transparent 60%),
-    radial-gradient(45% 120% at 0% 100%, rgb(31 61 51 / 0.95), transparent 70%),
-    #0e1a2b;
-  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.9), 0 26px 50px -32px rgb(14 26 43 / 0.75);
+    radial-gradient(55% 130% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.24), transparent 60%),
+    radial-gradient(45% 120% at 0% 100%, rgb(var(--forest-rgb, 31 61 51) / 0.95), transparent 70%),
+    var(--deep, #0e1a2b);
+  box-shadow: 0 0 0 1px rgb(var(--deep-rgb, 14 26 43) / 0.9), 0 26px 50px -32px rgb(var(--deep-rgb, 14 26 43) / 0.75);
   color: #fff;
 }
 
@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -113,7 +113,7 @@
 }
 
 .hkx-pills .icon {
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
 }
 
 .hkx-acts {
@@ -125,8 +125,8 @@
 
 .hkx-hero .hkx-go {
   border: 0;
-  background: linear-gradient(180deg, #e2c584, #c8a96a);
-  box-shadow: 0 8px 18px -10px rgb(200 169 106 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.45);
+  background: linear-gradient(180deg, var(--gold-light, #e2c584), var(--gold, #c8a96a));
+  box-shadow: 0 8px 18px -10px rgb(var(--gold-rgb, 200 169 106) / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.45);
   color: #1b1405;
   font-weight: 650;
 }

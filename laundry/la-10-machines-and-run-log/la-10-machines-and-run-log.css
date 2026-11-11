@@ -182,13 +182,43 @@ body:has(#started-07:target) :is(.rl-now, #t-started) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.mcw:not(:has(:is(#r-all, #r-w, #r-d, #r-p):target)) .hv__v[data-v="r-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.mcw:has(#r-all:target) .hv__v[data-v="r-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.mcw:has(#r-w:target) .hv__v[data-v="r-w"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.mcw:not(:has(:is(#r-all, #r-w, #r-d, #r-p):target)) .hv__v[data-v="r-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.mcw:has(#r-all:target) .hv__v[data-v="r-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.mcw:has(#r-w:target) .hv__v[data-v="r-w"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .mcw:has(#r-w:target) .rl-r:not(.rt-w) { display: none; }
-.mcw:has(#r-d:target) .hv__v[data-v="r-d"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.mcw:has(#r-d:target) .hv__v[data-v="r-d"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .mcw:has(#r-d:target) .rl-r:not(.rt-d) { display: none; }
-.mcw:has(#r-p:target) .hv__v[data-v="r-p"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.mcw:has(#r-p:target) .hv__v[data-v="r-p"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .mcw:has(#r-p:target) .rl-r:not(.rt-p) { display: none; }
 #hk-p08:has(#p08-WE-01:target) .p8o--WE-01 { display: block; }
 #hk-p08:has(#p08-WE-01:target) .p8b--WE-01 { display: inline-flex; }

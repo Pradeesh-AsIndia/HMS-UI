@@ -1,27 +1,15 @@
 /* lf-06-storage-and-locations.css: figure strip, one card per location (safe, shelf, front desk hold, bins by month) with its items, Move and Audit location. */
-.loc-k {
-  display: flex;
-  gap: 0;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-  color: var(--ink);
-}
 
-.loc-k li {
-  color: var(--ink-3);
-}
-
-.loc-k b {
-  color: var(--ink);
-}
-
+/* two columns of location cards, filled so both end at about the same height (no gaps under the short cards) */
 .loc-g {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
+  gap: 14px;
+}
+
+.loc-col {
+  display: grid;
   gap: 14px;
 }
 

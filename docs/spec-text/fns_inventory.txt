@@ -1,0 +1,260 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Finance Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   FNS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                   Screen Inventory & Flows · Finance Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Finance Setup, with the screen flow, action flow, workflows and data flow between them.
+It is built from the Finance Setup Functional Specification and the GM approval document, and uses the
+same codes.
+
+Count at a glance     Main      Sub-scre  Pop-up   Off-screen                            Outputs &  Total
+                      screens   ens       windows  processes                             reports    8
+ Module
+                      6         0         0        2                                     0
+ Finance Setup (FNS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           FNS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   FNS-01-1
+                 in the web app.                                                           FNS-P01
+                                                                                           FNS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  FNS-O01 / FNS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+FNS              Finance Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                Page 2 of 8
+                                                                                                                                       Screen Inventory & Flows · Finance Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Finance Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                           When
+                         GL accounts                                           On change
+General Ledger Setup                                                           On save
+Finance Setup            Banks, rules, templates, limits
+                                                          Who uses it
+Finance Setup                                             GL
+Receivables, Payables &
+Banking
+
+Events and the data they write
+
+Event             Data written
+
+Opening balances  Opening entries
+imported
+
+                                   Page 3 of 8
+                                                          Screen Inventory & Flows · Finance Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who         What happens          Data written  Next
+1     FNS-01 / 02       FC          Banks, cash           Masters       FNS-03
+2     FNS-03 / 04 / 05  FC / GM     Rules                 Settings      FNS-06
+3     FNS-06            FC / Admin  Opening balances      Entries       FN go-live
+
+                                    Page 4 of 8
+                                                                                                                                       Screen Inventory & Flows · Finance Setup
+
+SECTION 3
+
+Finance Setup - screen flow
+
+6 main screens · 0 sub-screens · 0 pop-up windows · 2 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Setting change
+
+Status    Meaning                 Set by                                  Can move to
+Draft     Edited                  FC                                      Pending approval
+Pending   Waiting                 System                                  Active
+approval
+Active    In use                  GM                                      --
+
+Workflows            Screen path
+                     ACS  FNS-01  FNS-02  FNS-03  FNS-04  FNS-05  FNS-06
+ Workflow
+ Setting up finance
+
+                     Page 5 of 8
+                                      Screen Inventory & Flows · Finance Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen            Reads  Writes                                       Sends to
+                  --                                                  --
+FNS-01 Bank              Saves: Bank / branch /
+Accounts                 account no. / IFSC; Type; GL                 --
+                         account; Statement import                    --
+FNS-02 Cash &     --     format; Bank payment file
+                         format; Card / UPI                           --
+Imprest Accounts         settlement into this account
+                                                                      --
+FNS-03 Credit &   --     Saves: Account; Limit;                       --
+                         Custodian; GL account
+Dunning
+                         Saves: Default terms by
+FNS-04 Matching & --     account type; Default credit
+Payments                 limit by type; Over-limit
+                         behaviour; Dunning steps;
+FNS-05 Limits &   --     Templates
+
+Numbering                Saves: Quantity tolerance
+                         (%); Rate tolerance (%);
+FNS-06 Opening    --     Payment approval levels;
+                         Payment days;
+Balances                 Maker-checker
+
+                         Saves: Credit note limit by
+                         role; Write-off limit by role;
+                         Numbering
+
+                         Saves: Open debtor
+                         invoices; Open creditor bills;
+                         Bank and cash balances
+
+                         Page 6 of 8
+                                                          Screen Inventory & Flows · Finance Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+FNS-01 Bank Accounts
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Add              Adds a row                               stays on screen
+
+Save             Saves
+
+FNS-02 Cash & Imprest Accounts
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Add              Adds a row                               stays on screen
+
+Save             Saves
+
+FNS-03 Credit & Dunning
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Save             Saves
+
+FNS-04 Matching & Payments
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Save             Saves; approval required
+
+FNS-05 Limits & Numbering
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Add              Adds a row                               stays on screen
+
+Save             Saves
+
+FNS-06 Opening Balances
+
+Button / option  What happens                             Goes to
+                                                          stays on screen
+Validate         Checks totals against the trial balance  stays on screen
+
+Import           Imports and posts opening entries
+
+                                           Page 7 of 8
+                                                                 Screen Inventory & Flows · Finance Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (6)
+
+Code    Screen              Purpose                              Opened from       Leads to
+                            Hotel bank accounts.                                   --
+FNS-01 Bank Accounts        Cash and imprest.                    Menu: Banks       --
+                                                                                   --
+FNS-02  Cash & Imprest      Credit terms, limits policy and      Menu: Cash &      --
+        Accounts            reminders.                           Imprest           --
+                            Tolerances, approval rules and                         --
+FNS-03 Credit & Dunning     payment days.                        Menu: Credit &
+                            Credit note / write-off limits and   Dunning
+FNS-04  Matching &          numbering.
+FNS-05  Payments            Import opening balances at go-live.  Menu: Matching &
+FNS-06                                                           Payments
+        Limits &
+        Numbering                                                Menu: Limits &
+                                                                 Numbering
+        Opening Balances
+                                                                 Menu: Opening
+                                                                 Balances
+
+Off-screen processes (2)
+
+Code    Process             Runs when                  What it does
+
+FNS-X01 Opening balance check Import                   Totals must equal GL opening trial balance control
+                                                       accounts
+FNS-X02 Setup audit logger  Every change
+                                                       Old and new values
+
+                                          Page 8 of 8
+

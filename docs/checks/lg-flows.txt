@@ -1,0 +1,20 @@
+# LG – User & Access Management workflows – python tools/flow-check.py docs/checks/lg-flows.txt
+F1a New user from HR: /hr-and-payroll/hr-04-joining-and-exit/ -> /user-and-access-management/lg-01-super-admin-home/ -> /user-and-access-management/lg-03-user-form/u-emp-3014.html -> #sent
+F1b Create the joiner: /user-and-access-management/lg-02-users/ -> /user-and-access-management/lg-03-user-form/ -> /user-and-access-management/lg-02-users/#created
+F1c High-risk role to the GM: /user-and-access-management/lg-03-user-form/u-emp-1013.html -> /dashboards-and-approvals/da-03-approvals-inbox/
+F1d Effective permissions: /user-and-access-management/lg-03-user-form/u-emp-1013.html -> #lg-p02 -> #p02-exported
+F1e Device of the joiner: /user-and-access-management/lg-08-devices/ -> #ap-dv-0405
+F2a Exit and access removal: /user-and-access-management/lg-02-users/ -> #cf-emp-4001 -> #dx-emp-4001
+F2b End the session: /user-and-access-management/lg-09-active-sessions/ -> #cf-s14
+F2c Lost phone: /user-and-access-management/lg-08-devices/ -> #cf-dv-0406 -> #bk-dv-0406
+F3a Quarterly access review: /user-and-access-management/lg-10-access-review/ -> /user-and-access-management/lg-o02-access-review-sign-off/ -> /user-and-access-management/lg-10-access-review/
+F3b Complete the review: /user-and-access-management/lg-10-access-review/ -> #done
+F4a Reset credentials: /user-and-access-management/lg-02-users/ -> #r-emp-4007 -> #reset-done
+F4b Roles and matrix: /user-and-access-management/lg-04-roles/ -> /user-and-access-management/lg-05-permission-matrix/r-cashier.html -> #compare -> #saved
+F4c New role: /user-and-access-management/lg-04-roles/ -> /user-and-access-management/lg-05-permission-matrix/r-banquet-coordinator.html#created
+F4d Users in a role: /user-and-access-management/lg-04-roles/ -> #ru-night-auditor
+F5 Limits: /user-and-access-management/lg-06-limits-by-role/ -> /setup/rss-25-approval-limits/
+F6 Activity reports: /user-and-access-management/lg-11-login-and-activity-history/ -> /user-and-access-management/lg-r01-users-and-roles/ -> /user-and-access-management/lg-11-login-and-activity-history/
+F7 Hub to other admin areas: /user-and-access-management/lg-01-super-admin-home/ -> /property-administration/ad-08-go-live-checklist/
+F8 From older screens: /setup/rss-24-users-and-roles/ -> /user-and-access-management/lg-02-users/
+F9 FDS limits: /front-desk-setup/fds-22-front-desk-roles-limits/ -> /user-and-access-management/lg-06-limits-by-role/

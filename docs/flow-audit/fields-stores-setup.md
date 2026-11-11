@@ -1,0 +1,745 @@
+# Setup fields of `stores-setup` and how far each label travels
+
+
+## sts-01-item-master
+
+Table columns: Item Item; Stock unit Stock unit; HSN · tax HSN · tax; Batch · life Batch · life; Preferred vendor · last rate Preferred vendor · last rate; Storage Storage; Status Status
+
+- **Sub-category All sub-categories Vegetables & fruits Meat & seafood Dai** [select] {All sub-categories / Vegetables & fruits / Meat & seafood / Dairy / Grocery / Snacks & confectionery / Soft drinks & water / Coca-Cola range / Liquor,} → NOWHERE
+- **Sub-sub-category All sub-sub-categories Vegetables Fruit, coconut & he** [select] {All sub-sub-categories / Vegetables / Fruit, coconut & herbs / Fish & prawns / Meat & poultry / Milk & curd / Butter, cream & paneer / Rice & flour / } → NOWHERE
+- **Storage All storage Dry Chilled Frozen Bar Engineering** [select] {All storage / Dry / Chilled / Frozen / Bar / Engineering} → NOWHERE
+- **Status All Active Inactive** [select] {All / Active / Inactive} → NOWHERE
+- **Sort by Item, lowest or A first** [radio] → front-desk:3, reservation:2, cost-control:1, front-desk-setup:1, housekeeping:1, housekeeping-setup:1
+- **Sort by Item, highest or Z first** [radio] → front-desk:3, reservation:2, cost-control:1, front-desk-setup:1, housekeeping:1, housekeeping-setup:1
+- **Sort by Stock unit, lowest or A first** [radio] → NOWHERE
+- **Sort by Stock unit, highest or Z first** [radio] → NOWHERE
+- **Sort by HSN · tax, lowest or A first** [radio] → NOWHERE
+- **Sort by HSN · tax, highest or Z first** [radio] → NOWHERE
+- **Sort by Batch · life, lowest or A first** [radio] → NOWHERE
+- **Sort by Batch · life, highest or Z first** [radio] → NOWHERE
+- **Sort by Preferred vendor · last rate, lowest or A first** [radio] → NOWHERE
+- **Sort by Preferred vendor · last rate, highest or Z first** [radio] → NOWHERE
+- **Sort by Storage, lowest or A first** [radio] → front-desk:1
+- **Sort by Storage, highest or Z first** [radio] → front-desk:1
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Item code *** [text] = ST-GRO-041 (next number) → cost-control:1, linen-and-amenities:1, linen-and-amenities-setup:1, restaurant-pos-setup:1, stores-setup:1
+- **Item name *** [text] → cost-control-setup:2, laundry-setup:1, minibar-setup:1, stores-and-inventory:1
+- **Category / sub-category *** [text] = Grocery (GRO) → restaurant-pos-setup:1
+- **Sub-sub-category** [text] → minibar:3, linen-and-amenities-setup:2, minibar-setup:1, restaurant-pos-setup:1, stores-and-inventory:1, stores-setup:1
+- **Item type** [text] → engineering-setup:1, front-desk-setup:1, laundry:1, linen-and-amenities-setup:1, minibar:1, minibar-setup:1
+- **Stock unit *** [text] → stores-and-inventory:1, stores-setup:1
+- **Purchase unit *** [text] → stores-setup:1
+- **Conversion (1 purchase unit = ... stock units) *** [number] → banquets-and-events:3, user-and-access-management:3, owner-app-and-multi-property:2, analytics-and-reports:1, analytics-and-reports-setup:1, reservation:1
+- **Content per item** [number] → NOWHERE
+- **Content unit** [text] → NOWHERE
+- **HSN *** [text] → purchase:37, tax-setup:8, tax-and-compliance:4, user-and-access-management:3, restaurant-pos-setup:2, analytics-and-reports:1
+- **Tax class *** [select] {Choose the GST class / GST 0 % (exempt / nil rated) / GST 5 % / GST 12 % / GST 18 % / GST 40 % (tobacco, sin goods) / Outside GST (state excise / VAT)} → restaurant-pos:5, tax-setup:4, user-and-access-management:3, restaurant-pos-setup:2, banquets-and-events-setup:1
+- **Track batch and expiry (food: on)** [checkbox] = 1 → NOWHERE
+- **Shelf life (days)** [number] → minibar-setup:2, stores-and-inventory:2, purchase-setup:1
+- **Storage *** [select] {Dry / Chilled / Frozen / Bar / Engineering} → lost-and-found:30, user-and-access-management:7, front-desk:6, system-and-audit:4, lost-and-found-setup:3, front-desk-setup:1
+- **Active – can be used on new documents** [checkbox] = 1 → NOWHERE
+- **Preferred vendor** [text] → stores-and-inventory:1
+- **Excel file *** [file] → owner-app-and-multi-property:6, housekeeping:3, housekeeping-setup:2, linen-and-amenities:1, setup:1
+
+## sts-02-categories-and-gl-mapping
+
+Table columns: Category; Includes; Sub-categories; Sub-sub-categories; Items; Category › sub-category; Inventory GL (stock); Consumption GL (expense); Cost type; GL check; Sub-sub-category; Items such as
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Category *** [select] {Food / Beverage / Tobacco / Housekeeping supplies / Guest amenities / Linen / Engineering spares / Printing & stationery / Fuel} → engineering-and-maintenance:55, purchase:42, front-desk:11, lost-and-found:8, property-administration:8, restaurant-pos:6
+- **Sub-category *** [text] → minibar:3, linen-and-amenities-setup:2, minibar-setup:1, restaurant-pos-setup:1, stores-and-inventory:1, stores-setup:1
+- **Short code *** [text] → purchase-setup:1, stores-setup:1
+- **Inventory GL account *** [select] {Choose the stock account / 1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / } → mis-and-budgeting-setup:1
+- **Consumption GL account *** [select] {Choose the expense account / 5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 520} → NOWHERE
+- **Cost type *** [select] {Choose the cost type / Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → stores-and-inventory:2
+- **What it covers** [text] → NOWHERE
+- **Category › sub-category *** [select] {Choose the sub-category / Kitchen disposables & packaging / Vegetables & fruits / Meat & seafood / Dairy / Grocery / Snacks & confectionery / Soft dri} → stores-setup:1
+- **Sub-sub-category *** [text] → minibar:3, linen-and-amenities-setup:2, minibar-setup:1, restaurant-pos-setup:1, stores-and-inventory:1, stores-setup:1
+- **Sub-category name – Kitchen disposables & packaging** [text] = Kitchen disposables & packagin → NOWHERE
+- **Inventory GL account – Kitchen disposables & packaging** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Kitchen disposables & packaging** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Kitchen disposables & packaging** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Vegetables & fruits** [text] = Vegetables & fruits → NOWHERE
+- **Inventory GL account – Vegetables & fruits** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Vegetables & fruits** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Vegetables & fruits** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Meat & seafood** [text] = Meat & seafood → NOWHERE
+- **Inventory GL account – Meat & seafood** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Meat & seafood** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Meat & seafood** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Dairy** [text] = Dairy → NOWHERE
+- **Inventory GL account – Dairy** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Dairy** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Dairy** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Grocery** [text] = Grocery → NOWHERE
+- **Inventory GL account – Grocery** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Grocery** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Grocery** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Snacks & confectionery** [text] = Snacks & confectionery → NOWHERE
+- **Inventory GL account – Snacks & confectionery** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Snacks & confectionery** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Snacks & confectionery** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Soft drinks & water** [text] = Soft drinks & water → NOWHERE
+- **Inventory GL account – Soft drinks & water** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Soft drinks & water** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Soft drinks & water** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Coca-Cola range** [text] = Coca-Cola range → NOWHERE
+- **Inventory GL account – Coca-Cola range** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Coca-Cola range** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Coca-Cola range** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Liquor, beer & wine** [text] = Liquor, beer & wine → NOWHERE
+- **Inventory GL account – Liquor, beer & wine** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Liquor, beer & wine** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Liquor, beer & wine** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Bar & F&B consumables** [text] = Bar & F&B consumables → NOWHERE
+- **Inventory GL account – Bar & F&B consumables** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Bar & F&B consumables** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Bar & F&B consumables** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Tobacco** [text] = Tobacco → NOWHERE
+- **Inventory GL account – Tobacco** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Tobacco** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Tobacco** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Cleaning chemicals** [text] = Cleaning chemicals → NOWHERE
+- **Inventory GL account – Cleaning chemicals** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Cleaning chemicals** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Cleaning chemicals** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Room & washroom supplies** [text] = Room & washroom supplies → NOWHERE
+- **Inventory GL account – Room & washroom supplies** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Room & washroom supplies** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Room & washroom supplies** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Guest amenities** [text] = Guest amenities → NOWHERE
+- **Inventory GL account – Guest amenities** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Guest amenities** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Guest amenities** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Linen** [text] = Linen → NOWHERE
+- **Inventory GL account – Linen** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Linen** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Linen** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Electrical, plumbing & HVAC spares** [text] = Electrical, plumbing & HVAC sp → NOWHERE
+- **Inventory GL account – Electrical, plumbing & HVAC spares** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Electrical, plumbing & HVAC spares** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Electrical, plumbing & HVAC spares** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Printing & stationery** [text] = Printing & stationery → NOWHERE
+- **Inventory GL account – Printing & stationery** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Printing & stationery** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Printing & stationery** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-category name – Diesel & LPG** [text] = Diesel & LPG → NOWHERE
+- **Inventory GL account – Diesel & LPG** [select] {1301 · Inventory – Food / 1302 · Inventory – Beverages / 1303 · Inventory – Liquor and wine / 1304 · Inventory – Tobacco / 1305 · Inventory – Housekee} → NOWHERE
+- **Consumption GL account – Diesel & LPG** [select] {5101 · Food cost / 5102 · Beverage cost / 5103 · Liquor cost / 5104 · Tobacco cost / 5105 · Bar and F&B consumables / 5201 · Housekeeping supplies con} → NOWHERE
+- **Cost type – Diesel & LPG** [select] {Food cost / Beverage cost / Operating supplies / Repairs & maintenance} → NOWHERE
+- **Sub-sub-category name – Vegetables** [text] = Vegetables → NOWHERE
+- **Sub-sub-category name – Fruit, coconut & herbs** [text] = Fruit, coconut & herbs → NOWHERE
+- **Sub-sub-category name – Fish & prawns** [text] = Fish & prawns → NOWHERE
+- **Sub-sub-category name – Meat & poultry** [text] = Meat & poultry → NOWHERE
+- **Sub-sub-category name – Milk & curd** [text] = Milk & curd → NOWHERE
+- **Sub-sub-category name – Butter, cream & paneer** [text] = Butter, cream & paneer → NOWHERE
+- **Sub-sub-category name – Rice & flour** [text] = Rice & flour → NOWHERE
+- **Sub-sub-category name – Pulses** [text] = Pulses → NOWHERE
+- **Sub-sub-category name – Oils** [text] = Oils → NOWHERE
+- **Sub-sub-category name – Sugar & sweeteners** [text] = Sugar & sweeteners → NOWHERE
+- **Sub-sub-category name – Spices & tea** [text] = Spices & tea → NOWHERE
+- **Sub-sub-category name – Chips & namkeen** [text] = Chips & namkeen → NOWHERE
+- **Sub-sub-category name – Nuts** [text] = Nuts → NOWHERE
+- **Sub-sub-category name – Chocolate** [text] = Chocolate → NOWHERE
+- **Sub-sub-category name – Biscuits & cookies** [text] = Biscuits & cookies → NOWHERE
+- **Sub-sub-category name – Instant noodles** [text] = Instant noodles → NOWHERE
+- **Sub-sub-category name – Still water** [text] = Still water → NOWHERE
+- **Sub-sub-category name – Sparkling water** [text] = Sparkling water → NOWHERE
+- **Sub-sub-category name – Cola & lemon drinks** [text] = Cola & lemon drinks → NOWHERE
+- **Sub-sub-category name – Fruit juice** [text] = Fruit juice → NOWHERE
+- **Sub-sub-category name – Energy drinks** [text] = Energy drinks → NOWHERE
+- **Sub-sub-category name – Original (normal)** [text] = Original (normal) → NOWHERE
+- **Sub-sub-category name – Zero Sugar** [text] = Zero Sugar → NOWHERE
+- **Sub-sub-category name – Diet Coke** [text] = Diet Coke → NOWHERE
+- **Sub-sub-category name – Black** [text] = Black → NOWHERE
+- **Sub-sub-category name – Beer** [text] = Beer → NOWHERE
+- **Sub-sub-category name – Whisky** [text] = Whisky → NOWHERE
+- **Sub-sub-category name – Wine** [text] = Wine → NOWHERE
+- **Sub-sub-category name – Brandy** [text] = Brandy → NOWHERE
+- **Sub-sub-category name – Room & washroom cleaners** [text] = Room & washroom cleaners → NOWHERE
+- **Sub-sub-category name – Laundry chemicals** [text] = Laundry chemicals → NOWHERE
+- **Sub-sub-category name – Paper & disposables** [text] = Paper & disposables → NOWHERE
+- **Sub-sub-category name – Cleaning tools** [text] = Cleaning tools → NOWHERE
+- **Sub-sub-category name – Bath & body** [text] = Bath & body → NOWHERE
+- **Sub-sub-category name – Kits** [text] = Kits → NOWHERE
+- **Sub-sub-category name – Room accessories** [text] = Room accessories → NOWHERE
+- **Sub-sub-category name – Tea & coffee** [text] = Tea & coffee → NOWHERE
+- **Sub-sub-category name – Towels, mats & robes** [text] = Towels, mats & robes → NOWHERE
+- **Sub-sub-category name – Bed linen** [text] = Bed linen → NOWHERE
+- **Sub-sub-category name – Duvets & pillows** [text] = Duvets & pillows → NOWHERE
+- **Sub-sub-category name – F&B linen** [text] = F&B linen → NOWHERE
+- **Sub-sub-category name – Electrical** [text] = Electrical → NOWHERE
+- **Sub-sub-category name – Plumbing** [text] = Plumbing → NOWHERE
+- **Sub-sub-category name – HVAC & refrigeration** [text] = HVAC & refrigeration → NOWHERE
+- **Sub-sub-category name – Building & IT** [text] = Building & IT → NOWHERE
+- **Sub-sub-category name – Cards & forms** [text] = Cards & forms → NOWHERE
+- **Sub-sub-category name – Paper & stationery** [text] = Paper & stationery → NOWHERE
+
+## sts-03-units-and-conversions
+
+Table columns: Unit; Name; Kind; Used for; Items; Type; What it is; Stores items such as; Stores items; Minibar items; From; Factor; To; Meaning; Pack; Count
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Unit *** [text] → hr-and-payroll:38, stores-and-inventory:36, lost-and-found:20, linen-and-amenities:14, housekeeping:11, purchase:11
+- **Kind *** [select] {Weight / Volume / Length / Count / Pack} → lost-and-found:8, setup:4, housekeeping-setup:3, front-desk:2, dashboards-and-approvals-setup:1, finance-setup:1
+- **Unit name – tray** [text] = Tray → NOWHERE
+- **Unit name – kg** [text] = Kilogram → NOWHERE
+- **Unit name – g** [text] = Gram → NOWHERE
+- **Unit name – litre** [text] = Litre → NOWHERE
+- **Unit name – ml** [text] = Millilitre → NOWHERE
+- **Unit name – nos** [text] = Numbers (pieces) → NOWHERE
+- **Unit name – bottle** [text] = Bottle → NOWHERE
+- **Unit name – can** [text] = Can / tin → NOWHERE
+- **Unit name – pair** [text] = Pair → NOWHERE
+- **Unit name – roll** [text] = Roll → NOWHERE
+- **Unit name – sachet** [text] = Sachet → NOWHERE
+- **Unit name – kit** [text] = Kit → NOWHERE
+- **Unit name – m** [text] = Metre → NOWHERE
+- **Unit name – dozen** [text] = Dozen → NOWHERE
+- **Unit name – packet** [text] = Packet → NOWHERE
+- **Unit name – case** [text] = Case → NOWHERE
+- **Unit name – box** [text] = Box → NOWHERE
+- **Item type *** [text] → engineering-setup:1, front-desk-setup:1, laundry:1, linen-and-amenities-setup:1, minibar:1, minibar-setup:1
+- **What it is** [text] → front-desk:102, front-desk-setup:36, reservation:26, setup:26, housekeeping-setup:25, common:5
+- **Item type – Bottle** [text] = Bottle → NOWHERE
+- **Item type – Can** [text] = Can → NOWHERE
+- **Item type – Pack** [text] = Pack → NOWHERE
+- **Item type – Bar** [text] = Bar → NOWHERE
+- **Item type – Cup** [text] = Cup → NOWHERE
+- **Item type – Sachet** [text] = Sachet → NOWHERE
+- **Item type – Tin** [text] = Tin → NOWHERE
+- **Item type – Box** [text] = Box → NOWHERE
+- **Item type – Roll** [text] = Roll → NOWHERE
+- **Item type – Kit** [text] = Kit → NOWHERE
+- **Item type – Tray** [text] = Tray → NOWHERE
+- **Item type – Piece** [text] = Piece → NOWHERE
+- **Item type – Pair** [text] = Pair → NOWHERE
+- **Item type – Bag** [text] = Bag → NOWHERE
+- **Item type – Set** [text] = Set → NOWHERE
+- **From unit *** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → stores-setup:1
+- **Factor (1 from-unit = ... to-units) *** [number] = 12 → user-and-access-management:182, engineering-and-maintenance:1, engineering-setup:1, hr-and-payroll:1, reservation:1, setup:1
+- **To unit *** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **From unit 1** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **Factor 1** [number] = 1000 → NOWHERE
+- **To unit 1** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **From unit 2** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **Factor 2** [number] = 1000 → NOWHERE
+- **To unit 2** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **From unit 3** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+- **Factor 3** [number] = 12 → NOWHERE
+- **To unit 3** [select] {kg / g / litre / ml / nos / bottle / can / pair / roll / sachet} → NOWHERE
+
+## sts-04-stores-and-sub-stores
+
+Table columns: Store; Type; Responsible; Tracked as stock; Items with levels
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Store *** [text] → user-and-access-management:221, hr-and-payroll:196, stores-and-inventory:93, purchase:58, lost-and-found:31, engineering-and-maintenance:26
+- **Short code *** [text] → purchase-setup:1, stores-setup:1
+- **Type *** [select] {Main / Sub-store (department)} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Responsible *** [select] {Choose the person / Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anja} → front-desk-setup:3, front-desk:2, laundry-setup:2
+- **Store name – BQT** [text] = Banquet store → NOWHERE
+- **Type – Banquet store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Banquet store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Issues expensed** [checkbox] = 1 → NOWHERE
+- **Store name – MAIN** [text] = Main store → NOWHERE
+- **Type – Main store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Main store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Stock tracked** [checkbox] = 1 → NOWHERE
+- **Store name – KIT** [text] = Kitchen store → NOWHERE
+- **Type – Kitchen store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Kitchen store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Store name – BAR** [text] = Bar store → NOWHERE
+- **Type – Bar store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Bar store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Store name – MBR** [text] = Minibar store → NOWHERE
+- **Type – Minibar store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Minibar store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Store name – ENG** [text] = Engineering store → NOWHERE
+- **Type – Engineering store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Engineering store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+- **Store name – HKL** [text] = Housekeeping / linen store → NOWHERE
+- **Type – Housekeeping / linen store** [select] {Main / Sub-store (department)} → NOWHERE
+- **Responsible person – Housekeeping / linen store** [select] {Joseph Chacko / Ajith Kumar / Arun Prakash / Biju Mathew / Rahul Varghese / Rajeev Krishnan / Sunita Ranjan / Thomas Kurian / Anjali Vijay} → NOWHERE
+
+## sts-05-reorder-and-par-levels
+
+Table columns: Item; Unit; Reorder level; Minimum; Maximum; Par; Lead time (days)
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Store *** [select] {Main store (MAIN) / Kitchen store (KIT) / Bar store (BAR) / Minibar store (MBR) / Engineering store (ENG) / Housekeeping / linen store (HKL)} → user-and-access-management:221, hr-and-payroll:196, stores-and-inventory:93, purchase:58, lost-and-found:31, engineering-and-maintenance:26
+- **Item *** [text] = ST-GRO-041 · Black tea powder  → stores-and-inventory:87, purchase:45, lost-and-found:42, front-desk:26, cost-control:24, restaurant-pos:22
+- **Reorder level *** [number] = 40 → purchase:17, stores-and-inventory:3
+- **Minimum *** [number] = 25 → hr-and-payroll:188, setup:8, revenue-management:5, banquets-and-events:4, stores-and-inventory:4, dashboards-and-approvals-setup:2
+- **Maximum *** [number] = 120 → housekeeping-setup:6, setup:5, front-desk:4, front-desk-setup:3, housekeeping:2, hr-and-payroll-setup:2
+- **Par (outlet / bar)** [number] → user-and-access-management:226, hr-and-payroll:207, general-ledger:137, purchase:66, front-desk:58, stores-and-inventory:55
+- **Lead time (days)** [number] = 3 → analytics-and-reports:1, linen-and-amenities:1, linen-and-amenities-setup:1
+- **Reorder level – Black tea powder (CTC) 1 kg** [number] = 40 → NOWHERE
+- **Minimum – Black tea powder (CTC) 1 kg** [number] = 25 → NOWHERE
+- **Maximum – Black tea powder (CTC) 1 kg** [number] = 120 → NOWHERE
+- **Par – Black tea powder (CTC) 1 kg** [number] → NOWHERE
+- **Lead time (days) – Black tea powder (CTC) 1 kg** [number] = 3 → NOWHERE
+- **Reorder level – Basmati rice 1121** [number] = 150 → NOWHERE
+- **Minimum – Basmati rice 1121** [number] = 100 → NOWHERE
+- **Maximum – Basmati rice 1121** [number] = 600 → NOWHERE
+- **Par – Basmati rice 1121** [number] → NOWHERE
+- **Lead time (days) – Basmati rice 1121** [number] = 3 → NOWHERE
+- **Reorder level – Toor dal** [number] = 60 → NOWHERE
+- **Minimum – Toor dal** [number] = 40 → NOWHERE
+- **Maximum – Toor dal** [number] = 250 → NOWHERE
+- **Par – Toor dal** [number] → NOWHERE
+- **Lead time (days) – Toor dal** [number] = 3 → NOWHERE
+- **Reorder level – Sunflower oil 15 litre tin** [number] = 8 → NOWHERE
+- **Minimum – Sunflower oil 15 litre tin** [number] = 5 → NOWHERE
+- **Maximum – Sunflower oil 15 litre tin** [number] = 30 → NOWHERE
+- **Par – Sunflower oil 15 litre tin** [number] → NOWHERE
+- **Lead time (days) – Sunflower oil 15 litre tin** [number] = 3 → NOWHERE
+- **Reorder level – Sugar** [number] = 80 → NOWHERE
+- **Minimum – Sugar** [number] = 50 → NOWHERE
+- **Maximum – Sugar** [number] = 300 → NOWHERE
+- **Par – Sugar** [number] → NOWHERE
+- **Lead time (days) – Sugar** [number] = 3 → NOWHERE
+- **Reorder level – Jaggery** [number] = 20 → NOWHERE
+- **Minimum – Jaggery** [number] = 10 → NOWHERE
+- **Maximum – Jaggery** [number] = 80 → NOWHERE
+- **Par – Jaggery** [number] → NOWHERE
+- **Lead time (days) – Jaggery** [number] = 3 → NOWHERE
+- **Reorder level – Coconut oil 15 litre tin** [number] = 6 → NOWHERE
+- **Minimum – Coconut oil 15 litre tin** [number] = 4 → NOWHERE
+- **Maximum – Coconut oil 15 litre tin** [number] = 20 → NOWHERE
+- **Par – Coconut oil 15 litre tin** [number] → NOWHERE
+- **Lead time (days) – Coconut oil 15 litre tin** [number] = 3 → NOWHERE
+- **Reorder level – Wheat flour (atta)** [number] = 60 → NOWHERE
+- **Minimum – Wheat flour (atta)** [number] = 40 → NOWHERE
+- **Maximum – Wheat flour (atta)** [number] = 200 → NOWHERE
+- **Par – Wheat flour (atta)** [number] → NOWHERE
+- **Lead time (days) – Wheat flour (atta)** [number] = 3 → NOWHERE
+- **Reorder level – Matta rice (Kerala red rice)** [number] = 50 → NOWHERE
+- **Minimum – Matta rice (Kerala red rice)** [number] = 30 → NOWHERE
+- **Maximum – Matta rice (Kerala red rice)** [number] = 200 → NOWHERE
+- **Par – Matta rice (Kerala red rice)** [number] → NOWHERE
+- **Lead time (days) – Matta rice (Kerala red rice)** [number] = 3 → NOWHERE
+- **Reorder level – Black pepper** [number] = 5 → NOWHERE
+- **Minimum – Black pepper** [number] = 3 → NOWHERE
+- **Maximum – Black pepper** [number] = 20 → NOWHERE
+- **Par – Black pepper** [number] → NOWHERE
+- **Lead time (days) – Black pepper** [number] = 7 → NOWHERE
+- **Reorder level – Bathroom cleaner 5 litre** [number] = 12 → NOWHERE
+- **Minimum – Bathroom cleaner 5 litre** [number] = 8 → NOWHERE
+- **Maximum – Bathroom cleaner 5 litre** [number] = 40 → NOWHERE
+- **Par – Bathroom cleaner 5 litre** [number] → NOWHERE
+- **Lead time (days) – Bathroom cleaner 5 litre** [number] = 5 → NOWHERE
+- **Reorder level – Glass cleaner 5 litre** [number] = 8 → NOWHERE
+- **Minimum – Glass cleaner 5 litre** [number] = 5 → NOWHERE
+- **Maximum – Glass cleaner 5 litre** [number] = 30 → NOWHERE
+- **Par – Glass cleaner 5 litre** [number] → NOWHERE
+- **Lead time (days) – Glass cleaner 5 litre** [number] = 5 → NOWHERE
+- **Reorder level – Floor cleaner 5 litre** [number] = 10 → NOWHERE
+- **Minimum – Floor cleaner 5 litre** [number] = 6 → NOWHERE
+- **Maximum – Floor cleaner 5 litre** [number] = 40 → NOWHERE
+- **Par – Floor cleaner 5 litre** [number] → NOWHERE
+- **Lead time (days) – Floor cleaner 5 litre** [number] = 5 → NOWHERE
+- **Reorder level – Liquid detergent 20 litre** [number] = 4 → NOWHERE
+- **Minimum – Liquid detergent 20 litre** [number] = 2 → NOWHERE
+- **Maximum – Liquid detergent 20 litre** [number] = 12 → NOWHERE
+- **Par – Liquid detergent 20 litre** [number] → NOWHERE
+- **Lead time (days) – Liquid detergent 20 litre** [number] = 5 → NOWHERE
+- **Reorder level – Fabric softener 20 litre** [number] = 3 → NOWHERE
+- **Minimum – Fabric softener 20 litre** [number] = 2 → NOWHERE
+- **Maximum – Fabric softener 20 litre** [number] = 10 → NOWHERE
+- **Par – Fabric softener 20 litre** [number] → NOWHERE
+- **Lead time (days) – Fabric softener 20 litre** [number] = 5 → NOWHERE
+- **Reorder level – Toilet roll** [number] = 200 → NOWHERE
+- **Minimum – Toilet roll** [number] = 100 → NOWHERE
+- **Maximum – Toilet roll** [number] = 900 → NOWHERE
+- **Par – Toilet roll** [number] → NOWHERE
+- **Lead time (days) – Toilet roll** [number] = 5 → NOWHERE
+- **Reorder level – Facial tissue box** [number] = 72 → NOWHERE
+- **Minimum – Facial tissue box** [number] = 36 → NOWHERE
+- **Maximum – Facial tissue box** [number] = 360 → NOWHERE
+- **Par – Facial tissue box** [number] → NOWHERE
+- **Lead time (days) – Facial tissue box** [number] = 5 → NOWHERE
+- **Reorder level – Garbage bag 19 x 21 in** [number] = 600 → NOWHERE
+- **Minimum – Garbage bag 19 x 21 in** [number] = 300 → NOWHERE
+- **Maximum – Garbage bag 19 x 21 in** [number] = 2400 → NOWHERE
+- **Par – Garbage bag 19 x 21 in** [number] → NOWHERE
+- **Lead time (days) – Garbage bag 19 x 21 in** [number] = 5 → NOWHERE
+- **Reorder level – Shampoo 30 ml bottle** [number] = 1600 → NOWHERE
+- **Minimum – Shampoo 30 ml bottle** [number] = 800 → NOWHERE
+- **Maximum – Shampoo 30 ml bottle** [number] = 4000 → NOWHERE
+- **Par – Shampoo 30 ml bottle** [number] → NOWHERE
+- **Lead time (days) – Shampoo 30 ml bottle** [number] = 7 → NOWHERE
+- **Reorder level – Conditioner 30 ml bottle** [number] = 1600 → NOWHERE
+- **Minimum – Conditioner 30 ml bottle** [number] = 800 → NOWHERE
+- **Maximum – Conditioner 30 ml bottle** [number] = 4000 → NOWHERE
+- **Par – Conditioner 30 ml bottle** [number] → NOWHERE
+- **Lead time (days) – Conditioner 30 ml bottle** [number] = 7 → NOWHERE
+- **Reorder level – Body wash 30 ml bottle** [number] = 1600 → NOWHERE
+- **Minimum – Body wash 30 ml bottle** [number] = 800 → NOWHERE
+- **Maximum – Body wash 30 ml bottle** [number] = 4000 → NOWHERE
+- **Par – Body wash 30 ml bottle** [number] → NOWHERE
+- **Lead time (days) – Body wash 30 ml bottle** [number] = 7 → NOWHERE
+- **Reorder level – Soap 40 g** [number] = 2000 → NOWHERE
+- **Minimum – Soap 40 g** [number] = 1000 → NOWHERE
+- **Maximum – Soap 40 g** [number] = 5000 → NOWHERE
+- **Par – Soap 40 g** [number] → NOWHERE
+- **Lead time (days) – Soap 40 g** [number] = 7 → NOWHERE
+- **Reorder level – Dental kit** [number] = 600 → NOWHERE
+- **Minimum – Dental kit** [number] = 300 → NOWHERE
+- **Maximum – Dental kit** [number] = 1500 → NOWHERE
+- **Par – Dental kit** [number] → NOWHERE
+- **Lead time (days) – Dental kit** [number] = 7 → NOWHERE
+- **Reorder level – Slippers (pair)** [number] = 300 → NOWHERE
+- **Minimum – Slippers (pair)** [number] = 150 → NOWHERE
+- **Maximum – Slippers (pair)** [number] = 900 → NOWHERE
+- **Par – Slippers (pair)** [number] → NOWHERE
+- **Lead time (days) – Slippers (pair)** [number] = 7 → NOWHERE
+- **Reorder level – Tea / coffee tray set** [number] = 400 → NOWHERE
+- **Minimum – Tea / coffee tray set** [number] = 200 → NOWHERE
+- **Maximum – Tea / coffee tray set** [number] = 1000 → NOWHERE
+- **Par – Tea / coffee tray set** [number] → NOWHERE
+- **Lead time (days) – Tea / coffee tray set** [number] = 7 → NOWHERE
+- **Reorder level – Key card RFID (blank)** [number] = 1000 → NOWHERE
+- **Minimum – Key card RFID (blank)** [number] = 500 → NOWHERE
+- **Maximum – Key card RFID (blank)** [number] = 3000 → NOWHERE
+- **Par – Key card RFID (blank)** [number] → NOWHERE
+- **Lead time (days) – Key card RFID (blank)** [number] = 10 → NOWHERE
+- **Reorder level – POS paper roll 80 mm** [number] = 100 → NOWHERE
+- **Minimum – POS paper roll 80 mm** [number] = 50 → NOWHERE
+- **Maximum – POS paper roll 80 mm** [number] = 300 → NOWHERE
+- **Par – POS paper roll 80 mm** [number] → NOWHERE
+- **Lead time (days) – POS paper roll 80 mm** [number] = 7 → NOWHERE
+- **Reorder level – Diesel (DG sets)** [number] = 3000 → NOWHERE
+- **Minimum – Diesel (DG sets)** [number] = 2000 → NOWHERE
+- **Maximum – Diesel (DG sets)** [number] = 12000 → NOWHERE
+- **Par – Diesel (DG sets)** [number] → NOWHERE
+- **Lead time (days) – Diesel (DG sets)** [number] = 2 → NOWHERE
+- **Reorder level – LPG cylinder 19 kg (commercial)** [number] = 10 → NOWHERE
+- **Minimum – LPG cylinder 19 kg (commercial)** [number] = 6 → NOWHERE
+- **Maximum – LPG cylinder 19 kg (commercial)** [number] = 24 → NOWHERE
+- **Par – LPG cylinder 19 kg (commercial)** [number] → NOWHERE
+- **Lead time (days) – LPG cylinder 19 kg (commercial)** [number] = 3 → NOWHERE
+- **Reorder level – Onion** [number] = 40 → NOWHERE
+- **Minimum – Onion** [number] = 25 → NOWHERE
+- **Maximum – Onion** [number] = 120 → NOWHERE
+- **Par – Onion** [number] = 80 → NOWHERE
+- **Lead time (days) – Onion** [number] = 1 → NOWHERE
+- **Reorder level – Tomato** [number] = 25 → NOWHERE
+- **Minimum – Tomato** [number] = 15 → NOWHERE
+- **Maximum – Tomato** [number] = 80 → NOWHERE
+- **Par – Tomato** [number] = 50 → NOWHERE
+- **Lead time (days) – Tomato** [number] = 1 → NOWHERE
+- **Reorder level – Potato** [number] = 40 → NOWHERE
+- **Minimum – Potato** [number] = 25 → NOWHERE
+- **Maximum – Potato** [number] = 120 → NOWHERE
+- **Par – Potato** [number] = 80 → NOWHERE
+- **Lead time (days) – Potato** [number] = 1 → NOWHERE
+- **Reorder level – Green chilli** [number] = 4 → NOWHERE
+- **Minimum – Green chilli** [number] = 2 → NOWHERE
+- **Maximum – Green chilli** [number] = 12 → NOWHERE
+- **Par – Green chilli** [number] = 8 → NOWHERE
+- **Lead time (days) – Green chilli** [number] = 1 → NOWHERE
+- **Reorder level – Coconut** [number] = 60 → NOWHERE
+- **Minimum – Coconut** [number] = 40 → NOWHERE
+- **Maximum – Coconut** [number] = 200 → NOWHERE
+- **Par – Coconut** [number] = 120 → NOWHERE
+- **Lead time (days) – Coconut** [number] = 1 → NOWHERE
+- **Reorder level – Milk 1 litre pack** [number] = 60 → NOWHERE
+- **Minimum – Milk 1 litre pack** [number] = 40 → NOWHERE
+- **Maximum – Milk 1 litre pack** [number] = 200 → NOWHERE
+- **Par – Milk 1 litre pack** [number] = 120 → NOWHERE
+- **Lead time (days) – Milk 1 litre pack** [number] = 1 → NOWHERE
+- **Reorder level – Curd 1 kg pack** [number] = 20 → NOWHERE
+- **Minimum – Curd 1 kg pack** [number] = 12 → NOWHERE
+- **Maximum – Curd 1 kg pack** [number] = 60 → NOWHERE
+- **Par – Curd 1 kg pack** [number] = 40 → NOWHERE
+- **Lead time (days) – Curd 1 kg pack** [number] = 1 → NOWHERE
+- **Reorder level – Butter 500 g** [number] = 10 → NOWHERE
+- **Minimum – Butter 500 g** [number] = 6 → NOWHERE
+- **Maximum – Butter 500 g** [number] = 30 → NOWHERE
+- **Par – Butter 500 g** [number] = 20 → NOWHERE
+- **Lead time (days) – Butter 500 g** [number] = 2 → NOWHERE
+- **Reorder level – Paneer** [number] = 8 → NOWHERE
+- **Minimum – Paneer** [number] = 5 → NOWHERE
+- **Maximum – Paneer** [number] = 25 → NOWHERE
+- **Par – Paneer** [number] = 15 → NOWHERE
+- **Lead time (days) – Paneer** [number] = 2 → NOWHERE
+- **Reorder level – Karimeen (pearl spot)** [number] = 10 → NOWHERE
+- **Minimum – Karimeen (pearl spot)** [number] = 6 → NOWHERE
+- **Maximum – Karimeen (pearl spot)** [number] = 30 → NOWHERE
+- **Par – Karimeen (pearl spot)** [number] = 20 → NOWHERE
+- **Lead time (days) – Karimeen (pearl spot)** [number] = 1 → NOWHERE
+- **Reorder level – Tiger prawns 16/20** [number] = 8 → NOWHERE
+- **Minimum – Tiger prawns 16/20** [number] = 5 → NOWHERE
+- **Maximum – Tiger prawns 16/20** [number] = 25 → NOWHERE
+- **Par – Tiger prawns 16/20** [number] = 15 → NOWHERE
+- **Lead time (days) – Tiger prawns 16/20** [number] = 2 → NOWHERE
+- **Reorder level – Chicken (curry cut)** [number] = 30 → NOWHERE
+- **Minimum – Chicken (curry cut)** [number] = 20 → NOWHERE
+- **Maximum – Chicken (curry cut)** [number] = 90 → NOWHERE
+- **Par – Chicken (curry cut)** [number] = 60 → NOWHERE
+- **Lead time (days) – Chicken (curry cut)** [number] = 1 → NOWHERE
+- **Reorder level – Mutton** [number] = 15 → NOWHERE
+- **Minimum – Mutton** [number] = 10 → NOWHERE
+- **Maximum – Mutton** [number] = 45 → NOWHERE
+- **Par – Mutton** [number] = 30 → NOWHERE
+- **Lead time (days) – Mutton** [number] = 1 → NOWHERE
+- **Reorder level – Beer can 330 ml (lager)** [number] = 48 → NOWHERE
+- **Minimum – Beer can 330 ml (lager)** [number] = 24 → NOWHERE
+- **Maximum – Beer can 330 ml (lager)** [number] = 240 → NOWHERE
+- **Par – Beer can 330 ml (lager)** [number] = 120 → NOWHERE
+- **Lead time (days) – Beer can 330 ml (lager)** [number] = 2 → NOWHERE
+- **Reorder level – Beer bottle 650 ml (lager)** [number] = 36 → NOWHERE
+- **Minimum – Beer bottle 650 ml (lager)** [number] = 24 → NOWHERE
+- **Maximum – Beer bottle 650 ml (lager)** [number] = 144 → NOWHERE
+- **Par – Beer bottle 650 ml (lager)** [number] = 96 → NOWHERE
+- **Lead time (days) – Beer bottle 650 ml (lager)** [number] = 2 → NOWHERE
+- **Reorder level – Whisky miniature 50 ml** [number] = 36 → NOWHERE
+- **Minimum – Whisky miniature 50 ml** [number] = 24 → NOWHERE
+- **Maximum – Whisky miniature 50 ml** [number] = 120 → NOWHERE
+- **Par – Whisky miniature 50 ml** [number] = 72 → NOWHERE
+- **Lead time (days) – Whisky miniature 50 ml** [number] = 2 → NOWHERE
+- **Reorder level – Red wine 750 ml** [number] = 12 → NOWHERE
+- **Minimum – Red wine 750 ml** [number] = 6 → NOWHERE
+- **Maximum – Red wine 750 ml** [number] = 36 → NOWHERE
+- **Par – Red wine 750 ml** [number] = 24 → NOWHERE
+- **Lead time (days) – Red wine 750 ml** [number] = 3 → NOWHERE
+- **Reorder level – Brandy 750 ml** [number] = 6 → NOWHERE
+- **Minimum – Brandy 750 ml** [number] = 3 → NOWHERE
+- **Maximum – Brandy 750 ml** [number] = 24 → NOWHERE
+- **Par – Brandy 750 ml** [number] = 12 → NOWHERE
+- **Lead time (days) – Brandy 750 ml** [number] = 3 → NOWHERE
+- **Reorder level – Packaged drinking water 500 ml** [number] = 120 → NOWHERE
+- **Minimum – Packaged drinking water 500 ml** [number] = 72 → NOWHERE
+- **Maximum – Packaged drinking water 500 ml** [number] = 480 → NOWHERE
+- **Par – Packaged drinking water 500 ml** [number] = 240 → NOWHERE
+- **Lead time (days) – Packaged drinking water 500 ml** [number] = 2 → NOWHERE
+- **Reorder level – Soft drink can 330 ml (cola / lemon)** [number] = 96 → NOWHERE
+- **Minimum – Soft drink can 330 ml (cola / lemon)** [number] = 48 → NOWHERE
+- **Maximum – Soft drink can 330 ml (cola / lemon)** [number] = 288 → NOWHERE
+- **Par – Soft drink can 330 ml (cola / lemon)** [number] = 192 → NOWHERE
+- **Lead time (days) – Soft drink can 330 ml (cola / lemon)** [number] = 2 → NOWHERE
+- **Reorder level – Fruit juice tetra pack 200 ml** [number] = 60 → NOWHERE
+- **Minimum – Fruit juice tetra pack 200 ml** [number] = 36 → NOWHERE
+- **Maximum – Fruit juice tetra pack 200 ml** [number] = 216 → NOWHERE
+- **Par – Fruit juice tetra pack 200 ml** [number] = 120 → NOWHERE
+- **Lead time (days) – Fruit juice tetra pack 200 ml** [number] = 2 → NOWHERE
+- **Reorder level – Paper straws** [number] = 2000 → NOWHERE
+- **Minimum – Paper straws** [number] = 1000 → NOWHERE
+- **Maximum – Paper straws** [number] = 6000 → NOWHERE
+- **Par – Paper straws** [number] → NOWHERE
+- **Lead time (days) – Paper straws** [number] = 4 → NOWHERE
+- **Reorder level – Cocktail napkins** [number] = 2000 → NOWHERE
+- **Minimum – Cocktail napkins** [number] = 1000 → NOWHERE
+- **Maximum – Cocktail napkins** [number] = 6000 → NOWHERE
+- **Par – Cocktail napkins** [number] → NOWHERE
+- **Lead time (days) – Cocktail napkins** [number] = 4 → NOWHERE
+- **Reorder level – Coasters** [number] = 500 → NOWHERE
+- **Minimum – Coasters** [number] = 250 → NOWHERE
+- **Maximum – Coasters** [number] = 1500 → NOWHERE
+- **Par – Coasters** [number] → NOWHERE
+- **Lead time (days) – Coasters** [number] = 4 → NOWHERE
+- **Reorder level – Sparkling water 330 ml** [number] = 100 → NOWHERE
+- **Minimum – Sparkling water 330 ml** [number] = 60 → NOWHERE
+- **Maximum – Sparkling water 330 ml** [number] = 360 → NOWHERE
+- **Par – Sparkling water 330 ml** [number] → NOWHERE
+- **Lead time (days) – Sparkling water 330 ml** [number] = 3 → NOWHERE
+- **Reorder level – Energy drink can 250 ml** [number] = 40 → NOWHERE
+- **Minimum – Energy drink can 250 ml** [number] = 24 → NOWHERE
+- **Maximum – Energy drink can 250 ml** [number] = 120 → NOWHERE
+- **Par – Energy drink can 250 ml** [number] → NOWHERE
+- **Lead time (days) – Energy drink can 250 ml** [number] = 3 → NOWHERE
+- **Reorder level – Potato chips 52 g** [number] = 240 → NOWHERE
+- **Minimum – Potato chips 52 g** [number] = 160 → NOWHERE
+- **Maximum – Potato chips 52 g** [number] = 720 → NOWHERE
+- **Par – Potato chips 52 g** [number] → NOWHERE
+- **Lead time (days) – Potato chips 52 g** [number] = 3 → NOWHERE
+- **Reorder level – Cashew nuts salted 50 g** [number] = 240 → NOWHERE
+- **Minimum – Cashew nuts salted 50 g** [number] = 160 → NOWHERE
+- **Maximum – Cashew nuts salted 50 g** [number] = 720 → NOWHERE
+- **Par – Cashew nuts salted 50 g** [number] → NOWHERE
+- **Lead time (days) – Cashew nuts salted 50 g** [number] = 3 → NOWHERE
+- **Reorder level – Kerala banana chips 100 g** [number] = 180 → NOWHERE
+- **Minimum – Kerala banana chips 100 g** [number] = 120 → NOWHERE
+- **Maximum – Kerala banana chips 100 g** [number] = 540 → NOWHERE
+- **Par – Kerala banana chips 100 g** [number] → NOWHERE
+- **Lead time (days) – Kerala banana chips 100 g** [number] = 3 → NOWHERE
+- **Reorder level – Milk chocolate bar 40 g** [number] = 240 → NOWHERE
+- **Minimum – Milk chocolate bar 40 g** [number] = 160 → NOWHERE
+- **Maximum – Milk chocolate bar 40 g** [number] = 720 → NOWHERE
+- **Par – Milk chocolate bar 40 g** [number] → NOWHERE
+- **Lead time (days) – Milk chocolate bar 40 g** [number] = 3 → NOWHERE
+- **Reorder level – Butter cookies 75 g** [number] = 240 → NOWHERE
+- **Minimum – Butter cookies 75 g** [number] = 160 → NOWHERE
+- **Maximum – Butter cookies 75 g** [number] = 720 → NOWHERE
+- **Par – Butter cookies 75 g** [number] → NOWHERE
+- **Lead time (days) – Butter cookies 75 g** [number] = 3 → NOWHERE
+- **Reorder level – Instant noodles cup 70 g** [number] = 120 → NOWHERE
+- **Minimum – Instant noodles cup 70 g** [number] = 80 → NOWHERE
+- **Maximum – Instant noodles cup 70 g** [number] = 360 → NOWHERE
+- **Par – Instant noodles cup 70 g** [number] → NOWHERE
+- **Lead time (days) – Instant noodles cup 70 g** [number] = 3 → NOWHERE
+- **Reorder level – Masala peanuts 50 g** [number] = 90 → NOWHERE
+- **Minimum – Masala peanuts 50 g** [number] = 60 → NOWHERE
+- **Maximum – Masala peanuts 50 g** [number] = 270 → NOWHERE
+- **Par – Masala peanuts 50 g** [number] → NOWHERE
+- **Lead time (days) – Masala peanuts 50 g** [number] = 3 → NOWHERE
+- **Reorder level – Bedside switch panel** [number] = 3 → NOWHERE
+- **Minimum – Bedside switch panel** [number] = 2 → NOWHERE
+- **Maximum – Bedside switch panel** [number] = 10 → NOWHERE
+- **Par – Bedside switch panel** [number] → NOWHERE
+- **Lead time (days) – Bedside switch panel** [number] = 7 → NOWHERE
+- **Reorder level – Refrigerant R-410A (kg)** [number] = 8 → NOWHERE
+- **Minimum – Refrigerant R-410A (kg)** [number] = 6 → NOWHERE
+- **Maximum – Refrigerant R-410A (kg)** [number] = 30 → NOWHERE
+- **Par – Refrigerant R-410A (kg)** [number] → NOWHERE
+- **Lead time (days) – Refrigerant R-410A (kg)** [number] = 7 → NOWHERE
+- **Reorder level – Flush valve kit** [number] = 4 → NOWHERE
+- **Minimum – Flush valve kit** [number] = 3 → NOWHERE
+- **Maximum – Flush valve kit** [number] = 12 → NOWHERE
+- **Par – Flush valve kit** [number] → NOWHERE
+- **Lead time (days) – Flush valve kit** [number] = 5 → NOWHERE
+- **Reorder level – Thermostat (VRV wired)** [number] = 3 → NOWHERE
+- **Minimum – Thermostat (VRV wired)** [number] = 2 → NOWHERE
+- **Maximum – Thermostat (VRV wired)** [number] = 8 → NOWHERE
+- **Par – Thermostat (VRV wired)** [number] → NOWHERE
+- **Lead time (days) – Thermostat (VRV wired)** [number] = 10 → NOWHERE
+- **Reorder level – Mixer cartridge 35 mm** [number] = 4 → NOWHERE
+- **Minimum – Mixer cartridge 35 mm** [number] = 3 → NOWHERE
+- **Maximum – Mixer cartridge 35 mm** [number] = 12 → NOWHERE
+- **Par – Mixer cartridge 35 mm** [number] → NOWHERE
+- **Lead time (days) – Mixer cartridge 35 mm** [number] = 5 → NOWHERE
+- **Reorder level – Solar / heat pump thermostat** [number] = 2 → NOWHERE
+- **Minimum – Solar / heat pump thermostat** [number] = 1 → NOWHERE
+- **Maximum – Solar / heat pump thermostat** [number] = 6 → NOWHERE
+- **Par – Solar / heat pump thermostat** [number] → NOWHERE
+- **Lead time (days) – Solar / heat pump thermostat** [number] = 10 → NOWHERE
+- **Reorder level – AA batteries (4)** [number] = 24 → NOWHERE
+- **Minimum – AA batteries (4)** [number] = 20 → NOWHERE
+- **Maximum – AA batteries (4)** [number] = 80 → NOWHERE
+- **Par – AA batteries (4)** [number] → NOWHERE
+- **Lead time (days) – AA batteries (4)** [number] = 3 → NOWHERE
+- **Reorder level – LED lamp 7 W E14** [number] = 24 → NOWHERE
+- **Minimum – LED lamp 7 W E14** [number] = 20 → NOWHERE
+- **Maximum – LED lamp 7 W E14** [number] = 72 → NOWHERE
+- **Par – LED lamp 7 W E14** [number] → NOWHERE
+- **Lead time (days) – LED lamp 7 W E14** [number] = 3 → NOWHERE
+- **Reorder level – Wi-Fi access point** [number] = 2 → NOWHERE
+- **Minimum – Wi-Fi access point** [number] = 1 → NOWHERE
+- **Maximum – Wi-Fi access point** [number] = 4 → NOWHERE
+- **Par – Wi-Fi access point** [number] → NOWHERE
+- **Lead time (days) – Wi-Fi access point** [number] = 10 → NOWHERE
+- **Reorder level – Curtain track bracket** [number] = 36 → NOWHERE
+- **Minimum – Curtain track bracket** [number] = 30 → NOWHERE
+- **Maximum – Curtain track bracket** [number] = 100 → NOWHERE
+- **Par – Curtain track bracket** [number] → NOWHERE
+- **Lead time (days) – Curtain track bracket** [number] = 7 → NOWHERE
+- **Reorder level – Gypsum board 6 x 4 ft** [number] = 8 → NOWHERE
+- **Minimum – Gypsum board 6 x 4 ft** [number] = 6 → NOWHERE
+- **Maximum – Gypsum board 6 x 4 ft** [number] = 20 → NOWHERE
+- **Par – Gypsum board 6 x 4 ft** [number] → NOWHERE
+- **Lead time (days) – Gypsum board 6 x 4 ft** [number] = 7 → NOWHERE
+- **Reorder level – Door gasket – cold room (m)** [number] = 8 → NOWHERE
+- **Minimum – Door gasket – cold room (m)** [number] = 5 → NOWHERE
+- **Maximum – Door gasket – cold room (m)** [number] = 30 → NOWHERE
+- **Par – Door gasket – cold room (m)** [number] → NOWHERE
+- **Lead time (days) – Door gasket – cold room (m)** [number] = 10 → NOWHERE
+- **Reorder level – Anti-skid floor tile 300 mm** [number] = 50 → NOWHERE
+- **Minimum – Anti-skid floor tile 300 mm** [number] = 40 → NOWHERE
+- **Maximum – Anti-skid floor tile 300 mm** [number] = 200 → NOWHERE
+- **Par – Anti-skid floor tile 300 mm** [number] → NOWHERE
+- **Lead time (days) – Anti-skid floor tile 300 mm** [number] = 10 → NOWHERE
+- **Reorder level – LED panel 2 x 2 ft 36 W** [number] = 10 → NOWHERE
+- **Minimum – LED panel 2 x 2 ft 36 W** [number] = 6 → NOWHERE
+- **Maximum – LED panel 2 x 2 ft 36 W** [number] = 24 → NOWHERE
+- **Par – LED panel 2 x 2 ft 36 W** [number] → NOWHERE
+- **Lead time (days) – LED panel 2 x 2 ft 36 W** [number] = 3 → NOWHERE
+- **Reorder level – Contactor 32 A 3-pole** [number] = 4 → NOWHERE
+- **Minimum – Contactor 32 A 3-pole** [number] = 2 → NOWHERE
+- **Maximum – Contactor 32 A 3-pole** [number] = 10 → NOWHERE
+- **Par – Contactor 32 A 3-pole** [number] → NOWHERE
+- **Lead time (days) – Contactor 32 A 3-pole** [number] = 3 → NOWHERE
+- **Reorder level – Brass burner 4 inch** [number] = 3 → NOWHERE
+- **Minimum – Brass burner 4 inch** [number] = 2 → NOWHERE
+- **Maximum – Brass burner 4 inch** [number] = 8 → NOWHERE
+- **Par – Brass burner 4 inch** [number] → NOWHERE
+- **Lead time (days) – Brass burner 4 inch** [number] = 7 → NOWHERE
+- **Reorder level – Thermocouple** [number] = 6 → NOWHERE
+- **Minimum – Thermocouple** [number] = 4 → NOWHERE
+- **Maximum – Thermocouple** [number] = 16 → NOWHERE
+- **Par – Thermocouple** [number] → NOWHERE
+- **Lead time (days) – Thermocouple** [number] = 7 → NOWHERE
+- **Reorder level – AHU pre-filter 24 x 24 in** [number] = 12 → NOWHERE
+- **Minimum – AHU pre-filter 24 x 24 in** [number] = 8 → NOWHERE
+- **Maximum – AHU pre-filter 24 x 24 in** [number] = 40 → NOWHERE
+- **Par – AHU pre-filter 24 x 24 in** [number] → NOWHERE
+- **Lead time (days) – AHU pre-filter 24 x 24 in** [number] = 5 → NOWHERE
+- **Reorder level – MCB 16 A 2-pole** [number] = 12 → NOWHERE
+- **Minimum – MCB 16 A 2-pole** [number] = 8 → NOWHERE
+- **Maximum – MCB 16 A 2-pole** [number] = 36 → NOWHERE
+- **Par – MCB 16 A 2-pole** [number] → NOWHERE
+- **Lead time (days) – MCB 16 A 2-pole** [number] = 3 → NOWHERE
+- **Reorder level – Ball valve 1/2 in (brass)** [number] = 12 → NOWHERE
+- **Minimum – Ball valve 1/2 in (brass)** [number] = 8 → NOWHERE
+- **Maximum – Ball valve 1/2 in (brass)** [number] = 40 → NOWHERE
+- **Par – Ball valve 1/2 in (brass)** [number] → NOWHERE
+- **Lead time (days) – Ball valve 1/2 in (brass)** [number] = 3 → NOWHERE
+- **Reorder level – Bed sheet king 274 x 297 cm** [number] = 541 → NOWHERE
+- **Minimum – Bed sheet king 274 x 297 cm** [number] = 497 → NOWHERE
+- **Maximum – Bed sheet king 274 x 297 cm** [number] = 607 → NOWHERE
+- **Par – Bed sheet king 274 x 297 cm** [number] = 552 → NOWHERE
+- **Lead time (days) – Bed sheet king 274 x 297 cm** [number] = 14 → NOWHERE
+- **Reorder level – Pillow case 50 x 75 cm** [number] = 1082 → NOWHERE
+- **Minimum – Pillow case 50 x 75 cm** [number] = 994 → NOWHERE
+- **Maximum – Pillow case 50 x 75 cm** [number] = 1214 → NOWHERE
+- **Par – Pillow case 50 x 75 cm** [number] = 1104 → NOWHERE
+- **Lead time (days) – Pillow case 50 x 75 cm** [number] = 14 → NOWHERE
+- **Reorder level – Duvet cover king** [number] = 270 → NOWHERE
+- **Minimum – Duvet cover king** [number] = 248 → NOWHERE
+- **Maximum – Duvet cover king** [number] = 303 → NOWHERE
+- **Par – Duvet cover king** [number] = 276 → NOWHERE
+- **Lead time (days) – Duvet cover king** [number] = 14 → NOWHERE
+- **Reorder level – Bath towel 70 x 140 cm** [number] = 531 → NOWHERE
+- **Minimum – Bath towel 70 x 140 cm** [number] = 497 → NOWHERE
+- **Maximum – Bath towel 70 x 140 cm** [number] = 607 → NOWHERE
+- **Par – Bath towel 70 x 140 cm** [number] = 552 → NOWHERE
+- **Lead time (days) – Bath towel 70 x 140 cm** [number] = 14 → NOWHERE
+- **Reorder level – Hand towel 50 x 90 cm** [number] = 532 → NOWHERE
+- **Minimum – Hand towel 50 x 90 cm** [number] = 497 → NOWHERE
+- **Maximum – Hand towel 50 x 90 cm** [number] = 607 → NOWHERE
+- **Par – Hand towel 50 x 90 cm** [number] = 552 → NOWHERE
+- **Lead time (days) – Hand towel 50 x 90 cm** [number] = 14 → NOWHERE
+- **Reorder level – Face towel 30 x 30 cm** [number] = 527 → NOWHERE
+- **Minimum – Face towel 30 x 30 cm** [number] = 497 → NOWHERE
+- **Maximum – Face towel 30 x 30 cm** [number] = 607 → NOWHERE
+- **Par – Face towel 30 x 30 cm** [number] = 552 → NOWHERE
+- **Lead time (days) – Face towel 30 x 30 cm** [number] = 14 → NOWHERE
+- **Reorder level – Bath mat 50 x 80 cm** [number] = 259 → NOWHERE
+- **Minimum – Bath mat 50 x 80 cm** [number] = 248 → NOWHERE
+- **Maximum – Bath mat 50 x 80 cm** [number] = 303 → NOWHERE
+- **Par – Bath mat 50 x 80 cm** [number] = 276 → NOWHERE
+- **Lead time (days) – Bath mat 50 x 80 cm** [number] = 14 → NOWHERE
+- **Reorder level – Bathrobe (L / XL)** [number] = 22 → NOWHERE
+- **Minimum – Bathrobe (L / XL)** [number] = 20 → NOWHERE
+- **Maximum – Bathrobe (L / XL)** [number] = 27 → NOWHERE
+- **Par – Bathrobe (L / XL)** [number] = 24 → NOWHERE
+- **Lead time (days) – Bathrobe (L / XL)** [number] = 21 → NOWHERE
+
+## sts-06-valuation-tolerances-and-close
+
+Table columns: Series; Document; Printed format; Last used; Next number
+
+- **Weighted average** [radio] = Weighted average → stores-and-inventory:55, cost-control-setup:1, owner-app-and-multi-property:1
+- **FIFO (first in, first out)** [radio] = FIFO → NOWHERE
+- **Block the issue** [radio] = Block → NOWHERE
+- **Allow with a warning** [radio] = Allow with warning → reservation:1
+- **Receipt tolerance (%) *** [number] = 0 → stores-and-inventory:2, purchase-setup:1
+- **Count variance tolerance (%) *** [number] = 1 → NOWHERE
+- **Printed format of MR** [text] = <dept>-MR-yyyy-nnnn → NOWHERE
+- **Printed format of GRN** [text] = GRN-yyyy-nnnnn → NOWHERE
+- **Printed format of ISS** [text] = SI-yyyy-nnnn → NOWHERE
+- **Printed format of TRF** [text] = TRF-yyyy-nnnn → NOWHERE
+- **Printed format of RTV** [text] = RTV-yyyy-nnnn → NOWHERE
+- **Printed format of ADJ** [text] = ADJ-yyyy-nnnn → NOWHERE
+- **Month close day *** [number] = 5 → cost-control-setup:1

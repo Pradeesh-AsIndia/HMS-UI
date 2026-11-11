@@ -1,0 +1,9 @@
+# AC demo data – General Ledger (2026-11-03)
+Business date Thu 22 Oct 2026; financial year 2026-27; October open, April – September locked (September on 06-10-2026); 2025-26 closed 18-05-2026. Financial Controller Lakshmi Iyer, accountant Priya Menon, income auditor Joseph Mathew, GM Vikram Nair. Source: `../live screens_ARCHIVE/ac-builders-2026-11-03/ac_data.py` (every figure is computed there).
+
+- **Journals:** 94 automatic (AJ/26-27/01451 …): FD night audit 01 – 20 Oct posted, 21 Oct waiting in FD-37 (₹7,68,495.10); outlets day close every day (19-10 first run reversed – check 4618 reopened); banquets EVT-0150 / EVT-0151; FN receipts, settlements, payments, salaries, TDS, PF / ESI, GSTR-3B, bills passed; BIL-2026-00539 error (closed period).
+- **Suspense 2999:** 19 postings, ₹1,22,680.00 Cr – BARF 14 (₹33,230.00), CAKE 3 (₹7,350.00), GALA 1 (₹84,000.00), EN-2026-0119 without a department (₹1,900.00 Dr).
+- **Vouchers:** 22 (JV / PV / RV / CV/26-27) – Draft 5, Pending approval 2 (PV/26-27/00211 ₹1,18,000, JV/26-27/00183 ₹46,800), Posted 13, Reversed 1 (JV/26-27/00179 by JV/26-27/00180), Rejected 1 (JV/26-27/00178). Next numbers JV/00187, PV/00213, RV/00419, CV/00097.
+- **Trial balance (01 – 22 Oct):** debits = credits ₹4,83,91,793.00; profit April – 22 Oct before the month-end entries ₹4,90,11,409.26.
+- **Balances 22-10:** cash 1101 ₹2,18,400.00 Dr, 1102 ₹1,50,000.00 Dr, 1103 ₹60,000.00 Dr; HDFC 1201 ₹48,12,470.00 Dr (book); Federal 1202 ₹10,55,320.00 Dr; debtors 1401 ₹40,55,233.00 Dr; creditors 2201 ₹13,59,613.00 Cr.
+- **Fixed assets:** 33 (FA-xxxx, MT links AS-ENG-002 … 024, AS-LDY-001 / 004); cost in use ₹58,03,97,000.00; October depreciation ₹13,10,150.00 not yet run; FA-1172 dishwasher disposed 09-10 (scrap ₹14,500, loss ₹27,196.00); FA-0861 DG set 3 out of service.

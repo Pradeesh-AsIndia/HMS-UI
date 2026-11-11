@@ -1,0 +1,172 @@
+DEAD  RSS-02   Total rooms                                    -> rs-01                              /\b92\b/
+DEAD  RSS-02   Official classification                        -> rs-11                              /classification|5 star|five.star/
+DEAD  RSS-02   Nearest airport                                -> rs-11                              /Cochin International|COK\b/
+DEAD  RSS-02   Nearest airport                                -> fd-30                              /Cochin International|COK\b/
+DEAD  RSS-02   Transfer time                                  -> fd-30                              /transfer time|\d+ ?min/
+DEAD  RSS-02   Transfer time                                  -> rs-11                              /transfer time|\d+ ?min/
+DEAD  RSS-02   Arrival directions                             -> rs-11                              /direction|how to reach/
+DEAD  RSS-02   Arrival directions                             -> fd-o10                             /direction|how to reach/
+DEAD  RSS-02   Primary / additional language                  -> rs-18                              /language|malayalam/
+DEAD  RSS-02   Primary / additional language                  -> rs-02                              /language|malayalam/
+DEAD  RSS-02   Primary / additional language                  -> fd-38                              /language|malayalam/
+DEAD  RSS-02   Minimum check-in age                           -> fd-04                              /\b18\b.{0,40}(age|years)|(age|years).{0,40}\b18\b|/
+DEAD  RSS-02   Smoking policy                                 -> rs-11                              /smok/
+DEAD  RSS-02   Pet policy                                     -> fd-o01                             /\bpets?\b/
+DEAD  RSS-02   Parking and EV                                 -> fd-o01                             /parking|vehicle/
+DEAD  RSS-02   Parking and EV                                 -> rs-11                              /parking|vehicle/
+DEAD  RSS-02   Guest internet                                 -> rs-11                              /wi-?fi|internet/
+DEAD  RSS-02   Guest internet                                 -> fd-o01                             /wi-?fi|internet/
+DEAD  RSS-02   Accessibility                                  -> rs-05                              /accessib/
+DEAD  RSS-02   Accessibility                                  -> rs-18                              /accessib/
+DEAD  RSS-02   Privacy notice                                 -> rs-11                              /privacy/
+DEAD  RSS-03   Maximum occupancy                              -> rs-08                              /max(imum)? (occupancy|guests|adults)|up to \d (gue/
+DEAD  RSS-03   Maximum occupancy                              -> fd-04                              /max(imum)? (occupancy|guests|adults)|up to \d (gue/
+DEAD  RSS-03   Extra bed allowed                              -> rs-08                              /extra bed/
+DEAD  RSS-03   Extra bed allowed                              -> fd-03                              /extra bed/
+DEAD  RSS-03   Extra bed allowed                              -> hk-03                              /extra bed/
+DEAD  RSS-03   Accessible type                                -> rs-05                              /accessib/
+DEAD  RSS-03   Connecting possible                            -> fd-09                              /connecting|adjoin/
+DEAD  RSS-03   Minimum guests                                 -> rs-05                              /minimum guests|at least 1 (guest|adult)/
+DEAD  RSS-04   Connecting room                                -> fd-09                              /connecting/
+DEAD  RSS-04   Door lock ID                                   -> fd-03                              /LK-\d|lock id|door lock/
+DEAD  RSS-04   Door lock ID                                   -> hk-03                              /LK-\d|lock id|door lock/
+DEAD  RSS-05   Meal plan code and name                        -> fd-08                              /\bCP\b|\bMAP\b/
+DEAD  RSS-05   Service times                                  -> rs-11                              /06:30|7:00|service time|breakfast.{0,20}\d\d:\d\d/
+DEAD  RSS-07   Extra adult / extra child charge               -> rs-05                              /extra adult/
+DEAD  RSS-07   Extra adult / extra child charge               -> rs-08                              /extra adult/
+DEAD  RSS-07   Extra adult / extra child charge               -> fd-03                              /extra adult/
+DEAD  RSS-07   Inclusions                                     -> rs-11                              /inclusion|includes|included/
+DEAD  RSS-07   Promo code                                     -> rs-05                              /promo/
+DEAD  RSS-07   Book at least / at most days ahead             -> rs-05                              /days ahead|book at least|advance purchase/
+DEAD  RSS-07   Minimum stay of plan                           -> rs-05                              /min(imum)? stay/
+DEAD  RSS-07   Package inclusions (daily Ayurveda)            -> rs-24                              /Ayurveda/
+DEAD  RSS-07   Package inclusions (daily Ayurveda)            -> rs-11                              /Ayurveda/
+DEAD  RSS-08   Rate of each date when extending               -> fd-10                              /rate of each date|rate for each|loaded rate|season/
+DEAD  RSS-09   Season name                                    -> rs-04                              /season/
+DEAD  RSS-09   Season name                                    -> rss-08                             /season/
+DEAD  RSS-09   Season price change                            -> rss-08                             /season|\+35|peak/
+DEAD  RSS-09   Season price change                            -> rv-06                              /season|\+35|peak/
+DEAD  RSS-09   Special date name                              -> rs-04                              /Diwali|Christmas|New Year|Onam|event/
+DEAD  RSS-09   Special date name                              -> rss-08                             /Diwali|Christmas|New Year|Onam|event/
+DEAD  RSS-09   Special date name                              -> rv-03                              /Diwali|Christmas|New Year|Onam|event/
+DEAD  RSS-09   Special date minimum stay                      -> rs-05                              /min(imum)? stay/
+DEAD  RSS-10   Min / max stay                                 -> rs-04                              /min(imum)? stay/
+DEAD  RSS-10   Min / max stay                                 -> rs-05                              /min(imum)? stay/
+DEAD  RSS-10   Min / max stay                                 -> rs-08                              /min(imum)? stay/
+DEAD  RSS-10   Closed to arrival                              -> rs-04                              /closed to arrival|\bCTA\b/
+DEAD  RSS-10   Closed to arrival                              -> rs-05                              /closed to arrival|\bCTA\b/
+DEAD  RSS-10   Closed to departure                            -> rs-04                              /closed to departure|\bCTD\b/
+DEAD  RSS-10   Closed to departure                            -> rs-05                              /closed to departure|\bCTD\b/
+DEAD  RSS-10   Stop-sell                                      -> rs-04                              /stop.?sell/
+DEAD  RSS-10   Stop-sell                                      -> rs-05                              /stop.?sell/
+DEAD  RSS-10   Stop-sell                                      -> rss-08                             /stop.?sell/
+DEAD  RSS-11   Rooms held back / allotment                    -> rs-04                              /held back|allotment|hold back/
+DEAD  RSS-11   Rooms held back / allotment                    -> rv-07                              /held back|allotment|hold back/
+DEAD  RSS-11   Group blocks deduct                            -> rs-04                              /group block|block/
+DEAD  RSS-12   Policy name + text to guest                    -> rs-07                              /Free cancellation|cancellation policy/
+DEAD  RSS-12   Deadline counted from                          -> rs-05                              /deadline|free until|before arrival/
+DEAD  RSS-12   Late-arrival exception                         -> fd-02                              /late.arrival/
+DEAD  RSS-13   If not paid (alert, release, cancel)           -> rs-10                              /not paid|unpaid|overdue|release/
+DEAD  RSS-14   Children stay free up to age                   -> rs-08                              /(age|under|up to) ?11|11 (and under|years)|≤ ?11/
+DEAD  RSS-14   Children stay free up to age                   -> rs-14                              /(age|under|up to) ?11|11 (and under|years)|≤ ?11/
+DEAD  RSS-14   Children stay free up to age                   -> fd-04                              /(age|under|up to) ?11|11 (and under|years)|≤ ?11/
+DEAD  RSS-14   Children stay free up to age                   -> rs-11                              /(age|under|up to) ?11|11 (and under|years)|≤ ?11/
+DEAD  RSS-14   Extra bed charge                               -> rs-08                              /extra bed/
+DEAD  RSS-14   Extra bed charge                               -> fd-03                              /extra bed/
+DEAD  RSS-14   Extra bed charge                               -> rs-11                              /extra bed/
+DEAD  RSS-14   Extra beds per room                            -> rs-05                              /extra beds?.{0,30}max|max.{0,30}extra bed|1 extra /
+DEAD  RSS-14   Booking horizon                                -> rs-05                              /horizon|365/
+DEAD  RSS-14   Longest stay                                   -> rs-05                              /longest stay|max(imum)? (stay|nights)|30 nights/
+DEAD  RSS-14   Longest stay                                   -> rs-08                              /longest stay|max(imum)? (stay|nights)|30 nights/
+DEAD  RSS-14   Longest stay                                   -> fd-10                              /longest stay|max(imum)? (stay|nights)|30 nights/
+DEAD  RSS-14   Weekend uplift                                 -> rs-05                              /weekend|fri / sat/
+DEAD  RSS-14   Late arrival hold                              -> fd-02                              /late.arrival|hold/
+DEAD  RSS-14   Day-use rooms                                  -> rs-05                              /day.use/
+DEAD  RSS-14   Day-use rooms                                  -> fd-04                              /day.use/
+DEAD  RSS-15   Segment                                        -> rs-14                              /segment/
+DEAD  RSS-15   Segment                                        -> fd-07                              /segment/
+DEAD  RSS-15   Who collects the payment                       -> rs-23                              /collect/
+DEAD  RSS-17   Add-on name, price                             -> rs-08                              /airport transfer/
+DEAD  RSS-17   Add-on name, price                             -> rs-24                              /airport transfer/
+DEAD  RSS-17   Add-on name, price                             -> fd-03                              /airport transfer/
+DEAD  RSS-17   Add-on name, price                             -> fd-04                              /airport transfer/
+DEAD  RSS-17   Add-on name, price                             -> rs-14                              /airport transfer/
+DEAD  RSS-17   Add-on name, price                             -> rs-11                              /airport transfer/
+DEAD  RSS-17   Charged basis                                  -> rs-24                              /per (person|night|stay|item)/
+DEAD  RSS-17   Department                                     -> rs-24                              /department/
+DEAD  RSS-17   Posts to the bill                              -> rs-24                              /post/
+DEAD  RSS-17   Needs advance booking by                       -> rs-24                              /advance booking|hours (before|notice)|book.{0,20}h/
+DEAD  RSS-17   Maximum per day                                -> rs-24                              /max(imum)? per day|per day/
+DEAD  RSS-17   Maximum per day                                -> rs-05                              /max(imum)? per day|per day/
+DEAD  RSS-17   Package                                        -> rs-05                              /package|retreat/
+DEAD  RSS-17   Package                                        -> rs-07                              /package|retreat/
+DEAD  RSS-18   Title                                          -> rs-02                              /title/
+DEAD  RSS-18   Country + dial code                            -> rs-02                              /country|nationality/
+DEAD  RSS-19   Special request                                -> rs-24                              /special request|airport pickup|flowers/
+DEAD  RSS-19   Department notified                            -> rs-24                              /department|housekeeping/
+DEAD  RSS-20   No-show reason                                 -> rs-13                              /guest did not arrive/
+DEAD  RSS-20   Discount reason                                -> rs-08                              /loyal guest/
+DEAD  RSS-20   Discount reason                                -> fd-07                              /loyal guest/
+DEAD  RSS-20   Rate change reason                             -> rs-08                              /rate correction/
+DEAD  RSS-20   Rate change reason                             -> fd-07                              /rate correction/
+DEAD  RSS-20   Upgrade reason                                 -> rs-25                              /vip upgrade|room type oversold/
+DEAD  RSS-20   Refund reason                                  -> rs-12                              /excess payment/
+DEAD  RSS-20   Overbooking reason                             -> rs-05                              /re-accommodate/
+DEAD  RSS-21   Cancellation template                          -> rs-12                              /CANCEL-EMAIL|cancellation (email|letter|message|co/
+DEAD  RSS-21   Advance reminder                               -> rs-10                              /reminder/
+DEAD  RSS-21   Pre-arrival template                           -> fd-o10                             /pre-arrival/
+DEAD  RSS-21   Language                                       -> fd-38                              /language|malayalam/
+DEAD  RSS-22   Refund number RF-                              -> rs-12                              /RF-\d/
+DEAD  RSS-22   Quote number QT-                               -> rs-03                              /QT-/
+DEAD  RSS-22   Quote number QT-                               -> rs-02                              /QT-/
+DEAD  RSS-23   Payment mode                                   -> fd-15                              /UPI/
+DEAD  RSS-23   Currency + rate                                -> rs-10                              /USD/
+DEAD  RSS-25   Own limit                                      -> rs-08                              /limit/
+DEAD  RSS-26   Pricing rule threshold, change                 -> rss-08                             /pricing rule|occupancy.{0,40}%/
+DEAD  FDS-04   Day-use window                                 -> fd-04                              /day.use/
+DEAD  FDS-04   Max guests per room enforced                   -> fd-04                              /max(imum)? (guests|occupancy|adults)|up to \d/
+DEAD  FDS-04   Incidental deposit                             -> fd-04                              /incidental/
+DEAD  FDS-04   Post-stay charges                              -> fd-34                              /post-stay|late charge/
+DEAD  FDS-05   Guest photo                                    -> fd-o01                             /photo/
+DEAD  FDS-06   ID types                                       -> fd-04                              /aadhaar|passport/
+DEAD  FDS-10   Bill windows                                   -> fd-o02                             /window/
+DEAD  FDS-11   Terms and declaration                          -> fd-o03                             /declar|terms/
+DEAD  FDS-12   Card last 4 digits                             -> rs-10                              /last 4/
+DEAD  FDS-13   Counters                                       -> fd-o17                             /counter|Front Desk 1/
+DEAD  FDS-13   Opening float                                  -> fn-08                              /float/
+DEAD  FDS-15   Mobile key                                     -> fd-03                              /mobile key/
+DEAD  FDS-16   Devices (scanner, printer)                     -> fd-04                              /scan/
+DEAD  FDS-21   Outlets and timings                            -> fd-01                              /Travancore/
+DEAD  FDS-21   Wi-Fi network                                  -> fd-01                              /wi-?fi/
+DEAD  FDS-21   Local information                              -> fd-01                              /local|tour|attraction/
+DEAD  FDS-21   Emergency contacts                             -> fd-01                              /contact|extension|ext\./
+DEAD  FDS-28   Online check-in                                -> rs-11                              /online check-in/
+DEAD  HKS-02   Pickup status                                  -> fd-06                              /pickup/
+DEAD  LFS-02   Categories                                     -> fd-23                              /electronics|jewellery|mobile/
+DEAD  MTS-04   Labour rate                                    -> mt-o01                             /labou?r/
+DEAD  RTS-02   Outlets                                        -> rt-11                              /Travancore|\bTRV\b/
+DEAD  RTS-02   Outlets                                        -> cc-03                              /Travancore|\bTRV\b/
+DEAD  RTS-02   Licence no                                     -> rt-o02                             /FSSAI|licen[cs]e/
+DEAD  RTS-03   Recipe link                                    -> cc-02                              /REC-/
+DEAD  RTS-04   Modifiers                                      -> kt-02                              /spice|modifier|medium/
+DEAD  RTS-04   Modifiers                                      -> rt-o01                             /spice|modifier|medium/
+DEAD  RTS-09   Tips                                           -> rt-10                              /tip/
+DEAD  RTS-10   Invoice series                                 -> rt-10                              /TRV/|TRV-|INV|invoice|bill no/
+DEAD  RTS-10   Opening float                                  -> fn-08                              /float/
+DEAD  BQS-02   Muhurtham / weekend day type                   -> bq-03                              /muhurtham|weekend/
+DEAD  BQS-04   Outside vendor fee                             -> bq-08                              /vendor/
+DEAD  PRS-01   Vendor GSTIN                                   -> fn-05                              /GSTIN/
+DEAD  PRS-01   MSME                                           -> fn-09                              /MSME/
+DEAD  STS-01   HSN + tax                                      -> st-o01                             /HSN/
+DEAD  STS-01   HSN + tax                                      -> tx-03                              /HSN/
+DEAD  FNS-03   Warn / block                                   -> fd-17                              /hold|block|warn/
+DEAD  FNS-05   Series                                         -> fn-06                              /RCT-|PAY-|series/
+DEAD  TXS-01   GST registrations                              -> tx-02                              /32AACCE1226H1Z9/
+DEAD  TXS-03   HSN / SAC                                      -> st-o01                             /HSN|SAC|996/
+DEAD  HRS-04   Tax regime                                     -> hr-11                              /regime/
+DEAD  HRS-06   Holidays                                       -> hr-05                              /holiday|diwali|onam/
+DEAD  HRS-06   Holidays                                       -> hr-06                              /holiday|diwali|onam/
+DEAD  HRS-06   Holidays                                       -> hr-11                              /holiday|diwali|onam/
+DEAD  RVS-06   Group wash                                     -> rv-10                              /wash/
+DEAD  LG-04    Roles                                          -> lg-05                              /front office manager|general manager/
+1614 checks, 171 dead ends

@@ -1,0 +1,540 @@
+HOTEL PMS / HMS
+
+MIS & Budgeting Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      MIS & Budgeting Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   MSS (setup for MS)
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                            MIS & Budgeting Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Structure version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up MIS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    MSS-01 Statement Lines & Mapping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    MSS-02 Budget Templates & Drivers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    MSS-03 Allocations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MSS-04 Calendar, Thresholds & Ratios . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MSS-05 MIS Pack Template . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 14
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+                                                                                         Page 2 of 14
+                                                             MIS & Budgeting Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the MIS & Budgeting Setup module: statement line structure (USALI summary
+operating statement and departmental schedules) and GL account mapping, budget templates and
+drivers, allocation rules, budget calendar and approvers, variance thresholds, ratio definitions and the
+MIS pack template.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                         Out of scope (other modules, interfaces only)
+                                                             Chart of accounts (General Ledger Setup)
+ In scope (MIS & Budgeting Setup)
+ Statement structures and GL mapping (USALI 12th
+ edition aligned)
+ Budget templates per department, drivers and default
+ methods
+ Allocation rules (if undistributed costs are allocated for
+ internal views)
+ Budget calendar and approval chain
+ Variance thresholds
+ Ratio definitions
+ MIS pack template and recipients
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     MSS-nn main screens; MSS-nn-n sub-screens (tabs, steps, panels); MSS-Pnn pop-up windows;
+                MSS-Xnn background (off-screen) processes; MSS-Rnn reports; MSS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                  Typical person                         Main use of the module
+                                                             All settings
+Financial Controller  Finance head                           Approve pack template and calendar
+
+GM / Owner            Management
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+                                             Page 3 of 14
+                                                 MIS & Budgeting Setup - Functional Specification
+
+Module                What is shared
+                      Uses all settings.
+MIS & Budgeting (MS)  Accounts and USALI lines.
+
+General Ledger Setup
+(ACS)
+
+                      Page 4 of 14
+                                                        MIS & Budgeting Setup - Functional Specification
+
+2. Screen Inventory
+
+The MIS & Budgeting Setup has 5 main screens, 0 sub-screens, 0 pop-up windows, 1 background
+processes and 0 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type        Purpose                                Opened from
+MSS-01                        Setup list  Statement structures.                  Menu
+        Statement Lines &
+MSS-02  Mapping               Setup list  Templates per department.              Menu
+
+MSS-03  Budget Templates &    Setup list  Internal allocation rules (optional).  Menu
+MSS-04  Drivers               Setup list  Budget calendar and thresholds.        Menu
+
+MSS-05  Allocations           Setup list  Pack contents and recipients.          Menu
+
+        Calendar, Thresholds
+        & Ratios
+
+        MIS Pack Template
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when   What it does
+
+MSS-X01 Mapping check         Daily       Lists GL accounts not mapped to a statement line
+
+                                          Page 5 of 14
+                                                                                                                            MIS & Budgeting Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the MIS & Budgeting Setup connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                              Figure 1. MIS & Budgeting Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item         Screen      Sub-items
+
+Statement Lines   MSS-01      Structures and mapping
+
+Budget Templates  MSS-02      Templates and drivers
+
+Allocations       MSS-03      Allocation rules
+
+Calendar & Thresholds MSS-04  Calendar, approvers, thresholds, ratios
+
+MIS Pack          MSS-05      Pack template
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                              Page 6 of 14
+                                                    MIS & Budgeting Setup - Functional Specification
+
+4. Workflows
+
+4.1 Structure version
+
+                       Figure 2. Structure version
+
+Status      Meaning                                 Set by  Can move to
+Draft       Edited                                  FC      Active
+Active      In use                                  FC      Superseded
+Superseded  Replaced                                FC      --
+
+4.2 Setting up MIS
+
+1. Statement lines are loaded from the USALI template and mapped to GL accounts (MSS-01); unmapped
+     list must be empty.
+
+2. Budget templates and drivers are set per department (MSS-02); allocations if wanted (MSS-03).
+3. Calendar, thresholds, ratios and the pack template are agreed with the GM and owner (MSS-04,
+
+     MSS-05).
+
+Screen path: ACS  MSS-01  MSS-02  MSS-03  MSS-04  MSS-05
+
+                       Page 7 of 14
+                                                                 MIS & Budgeting Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+MSS-01 Statement Lines & Mapping
+
+Type               Setup list
+Purpose            Statement structures.
+Used by            Financial Controller
+Opened from        Menu: Statement Lines
+
+Field                  Type        Req    Rules / validation                            Default / source
+Statement              Dropdown    .                                                    --
+                                          Summary operating statement, Rooms, F&B,
+Line                               M      Other operated, Executive lounge (if any),    --
+GL accounts / groups                      A&G, Information & telecom systems, S&M,      --
+Unmapped accounts      Text        M      POM, Utilities, Management fees,              --
+                                          Non-operating, Balance sheet, Cash flow
+                       Multi-selec M      --
+                       t                  From ACS
+
+                       Display     A      Must be empty
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                     Goes to
+                                                                                        --
+Add                    Adds a row                                                       --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              Shows: Unmapped accounts
+
+Writes             Saves: Statement; Line; GL accounts / groups
+
+Sends to           --
+
+MSS-02 Budget Templates & Drivers
+
+Type               Setup list
+Purpose            Templates per department.
+Used by            Financial Controller
+Opened from        Menu: Budget Templates
+
+Field                  Type        Req    Rules / validation                            Default / source
+                                   .
+Department             Lookup             --                                            --
+Lines and default      Grid        M      Driver (per occupied room, per cover, % of    --
+method                                    revenue, headcount × cost), fixed, last year
+                                   M      + %
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                     Goes to
+                                                                                        --
+Add                    Adds a row                                                       --
+
+Save                   Saves
+
+                                              Page 8 of 14
+                                                                MIS & Budgeting Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Department; Lines and default method
+
+Sends to         --
+
+MSS-03 Allocations
+
+Type             Setup list
+Purpose          Internal allocation rules (optional).
+Used by          Financial Controller
+Opened from      Menu: Allocations
+
+Field                  Type        Req  Rules / validation                               Default / source
+                                   .                                                     --
+Cost / basis / target  Grid             e.g. utilities by area or revenue; laundry cost
+departments                        O    to rooms and F&B by pieces
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                      Goes to
+                                                                                         --
+Add                    Adds a row                                                        --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Cost / basis / target departments
+
+Sends to         --
+
+MSS-04 Calendar, Thresholds & Ratios
+
+Type             Setup list
+Purpose          Budget calendar and thresholds.
+Used by          Financial Controller
+Opened from      Menu: Calendar & Thresholds
+
+Field                  Type        Req  Rules / validation                               Default / source
+                                   .
+Budget calendar        Grid        M    Milestones and dates                             --
+Approvers              Grid        M    GM, Owner                                        --
+Variance threshold     Number +    M    % and amount                                     5% and 50,000
+                       Currency
+Ratios                 Grid        M    Name, formula, unit                              GOP %, GOPPAR,
+                                                                                         flow-through, payroll
+Buttons and options (action flow)                                                        %, cost %, CPOR
+
+Button / option        What happens                                                           Goes to
+                                                                                              --
+Add                    Adds a row                                                             --
+
+Save                   Saves
+
+                                                  Page 9 of 14
+                                                                 MIS & Budgeting Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Budget calendar; Approvers; Variance threshold; Ratios
+
+Sends to         --
+
+MSS-05 MIS Pack Template
+
+Type             Setup list
+Purpose          Pack contents and recipients.
+Used by          Financial Controller, GM
+Opened from      Menu: MIS Pack
+
+Field                Type         Req  Rules / validation                       Default / source
+Sections                          .    --                                       Standard
+Branding             Checklist    M    --                                       --
+Recipients           + order           Owner list                               --
+Due day              File         O    --                                       10
+                     Multi-selec  M
+                     t                                                               Goes to
+                     Number       M                                                  --
+                                                                                     --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Sections; Branding; Recipients; Due day
+
+Sends to         --
+
+                                                Page 10 of 14
+                                                            MIS & Budgeting Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 3. MIS & Budgeting Setup data flow with other modules
+
+From             To               Data passed                                  When
+                                  Accounts                                     On change
+General Ledger   MIS & Budgeting
+Setup            Setup            Structures, templates, thresholds, pack      On save
+
+MIS & Budgeting  MIS & Budgeting
+Setup
+
+Event            Data written                               Who uses it
+Mapping saved    Structure                                  MS
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+StatementLine / BudgetTemplate / AllocationRule / Ratio / PackTemplate
+
+MIS masters.
+
+Field            Type             Notes
+
+StatementLine    record           statement, line, order, accounts
+
+BudgetTemplate   record           department, lines (json)
+
+Ratio            record           name, formula, unit
+
+                                  Page 11 of 14
+                                    MIS & Budgeting Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every income and expense account must map to one statement line.
+
+8. Notifications and Messages
+
+Trigger            Who is notified                                       Channel
+Unmapped account   FC                                                    In-app
+
+                   Page 12 of 14
+                                                           MIS & Budgeting Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                  Fin. Ctrl           GM                    Owner
+Statement lines
+Templates, allocations                                        R                     R
+Calendar, thresholds                                          R                     --
+Pack template                                            Approve                    R
+                                                         Approve                    R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Owner's required format; budget calendar.
+
+                                            Page 13 of 14
+                                                        MIS & Budgeting Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                   Where it comes from              How it is covered here
+P&L, budget vs actual  Presentation slide 15            MS uses MSS
+
+USALI 12th edition     USALI references                 MSS-01 template
+
+13.1 Research sources
+
+· TRG - USALI fundamentals - https://blog.trginternational.com/usali-hotel-report-accounting-guide
+
+                                         Page 14 of 14
+

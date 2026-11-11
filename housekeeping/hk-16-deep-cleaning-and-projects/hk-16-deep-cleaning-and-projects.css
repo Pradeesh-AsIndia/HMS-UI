@@ -1,6 +1,6 @@
 /* hk-16-deep-cleaning-and-projects.css: Deep Cleaning & Projects – hero with a 7-day occupancy forecast strip,
    status views, jobs table (overdue in red), room projects with progress, selection bar, HK-P14 date cards, mark-done
-   pop-up. Shared patterns (.hkh, .hv, .pm, .pr) are in css/aviv/housekeeping.css. */
+   pop-up. Shared patterns (.hkh, .hv, .pm, .pr) are in css/zeno/housekeeping.css. */
 .dw {
   display: grid;
   gap: 16px;
@@ -162,7 +162,7 @@
   border-radius: 14px;
   background: var(--em-900);
   color: #fff;
-  box-shadow: 0 18px 40px -16px rgb(6 28 22 / 0.7);
+  box-shadow: 0 18px 40px -16px rgb(var(--em-950-rgb, 6 28 22) / 0.7);
 }
 
 .dw:has(.rt__sel:checked) .dc-bulk {
@@ -240,12 +240,48 @@
 .dw:has(#dv-inprogress:checked) .dj:not(.is-inprogress) { display: none; }
 .dw:has(#dv-done:checked) .dj:not(.is-done) { display: none; }
 .dw:has(#dv-skipped:checked) .dj:not(.is-skipped) { display: none; }
-.dw:has(#dv-all:checked) .hv__v[for="dv-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-due:checked) .hv__v[for="dv-due"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-planned:checked) .hv__v[for="dv-planned"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-inprogress:checked) .hv__v[for="dv-inprogress"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-done:checked) .hv__v[for="dv-done"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-skipped:checked) .hv__v[for="dv-skipped"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.dw:has(#dv-all:checked) .hv__v[for="dv-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-due:checked) .hv__v[for="dv-due"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-planned:checked) .hv__v[for="dv-planned"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-inprogress:checked) .hv__v[for="dv-inprogress"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-done:checked) .hv__v[for="dv-done"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-skipped:checked) .hv__v[for="dv-skipped"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 #dc-done:has(#dc-DC-1041:target) :is(.pr--DC-1041, .pb--DC-1041) { display: flex; }
 body:has(#done-DC-1041:target) #DC-1041 > td { background: var(--ok-bg); }
 body:has(#done-DC-1041:target) #DC-1041 .dj-now { display: flex; }

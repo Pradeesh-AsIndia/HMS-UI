@@ -1,0 +1,322 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+System & Audit Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   SY
+Module group:  Super Admin
+Application:   Hotel PMS web application
+                                                           Screen Inventory & Flows · System & Audit Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the System & Audit Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the System & Audit Module Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance            Main       Sub-scre  Pop-up   Off-screen                    Outputs &  Total
+                             screens    ens       windows  processes                     reports    23
+ Module
+                             8          3         0        5                             7
+ System & Audit Module (SY)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           SY-01
+Main screen      A full page opened from the menu or another screen. Has its own address   SY-01-1
+                 in the web app.                                                           SY-P01
+                                                                                           SY-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  SY-O01 / SY-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+SY               System & Audit Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                        Page 2 of 11
+                                                                                                                         Screen Inventory & Flows · System & Audit Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the System & Audit Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                            When
+                         Audit events                                           Every action
+All modules  System &    Login events                                           Live
+Audit
+                         Retention actions, announcements                       Nightly / on publish
+User & Access            Audit data for reports                                 Live
+Management  System &
+Audit                                                      Who uses it
+                                                           Auditors
+System & Audit  All                                        Admin
+modules                                                    DPO
+
+System & Audit 
+Analytics & Reports
+
+Events and the data they write
+
+Event             Data written
+
+Audited action    Audit record
+
+Backup failed     Alert
+
+Data request due  Alert
+
+                                Page 3 of 11
+                                                          Screen Inventory & Flows · System & Audit Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who      What happens                Data written  Next
+1     SY-X01         System   Audit records               Log           SY-02
+2     SY-02          Auditor  Search                      Extract       --
+3     SY-04          DPO      Data requests               Response      SY-X02
+4     SY-05 / SY-06  Admin    Backups, jobs               Logs          SY-01
+
+                              Page 4 of 11
+                                                                                                                         Screen Inventory & Flows · System & Audit Module
+
+SECTION 3
+
+System & Audit Module - screen flow
+
+8 main screens · 3 sub-screens · 0 pop-up windows · 5 off-screen processes · 7 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Data request
+
+Status     Meaning                                Set by  Can move to
+Received   Logged                                 DPO     Verified
+Verified   Identity checked                       DPO     Fulfilled, Rejected
+Fulfilled  Done within time                       DPO     Closed
+Rejected   Not possible (legal hold) with reason  DPO     Closed
+Closed     Ended                                  DPO     --
+
+           Page 5 of 11
+                                                   Screen Inventory & Flows · System & Audit Module
+
+Workflows                   Screen path
+                            SY-04  SY-O02  SY-X02
+ Workflow
+
+ Guest asks to erase their
+ data
+
+Guest asks to erase their data
+
+                                Page 6 of 11
+                                                              Screen Inventory & Flows · System & Audit Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                       Writes                           Sends to
+SY-01 System          Shows: Services; Jobs;      Nothing (view only)              SY-05, SY-06, SY-07, SY-04
+Dashboard             Storage; Backups; Licence;
+                      Privacy                     Nothing (view only)              --
+SY-02 Audit Log       Shows: Lines
+Search                                            Saves: Data type; Retention;     --
+SY-03 Retention       --                          Basis; After retention
+Schedules                                         Saves: Request; Incident         SY-O02, SY-04-1, SY-04-2,
+SY-04 Privacy Centre  Shows: Consent records                                       SY-04-3
+                                                  Saves: Restore tests             --
+SY-05 Backups         Shows: Schedule; Results    Nothing (view only)              --
+                      Shows: Job
+SY-06 Scheduled                                   Saves: Maintenance               SY-08
+Jobs                  Shows: Licence; Version;    windows                          --
+                      Release notes
+SY-07 Licence &       --                          Saves: Message / audience
+Releases                                          (roles, properties) / from / to
+                                                  / type (banner, login pop-up)
+SY-08
+Announcements
+
+                                                Page 7 of 11
+                                                                                                                         Screen Inventory & Flows · System & Audit Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+SY-01 System Dashboard
+
+Button / option  What happens                                 Goes to
+Tile click       Opens SY-05, SY-06, SY-07 or SY-04           SY-05 Backups, SY-06
+                                                              Scheduled Jobs, SY-07 Licence
+SY-02 Audit Log Search                                        & Releases, SY-04 Privacy
+                                                              Centre
+Button / option  What happens
+                                                              Goes to
+Open record      Opens the record in its module (permission)  stays on screen
+                                                              stays on screen
+Export           PDF / Excel (logged)                         stays on screen
+
+Record history   Shows all changes of one record in order     Goes to
+                                                              stays on screen
+SY-03 Retention Schedules                                     stays on screen
+
+Button / option  What happens
+
+Save             Saves with approval
+
+Run preview      Shows what would be removed at next run
+
+                                       Page 8 of 11
+                                                            Screen Inventory & Flows · System & Audit Module
+
+SY-04 Privacy Centre
+
+Button / option        What happens                                           Goes to
+Fulfil access request                                                         SY-O02 Data access report
+Erase / anonymise      Generates a data report of the person across modules   stays on screen
+Record breach          (SY-O02)                                               stays on screen
+
+                       Erases or anonymises where no legal retention applies
+                       (approval); legal records kept with restriction
+
+                       Opens a breach record and alerts management
+
+SY-05 Backups
+
+Button / option        What happens                                           Goes to
+Record restore test    Adds a test result                                     stays on screen
+Download backup        Super Administrator with GM approval (logged)          stays on screen
+
+SY-06 Scheduled Jobs
+
+Button / option        What happens                                           Goes to
+Run now                Runs a job manually (where allowed)                    stays on screen
+Pause / resume         Pauses a job (not night audit)                         stays on screen
+View log               Shows run output                                       stays on screen
+
+                       Page 9 of 11
+                                                         Screen Inventory & Flows · System & Audit Module
+
+SY-07 Licence & Releases
+
+Button / option  What happens                            Goes to
+                 Sets a window and announcement (SY-08)  SY-08 Announcements
+Schedule
+maintenance
+
+SY-08 Announcements
+
+Button / option  What happens                            Goes to
+Publish          Shows to the audience                   stays on screen
+
+                                        Page 10 of 11
+                                                                        Screen Inventory & Flows · System & Audit Module
+
+SECTION 6
+
+Full lists
+
+Main screens (8)
+
+Code     Screen              Purpose                                    Opened from        Leads to
+                             Health of the system.                      Menu: Dashboard    SY-05, SY-06, SY-07,
+SY-01    System Dashboard                                                                  SY-04
+                                                                                           --
+SY-02    Audit Log Search    Search every audited action across         Menu: Audit Log
+SY-03                        modules.                                                      --
+SY-04    Retention           How long each kind of data is kept and     Menu: Retention
+SY-05    Schedules           what happens after.                                           SY-O02, SY-04-1,
+SY-06    Privacy Centre      Consents, data requests and breach         Menu: Privacy;     SY-04-2, SY-04-3
+SY-07                        register.                                  SY-01              --
+SY-08    Backups             Backup schedule, results and restore       Menu: Backups;
+                             tests.                                     SY-01              --
+         Scheduled Jobs      All automatic jobs and their run history.  Menu: Jobs; SY-01  SY-08
+         Licence &           Licence, version and maintenance.          Menu: Licence &
+         Releases                                                       Releases; SY-01    --
+         Announcements       Messages shown to users on login or as     Menu:
+                             banners.                                   Announcements;
+                                                                        SY-07
+
+Sub-screens - tabs, steps, sections, panels (3)
+
+Code     Sub-screen               Inside            Purpose
+
+SY-04-1  Requests tab             SY-04             Data requests
+
+SY-04-2  Consents tab             SY-04             Consent records
+
+SY-04-3  Breach register tab      SY-04             Incidents
+
+Off-screen processes (5)
+
+Code     Process              Runs when                        What it does
+                                                               Writes append-only audit records with hash chaining
+SY-X01   Audit writer         Every audited action in
+                              every module                     Deletes / anonymises / archives data past retention
+                                                               (after approval of the schedule)
+SY-X02   Retention runner     Nightly                          Backups, off-site copies, alerts on failure
+                                                               Runs all scheduled jobs; records history; alerts on
+SY-X03   Backup service       Continuous / daily               failure
+SY-X04   Job scheduler        Schedules                        Service checks; alerts
+
+SY-X05   Health monitor       Every minute
+
+Outputs and reports (7)
+
+Code     Name                 Content                                   Format / filters
+SY-O01   Audit extract        Filtered audit log                        PDF / Excel
+                                                                        PDF
+SY-O02   Data access report   One person's data across modules          PDF
+
+SY-O03   Backup and restore   --                                        Period
+                                                                        Period
+         report                                                         Period
+                                                                        Period
+SY-R01   Audit summary        Actions by type, module, user
+
+SY-R02   Privacy requests     Received, closed on time
+
+SY-R03   Job failures         --
+
+SY-R04   Backup compliance    --
+
+                                            Page 11 of 11
+

@@ -1,0 +1,399 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Stores & Inventory Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   ST
+Module group:  Department
+Application:   Hotel PMS web application
+                                                          Screen Inventory & Flows · Stores & Inventory Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Stores & Inventory Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Stores & Inventory Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance           Main     Sub-scre  Pop-up     Off-screen                     Outputs &  Total
+                            screens  ens       windows    processes                      reports    26
+ Module
+                            10       0         2          4                              10
+ Stores & Inventory Module
+ (ST)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           ST-01
+Main screen      A full page opened from the menu or another screen. Has its own address   ST-01-1
+                 in the web app.                                                           ST-P01
+                                                                                           ST-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  ST-O01 / ST-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+ST               Stores & Inventory Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                            Page 2 of 12
+                                                                                                                    Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Stores & Inventory Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                                      When
+                         POs to receive                                                   On approval
+Purchase  Stores &       Material requisitions                                            On submit
+Inventory                GRNs for bill passing, debit note requests                       On save
+
+Departments  Stores &    Issues, transfers, closing stock                                 Daily / month end
+Inventory                Inventory and consumption journal                                Month close
+                         Reorder PRs                                                      Daily
+Stores & Inventory 
+Receivables, Payables &                                              Who uses it
+Banking                                                              FN, CC
+                                                                     CC, departments
+Stores & Inventory                                                   GL
+Cost Control
+
+Stores & Inventory 
+General Ledger
+
+Stores & Inventory 
+Purchase
+
+Events and the data they write
+
+Event         Data written
+
+GRN saved     Stock in, cost
+
+Issue saved   Stock out, consumption
+
+Month closed  Journal
+
+                                      Page 3 of 12
+                                                          Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen  Who             What happens                Data written  Next
+1     ST-P01  Department      MR                          MR            ST-04
+2     ST-03   Stores          GRN                         Stock         FN
+3     ST-04   Stores          Issue                       Consumption   CC
+4     ST-07   Stores / Cost   Count                       Adjustments   ST-10
+              Ctrl
+5     ST-10   Cost Ctrl / FC  Close                       Journal       AC
+
+                              Page 4 of 12
+                                                                                                                    Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 3
+
+Stores & Inventory Module - screen flow
+
+10 main screens · 0 sub-screens · 2 pop-up windows · 4 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Material requisition
+
+Status           Meaning                          Set by     Can move to
+Draft            Prepared                         Requester  Submitted
+Submitted        Waiting HOD                      Requester  Approved, Rejected
+Approved         Ready to issue                   HOD        Part issued, Issued
+Part issued      Some items issued                Stores     Issued, Closed
+Issued / Closed  End                              --         --
+/ Rejected
+
+Workflows               Screen path
+                        PR-07  ST-03  ST-05  FN
+ Workflow               ST-P01  ST-04  CC
+ Receiving goods        ST-07  ST-10  AC
+ Requisition and issue
+ Month close
+
+                                    Page 5 of 12
+                               Screen Inventory & Flows · Stores & Inventory Module
+
+Receiving goods
+
+                 Page 6 of 12
+                                                    Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                          Writes                        Sends to
+ST-01 Stores         Shows: Deliveries due          Nothing (view only)           ST-03, ST-02, ST-06
+Dashboard            today; MRs pending issue;
+                     Below reorder level;           Nothing (view only)           ST-P01, ST-04, PR-03
+ST-02 Material       Expiring in 30 days; Slow /
+Requisitions         non-moving                     Saves: Department / cost      --
+                                                    centre / store; Required by;
+ST-P01 Material      Shows: MR no. / date /         Lines; Par-based              PR-06 status, FN bill
+Requisition          department / store / items /   GRN, stock, batches           passing, CC
+                     status                                                       ST-O02
+ST-03 Goods                                                                       ST-O03
+Received Note        --                                                           ST-P02
+ST-04 Issue
+                     PO (PR), items (STS)                                         ST-09
+ST-05 Transfers &                                                                 --
+Returns              Shows: Department / cost       Saves: MR; Lines; Received    --
+ST-06 Stock on Hand  centre                         by                            --
+                     --                             Saves: Type; From / to;       --
+ST-P02 Item Ledger                                  Lines; Debit note request
+ST-07 Physical       Shows: Store / item /          Nothing (view only)
+Verification         category / quantity / unit /
+ST-08 Stores Cash    batch / expiry / average cost  Nothing (view only)
+Book                 / value / reorder level /      Saves: Count no. / date /
+ST-09 Document       status                         store / scope; Lines; Reason
+Detail View          Shows: Movements               Saves: Entry; Received into
+ST-10 Inventory      Shows: Freeze                  stock
+Month Close                                         Nothing (view only)
+                     Shows: Imprest balance
+
+                     Shows: Document
+
+                     Shows: Pending GRNs            Nothing (view only)
+                     without bills / unposted
+                     documents / negative stock
+                     / pending counts; Closing
+                     stock by store and category;
+                     Consumption by
+                     department; Journal
+
+                     Page 7 of 12
+                                                                                                                    Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+ST-01 Stores Dashboard
+
+Button / option  What happens                                         Goes to
+Tile click       Opens ST-03, ST-02, ST-06 filtered
+                                                                      ST-03 Goods Received Note,
+                                                                      ST-02 Material Requisitions,
+                                                                      ST-06 Stock on Hand
+
+ST-02 Material Requisitions
+
+Button / option  What happens                                         Goes to
+New MR           Opens ST-P01 Material Requisition                    ST-P01 Material Requisition
+Issue            Opens ST-04 Issue for the MR                         ST-04 Issue
+Convert to PR    Creates a PR (PR-03) for items not in stock          PR-03
+
+ST-P01 Material Requisition                                           Goes to
+                                                                      stays on screen
+Button / option  What happens                                         stays on screen
+
+Submit           Sends to HOD for approval (setting); then to stores
+
+Save draft       Saves
+
+                               Page 8 of 12
+                                         Screen Inventory & Flows · Stores & Inventory Module
+
+ST-03 Goods Received Note
+
+ Button / option  What happens                                                Goes to
+ Save GRN         Adds accepted stock at cost; PO received quantities         stays on screen
+                  updated; GRN available for bill passing (FN)
+ Print GRN        Prints ST-O01                                               ST-O01 GRN
+ Return rejected  Creates a return to vendor (ST-05) for rejected quantities  ST-05 Transfers & Returns
+
+ST-04 Issue
+
+Button / option   What happens                                                Goes to
+Issue                                                                         stays on screen
+                  Reduces store stock; increases department sub-store
+Print             stock (if tracked) or charges consumption to the            ST-O02 Issue slip
+                  department; MR status updated
+
+                  Prints ST-O02 Issue slip
+
+ST-05 Transfers & Returns
+
+Button / option   What happens                                                Goes to
+Save                                                                          ST-O03 Return to vendor note
+                  Moves stock; vendor return prints ST-O03 and requests a
+                  debit note
+
+ST-06 Stock on Hand
+
+                           Page 9 of 12
+                                                            Screen Inventory & Flows · Stores & Inventory Module
+
+Button / option     What happens                                           Goes to
+Item ledger         Opens ST-P02 Item Ledger                               ST-P02 Item Ledger
+Create PR           Creates a PR for items below reorder                   stays on screen
+
+ST-P02 Item Ledger                                                         Goes to
+                                                                           ST-09 Document Detail View
+Button / option     What happens
+                                                                           Goes to
+Open document       Opens ST-09 Document Detail                            stays on screen
+                                                                           stays on screen
+ST-07 Physical Verification
+                                                                           Goes to
+Button / option     What happens                                           stays on screen
+                                                                           stays on screen
+Submit              Sends variances above tolerance to Cost Controller /
+                    Financial Controller approval
+
+Post adjustment     After approval adjusts stock and posts to the GL
+
+ST-08 Stores Cash Book
+
+Button / option     What happens
+
+Add entry           Adds a cash purchase
+
+Replenishment       Sends the imprest replenishment to Accounts (FN) with
+request             bills
+
+ST-09 Document Detail View
+
+Button / option     What happens                                           Goes to
+Print / export      Prints or exports                                      stays on screen
+Open linked         Opens the linked document                              stays on screen
+
+ST-10 Inventory Month Close                                                Goes to
+                                                                           stays on screen
+Button / option     What happens                                           stays on screen
+
+Post                Posts the inventory journal to GL (AC)
+
+Lock month          Locks stores documents for the month
+
+                                          Page 10 of 12
+                                                             Screen Inventory & Flows · Stores & Inventory Module
+
+SECTION 6
+
+Full lists
+
+Main screens (10)
+
+Code    Screen            Purpose                                 Opened from          Leads to
+                                                                  Menu: Dashboard      ST-03, ST-02, ST-06
+ST-01   Stores Dashboard  Stores work today.                      Menu: Requisitions;  ST-P01, ST-04,
+                                                                  ST-01                PR-03
+ST-02   Material          Department requests for items from      Menu: Goods          ST-O01, ST-05
+        Requisitions      stores.                                 Received; ST-01
+                                                                  Menu: Issues; ST-02  ST-O02
+ST-03   Goods Received    Receive goods against a PO with
+        Note              quality check and batch / expiry.       Menu: Transfers &    ST-O03
+                                                                  Returns; ST-03
+ST-04   Issue             Issue items to a department against an  Menu: Stock; ST-01   ST-P02
+                          MR.
+ST-05   Transfers &                                               Menu: Verification   --
+ST-06   Returns           Transfers between stores, returns from
+                          departments and returns to vendors.     Menu: Cash Book      --
+        Stock on Hand
+                          Stock by store, item and batch with     Menu: Documents;     --
+ST-07   Physical          value.                                  ST-P02
+ST-08   Verification                                              Menu: Month Close    --
+                          Count stock and post approved
+        Stores Cash Book  adjustments.
+
+ST-09   Document Detail   Petty and market purchases paid in
+ST-10   View              cash from the stores imprest.
+
+        Inventory Month   Any stores document with lines,
+        Close             approvals, links and print.
+
+                          Close the month's inventory: checks,
+                          valuation, postings, lock.
+
+Pop-up windows (2)
+
+Code    Pop-up                Opened from            Purpose
+                              ST-02
+ST-P01  Material Requisition  ST-06                  Request items from stores.
+
+ST-P02  Item Ledger                                  Every movement of an item with running balance and
+                                                     value.
+
+Off-screen processes (4)
+
+Code    Process               Runs when              What it does
+                                                     Weighted average (or FIFO) cost per store
+ST-X01  Valuation engine      Every receipt / issue  Items below reorder  PR-X05 draft PRs
+                                                     Items expiring; FEFO suggestion at issue
+ST-X02  Reorder monitor       Daily                  Posts closing stock and consumption to GL
+
+ST-X03  Expiry monitor        Daily
+
+ST-X04  Month-end poster      Month close
+
+Outputs and reports (10)
+
+Code    Name                  Content                                          Format / filters
+ST-O01  GRN                   Goods received                                   Print / PDF
+                                                                               Print
+ST-O02  Issue slip            Items issued                                     Print / PDF
+                                                                               Month
+ST-O03  Return to vendor note Items returned
+                                                                               Period
+ST-R01  Stock summary         Opening, receipts, issues, closing by store and
+                              category                                         Period
+                                                                               Date
+ST-R02  Consumption by        Issues at cost
+        department
+
+ST-R03  GRN register          Receipts by vendor
+
+ST-R04  Expiry and slow-moving Value
+
+                                              Page 11 of 12
+Code    Name                     Content         Screen Inventory & Flows · Stores & Inventory Module
+ST-R05  Variance (verification)  By store
+ST-R06  Reorder report           Items to order                                   Format / filters
+ST-R07  Stores cash book         Cash purchases                                   Count
+                                                                                  Date
+                                                                                  Period
+
+                                 Page 12 of 12
+

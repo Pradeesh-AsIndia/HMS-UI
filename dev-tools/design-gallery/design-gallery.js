@@ -1,5 +1,5 @@
 // @ts-check
-/** SYS-DESIGN – the component gallery: every Aviv Luxe component, usable in light/dark and both densities. */
+/** SYS-DESIGN – the component gallery: every Zeno Luxe component, usable in light/dark and both densities. */
 import { bootPage, openNotifications, openHelp, openShortcuts, setBadge } from "/js/core/shell.js";
 import { h } from "/js/core/dom.js";
 import { rupees, addDays, formatMoney } from "/js/core/format.js";
@@ -36,7 +36,7 @@ section("buttons", "Buttons", card({}, demo(
   h("p", { class: "gallery__note" }, "“Save changes” shows a spinner while its async handler runs. Hover or focus icon buttons for a tooltip with the shortcut.")));
 
 /* Form controls */
-const nameF = field({ label: "Guest name", control: textInput({ placeholder: "e.g. Priya Nair" }), required: true, hint: "As on the ID proof" });
+const nameF = field({ label: "Guest name", control: textInput({ placeholder: "e.g. Priya Nathan" }), required: true, hint: "As on the ID proof" });
 const emailF = field({ label: "Email", control: textInput({ type: "email", icon: "mail", placeholder: "name@example.com" }), optional: true });
 const noteF = field({ label: "Special request", control: textarea({ placeholder: "Late check-in, extra pillows…" }), optional: true });
 const roomTypes = [{ value: "GDLX", label: "Garden Deluxe Room", hint: "garden view" }, { value: "PDLX", label: "Pool Deluxe Room", hint: "pool view" }, { value: "DLXS", label: "Deluxe Suite" }, { value: "PRMS", label: "Premium Suite" }];
@@ -75,15 +75,15 @@ section("pickers", "Date, range and time pickers", card({}, h("div", { class: "g
 /* Status & display */
 section("display", "Status, avatars and KPI tiles", card({},
   demo(...Object.keys(STATUS).map((k) => statusPill(/** @type {keyof typeof STATUS} */ (k)))),
-  h("div", { class: "gallery__demo", style: "margin-top: var(--sp-4)" }, avatar("Anita Menon", { size: 40 }), avatar("Rahul Varma", { size: 40 }), avatar("Priya Nair", { size: 40 }), avatar("Mohammed Faizal", { size: 40 })),
+  h("div", { class: "gallery__demo", style: "margin-top: var(--sp-4)" }, avatar("Anita Mohan", { size: 40 }), avatar("Rahul Vijay", { size: 40 }), avatar("Priya Nathan", { size: 40 }), avatar("Mohammed Faizal", { size: 40 })),
   h("div", { class: "grid grid--stats", style: "margin-top: var(--sp-4)" },
     statTile({ label: "Arrivals today", value: 18, icon: "log-in", delta: 12, deltaLabel: "vs last week", trend: [8, 11, 9, 14, 12, 16, 18] }),
     statTile({ label: "Occupancy", value: 78, format: (n) => `${n}%`, icon: "bed", delta: -3, deltaLabel: "vs yesterday", trend: [70, 74, 81, 79, 82, 80, 78] }),
     statTile({ label: "Rooms left tonight", value: 20, icon: "key", trend: [32, 30, 27, 26, 24, 22, 20] }),
     statTile({ label: "Revenue today", value: 482500, format: (n) => formatMoney(n * 100), icon: "wallet", href: "#display" }))));
 section("kv", "Key-value, timeline, money and dates", h("div", { class: "grid grid--3" },
-  card({ title: "Key-value" }, keyValue([["Guest", "Priya Nair"], ["Stay", h("span", {}, dateText(businessDate()), " → ", dateText(addDays(businessDate(), 3)))], ["Room rate", moneyText(rupees(7999), { strong: true })], ["GST (5%)", moneyText(39995)], ["Status", statusPill("guaranteed")]])),
-  card({ title: "Timeline" }, timeline([{ title: "Booking created", meta: "Anita Menon · 10:42", icon: "plus", body: "Pool Deluxe Room · CP · 3 nights" }, { title: "Advance received", meta: "UPI · 10:51", icon: "wallet", body: "₹10,000 paid" }, { title: "Confirmation sent", meta: "WhatsApp · 10:52", icon: "send" }])),
+  card({ title: "Key-value" }, keyValue([["Guest", "Priya Nathan"], ["Stay", h("span", {}, dateText(businessDate()), " → ", dateText(addDays(businessDate(), 3)))], ["Room rate", moneyText(rupees(7999), { strong: true })], ["GST (5%)", moneyText(39995)], ["Status", statusPill("guaranteed")]])),
+  card({ title: "Timeline" }, timeline([{ title: "Booking created", meta: "Anita Mohan · 10:42", icon: "plus", body: "Pool Deluxe Room · CP · 3 nights" }, { title: "Advance received", meta: "UPI · 10:51", icon: "wallet", body: "₹10,000 paid" }, { title: "Confirmation sent", meta: "WhatsApp · 10:52", icon: "send" }])),
   card({ title: "Breadcrumb" }, breadcrumb([{ label: "Reservations", href: "#kv" }, { label: "FK-10234", href: "#kv" }, { label: "Modify" }]))));
 
 /* Navigation */
@@ -158,7 +158,7 @@ section("table", "DataTable", h("p", { class: "gallery__note", style: "margin-bo
 /* Calendar grid */
 const dates0 = businessDate();
 const gridRows = [];
-for (const [code, name, base] of TYPES) for (const plan of ["BAR · CP", "Aviv Club −10%"]) gridRows.push({ id: `${code}-${plan}`, label: name, sub: plan, group: name, base, derived: plan.startsWith("Aviv Club") });
+for (const [code, name, base] of TYPES) for (const plan of ["BAR · CP", "Zeno Club −10%"]) gridRows.push({ id: `${code}-${plan}`, label: name, sub: plan, group: name, base, derived: plan.startsWith("Zeno Club") });
 const price = (/** @type {typeof gridRows[number]} */ r, /** @type {string} */ d) => Math.round((r.base / 100) * (1 + (new Date(d + "T00:00:00Z").getUTCDay() % 6 === 0 ? 0.1 : 0)) * (r.derived ? 0.9 : 1));
 const level = priceLevel(gridRows.flatMap((r) => [price(r, dates0), price(r, addDays(dates0, 1))]));
 const gridOut = h("div", { class: "gallery__out" }, "Drag across cells (or Shift+arrows, then Enter) to select a block.");
@@ -167,7 +167,7 @@ const grid = calendarGrid({
   specialDates: special,
   renderCell: (row, d) => { const r = /** @type {any} */ (gridRows.find((x) => x.id === row.id)); return h("span", { class: "num" }, String(price(r, d))); },
   cellClass: (row, d) => `lvl-${level(price(/** @type {any} */ (gridRows.find((x) => x.id === row.id)), d))}`,
-  isReadOnly: (row) => row.sub?.startsWith("Aviv Club") ?? false,
+  isReadOnly: (row) => row.sub?.startsWith("Zeno Club") ?? false,
   onSelect: (s) => { gridOut.textContent = `Selected ${s.rowIds.length} row(s), ${s.from} → ${s.to}`; },
 });
 section("grid", "Calendar grid", h("p", { class: "gallery__note", style: "margin-bottom: var(--sp-3)" }, "Used for the Rate Calendar and Room Calendar. Hatched cells are derived (read-only); weekends shaded; special dates marked in the header."), grid.el, gridOut);
@@ -176,7 +176,7 @@ section("grid", "Calendar grid", h("p", { class: "gallery__note", style: "margin
 section("charts", "Charts (hand-written SVG)", h("div", { class: "grid grid--2" },
   card({ title: "Occupancy – next 7 days" }, barChart({ label: "Occupancy percent", data: ["Thu", "Fri", "Sat", "Sun", "Mon", "Tue", "Wed"].map((l, i) => ({ label: l, value: [78, 86, 94, 71, 62, 58, 66][i] })), format: (n) => `${n}%` })),
   card({ title: "Pickup – last 14 days" }, lineChart({ label: "Bookings per day", labels: Array.from({ length: 14 }, (_, i) => String(i + 1)), series: [{ name: "This year", values: [4, 6, 5, 9, 12, 8, 11, 14, 10, 13, 17, 15, 18, 21] }, { name: "Last year", values: [3, 5, 6, 6, 8, 9, 8, 10, 11, 9, 12, 13, 12, 14] }] })),
-  card({ title: "Bookings by source" }, donutChart({ label: "Bookings by source", centerValue: "250", centerLabel: "bookings", slices: [{ label: "Aviv mobile app / Aviv Club", value: 80 }, { label: "OTAs", value: 70 }, { label: "Direct / phone", value: 50 }, { label: "Companies & agents", value: 35 }, { label: "Walk-in", value: 15 }] })),
+  card({ title: "Bookings by source" }, donutChart({ label: "Bookings by source", centerValue: "250", centerLabel: "bookings", slices: [{ label: "Zeno mobile app / Zeno Club", value: 80 }, { label: "OTAs", value: 70 }, { label: "Direct / phone", value: 50 }, { label: "Companies & agents", value: 35 }, { label: "Walk-in", value: 15 }] })),
   card({ title: "Sparkline" }, demo(sparkline([3, 5, 4, 8, 7, 11, 10, 14], { width: 160, height: 40, label: "Pickup" }), h("span", { class: "gallery__note" }, "Inline trend used inside KPI tiles")))));
 
 /* Form section sample + palette note */
@@ -184,7 +184,7 @@ section("form", "Page header and form section", card({}, pageHeader({ title: "Ne
   formSection({ title: "Stay details", description: "Dates follow the hotel business date." }, field({ label: "Arrival", control: datePicker({ value: businessDate() }), required: true }).el, field({ label: "Nights", control: numberStepper({ label: "Nights", value: 2, min: 1, max: 30 }) }).el)));
 
 main.append(
-  pageHeader({ title: "Component gallery", description: "Every Aviv Luxe component. Use the top bar to switch light / dark and Comfortable / Compact.", code: "dev-tools/design-gallery", actions: [button({ label: "Command palette", icon: "command", onclick: openPalette, keys: "Ctrl+K" })] }),
+  pageHeader({ title: "Component gallery", description: "Every Zeno Luxe component. Use the top bar to switch light / dark and Comfortable / Compact.", code: "dev-tools/design-gallery", actions: [button({ label: "Command palette", icon: "command", onclick: openPalette, keys: "Ctrl+K" })] }),
   h("nav", { class: "gallery__toc", attrs: { "aria-label": "Gallery sections" } }, sections.map(([id, title]) => h("a", { href: `#${id}` }, title))),
   h("div", { class: "gallery" }, sections.map(([, , el]) => el)));
 

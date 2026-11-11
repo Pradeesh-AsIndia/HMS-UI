@@ -1,0 +1,845 @@
+HOTEL PMS / HMS
+
+MIS & Budgeting Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      MIS & Budgeting Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   MS
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                          MIS & Budgeting Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Budget version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Annual budget . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.3 Monthly MIS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MS-01 MIS Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    MS-02 Budget Versions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    MS-03 Department Budget . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    MS-04 Reforecast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MS-05 Financial Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    MS-06 Budget vs Actual . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    MS-07 KPI Ratios . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    MS-08 Monthly MIS Pack . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 2 of 19
+                                                                                                                          MIS & Budgeting Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 19
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 19
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 3 of 19
+                                                                   MIS & Budgeting Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the MIS & Budgeting module: the annual budget (statistics, revenue, payroll,
+expenses by department and month), budget versions and approval, monthly reforecast, financial
+statements from the General Ledger (USALI summary operating statement with departmental
+schedules, operational P&L, balance sheet, cash flow), budget vs actual vs last year with variance
+comments, KPI ratios (GOP, GOPPAR, payroll %, cost %), and the monthly MIS pack for management
+and owners.
+
+Report line mapping, budget templates, allocation rules and pack contents come from MIS & Budgeting
+Setup (MSS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (MIS & Budgeting Module)                         Out of scope (other modules, interfaces only)
+
+MIS dashboard                                             Postings and closing (General Ledger)
+
+Budget preparation: statistics budget (rooms, occupancy,  Daily operational reports (Analytics & Reports)
+ADR, covers), revenue budget, payroll budget
+(headcount and cost), expense budget by department
+and account, capex budget
+
+Budget versions, submission by HODs, consolidation,       Owner portfolio across hotels (Owner App &
+approval, lock                                            Multi-property)
+
+Monthly reforecast (latest estimate)
+
+Financial statements: summary operating statement
+(USALI), departmental schedules, operational P&L,
+balance sheet, cash flow
+
+Budget vs actual vs last year with variance and HOD
+comments
+
+KPI ratios: GOP, GOP %, GOPPAR, flow-through, payroll
+%, F&B cost %, cost per occupied room, energy per
+occupied room
+
+Monthly MIS pack (PDF) for management and owners
+
+Year-end comparison and trends
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    MS-nn main screens; MS-nn-n sub-screens (tabs, steps, panels); MS-Pnn pop-up windows;
+               MS-Xnn background (off-screen) processes; MS-Rnn reports; MS-Onn outputs (prints, PDFs,
+               messages). Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                                                     Page 4 of 19
+                                                                    MIS & Budgeting Module - Functional Specification
+
+Item               Meaning
+Shared screens
+                   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                   profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                   specified.
+
+1.4 Users and roles
+
+Role                    Typical person       Main use of the module
+                                             Budget owner, statements, MIS pack
+Financial Controller    Finance head         Department budgets and variance comments
+                                             Reviews, approves budget, MIS pack
+Heads of Department HODs                     Approves annual budget, reads MIS pack
+
+General Manager         GM
+
+Owner                   Owner
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+General Ledger (AC)     Actuals by account and department; month lock makes MIS final.
+
+Revenue Management      Statistics forecast; budget used for pace.
+(RV)
+
+HR & Payroll (HR)       Headcount and payroll cost.
+
+Dashboards & Approvals  Budgets as KPI targets; budget approval.
+(DA)
+
+Owner App (OW)          MIS pack and figures to the owner.
+
+MIS & Budgeting Setup   Line mapping, templates, allocations, pack.
+(MSS)
+
+                                             Page 5 of 19
+                                                               MIS & Budgeting Module - Functional Specification
+
+2. Screen Inventory
+
+The MIS & Budgeting Module has 8 main screens, 5 sub-screens, 0 pop-up windows, 4 background
+processes and 7 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                Type         Purpose                                   Opened from
+MS-01    MIS Dashboard         Dashboar     Month and year to date against budget.    Menu
+                               d
+MS-02    Budget Versions       List         Annual budget versions and their status.  Menu
+MS-03    Department Budget     Grid         Monthly budget of one department:         MS-02
+                                            statistics, revenue, payroll, expenses.
+MS-03-1  Statistics tab        Tab          Drivers                                   MS-03
+MS-03-2  Revenue tab           Tab          Revenue lines                             MS-03
+MS-03-3  Payroll tab           Tab          Headcount and cost                        MS-03
+MS-03-4  Expenses tab          Tab          Expenses                                  MS-03
+MS-03-5  Capex tab             Tab          Capital projects                          MS-03
+MS-04    Reforecast            Grid         Latest estimate for remaining months,     Menu
+                                            starting from actuals.
+MS-05    Financial Statements  Report       USALI summary operating statement,        MS-01
+                                            departmental schedules, operational P&L,
+MS-06    Budget vs Actual      Report /     balance sheet, cash flow.                 MS-01
+                               Form         Variances with explanations from HODs.
+MS-07    KPI Ratios            Report                                                 Menu
+MS-08    Monthly MIS Pack      Wizard       Profitability and productivity ratios.    Menu
+                                            Assemble and publish the monthly pack.
+
+2.1 Background (off-screen) processes
+
+Code     Process               Runs when           What it does
+MS-X01   Statement builder                         Maps GL balances to USALI lines using MSS
+                               GL month lock / on
+                               demand
+
+MS-X02   Driver calculator     Budget edit         Calculates revenue and expense lines from drivers
+
+MS-X03   Variance notifier     After month lock    Requests HOD comments for variances above
+                                                   threshold
+
+MS-X04   Pack publisher        Publish             Generates and distributes the MIS pack
+
+2.2 Outputs and reports
+
+Code     Name                  Content                              Format / filters
+MS-O01   Monthly MIS pack      Summary, statements, KPIs, comments  PDF
+                                                                    PDF / Excel
+MS-O02   Annual budget book    Approved budget                      Report: Month / YTD
+
+MS-R01   Summary operating     USALI                                Report: Month
+         statement
+                                                                    Report: Month
+MS-R02   Departmental          --                                   Report: 13 months
+                                                                    Report: Month
+         schedules
+
+MS-R03   Budget vs actual      --
+
+MS-R04   KPI ratio trends      --
+
+MS-R05   Balance sheet and cash --
+         flow
+
+                                                 Page 6 of 19
+                                                                                                                          MIS & Budgeting Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the MIS & Budgeting Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                    Figure 1. MIS & Budgeting Module screen flow
+
+3.1 Main menu of the module
+
+Menu item   Screen  Sub-items
+
+Dashboard   MS-01   Month and YTD
+
+Budget      MS-02   Budget versions; MS-03 department budget
+
+Reforecast  MS-04   Latest estimate
+
+Statements  MS-05   Operating statement, P&L, balance sheet, cash flow
+
+Variance    MS-06   Budget vs actual with comments
+
+Ratios      MS-07   KPI ratios
+
+MIS Pack    MS-08   Monthly pack
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 19
+                                                                                    MIS & Budgeting Module - Functional Specification
+
+4. Workflows
+
+4.1 Budget version
+
+Status                                                    Figure 2. Budget version  Set by  Can move to
+Draft          Meaning                                                              FC      Submitted
+Submitted      Being prepared by HODs                                               FC      Approved (GM), Draft
+Approved (GM)  Consolidated, under review                                           GM      Approved (Owner),
+               GM approved                                                                  Draft
+                                                                                            Locked
+Approved       Owner approved                                                       Owner
+(Owner)        Official budget                                                      FC      --
+
+Locked
+
+4.2 Annual budget
+
+                                                                              Figure 3. Annual budget
+
+1. The FC opens a new budget version from last year's actuals and the template (MS-02).
+2. HODs prepare their department budgets with drivers (MS-03) and submit.
+3. The FC consolidates and reviews; the GM approves; the owner approves (DA-03).
+4. The version is locked and becomes the target for scorecards, revenue pace and purchase budget
+
+     checks.
+
+Screen path: MS-02  MS-03  DA-03  MS-02 lock  DAS-03 / RV / PR-X02
+
+4.3 Monthly MIS
+
+1. After the GL month lock (AC-10), MS-X01 builds the statements.
+2. HODs explain variances above the threshold (MS-06).
+3. The FC and GM review ratios and statements; the GM writes commentary; the pack is published to the
+
+     owner (MS-08).
+4. The reforecast for the remaining months is updated (MS-04).
+
+Screen path: AC-10  MS-X01  MS-06  MS-08  MS-04
+
+                                                                                         Page 8 of 19
+                                                         MIS & Budgeting Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+MS-01 MIS Dashboard
+
+Type             Dashboard
+Purpose          Month and year to date against budget.
+Used by          FC, GM, Owner
+Opened from      Menu: Dashboard
+Leads to         MS-05, MS-06
+
+Item                     What it shows / does
+Revenue / GOP / GOP % /  MTD and YTD vs budget, reforecast, LY
+GOPPAR
+Departmental profit      Rooms, F&B, other operated
+Undistributed            A&G, S&M, POM, utilities
+Variances needing        Lines above threshold without HOD comment
+comment
+Status                   Month lock status, MIS pack status
+
+Buttons and options (action flow)
+
+                 MS-01 MIS Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                    Goes to
+Open statement   Opens MS-05 Financial Statements                                                MS-05
+Variance         Opens MS-06 Budget vs Actual                                                    MS-06
+
+Data flow of this screen
+
+Reads            Shows: Revenue / GOP / GOP % / GOPPAR; Departmental profit; Undistributed; Variances
+                 needing comment; Status
+
+Writes           Nothing (view only)
+
+Sends to         MS-05, MS-06
+
+                                      Page 9 of 19
+MS-02 Budget Versions                                     MIS & Budgeting Module - Functional Specification
+
+Type         List                                                                          Default / source
+Purpose      Annual budget versions and their status.                                      --
+Used by      FC, GM, Owner
+Opened from  Menu: Budget
+Leads to     MS-03, DA-03
+
+Field                  Type     Req  Rules / validation
+                       Display  .    --
+Financial year /
+version / type                  A
+(original, revised) /
+status / total
+revenue / GOP
+
+Buttons and options (action flow)
+
+             MS-02 Budget Versions: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                            Goes to
+New budget             Creates a version from template or copy of last year / last version     --
+Open department        Opens MS-03 Department Budget                                           MS-03
+Consolidate            Builds the hotel budget from department budgets                         --
+Submit for approval    GM then Owner (DA-03)                                                   DA-03
+Lock                   Locks approved version; becomes the target for DA scorecards and        --
+                       RV pace
+
+Data flow of this screen
+
+Reads        Shows: Financial year / version / type (original, revised) / status / total revenue / GOP
+
+Writes       Nothing (view only)
+
+Sends to     MS-03, DA-03
+
+MS-03 Department Budget
+
+Type         Grid
+
+Purpose      Monthly budget of one department: statistics, revenue, payroll, expenses.
+
+Used by      HOD, FC
+
+Opened from  MS-02
+
+Leads to     MS-03-1, MS-03-2, MS-03-3, MS-03-4, MS-03-5
+
+Layout       Tabs: Statistics, Revenue, Payroll, Expenses, Capex; grid of lines × 12 months with totals; drivers
+             on the right.
+
+                                     Page 10 of 19
+                                                           MIS & Budgeting Module - Functional Specification
+
+Statistics (MS-03-1)
+
+Field                 Type  Req    Rules / validation                         Default / source
+                            .                                                 Last year + growth
+Drivers               Grid         Rooms available, occupancy %, ADR, double
+                            M      occupancy; covers by outlet and meal;
+                                   average check; banquet covers
+
+Revenue (MS-03-2)
+
+Field                 Type  Req    Rules / validation                         Default / source
+                            .                                                 Calculated
+Revenue lines         Grid         Calculated from drivers (rooms × ADR) or
+                            A /    entered
+                            M
+
+Payroll (MS-03-3)     Type  Req    Rules / validation                         Default / source
+                            .                                                 --
+ Field                             Positions × months × cost (from HR
+                            M      structures), overtime, benefits
+Headcount and cost Grid
+
+Expenses (MS-03-4)
+
+Field                 Type  Req    Rules / validation                         Default / source
+                            .                                                 --
+Expense lines         Grid         Account × month; driver options (per
+                            M      occupied room, % of revenue, fixed)
+
+Capex (MS-03-5)       Type  Req    Rules / validation                         Default / source
+                            .
+ Field                Grid         Project, amount, month                     --
+                      Text  O      Assumptions                                --
+ Projects
+ Comments                   O
+
+Buttons and options (action flow)
+
+               MS-03 Department Budget: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                       Page 11 of 19
+                                                                 MIS & Budgeting Module - Functional Specification
+
+Button / option           What happens                                                  Goes to
+Calculate                 Applies drivers                                               --
+Submit                    Sends to FC for review                                        --
+
+Sub-screens and pop-ups
+
+Code      Name                  Type              Purpose
+                                Tab               Drivers
+MS-03-1   Statistics tab        Tab               Revenue lines
+                                Tab               Headcount and cost
+MS-03-2   Revenue tab           Tab               Expenses
+                                Tab               Capital projects
+MS-03-3   Payroll tab
+
+MS-03-4   Expenses tab
+
+MS-03-5   Capex tab
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Drivers; Headcount and cost; Expense lines; Projects; Comments
+
+Sends to         MS-03-1, MS-03-2, MS-03-3, MS-03-4, MS-03-5
+
+MS-04 Reforecast
+
+Type             Grid
+Purpose          Latest estimate for remaining months, starting from actuals.
+Used by          FC, HODs, GM
+Opened from      Menu: Reforecast
+
+Field                     Type  Req       Rules / validation                            Default / source
+Months                    Grid  .                                                       --
+                                          Closed months = actual; open months =
+                                M         forecast (default from RV forecast for rooms
+                                          and budget run-rate for others)
+
+Buttons and options (action flow)
+
+Button / option           What happens                                                  Goes to
+                                                                                        --
+Save version              Saves the reforecast (monthly)
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Months
+
+Sends to         --
+
+MS-05 Financial Statements
+
+Type             Report
+
+Purpose          USALI summary operating statement, departmental schedules, operational P&L, balance sheet,
+                 cash flow.
+
+Used by          FC, GM, Owner
+
+Opened from      Menu: Statements; MS-01
+
+Leads to         AC-06
+
+                                                  Page 12 of 19
+                                                          MIS & Budgeting Module - Functional Specification
+
+Field               Type            Req  Rules / validation                          Default / source
+Statement           Dropdown        .                                                Summary operating
+                                    M    Summary operating statement (USALI),        statement
+Period / compare    Dropdown             Rooms schedule, F&B schedule, Other
+Lines               Display         M    operated, A&G, S&M, POM, Utilities,         Month vs budget
+                                    A    Operational P&L, Balance sheet, Cash flow   --
+
+                                         Month, MTD, YTD; vs budget, reforecast, LY
+
+                                         From MSS line mapping of GL accounts; per
+                                         available room and per occupied room
+                                         columns
+
+Buttons and options (action flow)
+
+                 MS-05 Financial Statements: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option     What happens                                                     Goes to
+Drill down          Opens AC-06 ledger behind a line                                 AC-06
+Export              PDF / Excel                                                      --
+
+Data flow of this screen
+
+Reads             Shows: Lines
+
+Writes            Saves: Statement
+
+Sends to          AC-06
+
+MS-06 Budget vs Actual
+
+Type              Report / Form
+Purpose           Variances with explanations from HODs.
+Used by           HODs, FC, GM
+Opened from       Menu: Variance; MS-01
+
+Field               Type            Req  Rules / validation                          Default / source
+                                    .
+Department / month  Filters         M    --                                          Last closed month
+Lines               Display         A    Actual, budget, variance, %, LY             --
+Comment             Text            C    Required for variances above MSS threshold  --
+
+                                         Page 13 of 19
+                                                             MIS & Budgeting Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 MS-06 Budget vs Actual: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                   Goes to
+Request comments     Notifies HODs                                                                  --
+Save comments        Stored for the MIS pack                                                        --
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Saves: Comment
+
+Sends to         --
+
+MS-07 KPI Ratios
+
+Type             Report
+Purpose          Profitability and productivity ratios.
+Used by          FC, GM, Owner
+Opened from      Menu: Ratios
+
+Field                Type        Req  Rules / validation                          Default / source
+Ratios               Display     .                                                --
+                                      GOP %, GOPPAR, flow-through, departmental
+                                 A    margins, payroll % of revenue, F&B cost %,
+                                      cost per occupied room (HK supplies,
+                                      laundry, energy), revenue per employee,
+                                      debtor days
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                                   Goes to
+                                                                                                    --
+Trend                Shows 13-month trend
+
+Data flow of this screen
+
+Reads            Shows: Ratios
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                              Page 14 of 19
+                                                                MIS & Budgeting Module - Functional Specification
+
+MS-08 Monthly MIS Pack
+
+Type             Wizard
+Purpose          Assemble and publish the monthly pack.
+Used by          FC, GM
+Opened from      Menu: MIS Pack
+
+Field                Type       Req  Rules / validation                         Default / source
+Month                Dropdown   .                                               Last month
+Sections             Checklist  M    Only locked months                         MSS default
+                                M    Summary, KPIs, statements, department
+GM commentary        Text            schedules, variance comments, receivables  --
+                                O    ageing, capex, cash flow, outlook
+                                     (reforecast)                                    Goes to
+                                     --                                              --
+                                                                                     --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Preview              Builds the PDF
+
+Approve and publish Sends to the owner list and Owner App (OW)
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Month; Sections; GM commentary
+
+Sends to         --
+
+                                     Page 15 of 19
+                                                 MIS & Budgeting Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 4. MIS & Budgeting Module data flow with other modules
+
+From             To               Data passed                                      When
+General Ledger   MIS & Budgeting  Balances by account and department               Month lock / live
+Revenue          MIS & Budgeting  Statistics forecast                              On save
+Management                        Headcount and payroll cost                       Monthly
+HR & Payroll     MIS & Budgeting  Line mapping, templates, allocations             On change
+MIS & Budgeting  MIS & Budgeting  Budgets and targets                              On lock
+Setup
+MIS & Budgeting  Dashboards /     MIS pack and figures                             On publish
+                 Revenue /
+MIS & Budgeting  Purchase
+                 Owner App
+
+Event            Data written                    Who uses it
+Budget locked    Budget                          DA, RV, PR
+Pack published   Pack                            Owner
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+BudgetVersion / BudgetLine / Reforecast / VarianceComment / MISPack
+
+MIS records.
+
+Field            Type             Notes
+
+BudgetVersion    record           year, name, type, status, approvals
+
+BudgetLine       record           version_id, department, line (account or driver), month, value
+
+VarianceComment  record           month, department, line, comment, by
+
+MISPack          record           month, sections, commentary, file, published_at
+
+                                  Page 16 of 19
+                                            MIS & Budgeting Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Statements are final only for months locked in the GL.
+BR-02  Only one locked budget per year; revisions are new versions marked "revised".
+BR-03  Variances above the MSS threshold need HOD comments before the pack is published.
+BR-04  USALI line mapping comes from MSS; unmapped accounts are flagged.
+
+8. Notifications and Messages
+
+Trigger                      Who is notified    Channel
+Budget submitted / approved  FC, GM, Owner      Approvals inbox
+Variance comment requested   HOD                In-app
+MIS pack published           Owner, management  Email, Owner App
+
+                             Page 17 of 19
+                                                           MIS & Budgeting Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     HOD             Fin. Ctrl       GM                Owner
+Department budget
+Consolidate, lock                       O                                                 R
+Approve budget                         --                              --                --
+Statements                             --              --                                 
+Variance comments                       O                                                 
+MIS pack publish                        O                                                 R
+                                       --                                                 R
+
+10. Reports
+
+Code    Report             Content                         Filters / format  Used by
+MS-R01                     USALI                           Month / YTD       GM, Owner
+        Summary
+MS-R02  operating          --                              Month             HODs
+        statement
+MS-R03                     --                              Month             GM
+MS-R04  Departmental       --                              13 months         Owner
+MS-R05  schedules          --                              Month             FC, Owner
+
+        Budget vs actual
+
+        KPI ratio trends
+
+        Balance sheet and
+        cash flow
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                           Page 18 of 19
+                                                               MIS & Budgeting Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Budget calendar (when HODs start; owner approval date).
+2. USALI format required by the owner / brand?
+3. MIS pack contents and date.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                        Where it comes from                How it is covered here
+                            Presentation slide 15 (MS          MS-05, MS-06, MS-08
+Profit & loss, operational  module)
+P&L, balance sheet,                                            MS-X01
+budget vs actual and        Presentation slide 6 (one ledger)  MSS line mapping
+scheduled MIS reports
+                            USALI references
+P&L and budget vs actual
+without re-keying
+
+USALI 12th edition
+schedules
+
+13.1 Research sources
+
+· Roommaster - What is USALI - https://www.roommaster.com/blog/usali-uniform-system-accounts
+· Withum - USALI 12th edition -
+
+    https://www.withum.com/resources/usali-12th-edition-aligning-hotel-accounting-with-modern-hospitality/
+
+                            Page 19 of 19
+

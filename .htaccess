@@ -1,0 +1,19 @@
+# Zeno PMS - live server cache rules (Hostinger).
+# Without this, CSS and JS are cached for 7 days while the HTML is not, so after an
+# upload a browser can show the new page with last week's styles.
+# "no-cache" does not mean "download every time": the browser asks whether the file
+# changed and gets a quick 304 reply when it has not.
+# Fonts and images keep the host's normal caching.
+
+<IfModule mod_expires.c>
+  <FilesMatch "\.(html?|css|js|mjs|svg)$">
+    ExpiresActive Off
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|css|js|mjs|svg)$">
+    Header unset Expires
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

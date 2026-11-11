@@ -1,3 +1,5 @@
+/* report-viewer.css – styles of FD-22-1 Front Desk Reports – the “report viewer” tab / step (laptop rules; phone rules sit in max-width media queries). */
+
 .variants > .variant:has(#FD-R01-exported:target) {
   display: block;
 }

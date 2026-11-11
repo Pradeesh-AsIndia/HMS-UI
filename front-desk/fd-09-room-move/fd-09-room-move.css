@@ -1,3 +1,5 @@
+/* fd-09-room-move.css – styles of FD-09 Room Move (laptop rules; phone rules sit in max-width media queries). */
+
 .mv:has(.mv-f--same:checked) .mv-r:not(.is-same) {
   display: none;
 }

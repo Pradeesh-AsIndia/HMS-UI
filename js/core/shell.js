@@ -36,6 +36,8 @@ export function initBasicChrome() {
 }
 
 const SIDEBAR_AUTO_COLLAPSE_BELOW = 1100;
+/** At this width and below the sidebar is a slide-in menu (css/zeno/responsive.css): "expanded" means open. */
+const SIDEBAR_DRAWER_MQ = "(max-width: 1024px)";
 
 /** @type {HTMLElement} */ let sidebarEl;
 /** @type {HTMLElement} */ let bellBadge;
@@ -46,7 +48,8 @@ export const isSidebarCollapsed = () => document.body.dataset.sidebar === "colla
 export function setSidebarCollapsed(collapsed = !isSidebarCollapsed(), remember = true) {
   document.body.dataset.sidebar = collapsed ? "collapsed" : "expanded";
   document.querySelector('[data-action="toggle-sidebar"]')?.setAttribute("aria-expanded", String(!collapsed));
-  if (remember) setPrefs({ sidebarCollapsed: collapsed });
+  // the open / closed state of the phone and tablet menu is not a preference
+  if (remember && !window.matchMedia(SIDEBAR_DRAWER_MQ).matches) setPrefs({ sidebarCollapsed: collapsed });
 }
 
 /**
@@ -109,8 +112,8 @@ function buildSidebar(activeCode) {
 
   const aside = h("aside", { class: "sidebar", attrs: { "aria-label": "Sidebar" } },
     h("div", { class: "sidebar__brand" },
-      h("a", { class: "sidebar__logo", href: screenUrl("CM-06"), attrs: { "aria-label": "Aviv PMS home" } },
-        h("span", { class: "sidebar__mark" }, icon("leaf", { size: 20 })), h("span", { class: "sidebar__name" }, "Aviv PMS")),
+      h("a", { class: "sidebar__logo", href: screenUrl("CM-06"), attrs: { "aria-label": "Zeno PMS home" } },
+        h("span", { class: "sidebar__mark" }, icon("leaf", { size: 20 })), h("span", { class: "sidebar__name" }, "Zeno PMS")),
       collapseBtn),
     h("nav", { class: "nav", attrs: { "aria-label": "Main" } }, front, sections));
 
@@ -172,13 +175,14 @@ function buildTopbar() {
 
   return h("header", { class: "topbar" },
     iconBtn("menu", "Toggle sidebar", () => setSidebarCollapsed(), "Ctrl+B"),
-    h("button", { class: "topbar__prop", type: "button", attrs: { title: "Change hotel", "aria-haspopup": "dialog", "aria-label": `Hotel: ${prop?.shortName ?? "The Aviv Kochi"}. Change hotel` }, onclick: () => void openPropertySwitcher() }, icon("building-2", { size: 16 }), h("span", {}, prop?.shortName ?? "The Aviv Kochi")),
+    h("button", { class: "topbar__prop", type: "button", attrs: { title: "Change hotel", "aria-haspopup": "dialog", "aria-label": `Hotel: ${prop?.shortName ?? "The Zeno Kochi"}. Change hotel` }, onclick: () => void openPropertySwitcher() }, icon("building-2", { size: 16 }), h("span", {}, prop?.shortName ?? "The Zeno Kochi")),
     h("div", { class: "topbar__date", attrs: { title: "Business date – the hotel's working date" } }, icon("calendar", { size: 16 }),
       h("span", { class: "visually-hidden" }, "Business date: "), h("time", { class: "num", id: "business-date-chip", attrs: { datetime: businessDate() } }, formatDate(businessDate(), "long"))),
     search,
     h("div", { class: "topbar__spacer" }),
-    iconBtn("command", "Command palette", openPalette, "Ctrl+K"),
-    newBtn,
+    // Setup Home has no palette button or + New (user 2026-11-04); Ctrl+K still opens the palette.
+    document.body.dataset.screen === "RSS-01" ? null : iconBtn("command", "Command palette", openPalette, "Ctrl+K"),
+    document.body.dataset.screen === "RSS-01" ? null : newBtn,
     iconBtn("help", "Help for this screen", openHelp, "Ctrl+/"),
     bell, themeBtn, densityBtn, userBtn);
 }
@@ -246,7 +250,7 @@ export function openHelp() {
   const s = screenByCode(code);
   const clean = (/** @type {string} */ t) => t.replace(/\*\(.*?\)\*/g, "").trim();
   const body = h("div", { class: "help" },
-    h("p", { class: "help__purpose" }, s?.purpose || document.title.replace(" · Aviv PMS", "")),
+    h("p", { class: "help__purpose" }, s?.purpose || document.title.replace(" · Zeno PMS", "")),
     s ? h("dl", { class: "kv" },
       h("div", { class: "kv__row" }, h("dt", {}, "Screen code"), h("dd", {}, h("span", { class: "code-chip" }, s.code))),
       s.openedFrom ? h("div", { class: "kv__row" }, h("dt", {}, "Opened from"), h("dd", {}, clean(s.openedFrom))) : null,
@@ -298,7 +302,7 @@ let booted = false;
  * @returns {Promise<{ main: HTMLElement }>}
  */
 /** Where to go after sign-in for a role. @param {string | undefined} roleId */
-export const homeFor = (roleId) => (roleId === "role-admin" ? screenUrl("RSS-01") : screenUrl("RS-01"));
+export const homeFor = (roleId) => screenUrl("CM-06"); // the welcome page; the start page is a hotel-setup option (RSS-02)
 
 /** Go to the sign-in page, remembering where the person wanted to be. */
 export function goToLogin() {
@@ -318,7 +322,7 @@ let idle = null;
 /** Timeout settings; the developer panel can shorten them for testing (kept for this tab only). @param {number} minutes */
 function idleSettings(minutes) {
   try {
-    const t = JSON.parse(sessionStorage.getItem("avivpms.idleTest") || "null");
+    const t = JSON.parse(sessionStorage.getItem("zenopms.idleTest") || "null");
     if (t?.timeoutMs) return { timeoutMs: Number(t.timeoutMs), warnBeforeMs: Number(t.warnBeforeMs) };
   } catch { /* use the real setting */ }
   return { timeoutMs: minutes * 60000, warnBeforeMs: Math.min(60000, minutes * 30000) };
@@ -372,7 +376,7 @@ export async function bootPage() {
   const code = document.body.dataset.nav ?? document.body.dataset.screen ?? "";
   const main = /** @type {HTMLElement} */ (document.querySelector("main"));
   const screen = screenByCode(code);
-  if (screen && !document.title.includes(screen.title)) document.title = `${screen.title} · Aviv PMS`;
+  if (screen && !document.title.includes(screen.title)) document.title = `${screen.title} · Zeno PMS`;
   main.id = "main";
   main.tabIndex = -1;
   main.classList.add("app__content", "page-in");
@@ -380,12 +384,14 @@ export async function bootPage() {
   sidebarEl = buildSidebar(code);
   const body = h("div", { class: "app__body" }, buildTopbar());
   main.before(h("a", { class: "skip-link", href: "#main" }, "Skip to main content"));
-  const app = h("div", { class: "app" }, sidebarEl, body);
+  const scrim = h("div", { class: "nav-scrim", attrs: { "aria-hidden": "true" }, onclick: () => setSidebarCollapsed(true) });
+  const app = h("div", { class: "app" }, sidebarEl, scrim, body);
   main.before(app);
   body.append(main);
 
   const prefs = getPrefs();
-  setSidebarCollapsed(prefs.sidebarCollapsed ?? window.innerWidth < SIDEBAR_AUTO_COLLAPSE_BELOW, false);
+  const drawer = window.matchMedia(SIDEBAR_DRAWER_MQ).matches;
+  setSidebarCollapsed(drawer || (prefs.sidebarCollapsed ?? window.innerWidth < SIDEBAR_AUTO_COLLAPSE_BELOW), false);
 
   setPaletteHooks({ toggleSidebar: () => setSidebarCollapsed(), openHelp: () => void openHelp(), openShortcuts: () => void openShortcuts() });
   registerShellShortcuts();

@@ -24,9 +24,9 @@ export default async function scenario(ctx) {
   ctx.check("the URL keeps the query (deep link)", /q=FK-10001/.test(ctx.win.location.search), ctx.win.location.search);
 
   // a guest by name (take a real one from the data)
-  const guests = await ctx.services.search.search({ q: "Nair", perKind: 5 });
-  ctx.check("data flow: guests named Nair are found through the search service", guests.groups.guest.length > 0 && guests.groups.guest.every((g) => /nair/i.test(g.title)));
-  ctx.fill(".sr__form input", "Nair");
+  const guests = await ctx.services.search.search({ q: "Nathan", perKind: 5 });
+  ctx.check("data flow: guests named Nathan are found through the search service", guests.groups.guest.length > 0 && guests.groups.guest.every((g) => /nathan/i.test(g.title)));
+  ctx.fill(".sr__form input", "Nathan");
   ctx.click(".sr__form button[type=submit]");
   await ctx.waitFor(() => !!$('[data-group="guest"]'), 4000);
   ctx.check("guest result leads to RS-18", $('[data-group="guest"] a.sr__item')?.getAttribute("data-leads-to") === "RS-18");

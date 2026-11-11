@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "aviv-static",
+      "name": "zeno-static",
       "runtimeExecutable": "python",
       "runtimeArgs": [
         "-m",
@@ -15,7 +15,7 @@
       "autoPort": false
     },
     {
-      "name": "aviv-static-2",
+      "name": "zeno-static-2",
       "runtimeExecutable": "python",
       "runtimeArgs": [
         "-m",
@@ -27,7 +27,7 @@
       "port": 5510
     },
     {
-      "name": "aviv-static-3",
+      "name": "zeno-static-3",
       "runtimeExecutable": "python",
       "runtimeArgs": [
         "-m",
@@ -37,6 +37,16 @@
         "127.0.0.1"
       ],
       "port": 5523,
+      "autoPort": false
+    },
+    {
+      "name": "zeno-fast",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "tools/fast-serve.mjs",
+        "5533"
+      ],
+      "port": 5533,
       "autoPort": false
     }
   ]

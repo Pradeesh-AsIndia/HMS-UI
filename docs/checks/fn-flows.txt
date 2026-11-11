@@ -1,0 +1,14 @@
+# FN F1-F3 – python tools/flow-check.py docs/checks/fn-flows.txt
+F1a City ledger to account: /receivables-payables-and-banking/fn-01-finance-dashboard/ -> /receivables-payables-and-banking/fn-02-city-ledger/ -> /receivables-payables-and-banking/fn-03-account-ledger/spice.html -> #t-follow -> #followup -> #logged
+F1b Statement: /receivables-payables-and-banking/fn-03-account-ledger/infopark.html -> /receivables-payables-and-banking/fn-o01-statement-of-account/infopark.html -> #exported
+F1c Receipt: /receivables-payables-and-banking/fn-03-account-ledger/infopark.html -> /receivables-payables-and-banking/fn-04-receipt/ -> #saved
+F1d Receipt print: /receivables-payables-and-banking/fn-04-receipt/ -> /receivables-payables-and-banking/fn-o02-receipt/ -> #exported
+F1e Credit note: /receivables-payables-and-banking/fn-03-account-ledger/ktdc.html -> #fn-p01 -> #submitted
+F1f Dispute: /receivables-payables-and-banking/fn-03-account-ledger/infopark.html -> #disp-cl-2026-0412
+F1g Hold an account: /receivables-payables-and-banking/fn-02-city-ledger/ -> #hold-spice
+F2a Bill passing: /receivables-payables-and-banking/fn-05-bill-passing/ -> #bill-00546 -> #passed
+F2b Debit note: /receivables-payables-and-banking/fn-05-bill-passing/ -> #bill-00547 -> #fn-p02 -> #debited -> /receivables-payables-and-banking/fn-o03-debit-note/ -> #exported
+F2c Payment run: /receivables-payables-and-banking/fn-05-bill-passing/ -> /receivables-payables-and-banking/fn-06-payments/ -> #created -> #submitted -> #approved -> #filegen -> #paid -> /receivables-payables-and-banking/fn-o04-payment-advice/
+F3a Cash handover: /receivables-payables-and-banking/fn-01-finance-dashboard/ -> /receivables-payables-and-banking/fn-08-petty-cash-and-cash-handovers/ -> #rcv-2 -> #deposited -> #repl-sto
+F3b Bank reconciliation: /receivables-payables-and-banking/fn-08-petty-cash-and-cash-handovers/ -> /receivables-payables-and-banking/fn-07-bank-reconciliation/ -> #entries -> #finalised -> /receivables-payables-and-banking/fn-o05-bank-reconciliation-statement/
+F3c Ageing and reports: /receivables-payables-and-banking/fn-09-ageing/ -> /receivables-payables-and-banking/fn-10-finance-reports/ -> /receivables-payables-and-banking/fn-r09-cash-flow-forecast/ -> #exported

@@ -1,21 +1,4 @@
 /* mt-06-guest-room-pm.css: room PM board by floor (ok / due soon / planned / overdue), Plan after-state, room PM checklist MT-P06 per room. */
-.loc-k {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.loc-k li {
-  color: var(--ink-3);
-}
-
-.loc-k b {
-  color: var(--ink);
-}
 
 .rp-k {
   display: flex;

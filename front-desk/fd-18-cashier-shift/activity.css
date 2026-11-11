@@ -1,3 +1,5 @@
+/* activity.css – styles of FD-18-2 Cashier Shift – the “activity” tab / step (laptop rules; phone rules sit in max-width media queries). */
+
 .variants > .variant:has(.fd-toast:target) {
   display: block;
 }

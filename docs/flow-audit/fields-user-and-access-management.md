@@ -1,0 +1,4859 @@
+# Setup fields of `user-and-access-management` and how far each label travels
+
+
+## lg-01-super-admin-home
+
+
+## lg-02-users
+
+Table columns: User User; Type Type; Roles Roles; Properties Properties; Last login Last login; Login method Login method; Status Status; Actions
+
+- **Status Active All statuses Locked Inactive Pending activation** [select] {Active / All statuses / Locked / Inactive / Pending activation} → NOWHERE
+- **Role All roles Reservation Agent Front Desk Agent Cashier Night Audito** [select] {All roles / Reservation Agent / Front Desk Agent / Cashier / Night Auditor / FO Manager / Room Attendant / Floor Supervisor / Executive Housekeeper / } → NOWHERE
+- **Property All properties The Zeno Kochi The Zeno Munnar The Zeno Allepp** [select] {All properties / The Zeno Kochi / The Zeno Munnar / The Zeno Alleppey Backwaters / The Zeno Coimbatore / The Zeno Thiruvananthapuram} → NOWHERE
+- **Department All departments Accounts Engineering External F&B service F** [select] {All departments / Accounts / Engineering / External / F&B service / Front office / HR / Housekeeping / IT / Interface} → NOWHERE
+- **Sort by User, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by User, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Roles, lowest or A first** [radio] → NOWHERE
+- **Sort by Roles, highest or Z first** [radio] → NOWHERE
+- **Sort by Properties, lowest or A first** [radio] → NOWHERE
+- **Sort by Properties, highest or Z first** [radio] → NOWHERE
+- **Sort by Last login, lowest or A first** [radio] → NOWHERE
+- **Sort by Last login, highest or Z first** [radio] → NOWHERE
+- **Sort by Login method, lowest or A first** [radio] → NOWHERE
+- **Sort by Login method, highest or Z first** [radio] → NOWHERE
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Password – temporary, must change at next login** [radio] = password → NOWHERE
+- **Mobile PIN** [radio] = pin → user-and-access-management:185
+- **OTP device / authenticator** [radio] = otp → NOWHERE
+- **Unlock only** [radio] = unlock → NOWHERE
+- **Reason *** [select] {Choose a reason / Forgotten / Locked / New device / Security concern} → hr-and-payroll:192, engineering-and-maintenance:26, front-desk:26, lost-and-found:25, purchase:19, restaurant-pos:17
+- **Identity checked – in person or by call-back to the registered mobile ** [checkbox] → NOWHERE
+- **Excel sheet (template)** [radio] = xls → NOWHERE
+- **HR joiners not yet users** [radio] = hr → NOWHERE
+- **File** [file] → hr-and-payroll:217, general-ledger:111, receivables-payables-and-banking:38, cost-control:32, integrations:28, user-and-access-management:23
+
+## lg-03-user-form
+
+Table columns: Code; Module; Screens; Actions; Scope; Field masks; From role; Limit; Value; Defined in
+
+- **User ID *** [text] = EMP-3014 → user-and-access-management:4, front-desk-setup:1
+- **Display name *** [text] = Arun George → NOWHERE
+- **Employee *** [text] = EMP-3014 – Arun George → hr-and-payroll:218, mis-and-budgeting:11, user-and-access-management:8, hr-and-payroll-setup:6, property-administration:6, general-ledger-setup:3
+- **Email *** [email] = arun.george@zenokochi.example → hr-and-payroll:187, purchase:39, integrations:29, lost-and-found:29, front-desk:24, reservation:16
+- **Mobile** [tel] = +91 9023867866 → hr-and-payroll:190, front-desk:19, reservation:17, user-and-access-management:9, lost-and-found:6, setup:6
+- **Staff** [radio] = Staff → hr-and-payroll:193, general-ledger:19, housekeeping-setup:15, user-and-access-management:15, front-desk:14, housekeeping:13
+- **Owner** [radio] = Owner → user-and-access-management:46, banquets-and-events:28, integrations:21, lost-and-found:21, owner-app-and-multi-property:15, property-administration:7
+- **Auditor** [radio] = Auditor → user-and-access-management:42, front-desk:12, front-desk-setup:4, analytics-and-reports-setup:2, hr-and-payroll:2, system-and-audit:2
+- **Vendor support** [radio] = Vendor support → user-and-access-management:43
+- **Service (API)** [radio] = Service (API) → hr-and-payroll:211, engineering-and-maintenance:62, purchase:53, user-and-access-management:41, housekeeping:28, front-desk:26
+- **The Zeno Kochi** [checkbox] = The Zeno Kochi → stores-and-inventory:31, front-desk:28, cost-control:27, lost-and-found:27, purchase:27, general-ledger:24
+- **The Zeno Munnar** [checkbox] = The Zeno Munnar → owner-app-and-multi-property:12, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Zeno Alleppey Backwaters** [checkbox] = The Zeno Alleppey Backwaters → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Zeno Coimbatore** [checkbox] = The Zeno Coimbatore → owner-app-and-multi-property:8, property-administration:4, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **The Zeno Thiruvananthapuram** [checkbox] = The Zeno Thiruvananthapuram → property-administration:5, owner-app-and-multi-property:3, owner-app-and-multi-property-setup:3, user-and-access-management:1
+- **Default property *** [select] {The Zeno Kochi / The Zeno Munnar / The Zeno Alleppey Backwaters / The Zeno Coimbatore / The Zeno Thiruvananthapuram} → integrations:20, analytics-and-reports-setup:1
+- **Department *** [select] {Accounts / Engineering / External / F&B service / Front office / HR / Housekeeping / IT / Interface / Kitchen} → hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, user-and-access-management:34, mis-and-budgeting:29, purchase:26
+- **Reservation Agent** [checkbox] = Reservation Agent → user-and-access-management:37, setup:3, common:1, reservation:1
+- **Front Desk Agent** [checkbox] = Front Desk Agent → user-and-access-management:37, front-desk:2, front-desk-setup:2, minibar:1
+- **Cashier** [checkbox] = Cashier → user-and-access-management:41, front-desk:26, front-desk-setup:10, receivables-payables-and-banking:7, dashboards-and-approvals:6, finance-setup:2
+- **Night Auditor** [checkbox] = Night Auditor → user-and-access-management:41, front-desk:12, front-desk-setup:4, system-and-audit:1
+- **FO Manager** [checkbox] = FO Manager → user-and-access-management:39, integrations:21, housekeeping:3, laundry:1, minibar:1, system-and-audit:1
+- **Room Attendant** [checkbox] = Room Attendant → user-and-access-management:38, hr-and-payroll:16, housekeeping:6, housekeeping-setup:4, hr-and-payroll-setup:1, laundry:1
+- **Floor Supervisor** [checkbox] = Floor Supervisor → user-and-access-management:36, housekeeping-setup:5, hr-and-payroll:5, housekeeping:2, system-and-audit:2, hr-and-payroll-setup:1
+- **Executive Housekeeper** [checkbox] = Executive Housekeeper → user-and-access-management:37, lost-and-found:29, housekeeping-setup:9, housekeeping:5, laundry:5, lost-and-found-setup:5
+- **Steward** [checkbox] = Steward → user-and-access-management:40, hr-and-payroll:27, restaurant-pos:10, banquets-and-events:3, hr-and-payroll-setup:2, kitchen-display:2
+- **Captain** [checkbox] = Captain → user-and-access-management:37, hr-and-payroll:11, lost-and-found:5, restaurant-pos:5, banquets-and-events:3, front-desk:3
+- **Outlet Cashier** [checkbox] = Outlet Cashier → user-and-access-management:36
+- **F&B Manager** [checkbox] = F&B Manager → user-and-access-management:36, cost-control:5, restaurant-pos:5, hr-and-payroll:3, restaurant-pos-setup:2, analytics-and-reports:1
+- **Chef** [checkbox] = Chef → user-and-access-management:40, cost-control:26, hr-and-payroll:11, stores-and-inventory:10, purchase:8, kitchen-display:6
+- **Stores Keeper** [checkbox] = Stores Keeper → user-and-access-management:36
+- **Purchase** [checkbox] = Purchase → hr-and-payroll:196, purchase:70, user-and-access-management:43, stores-and-inventory:28, engineering-and-maintenance:23, mis-and-budgeting:13
+- **Accountant** [checkbox] = Accountant → user-and-access-management:40, general-ledger:11, hr-and-payroll:6, general-ledger-setup:2, tax-and-compliance:2, tax-setup:2
+- **FC** [checkbox] = FC → hr-and-payroll:192, user-and-access-management:40, integrations:25, receivables-payables-and-banking:21, general-ledger:20, front-desk:10
+- **HR** [checkbox] = HR → hr-and-payroll:221, general-ledger:103, front-desk:61, user-and-access-management:48, integrations:21, purchase:20
+- **Chief Engineer** [checkbox] = Chief Engineer → user-and-access-management:36, integrations:20, engineering-and-maintenance:16, engineering-setup:4, hr-and-payroll:3, purchase-setup:2
+- **Technician** [checkbox] = Technician → user-and-access-management:38, engineering-and-maintenance:33, hr-and-payroll:7, engineering-setup:4, analytics-and-reports:1, analytics-and-reports-setup:1
+- **Revenue Manager** [checkbox] = Revenue Manager → user-and-access-management:40, integrations:20, revenue-management-setup:5, setup:5, revenue-management:4, analytics-and-reports:3
+- **Sales** [checkbox] = Sales → hr-and-payroll:197, general-ledger:100, user-and-access-management:38, banquets-and-events:29, mis-and-budgeting:14, cost-control:10
+- **GM** [checkbox] = GM → hr-and-payroll:190, user-and-access-management:43, front-desk-setup:31, purchase:28, engineering-and-maintenance:25, lost-and-found:22
+- **Super Admin** [checkbox] = Super Admin → hr-and-payroll:189, user-and-access-management:40, integrations:20, system-and-audit:3, housekeeping-setup:2, owner-app-and-multi-property-setup:2
+- **Duty Manager** [checkbox] = Duty Manager → user-and-access-management:37, front-desk-setup:8, dashboards-and-approvals:3, housekeeping-setup:3, dashboards-and-approvals-setup:2, engineering-setup:2
+- **User Administrator** [checkbox] = User Administrator → user-and-access-management:38, system-and-audit:1
+- **Laundry Attendant** [checkbox] = Laundry Attendant → user-and-access-management:37, hr-and-payroll:8
+- **Password + OTP** [checkbox] = Password + OTP → user-and-access-management:3
+- **Authenticator app** [checkbox] = Authenticator app → user-and-access-management:2
+- **Mobile PIN (apps)** [checkbox] = Mobile PIN (apps) → user-and-access-management:5
+- **SSO** [checkbox] = SSO → hr-and-payroll:196, user-and-access-management:11, engineering-and-maintenance:9, housekeeping:7, purchase:6, dashboards-and-approvals:5
+- **Language** [select] {English / Malayalam / Hindi} → property-administration:13, housekeeping-setup:4, housekeeping:3, setup:2, common:1, front-desk:1
+- **Time zone** [select] {Asia/Kolkata} → setup:3, property-administration:2, front-desk-setup:1
+- **Valid from** [date] → laundry-setup:4, minibar-setup:2, banquets-and-events-setup:1, cost-control-setup:1, housekeeping-setup:1, purchase:1
+- **Valid to** [date] → receivables-payables-and-banking:11, front-desk:5, banquets-and-events-setup:1, cost-control-setup:1, engineering-and-maintenance:1, engineering-setup:1
+
+## lg-04-roles
+
+Table columns: Role Role; Description Description; Template Template; Users Users; High-risk High-risk; Last changed Last changed; Actions Actions
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, mis-and-budgeting-setup:5, owner-app-and-multi-property-setup:5
+- **Copy from template *** [select] {Reservation Agent / Front Desk Agent / Cashier / Night Auditor / FO Manager / Room Attendant / Floor Supervisor / Executive Housekeeper / Steward / Ca} → NOWHERE
+- **Role name *** [text] = Banquet Coordinator → banquets-and-events:6, setup:1
+- **Sort by Role, lowest or A first** [radio] → setup:4
+- **Sort by Role, highest or Z first** [radio] → setup:4
+- **Sort by Description, lowest or A first** [radio] → front-desk:6, housekeeping-setup:1
+- **Sort by Description, highest or Z first** [radio] → front-desk:6, housekeeping-setup:1
+- **Sort by Template, lowest or A first** [radio] → front-desk-setup:1, property-administration:1, setup:1
+- **Sort by Template, highest or Z first** [radio] → front-desk-setup:1, property-administration:1, setup:1
+- **Sort by Users, lowest or A first** [radio] → setup:1
+- **Sort by Users, highest or Z first** [radio] → setup:1
+- **Sort by High-risk, lowest or A first** [radio] → NOWHERE
+- **Sort by High-risk, highest or Z first** [radio] → NOWHERE
+- **Sort by Last changed, lowest or A first** [radio] → NOWHERE
+- **Sort by Last changed, highest or Z first** [radio] → NOWHERE
+- **Sort by Actions, lowest or A first** [radio] → general-ledger:2, property-administration:2, banquets-and-events:1, integrations:1, system-and-audit:1
+- **Sort by Actions, highest or Z first** [radio] → general-ledger:2, property-administration:2, banquets-and-events:1, integrations:1, system-and-audit:1
+
+## lg-05-permission-matrix
+
+Table columns: Code; Module; Front Desk Agent; FO Manager; Difference; Screen; View; Create; Edit; Delete / Void; Approve; Export; Print; Scope; Accountant; FC; Auditor; Owner; Banquet Coordinator; Sales; Captain; Steward; Cashier; Night Auditor; Chef; Stores Keeper; Chief Engineer; Technician; Duty Manager; Executive Housekeeper; Floor Supervisor; F&B Manager; GM; HR; Laundry Attendant; Room Attendant; Outlet Cashier; Purchase; Reservation Agent; Revenue Manager; Super Admin; User Administrator; Vendor Support
+
+- **View – Reservation Setup** [checkbox] → NOWHERE
+- **Create – Reservation Setup** [checkbox] → NOWHERE
+- **Edit – Reservation Setup** [checkbox] → NOWHERE
+- **Delete / Void – Reservation Setup** [checkbox] → NOWHERE
+- **Approve – Reservation Setup** [checkbox] → NOWHERE
+- **Export – Reservation Setup** [checkbox] → NOWHERE
+- **Print – Reservation Setup** [checkbox] → NOWHERE
+- **Show all details** [checkbox] → stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13, revenue-management:12
+- **View – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Create – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Edit – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Delete / Void – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Approve – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Export – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Print – RS-01 Reservation dashboard** [checkbox] → NOWHERE
+- **Scope of RS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Create – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Edit – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Delete / Void – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Approve – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Export – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Print – RS-02 Enquiry entry** [checkbox] → NOWHERE
+- **Scope of RS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Create – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Edit – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Delete / Void – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Approve – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Export – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Print – RS-03 Enquiry list** [checkbox] → NOWHERE
+- **Scope of RS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Create – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Edit – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Delete / Void – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Approve – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Export – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Print – RS-04 Availability & rate search** [checkbox] → NOWHERE
+- **Scope of RS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-05 New reservation** [checkbox] → NOWHERE
+- **Create – RS-05 New reservation** [checkbox] → NOWHERE
+- **Edit – RS-05 New reservation** [checkbox] → NOWHERE
+- **Delete / Void – RS-05 New reservation** [checkbox] → NOWHERE
+- **Approve – RS-05 New reservation** [checkbox] → NOWHERE
+- **Export – RS-05 New reservation** [checkbox] → NOWHERE
+- **Print – RS-05 New reservation** [checkbox] → NOWHERE
+- **Scope of RS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Create – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Edit – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Delete / Void – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Approve – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Export – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Print – RS-06 Reservation search list** [checkbox] → NOWHERE
+- **Scope of RS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Create – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Edit – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Delete / Void – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Approve – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Export – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Print – RS-07 Reservation details** [checkbox] → NOWHERE
+- **Scope of RS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Create – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Edit – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Delete / Void – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Approve – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Export – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Print – RS-08 Modify reservation** [checkbox] → NOWHERE
+- **Scope of RS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Create – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Edit – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Delete / Void – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Approve – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Export – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Print – RS-09 Room assignment** [checkbox] → NOWHERE
+- **Scope of RS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Create – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Edit – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Delete / Void – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Approve – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Export – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Print – RS-10 Payments & deposits** [checkbox] → NOWHERE
+- **Scope of RS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Create – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Edit – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Delete / Void – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Approve – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Export – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Print – RS-11 Confirmation & voucher** [checkbox] → NOWHERE
+- **Scope of RS-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Create – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Edit – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Delete / Void – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Approve – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Export – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Print – RS-12 Cancellation** [checkbox] → NOWHERE
+- **Scope of RS-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Create – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Edit – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Delete / Void – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Approve – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Export – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Print – RS-13 No show & reinstate** [checkbox] → NOWHERE
+- **Scope of RS-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Create – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Edit – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Delete / Void – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Approve – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Export – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Print – RS-14 Group reservation** [checkbox] → NOWHERE
+- **Scope of RS-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Create – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Edit – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Delete / Void – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Approve – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Export – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Print – RS-15 Rooming list** [checkbox] → NOWHERE
+- **Scope of RS-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Create – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Edit – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Delete / Void – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Approve – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Export – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Print – RS-16 Waitlist** [checkbox] → NOWHERE
+- **Scope of RS-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Create – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Edit – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Delete / Void – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Approve – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Export – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Print – RS-17 Room calendar tape chart** [checkbox] → NOWHERE
+- **Scope of RS-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Create – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Edit – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Delete / Void – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Approve – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Export – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Print – RS-18 Guest profile** [checkbox] → NOWHERE
+- **Scope of RS-18** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Create – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Edit – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Delete / Void – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Approve – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Export – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Print – RS-19 Company travel agent account** [checkbox] → NOWHERE
+- **Scope of RS-19** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-20 Approvals** [checkbox] → NOWHERE
+- **Create – RS-20 Approvals** [checkbox] → NOWHERE
+- **Edit – RS-20 Approvals** [checkbox] → NOWHERE
+- **Delete / Void – RS-20 Approvals** [checkbox] → NOWHERE
+- **Approve – RS-20 Approvals** [checkbox] → NOWHERE
+- **Export – RS-20 Approvals** [checkbox] → NOWHERE
+- **Print – RS-20 Approvals** [checkbox] → NOWHERE
+- **Scope of RS-20** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Create – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Edit – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Delete / Void – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Approve – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Export – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Print – RS-21 Reservation reports** [checkbox] → NOWHERE
+- **Scope of RS-21** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Create – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Edit – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Delete / Void – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Approve – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Export – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Print – RS-23 Channel booking queue** [checkbox] → NOWHERE
+- **Scope of RS-23** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RS-24 Service view** [checkbox] → NOWHERE
+- **Create – RS-24 Service view** [checkbox] → NOWHERE
+- **Edit – RS-24 Service view** [checkbox] → NOWHERE
+- **Delete / Void – RS-24 Service view** [checkbox] → NOWHERE
+- **Approve – RS-24 Service view** [checkbox] → NOWHERE
+- **Export – RS-24 Service view** [checkbox] → NOWHERE
+- **Print – RS-24 Service view** [checkbox] → NOWHERE
+- **Scope of RS-24** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **Hide guest contact** [checkbox] = Hide guest contact → user-and-access-management:86
+- **Hide ID documents** [checkbox] = Hide ID documents → user-and-access-management:16
+- **Hide card data** [checkbox] = Hide card data → user-and-access-management:47
+- **Hide salary** [checkbox] = Hide salary → user-and-access-management:12
+- **Hide bank details** [checkbox] = Hide bank details → user-and-access-management:8
+- **View – Front Desk Setup** [checkbox] → NOWHERE
+- **Create – Front Desk Setup** [checkbox] → NOWHERE
+- **Edit – Front Desk Setup** [checkbox] → NOWHERE
+- **Delete / Void – Front Desk Setup** [checkbox] → NOWHERE
+- **Approve – Front Desk Setup** [checkbox] → NOWHERE
+- **Export – Front Desk Setup** [checkbox] → NOWHERE
+- **Print – Front Desk Setup** [checkbox] → NOWHERE
+- **View – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Create – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Edit – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Delete / Void – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Approve – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Export – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Print – FD-01 Front desk home** [checkbox] → NOWHERE
+- **Scope of FD-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Create – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Edit – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Delete / Void – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Approve – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Export – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Print – FD-02 Arrivals** [checkbox] → NOWHERE
+- **Scope of FD-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-03 Check in** [checkbox] → NOWHERE
+- **Create – FD-03 Check in** [checkbox] → NOWHERE
+- **Edit – FD-03 Check in** [checkbox] → NOWHERE
+- **Delete / Void – FD-03 Check in** [checkbox] → NOWHERE
+- **Approve – FD-03 Check in** [checkbox] → NOWHERE
+- **Export – FD-03 Check in** [checkbox] → NOWHERE
+- **Print – FD-03 Check in** [checkbox] → NOWHERE
+- **Scope of FD-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Create – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Edit – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Delete / Void – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Approve – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Export – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Print – FD-04 Walk in check in** [checkbox] → NOWHERE
+- **Scope of FD-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-05 Group check in** [checkbox] → NOWHERE
+- **Create – FD-05 Group check in** [checkbox] → NOWHERE
+- **Edit – FD-05 Group check in** [checkbox] → NOWHERE
+- **Delete / Void – FD-05 Group check in** [checkbox] → NOWHERE
+- **Approve – FD-05 Group check in** [checkbox] → NOWHERE
+- **Export – FD-05 Group check in** [checkbox] → NOWHERE
+- **Print – FD-05 Group check in** [checkbox] → NOWHERE
+- **Scope of FD-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-06 Room board** [checkbox] → NOWHERE
+- **Create – FD-06 Room board** [checkbox] → NOWHERE
+- **Edit – FD-06 Room board** [checkbox] → NOWHERE
+- **Delete / Void – FD-06 Room board** [checkbox] → NOWHERE
+- **Approve – FD-06 Room board** [checkbox] → NOWHERE
+- **Export – FD-06 Room board** [checkbox] → NOWHERE
+- **Print – FD-06 Room board** [checkbox] → NOWHERE
+- **Scope of FD-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-07 In house guests** [checkbox] → NOWHERE
+- **Create – FD-07 In house guests** [checkbox] → NOWHERE
+- **Edit – FD-07 In house guests** [checkbox] → NOWHERE
+- **Delete / Void – FD-07 In house guests** [checkbox] → NOWHERE
+- **Approve – FD-07 In house guests** [checkbox] → NOWHERE
+- **Export – FD-07 In house guests** [checkbox] → NOWHERE
+- **Print – FD-07 In house guests** [checkbox] → NOWHERE
+- **Scope of FD-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Create – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Edit – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Delete / Void – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Approve – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Export – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Print – FD-08 Guest folio** [checkbox] → NOWHERE
+- **Scope of FD-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-09 Room move** [checkbox] → NOWHERE
+- **Create – FD-09 Room move** [checkbox] → NOWHERE
+- **Edit – FD-09 Room move** [checkbox] → NOWHERE
+- **Delete / Void – FD-09 Room move** [checkbox] → NOWHERE
+- **Approve – FD-09 Room move** [checkbox] → NOWHERE
+- **Export – FD-09 Room move** [checkbox] → NOWHERE
+- **Print – FD-09 Room move** [checkbox] → NOWHERE
+- **Scope of FD-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Create – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Edit – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Delete / Void – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Approve – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Export – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Print – FD-10 Extend shorten stay** [checkbox] → NOWHERE
+- **Scope of FD-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Create – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Edit – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Delete / Void – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Approve – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Export – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Print – FD-11 Requests complaints** [checkbox] → NOWHERE
+- **Scope of FD-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Create – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Edit – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Delete / Void – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Approve – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Export – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Print – FD-12 Messages wake up calls** [checkbox] → NOWHERE
+- **Scope of FD-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Create – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Edit – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Delete / Void – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Approve – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Export – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Print – FD-13 Paid outs** [checkbox] → NOWHERE
+- **Scope of FD-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-14 Departures** [checkbox] → NOWHERE
+- **Create – FD-14 Departures** [checkbox] → NOWHERE
+- **Edit – FD-14 Departures** [checkbox] → NOWHERE
+- **Delete / Void – FD-14 Departures** [checkbox] → NOWHERE
+- **Approve – FD-14 Departures** [checkbox] → NOWHERE
+- **Export – FD-14 Departures** [checkbox] → NOWHERE
+- **Print – FD-14 Departures** [checkbox] → NOWHERE
+- **Scope of FD-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Create – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Edit – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Delete / Void – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Approve – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Export – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Print – FD-15 Check out settlement** [checkbox] → NOWHERE
+- **Scope of FD-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Create – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Edit – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Delete / Void – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Approve – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Export – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Print – FD-16 Invoices credit notes** [checkbox] → NOWHERE
+- **Scope of FD-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Create – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Edit – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Delete / Void – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Approve – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Export – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Print – FD-17 Company billing city ledger transfer** [checkbox] → NOWHERE
+- **Scope of FD-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Create – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Edit – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Delete / Void – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Approve – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Export – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Print – FD-18 Cashier shift** [checkbox] → NOWHERE
+- **Scope of FD-18** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Create – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Edit – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Delete / Void – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Approve – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Export – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Print – FD-19 Foreign exchange** [checkbox] → NOWHERE
+- **Scope of FD-19** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Create – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Edit – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Delete / Void – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Approve – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Export – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Print – FD-20 Form c form iii register** [checkbox] → NOWHERE
+- **Scope of FD-20** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Create – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Edit – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Delete / Void – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Approve – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Export – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Print – FD-21 Night audit console** [checkbox] → NOWHERE
+- **Scope of FD-21** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Create – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Edit – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Delete / Void – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Approve – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Export – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Print – FD-22 Front desk reports** [checkbox] → NOWHERE
+- **Scope of FD-22** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-23 Lost found** [checkbox] → NOWHERE
+- **Create – FD-23 Lost found** [checkbox] → NOWHERE
+- **Edit – FD-23 Lost found** [checkbox] → NOWHERE
+- **Delete / Void – FD-23 Lost found** [checkbox] → NOWHERE
+- **Approve – FD-23 Lost found** [checkbox] → NOWHERE
+- **Export – FD-23 Lost found** [checkbox] → NOWHERE
+- **Print – FD-23 Lost found** [checkbox] → NOWHERE
+- **Scope of FD-23** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Create – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Edit – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Delete / Void – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Approve – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Export – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Print – FD-24 Left luggage** [checkbox] → NOWHERE
+- **Scope of FD-24** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Create – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Edit – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Delete / Void – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Approve – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Export – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Print – FD-25 Safe deposit lockers** [checkbox] → NOWHERE
+- **Scope of FD-25** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Create – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Edit – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Delete / Void – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Approve – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Export – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Print – FD-26 Visitor register** [checkbox] → NOWHERE
+- **Scope of FD-26** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Create – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Edit – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Delete / Void – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Approve – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Export – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Print – FD-27 Front office log book** [checkbox] → NOWHERE
+- **Scope of FD-27** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-28 Traces** [checkbox] → NOWHERE
+- **Create – FD-28 Traces** [checkbox] → NOWHERE
+- **Edit – FD-28 Traces** [checkbox] → NOWHERE
+- **Delete / Void – FD-28 Traces** [checkbox] → NOWHERE
+- **Approve – FD-28 Traces** [checkbox] → NOWHERE
+- **Export – FD-28 Traces** [checkbox] → NOWHERE
+- **Print – FD-28 Traces** [checkbox] → NOWHERE
+- **Scope of FD-28** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Create – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Edit – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Delete / Void – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Approve – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Export – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Print – FD-29 Online check in arrivals** [checkbox] → NOWHERE
+- **Scope of FD-29** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Create – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Edit – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Delete / Void – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Approve – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Export – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Print – FD-30 Concierge services** [checkbox] → NOWHERE
+- **Scope of FD-30** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Create – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Edit – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Delete / Void – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Approve – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Export – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Print – FD-31 Loyalty desk** [checkbox] → NOWHERE
+- **Scope of FD-31** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-32 House status live** [checkbox] → NOWHERE
+- **Create – FD-32 House status live** [checkbox] → NOWHERE
+- **Edit – FD-32 House status live** [checkbox] → NOWHERE
+- **Delete / Void – FD-32 House status live** [checkbox] → NOWHERE
+- **Approve – FD-32 House status live** [checkbox] → NOWHERE
+- **Export – FD-32 House status live** [checkbox] → NOWHERE
+- **Print – FD-32 House status live** [checkbox] → NOWHERE
+- **Scope of FD-32** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Create – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Edit – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Delete / Void – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Approve – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Export – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Print – FD-33 Paymaster house accounts** [checkbox] → NOWHERE
+- **Scope of FD-33** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Create – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Edit – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Delete / Void – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Approve – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Export – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Print – FD-34 Folio history tracking** [checkbox] → NOWHERE
+- **Scope of FD-34** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Create – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Edit – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Delete / Void – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Approve – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Export – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Print – FD-35 Advance deposit ledger** [checkbox] → NOWHERE
+- **Scope of FD-35** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Create – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Edit – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Delete / Void – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Approve – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Export – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Print – FD-36 Front desk cash book** [checkbox] → NOWHERE
+- **Scope of FD-36** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-37 Account posting** [checkbox] → NOWHERE
+- **Create – FD-37 Account posting** [checkbox] → NOWHERE
+- **Edit – FD-37 Account posting** [checkbox] → NOWHERE
+- **Delete / Void – FD-37 Account posting** [checkbox] → NOWHERE
+- **Approve – FD-37 Account posting** [checkbox] → NOWHERE
+- **Export – FD-37 Account posting** [checkbox] → NOWHERE
+- **Print – FD-37 Account posting** [checkbox] → NOWHERE
+- **Scope of FD-37** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Create – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Edit – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Delete / Void – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Approve – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Export – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Print – FD-38 Guest communication** [checkbox] → NOWHERE
+- **Scope of FD-38** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – Housekeeping Setup** [checkbox] → NOWHERE
+- **Create – Housekeeping Setup** [checkbox] → NOWHERE
+- **Edit – Housekeeping Setup** [checkbox] → NOWHERE
+- **Delete / Void – Housekeeping Setup** [checkbox] → NOWHERE
+- **Approve – Housekeeping Setup** [checkbox] → NOWHERE
+- **Export – Housekeeping Setup** [checkbox] → NOWHERE
+- **Print – Housekeeping Setup** [checkbox] → NOWHERE
+- **View – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Create – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Edit – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Delete / Void – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Approve – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Export – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Print – HK-01 Housekeeping dashboard** [checkbox] → NOWHERE
+- **Scope of HK-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-02 Room status board** [checkbox] → NOWHERE
+- **Create – HK-02 Room status board** [checkbox] → NOWHERE
+- **Edit – HK-02 Room status board** [checkbox] → NOWHERE
+- **Delete / Void – HK-02 Room status board** [checkbox] → NOWHERE
+- **Approve – HK-02 Room status board** [checkbox] → NOWHERE
+- **Export – HK-02 Room status board** [checkbox] → NOWHERE
+- **Print – HK-02 Room status board** [checkbox] → NOWHERE
+- **Scope of HK-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-03 Room detail** [checkbox] → NOWHERE
+- **Create – HK-03 Room detail** [checkbox] → NOWHERE
+- **Edit – HK-03 Room detail** [checkbox] → NOWHERE
+- **Delete / Void – HK-03 Room detail** [checkbox] → NOWHERE
+- **Approve – HK-03 Room detail** [checkbox] → NOWHERE
+- **Export – HK-03 Room detail** [checkbox] → NOWHERE
+- **Print – HK-03 Room detail** [checkbox] → NOWHERE
+- **Scope of HK-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Create – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Edit – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Delete / Void – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Approve – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Export – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Print – HK-04 Room allocation** [checkbox] → NOWHERE
+- **Scope of HK-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Create – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Edit – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Delete / Void – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Approve – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Export – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Print – HK-05 Task sheets** [checkbox] → NOWHERE
+- **Scope of HK-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Create – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Edit – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Delete / Void – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Approve – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Export – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Print – HK-06 Task sheet detail** [checkbox] → NOWHERE
+- **Scope of HK-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Create – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Edit – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Delete / Void – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Approve – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Export – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Print – HK-07 Duty roster** [checkbox] → NOWHERE
+- **Scope of HK-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Create – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Edit – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Delete / Void – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Approve – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Export – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Print – HK-08 Inspection queue** [checkbox] → NOWHERE
+- **Scope of HK-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Create – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Edit – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Delete / Void – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Approve – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Export – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Print – HK-09 Room inspection** [checkbox] → NOWHERE
+- **Scope of HK-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Create – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Edit – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Delete / Void – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Approve – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Export – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Print – HK-10 Room discrepancies** [checkbox] → NOWHERE
+- **Scope of HK-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Create – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Edit – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Delete / Void – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Approve – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Export – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Print – HK-11 Out of order out of service** [checkbox] → NOWHERE
+- **Scope of HK-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Create – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Edit – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Delete / Void – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Approve – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Export – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Print – HK-12 Guest service status** [checkbox] → NOWHERE
+- **Scope of HK-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Create – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Edit – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Delete / Void – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Approve – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Export – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Print – HK-13 Turndown service** [checkbox] → NOWHERE
+- **Scope of HK-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Create – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Edit – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Delete / Void – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Approve – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Export – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Print – HK-14 Queue rooms & priority** [checkbox] → NOWHERE
+- **Scope of HK-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Create – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Edit – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Delete / Void – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Approve – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Export – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Print – HK-15 Public area cleaning** [checkbox] → NOWHERE
+- **Scope of HK-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Create – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Edit – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Delete / Void – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Approve – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Export – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Print – HK-16 Deep cleaning & projects** [checkbox] → NOWHERE
+- **Scope of HK-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Create – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Edit – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Delete / Void – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Approve – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Export – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Print – HK-17 Housekeeping requests** [checkbox] → NOWHERE
+- **Scope of HK-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Create – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Edit – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Delete / Void – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Approve – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Export – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Print – HK-18 Occupancy & staffing forecast** [checkbox] → NOWHERE
+- **Scope of HK-18** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Create – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Edit – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Delete / Void – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Approve – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Export – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Print – HK-19 Log book & handover** [checkbox] → NOWHERE
+- **Scope of HK-19** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Create – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Edit – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Delete / Void – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Approve – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Export – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Print – HK-20 Attendant productivity** [checkbox] → NOWHERE
+- **Scope of HK-20** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Create – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Edit – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Delete / Void – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Approve – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Export – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Print – HK-21 Housekeeping reports** [checkbox] → NOWHERE
+- **Scope of HK-21** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-22 Key control** [checkbox] → NOWHERE
+- **Create – HK-22 Key control** [checkbox] → NOWHERE
+- **Edit – HK-22 Key control** [checkbox] → NOWHERE
+- **Delete / Void – HK-22 Key control** [checkbox] → NOWHERE
+- **Approve – HK-22 Key control** [checkbox] → NOWHERE
+- **Export – HK-22 Key control** [checkbox] → NOWHERE
+- **Print – HK-22 Key control** [checkbox] → NOWHERE
+- **Scope of HK-22** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Create – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Edit – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Delete / Void – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Approve – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Export – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Print – HK-23 Vip & special preparations** [checkbox] → NOWHERE
+- **Scope of HK-23** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – Laundry Setup** [checkbox] → NOWHERE
+- **Create – Laundry Setup** [checkbox] → NOWHERE
+- **Edit – Laundry Setup** [checkbox] → NOWHERE
+- **Delete / Void – Laundry Setup** [checkbox] → NOWHERE
+- **Approve – Laundry Setup** [checkbox] → NOWHERE
+- **Export – Laundry Setup** [checkbox] → NOWHERE
+- **Print – Laundry Setup** [checkbox] → NOWHERE
+- **View – Laundry** [checkbox] → NOWHERE
+- **Create – Laundry** [checkbox] → NOWHERE
+- **Edit – Laundry** [checkbox] → NOWHERE
+- **Delete / Void – Laundry** [checkbox] → NOWHERE
+- **Approve – Laundry** [checkbox] → NOWHERE
+- **Export – Laundry** [checkbox] → NOWHERE
+- **Print – Laundry** [checkbox] → NOWHERE
+- **View – Minibar Setup** [checkbox] → NOWHERE
+- **Create – Minibar Setup** [checkbox] → NOWHERE
+- **Edit – Minibar Setup** [checkbox] → NOWHERE
+- **Delete / Void – Minibar Setup** [checkbox] → NOWHERE
+- **Approve – Minibar Setup** [checkbox] → NOWHERE
+- **Export – Minibar Setup** [checkbox] → NOWHERE
+- **Print – Minibar Setup** [checkbox] → NOWHERE
+- **View – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Create – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Edit – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Delete / Void – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Approve – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Export – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Print – MB-01 Minibar dashboard** [checkbox] → NOWHERE
+- **Scope of MB-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Create – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Edit – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Delete / Void – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Approve – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Export – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Print – MB-02 Room minibar status** [checkbox] → NOWHERE
+- **Scope of MB-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Create – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Edit – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Delete / Void – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Approve – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Export – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Print – MB-03 Posting queue** [checkbox] → NOWHERE
+- **Scope of MB-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Create – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Edit – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Delete / Void – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Approve – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Export – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Print – MB-04 Replenishment** [checkbox] → NOWHERE
+- **Scope of MB-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Create – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Edit – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Delete / Void – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Approve – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Export – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Print – MB-05 Minibar store & cart stock** [checkbox] → NOWHERE
+- **Scope of MB-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Create – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Edit – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Delete / Void – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Approve – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Export – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Print – MB-06 Expiry tracking** [checkbox] → NOWHERE
+- **Scope of MB-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Create – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Edit – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Delete / Void – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Approve – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Export – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Print – MB-07 Locked & alcohol free rooms** [checkbox] → NOWHERE
+- **Scope of MB-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Create – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Edit – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Delete / Void – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Approve – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Export – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Print – MB-08 Minibar stock count** [checkbox] → NOWHERE
+- **Scope of MB-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Create – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Edit – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Delete / Void – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Approve – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Export – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Print – MB-09 Minibar reports** [checkbox] → NOWHERE
+- **Scope of MB-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Create – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Edit – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Delete / Void – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Approve – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Export – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **Print – Linen & Amenities Setup** [checkbox] → NOWHERE
+- **View – Linen & Amenities** [checkbox] → NOWHERE
+- **Create – Linen & Amenities** [checkbox] → NOWHERE
+- **Edit – Linen & Amenities** [checkbox] → NOWHERE
+- **Delete / Void – Linen & Amenities** [checkbox] → NOWHERE
+- **Approve – Linen & Amenities** [checkbox] → NOWHERE
+- **Export – Linen & Amenities** [checkbox] → NOWHERE
+- **Print – Linen & Amenities** [checkbox] → NOWHERE
+- **View – Lost & Found Setup** [checkbox] → NOWHERE
+- **Create – Lost & Found Setup** [checkbox] → NOWHERE
+- **Edit – Lost & Found Setup** [checkbox] → NOWHERE
+- **Delete / Void – Lost & Found Setup** [checkbox] → NOWHERE
+- **Approve – Lost & Found Setup** [checkbox] → NOWHERE
+- **Export – Lost & Found Setup** [checkbox] → NOWHERE
+- **Print – Lost & Found Setup** [checkbox] → NOWHERE
+- **View – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Create – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Edit – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Delete / Void – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Approve – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Export – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Print – LF-01 Lost & found dashboard** [checkbox] → NOWHERE
+- **Scope of LF-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-02 Found items register** [checkbox] → NOWHERE
+- **Create – LF-02 Found items register** [checkbox] → NOWHERE
+- **Edit – LF-02 Found items register** [checkbox] → NOWHERE
+- **Delete / Void – LF-02 Found items register** [checkbox] → NOWHERE
+- **Approve – LF-02 Found items register** [checkbox] → NOWHERE
+- **Export – LF-02 Found items register** [checkbox] → NOWHERE
+- **Print – LF-02 Found items register** [checkbox] → NOWHERE
+- **Scope of LF-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-03 Item detail** [checkbox] → NOWHERE
+- **Create – LF-03 Item detail** [checkbox] → NOWHERE
+- **Edit – LF-03 Item detail** [checkbox] → NOWHERE
+- **Delete / Void – LF-03 Item detail** [checkbox] → NOWHERE
+- **Approve – LF-03 Item detail** [checkbox] → NOWHERE
+- **Export – LF-03 Item detail** [checkbox] → NOWHERE
+- **Print – LF-03 Item detail** [checkbox] → NOWHERE
+- **Scope of LF-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Create – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Edit – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Delete / Void – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Approve – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Export – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Print – LF-04 Lost reports** [checkbox] → NOWHERE
+- **Scope of LF-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-05 Matching** [checkbox] → NOWHERE
+- **Create – LF-05 Matching** [checkbox] → NOWHERE
+- **Edit – LF-05 Matching** [checkbox] → NOWHERE
+- **Delete / Void – LF-05 Matching** [checkbox] → NOWHERE
+- **Approve – LF-05 Matching** [checkbox] → NOWHERE
+- **Export – LF-05 Matching** [checkbox] → NOWHERE
+- **Print – LF-05 Matching** [checkbox] → NOWHERE
+- **Scope of LF-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Create – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Edit – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Delete / Void – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Approve – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Export – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Print – LF-06 Storage & locations** [checkbox] → NOWHERE
+- **Scope of LF-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-07 Disposal** [checkbox] → NOWHERE
+- **Create – LF-07 Disposal** [checkbox] → NOWHERE
+- **Edit – LF-07 Disposal** [checkbox] → NOWHERE
+- **Delete / Void – LF-07 Disposal** [checkbox] → NOWHERE
+- **Approve – LF-07 Disposal** [checkbox] → NOWHERE
+- **Export – LF-07 Disposal** [checkbox] → NOWHERE
+- **Print – LF-07 Disposal** [checkbox] → NOWHERE
+- **Scope of LF-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Create – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Edit – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Delete / Void – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Approve – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Export – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Print – LF-08 Valuables safe log** [checkbox] → NOWHERE
+- **Scope of LF-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Create – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Edit – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Delete / Void – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Approve – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Export – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Print – LF-09 Lost & found reports** [checkbox] → NOWHERE
+- **Scope of LF-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – Engineering Setup** [checkbox] → NOWHERE
+- **Create – Engineering Setup** [checkbox] → NOWHERE
+- **Edit – Engineering Setup** [checkbox] → NOWHERE
+- **Delete / Void – Engineering Setup** [checkbox] → NOWHERE
+- **Approve – Engineering Setup** [checkbox] → NOWHERE
+- **Export – Engineering Setup** [checkbox] → NOWHERE
+- **Print – Engineering Setup** [checkbox] → NOWHERE
+- **View – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Create – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Edit – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Delete / Void – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Approve – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Export – Engineering & Maintenance** [checkbox] → NOWHERE
+- **Print – Engineering & Maintenance** [checkbox] → NOWHERE
+- **View – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Create – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Edit – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Delete / Void – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Approve – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Export – Restaurant POS Setup** [checkbox] → NOWHERE
+- **Print – Restaurant POS Setup** [checkbox] → NOWHERE
+- **View – Restaurant POS** [checkbox] → NOWHERE
+- **Create – Restaurant POS** [checkbox] → NOWHERE
+- **Edit – Restaurant POS** [checkbox] → NOWHERE
+- **Delete / Void – Restaurant POS** [checkbox] → NOWHERE
+- **Approve – Restaurant POS** [checkbox] → NOWHERE
+- **Export – Restaurant POS** [checkbox] → NOWHERE
+- **Print – Restaurant POS** [checkbox] → NOWHERE
+- **View – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Create – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Edit – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Delete / Void – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Approve – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Export – Kitchen Display Setup** [checkbox] → NOWHERE
+- **Print – Kitchen Display Setup** [checkbox] → NOWHERE
+- **View – Kitchen Display** [checkbox] → NOWHERE
+- **Create – Kitchen Display** [checkbox] → NOWHERE
+- **Edit – Kitchen Display** [checkbox] → NOWHERE
+- **Delete / Void – Kitchen Display** [checkbox] → NOWHERE
+- **Approve – Kitchen Display** [checkbox] → NOWHERE
+- **Export – Kitchen Display** [checkbox] → NOWHERE
+- **Print – Kitchen Display** [checkbox] → NOWHERE
+- **View – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Create – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Edit – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Delete / Void – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Approve – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Export – Banquets & Events Setup** [checkbox] → NOWHERE
+- **Print – Banquets & Events Setup** [checkbox] → NOWHERE
+- **View – Banquets & Events** [checkbox] → NOWHERE
+- **Create – Banquets & Events** [checkbox] → NOWHERE
+- **Edit – Banquets & Events** [checkbox] → NOWHERE
+- **Delete / Void – Banquets & Events** [checkbox] → NOWHERE
+- **Approve – Banquets & Events** [checkbox] → NOWHERE
+- **Export – Banquets & Events** [checkbox] → NOWHERE
+- **Print – Banquets & Events** [checkbox] → NOWHERE
+- **View – Purchase Setup** [checkbox] → NOWHERE
+- **Create – Purchase Setup** [checkbox] → NOWHERE
+- **Edit – Purchase Setup** [checkbox] → NOWHERE
+- **Delete / Void – Purchase Setup** [checkbox] → NOWHERE
+- **Approve – Purchase Setup** [checkbox] → NOWHERE
+- **Export – Purchase Setup** [checkbox] → NOWHERE
+- **Print – Purchase Setup** [checkbox] → NOWHERE
+- **View – Purchase** [checkbox] → NOWHERE
+- **Create – Purchase** [checkbox] → NOWHERE
+- **Edit – Purchase** [checkbox] → NOWHERE
+- **Delete / Void – Purchase** [checkbox] → NOWHERE
+- **Approve – Purchase** [checkbox] → NOWHERE
+- **Export – Purchase** [checkbox] → NOWHERE
+- **Print – Purchase** [checkbox] → NOWHERE
+- **View – Stores Setup** [checkbox] → NOWHERE
+- **Create – Stores Setup** [checkbox] → NOWHERE
+- **Edit – Stores Setup** [checkbox] → NOWHERE
+- **Delete / Void – Stores Setup** [checkbox] → NOWHERE
+- **Approve – Stores Setup** [checkbox] → NOWHERE
+- **Export – Stores Setup** [checkbox] → NOWHERE
+- **Print – Stores Setup** [checkbox] → NOWHERE
+- **View – Stores & Inventory** [checkbox] → NOWHERE
+- **Create – Stores & Inventory** [checkbox] → NOWHERE
+- **Edit – Stores & Inventory** [checkbox] → NOWHERE
+- **Delete / Void – Stores & Inventory** [checkbox] → NOWHERE
+- **Approve – Stores & Inventory** [checkbox] → NOWHERE
+- **Export – Stores & Inventory** [checkbox] → NOWHERE
+- **Print – Stores & Inventory** [checkbox] → NOWHERE
+- **View – Cost Control Setup** [checkbox] → NOWHERE
+- **Create – Cost Control Setup** [checkbox] → NOWHERE
+- **Edit – Cost Control Setup** [checkbox] → NOWHERE
+- **Delete / Void – Cost Control Setup** [checkbox] → NOWHERE
+- **Approve – Cost Control Setup** [checkbox] → NOWHERE
+- **Export – Cost Control Setup** [checkbox] → NOWHERE
+- **Print – Cost Control Setup** [checkbox] → NOWHERE
+- **View – Cost Control** [checkbox] → NOWHERE
+- **Create – Cost Control** [checkbox] → NOWHERE
+- **Edit – Cost Control** [checkbox] → NOWHERE
+- **Delete / Void – Cost Control** [checkbox] → NOWHERE
+- **Approve – Cost Control** [checkbox] → NOWHERE
+- **Export – Cost Control** [checkbox] → NOWHERE
+- **Print – Cost Control** [checkbox] → NOWHERE
+- **View – Finance Setup** [checkbox] → NOWHERE
+- **Create – Finance Setup** [checkbox] → NOWHERE
+- **Edit – Finance Setup** [checkbox] → NOWHERE
+- **Delete / Void – Finance Setup** [checkbox] → NOWHERE
+- **Approve – Finance Setup** [checkbox] → NOWHERE
+- **Export – Finance Setup** [checkbox] → NOWHERE
+- **Print – Finance Setup** [checkbox] → NOWHERE
+- **View – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Create – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Edit – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Delete / Void – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Approve – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Export – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **Print – Receivables, Payables & Banking** [checkbox] → NOWHERE
+- **View – General Ledger Setup** [checkbox] → NOWHERE
+- **Create – General Ledger Setup** [checkbox] → NOWHERE
+- **Edit – General Ledger Setup** [checkbox] → NOWHERE
+- **Delete / Void – General Ledger Setup** [checkbox] → NOWHERE
+- **Approve – General Ledger Setup** [checkbox] → NOWHERE
+- **Export – General Ledger Setup** [checkbox] → NOWHERE
+- **Print – General Ledger Setup** [checkbox] → NOWHERE
+- **View – General Ledger** [checkbox] → NOWHERE
+- **Create – General Ledger** [checkbox] → NOWHERE
+- **Edit – General Ledger** [checkbox] → NOWHERE
+- **Delete / Void – General Ledger** [checkbox] → NOWHERE
+- **Approve – General Ledger** [checkbox] → NOWHERE
+- **Export – General Ledger** [checkbox] → NOWHERE
+- **Print – General Ledger** [checkbox] → NOWHERE
+- **View – Tax Setup** [checkbox] → NOWHERE
+- **Create – Tax Setup** [checkbox] → NOWHERE
+- **Edit – Tax Setup** [checkbox] → NOWHERE
+- **Delete / Void – Tax Setup** [checkbox] → NOWHERE
+- **Approve – Tax Setup** [checkbox] → NOWHERE
+- **Export – Tax Setup** [checkbox] → NOWHERE
+- **Print – Tax Setup** [checkbox] → NOWHERE
+- **View – Tax & Compliance** [checkbox] → NOWHERE
+- **Create – Tax & Compliance** [checkbox] → NOWHERE
+- **Edit – Tax & Compliance** [checkbox] → NOWHERE
+- **Delete / Void – Tax & Compliance** [checkbox] → NOWHERE
+- **Approve – Tax & Compliance** [checkbox] → NOWHERE
+- **Export – Tax & Compliance** [checkbox] → NOWHERE
+- **Print – Tax & Compliance** [checkbox] → NOWHERE
+- **View – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Create – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Edit – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Delete / Void – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Approve – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Export – HR & Payroll Setup** [checkbox] → NOWHERE
+- **Print – HR & Payroll Setup** [checkbox] → NOWHERE
+- **View – HR & Payroll** [checkbox] → NOWHERE
+- **Create – HR & Payroll** [checkbox] → NOWHERE
+- **Edit – HR & Payroll** [checkbox] → NOWHERE
+- **Delete / Void – HR & Payroll** [checkbox] → NOWHERE
+- **Approve – HR & Payroll** [checkbox] → NOWHERE
+- **Export – HR & Payroll** [checkbox] → NOWHERE
+- **Print – HR & Payroll** [checkbox] → NOWHERE
+- **View – Revenue Management Setup** [checkbox] → NOWHERE
+- **Create – Revenue Management Setup** [checkbox] → NOWHERE
+- **Edit – Revenue Management Setup** [checkbox] → NOWHERE
+- **Delete / Void – Revenue Management Setup** [checkbox] → NOWHERE
+- **Approve – Revenue Management Setup** [checkbox] → NOWHERE
+- **Export – Revenue Management Setup** [checkbox] → NOWHERE
+- **Print – Revenue Management Setup** [checkbox] → NOWHERE
+- **View – Revenue Management** [checkbox] → NOWHERE
+- **Create – Revenue Management** [checkbox] → NOWHERE
+- **Edit – Revenue Management** [checkbox] → NOWHERE
+- **Delete / Void – Revenue Management** [checkbox] → NOWHERE
+- **Approve – Revenue Management** [checkbox] → NOWHERE
+- **Export – Revenue Management** [checkbox] → NOWHERE
+- **Print – Revenue Management** [checkbox] → NOWHERE
+- **View – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Create – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Edit – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Delete / Void – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Approve – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Export – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **Print – Dashboards & Approvals Setup** [checkbox] → NOWHERE
+- **View – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Create – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Edit – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Delete / Void – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Approve – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Export – Dashboards & Approvals** [checkbox] → NOWHERE
+- **Print – Dashboards & Approvals** [checkbox] → NOWHERE
+- **View – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Create – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Edit – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Delete / Void – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Approve – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Export – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **Print – Analytics & Reports Setup** [checkbox] → NOWHERE
+- **View – Analytics & Reports** [checkbox] → NOWHERE
+- **Create – Analytics & Reports** [checkbox] → NOWHERE
+- **Edit – Analytics & Reports** [checkbox] → NOWHERE
+- **Delete / Void – Analytics & Reports** [checkbox] → NOWHERE
+- **Approve – Analytics & Reports** [checkbox] → NOWHERE
+- **Export – Analytics & Reports** [checkbox] → NOWHERE
+- **Print – Analytics & Reports** [checkbox] → NOWHERE
+- **View – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Create – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Edit – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Delete / Void – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Approve – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Export – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **Print – MIS & Budgeting Setup** [checkbox] → NOWHERE
+- **View – MIS & Budgeting** [checkbox] → NOWHERE
+- **Create – MIS & Budgeting** [checkbox] → NOWHERE
+- **Edit – MIS & Budgeting** [checkbox] → NOWHERE
+- **Delete / Void – MIS & Budgeting** [checkbox] → NOWHERE
+- **Approve – MIS & Budgeting** [checkbox] → NOWHERE
+- **Export – MIS & Budgeting** [checkbox] → NOWHERE
+- **Print – MIS & Budgeting** [checkbox] → NOWHERE
+- **View – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Create – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Edit – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Delete / Void – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Approve – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Export – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **Print – Owner App & Multi-property Setup** [checkbox] → NOWHERE
+- **View – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Create – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Edit – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Delete / Void – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Approve – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Export – Owner App & Multi-property** [checkbox] → NOWHERE
+- **Print – Owner App & Multi-property** [checkbox] → NOWHERE
+- **View – User & Access Management** [checkbox] → NOWHERE
+- **Create – User & Access Management** [checkbox] → NOWHERE
+- **Edit – User & Access Management** [checkbox] → NOWHERE
+- **Delete / Void – User & Access Management** [checkbox] → NOWHERE
+- **Approve – User & Access Management** [checkbox] → NOWHERE
+- **Export – User & Access Management** [checkbox] → NOWHERE
+- **Print – User & Access Management** [checkbox] → NOWHERE
+- **View – Reservations** [checkbox] → NOWHERE
+- **Create – Reservations** [checkbox] → NOWHERE
+- **Edit – Reservations** [checkbox] → NOWHERE
+- **Delete / Void – Reservations** [checkbox] → NOWHERE
+- **Approve – Reservations** [checkbox] → NOWHERE
+- **Export – Reservations** [checkbox] → NOWHERE
+- **Print – Reservations** [checkbox] → NOWHERE
+- **View – Front Desk** [checkbox] → NOWHERE
+- **Create – Front Desk** [checkbox] → NOWHERE
+- **Edit – Front Desk** [checkbox] → NOWHERE
+- **Delete / Void – Front Desk** [checkbox] → NOWHERE
+- **Approve – Front Desk** [checkbox] → NOWHERE
+- **Export – Front Desk** [checkbox] → NOWHERE
+- **Print – Front Desk** [checkbox] → NOWHERE
+- **View – Housekeeping** [checkbox] → NOWHERE
+- **Create – Housekeeping** [checkbox] → NOWHERE
+- **Edit – Housekeeping** [checkbox] → NOWHERE
+- **Delete / Void – Housekeeping** [checkbox] → NOWHERE
+- **Approve – Housekeeping** [checkbox] → NOWHERE
+- **Export – Housekeeping** [checkbox] → NOWHERE
+- **Print – Housekeeping** [checkbox] → NOWHERE
+- **View – Minibar** [checkbox] → NOWHERE
+- **Create – Minibar** [checkbox] → NOWHERE
+- **Edit – Minibar** [checkbox] → NOWHERE
+- **Delete / Void – Minibar** [checkbox] → NOWHERE
+- **Approve – Minibar** [checkbox] → NOWHERE
+- **Export – Minibar** [checkbox] → NOWHERE
+- **Print – Minibar** [checkbox] → NOWHERE
+- **View – Lost & Found** [checkbox] → NOWHERE
+- **Create – Lost & Found** [checkbox] → NOWHERE
+- **Edit – Lost & Found** [checkbox] → NOWHERE
+- **Delete / Void – Lost & Found** [checkbox] → NOWHERE
+- **Approve – Lost & Found** [checkbox] → NOWHERE
+- **Export – Lost & Found** [checkbox] → NOWHERE
+- **Print – Lost & Found** [checkbox] → NOWHERE
+- **View – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Create – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Edit – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Delete / Void – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Approve – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Export – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Print – FN-01 Finance dashboard** [checkbox] → NOWHERE
+- **Scope of FN-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-02 City ledger** [checkbox] → NOWHERE
+- **Create – FN-02 City ledger** [checkbox] → NOWHERE
+- **Edit – FN-02 City ledger** [checkbox] → NOWHERE
+- **Delete / Void – FN-02 City ledger** [checkbox] → NOWHERE
+- **Approve – FN-02 City ledger** [checkbox] → NOWHERE
+- **Export – FN-02 City ledger** [checkbox] → NOWHERE
+- **Print – FN-02 City ledger** [checkbox] → NOWHERE
+- **Scope of FN-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Create – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Edit – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Delete / Void – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Approve – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Export – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Print – FN-03 Account ledger** [checkbox] → NOWHERE
+- **Scope of FN-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-04 Receipt** [checkbox] → NOWHERE
+- **Create – FN-04 Receipt** [checkbox] → NOWHERE
+- **Edit – FN-04 Receipt** [checkbox] → NOWHERE
+- **Delete / Void – FN-04 Receipt** [checkbox] → NOWHERE
+- **Approve – FN-04 Receipt** [checkbox] → NOWHERE
+- **Export – FN-04 Receipt** [checkbox] → NOWHERE
+- **Print – FN-04 Receipt** [checkbox] → NOWHERE
+- **Scope of FN-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Create – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Edit – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Delete / Void – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Approve – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Export – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Print – FN-05 Bill passing** [checkbox] → NOWHERE
+- **Scope of FN-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-06 Payments** [checkbox] → NOWHERE
+- **Create – FN-06 Payments** [checkbox] → NOWHERE
+- **Edit – FN-06 Payments** [checkbox] → NOWHERE
+- **Delete / Void – FN-06 Payments** [checkbox] → NOWHERE
+- **Approve – FN-06 Payments** [checkbox] → NOWHERE
+- **Export – FN-06 Payments** [checkbox] → NOWHERE
+- **Print – FN-06 Payments** [checkbox] → NOWHERE
+- **Scope of FN-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Create – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Edit – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Delete / Void – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Approve – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Export – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Print – FN-07 Bank reconciliation** [checkbox] → NOWHERE
+- **Scope of FN-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Create – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Edit – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Delete / Void – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Approve – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Export – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Print – FN-08 Petty cash & cash handovers** [checkbox] → NOWHERE
+- **Scope of FN-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-09 Ageing** [checkbox] → NOWHERE
+- **Create – FN-09 Ageing** [checkbox] → NOWHERE
+- **Edit – FN-09 Ageing** [checkbox] → NOWHERE
+- **Delete / Void – FN-09 Ageing** [checkbox] → NOWHERE
+- **Approve – FN-09 Ageing** [checkbox] → NOWHERE
+- **Export – FN-09 Ageing** [checkbox] → NOWHERE
+- **Print – FN-09 Ageing** [checkbox] → NOWHERE
+- **Scope of FN-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Create – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Edit – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Delete / Void – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Approve – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Export – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Print – FN-10 Finance reports** [checkbox] → NOWHERE
+- **Scope of FN-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Create – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Edit – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Delete / Void – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Approve – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Export – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Print – AC-01 Gl dashboard** [checkbox] → NOWHERE
+- **Scope of AC-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Create – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Edit – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Delete / Void – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Approve – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Export – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Print – AC-02 Automatic postings** [checkbox] → NOWHERE
+- **Scope of AC-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Create – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Edit – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Delete / Void – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Approve – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Export – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Print – AC-03 Vouchers** [checkbox] → NOWHERE
+- **Scope of AC-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-04 Voucher** [checkbox] → NOWHERE
+- **Create – AC-04 Voucher** [checkbox] → NOWHERE
+- **Edit – AC-04 Voucher** [checkbox] → NOWHERE
+- **Delete / Void – AC-04 Voucher** [checkbox] → NOWHERE
+- **Approve – AC-04 Voucher** [checkbox] → NOWHERE
+- **Export – AC-04 Voucher** [checkbox] → NOWHERE
+- **Print – AC-04 Voucher** [checkbox] → NOWHERE
+- **Scope of AC-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Create – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Edit – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Delete / Void – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Approve – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Export – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Print – AC-05 Ledger adjustments** [checkbox] → NOWHERE
+- **Scope of AC-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Create – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Edit – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Delete / Void – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Approve – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Export – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Print – AC-06 Account ledger summary** [checkbox] → NOWHERE
+- **Scope of AC-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Create – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Edit – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Delete / Void – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Approve – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Export – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Print – AC-07 Trial balance** [checkbox] → NOWHERE
+- **Scope of AC-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Create – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Edit – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Delete / Void – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Approve – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Export – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Print – AC-08 Day book cash book & bank book** [checkbox] → NOWHERE
+- **Scope of AC-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Create – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Edit – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Delete / Void – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Approve – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Export – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Print – AC-09 Fixed asset register** [checkbox] → NOWHERE
+- **Scope of AC-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Create – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Edit – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Delete / Void – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Approve – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Export – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Print – AC-10 Transaction lock & month close** [checkbox] → NOWHERE
+- **Scope of AC-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Create – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Edit – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Delete / Void – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Approve – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Export – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Print – AC-11 Financial year closing** [checkbox] → NOWHERE
+- **Scope of AC-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Create – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Edit – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Delete / Void – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Approve – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Export – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Print – AC-12 Export to external package** [checkbox] → NOWHERE
+- **Scope of AC-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Create – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Edit – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Delete / Void – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Approve – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Export – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Print – TX-01 Tax dashboard** [checkbox] → NOWHERE
+- **Scope of TX-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Create – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Edit – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Delete / Void – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Approve – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Export – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Print – TX-02 Gst outward register** [checkbox] → NOWHERE
+- **Scope of TX-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Create – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Edit – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Delete / Void – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Approve – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Export – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Print – TX-03 Gst inward register** [checkbox] → NOWHERE
+- **Scope of TX-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Create – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Edit – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Delete / Void – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Approve – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Export – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Print – TX-04 Gstr 1 & gstr 3b data** [checkbox] → NOWHERE
+- **Scope of TX-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Create – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Edit – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Delete / Void – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Approve – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Export – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Print – TX-05 Itc reconciliation gstr 2b** [checkbox] → NOWHERE
+- **Scope of TX-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Create – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Edit – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Delete / Void – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Approve – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Export – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Print – TX-06 E invoice register** [checkbox] → NOWHERE
+- **Scope of TX-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Create – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Edit – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Delete / Void – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Approve – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Export – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Print – TX-07 Tds deducted challans & returns** [checkbox] → NOWHERE
+- **Scope of TX-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Create – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Edit – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Delete / Void – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Approve – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Export – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Print – TX-08 Tds receivable 26as ais** [checkbox] → NOWHERE
+- **Scope of TX-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Create – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Edit – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Delete / Void – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Approve – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Export – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Print – TX-09 Tax reports** [checkbox] → NOWHERE
+- **Scope of TX-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-01 Report library** [checkbox] → NOWHERE
+- **Create – AN-01 Report library** [checkbox] → NOWHERE
+- **Edit – AN-01 Report library** [checkbox] → NOWHERE
+- **Delete / Void – AN-01 Report library** [checkbox] → NOWHERE
+- **Approve – AN-01 Report library** [checkbox] → NOWHERE
+- **Export – AN-01 Report library** [checkbox] → NOWHERE
+- **Print – AN-01 Report library** [checkbox] → NOWHERE
+- **Scope of AN-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Create – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Edit – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Delete / Void – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Approve – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Export – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Print – AN-02 Report viewer** [checkbox] → NOWHERE
+- **Scope of AN-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-03 Flash report** [checkbox] → NOWHERE
+- **Create – AN-03 Flash report** [checkbox] → NOWHERE
+- **Edit – AN-03 Flash report** [checkbox] → NOWHERE
+- **Delete / Void – AN-03 Flash report** [checkbox] → NOWHERE
+- **Approve – AN-03 Flash report** [checkbox] → NOWHERE
+- **Export – AN-03 Flash report** [checkbox] → NOWHERE
+- **Print – AN-03 Flash report** [checkbox] → NOWHERE
+- **Scope of AN-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Create – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Edit – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Delete / Void – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Approve – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Export – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Print – AN-04 Manager s report** [checkbox] → NOWHERE
+- **Scope of AN-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Create – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Edit – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Delete / Void – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Approve – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Export – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Print – AN-05 Occupancy & revenue statistics** [checkbox] → NOWHERE
+- **Scope of AN-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Create – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Edit – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Delete / Void – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Approve – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Export – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Print – AN-06 Guest statistics** [checkbox] → NOWHERE
+- **Scope of AN-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Create – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Edit – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Delete / Void – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Approve – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Export – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Print – AN-07 Collections & outstanding** [checkbox] → NOWHERE
+- **Scope of AN-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Create – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Edit – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Delete / Void – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Approve – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Export – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Print – AN-08 Audit trail reports** [checkbox] → NOWHERE
+- **Scope of AN-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Create – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Edit – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Delete / Void – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Approve – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Export – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Print – AN-09 My scheduled reports** [checkbox] → NOWHERE
+- **Scope of AN-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Create – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Edit – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Delete / Void – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Approve – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Export – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Print – AN-10 Ad hoc analysis** [checkbox] → NOWHERE
+- **Scope of AN-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Create – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Edit – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Delete / Void – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Approve – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Export – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Print – BQS-01 Venues & set ups** [checkbox] → NOWHERE
+- **Scope of BQS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Create – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Edit – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Delete / Void – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Approve – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Export – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Print – BQS-02 Sessions & rental rates** [checkbox] → NOWHERE
+- **Scope of BQS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Create – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Edit – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Delete / Void – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Approve – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Export – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Print – BQS-03 Menus & packages** [checkbox] → NOWHERE
+- **Scope of BQS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Create – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Edit – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Delete / Void – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Approve – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Export – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Print – BQS-04 Extras & vendor charges** [checkbox] → NOWHERE
+- **Scope of BQS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-05 Policies** [checkbox] → NOWHERE
+- **Create – BQS-05 Policies** [checkbox] → NOWHERE
+- **Edit – BQS-05 Policies** [checkbox] → NOWHERE
+- **Delete / Void – BQS-05 Policies** [checkbox] → NOWHERE
+- **Approve – BQS-05 Policies** [checkbox] → NOWHERE
+- **Export – BQS-05 Policies** [checkbox] → NOWHERE
+- **Print – BQS-05 Policies** [checkbox] → NOWHERE
+- **Scope of BQS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-06 Templates** [checkbox] → NOWHERE
+- **Create – BQS-06 Templates** [checkbox] → NOWHERE
+- **Edit – BQS-06 Templates** [checkbox] → NOWHERE
+- **Delete / Void – BQS-06 Templates** [checkbox] → NOWHERE
+- **Approve – BQS-06 Templates** [checkbox] → NOWHERE
+- **Export – BQS-06 Templates** [checkbox] → NOWHERE
+- **Print – BQS-06 Templates** [checkbox] → NOWHERE
+- **Scope of BQS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Create – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Edit – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Delete / Void – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Approve – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Export – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Print – BQS-07 Codes & numbering** [checkbox] → NOWHERE
+- **Scope of BQS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Create – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Edit – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Delete / Void – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Approve – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Export – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Print – BQ-01 Banquet dashboard** [checkbox] → NOWHERE
+- **Scope of BQ-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Create – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Edit – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Delete / Void – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Approve – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Export – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Print – BQ-02 Enquiries** [checkbox] → NOWHERE
+- **Scope of BQ-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Create – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Edit – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Delete / Void – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Approve – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Export – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Print – BQ-03 Venue diary** [checkbox] → NOWHERE
+- **Scope of BQ-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Create – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Edit – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Delete / Void – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Approve – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Export – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Print – BQ-04 Event bookings** [checkbox] → NOWHERE
+- **Scope of BQ-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Create – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Edit – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Delete / Void – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Approve – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Export – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Print – BQ-05 Event booking** [checkbox] → NOWHERE
+- **Scope of BQ-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Create – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Edit – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Delete / Void – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Approve – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Export – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Print – BQ-06 Banquet event orders** [checkbox] → NOWHERE
+- **Scope of BQ-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Create – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Edit – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Delete / Void – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Approve – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Export – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Print – BQ-07 Event day sheet** [checkbox] → NOWHERE
+- **Scope of BQ-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Create – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Edit – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Delete / Void – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Approve – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Export – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Print – BQ-08 Banquet billing** [checkbox] → NOWHERE
+- **Scope of BQ-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Create – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Edit – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Delete / Void – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Approve – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Export – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Print – BQ-09 Banquet reports** [checkbox] → NOWHERE
+- **Scope of BQ-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-01 Pos home** [checkbox] → NOWHERE
+- **Create – RT-01 Pos home** [checkbox] → NOWHERE
+- **Edit – RT-01 Pos home** [checkbox] → NOWHERE
+- **Delete / Void – RT-01 Pos home** [checkbox] → NOWHERE
+- **Approve – RT-01 Pos home** [checkbox] → NOWHERE
+- **Export – RT-01 Pos home** [checkbox] → NOWHERE
+- **Print – RT-01 Pos home** [checkbox] → NOWHERE
+- **Scope of RT-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-02 Table layout** [checkbox] → NOWHERE
+- **Create – RT-02 Table layout** [checkbox] → NOWHERE
+- **Edit – RT-02 Table layout** [checkbox] → NOWHERE
+- **Delete / Void – RT-02 Table layout** [checkbox] → NOWHERE
+- **Approve – RT-02 Table layout** [checkbox] → NOWHERE
+- **Export – RT-02 Table layout** [checkbox] → NOWHERE
+- **Print – RT-02 Table layout** [checkbox] → NOWHERE
+- **Scope of RT-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-03 Order entry** [checkbox] → NOWHERE
+- **Create – RT-03 Order entry** [checkbox] → NOWHERE
+- **Edit – RT-03 Order entry** [checkbox] → NOWHERE
+- **Delete / Void – RT-03 Order entry** [checkbox] → NOWHERE
+- **Approve – RT-03 Order entry** [checkbox] → NOWHERE
+- **Export – RT-03 Order entry** [checkbox] → NOWHERE
+- **Print – RT-03 Order entry** [checkbox] → NOWHERE
+- **Scope of RT-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Create – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Edit – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Delete / Void – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Approve – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Export – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Print – RT-05 Bill & settlement** [checkbox] → NOWHERE
+- **Scope of RT-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Create – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Edit – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Delete / Void – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Approve – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Export – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Print – RT-06 Room service orders** [checkbox] → NOWHERE
+- **Scope of RT-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Create – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Edit – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Delete / Void – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Approve – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Export – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Print – RT-07 Takeaway counter order** [checkbox] → NOWHERE
+- **Scope of RT-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-08 Table booking** [checkbox] → NOWHERE
+- **Create – RT-08 Table booking** [checkbox] → NOWHERE
+- **Edit – RT-08 Table booking** [checkbox] → NOWHERE
+- **Delete / Void – RT-08 Table booking** [checkbox] → NOWHERE
+- **Approve – RT-08 Table booking** [checkbox] → NOWHERE
+- **Export – RT-08 Table booking** [checkbox] → NOWHERE
+- **Print – RT-08 Table booking** [checkbox] → NOWHERE
+- **Scope of RT-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-09 Open checks** [checkbox] → NOWHERE
+- **Create – RT-09 Open checks** [checkbox] → NOWHERE
+- **Edit – RT-09 Open checks** [checkbox] → NOWHERE
+- **Delete / Void – RT-09 Open checks** [checkbox] → NOWHERE
+- **Approve – RT-09 Open checks** [checkbox] → NOWHERE
+- **Export – RT-09 Open checks** [checkbox] → NOWHERE
+- **Print – RT-09 Open checks** [checkbox] → NOWHERE
+- **Scope of RT-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-10 Day close** [checkbox] → NOWHERE
+- **Create – RT-10 Day close** [checkbox] → NOWHERE
+- **Edit – RT-10 Day close** [checkbox] → NOWHERE
+- **Delete / Void – RT-10 Day close** [checkbox] → NOWHERE
+- **Approve – RT-10 Day close** [checkbox] → NOWHERE
+- **Export – RT-10 Day close** [checkbox] → NOWHERE
+- **Print – RT-10 Day close** [checkbox] → NOWHERE
+- **Scope of RT-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Create – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Edit – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Delete / Void – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Approve – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Export – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Print – RT-11 Outlet reports** [checkbox] → NOWHERE
+- **Scope of RT-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Create – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Edit – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Delete / Void – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Approve – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Export – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Print – KT-01 Kds sign in & station** [checkbox] → NOWHERE
+- **Scope of KT-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-02 Station display** [checkbox] → NOWHERE
+- **Create – KT-02 Station display** [checkbox] → NOWHERE
+- **Edit – KT-02 Station display** [checkbox] → NOWHERE
+- **Delete / Void – KT-02 Station display** [checkbox] → NOWHERE
+- **Approve – KT-02 Station display** [checkbox] → NOWHERE
+- **Export – KT-02 Station display** [checkbox] → NOWHERE
+- **Print – KT-02 Station display** [checkbox] → NOWHERE
+- **Scope of KT-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Create – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Edit – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Delete / Void – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Approve – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Export – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Print – KT-03 Expo pass display** [checkbox] → NOWHERE
+- **Scope of KT-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-04 All day count** [checkbox] → NOWHERE
+- **Create – KT-04 All day count** [checkbox] → NOWHERE
+- **Edit – KT-04 All day count** [checkbox] → NOWHERE
+- **Delete / Void – KT-04 All day count** [checkbox] → NOWHERE
+- **Approve – KT-04 All day count** [checkbox] → NOWHERE
+- **Export – KT-04 All day count** [checkbox] → NOWHERE
+- **Print – KT-04 All day count** [checkbox] → NOWHERE
+- **Scope of KT-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-05 Item availability** [checkbox] → NOWHERE
+- **Create – KT-05 Item availability** [checkbox] → NOWHERE
+- **Edit – KT-05 Item availability** [checkbox] → NOWHERE
+- **Delete / Void – KT-05 Item availability** [checkbox] → NOWHERE
+- **Approve – KT-05 Item availability** [checkbox] → NOWHERE
+- **Export – KT-05 Item availability** [checkbox] → NOWHERE
+- **Print – KT-05 Item availability** [checkbox] → NOWHERE
+- **Scope of KT-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Create – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Edit – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Delete / Void – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Approve – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Export – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Print – KT-06 Banquet production list** [checkbox] → NOWHERE
+- **Scope of KT-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-07 Recall** [checkbox] → NOWHERE
+- **Create – KT-07 Recall** [checkbox] → NOWHERE
+- **Edit – KT-07 Recall** [checkbox] → NOWHERE
+- **Delete / Void – KT-07 Recall** [checkbox] → NOWHERE
+- **Approve – KT-07 Recall** [checkbox] → NOWHERE
+- **Export – KT-07 Recall** [checkbox] → NOWHERE
+- **Print – KT-07 Recall** [checkbox] → NOWHERE
+- **Scope of KT-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Create – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Edit – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Delete / Void – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Approve – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Export – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Print – KT-08 Kitchen performance** [checkbox] → NOWHERE
+- **Scope of KT-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Create – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Edit – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Delete / Void – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Approve – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Export – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Print – ST-01 Stores dashboard** [checkbox] → NOWHERE
+- **Scope of ST-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Create – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Edit – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Delete / Void – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Approve – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Export – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Print – ST-02 Material requisitions** [checkbox] → NOWHERE
+- **Scope of ST-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Create – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Edit – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Delete / Void – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Approve – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Export – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Print – ST-03 Goods received note** [checkbox] → NOWHERE
+- **Scope of ST-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-04 Issue** [checkbox] → NOWHERE
+- **Create – ST-04 Issue** [checkbox] → NOWHERE
+- **Edit – ST-04 Issue** [checkbox] → NOWHERE
+- **Delete / Void – ST-04 Issue** [checkbox] → NOWHERE
+- **Approve – ST-04 Issue** [checkbox] → NOWHERE
+- **Export – ST-04 Issue** [checkbox] → NOWHERE
+- **Print – ST-04 Issue** [checkbox] → NOWHERE
+- **Scope of ST-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Create – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Edit – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Delete / Void – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Approve – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Export – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Print – ST-05 Transfers & returns** [checkbox] → NOWHERE
+- **Scope of ST-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Create – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Edit – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Delete / Void – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Approve – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Export – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Print – ST-06 Stock on hand** [checkbox] → NOWHERE
+- **Scope of ST-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Create – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Edit – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Delete / Void – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Approve – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Export – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Print – ST-07 Physical verification** [checkbox] → NOWHERE
+- **Scope of ST-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Create – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Edit – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Delete / Void – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Approve – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Export – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Print – ST-08 Stores cash book** [checkbox] → NOWHERE
+- **Scope of ST-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Create – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Edit – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Delete / Void – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Approve – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Export – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Print – ST-09 Document detail view** [checkbox] → NOWHERE
+- **Scope of ST-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Create – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Edit – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Delete / Void – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Approve – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Export – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Print – ST-10 Inventory month close** [checkbox] → NOWHERE
+- **Scope of ST-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Create – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Edit – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Delete / Void – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Approve – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Export – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Print – CC-01 Cost control dashboard** [checkbox] → NOWHERE
+- **Scope of CC-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Create – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Edit – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Delete / Void – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Approve – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Export – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Print – CC-02 Recipe cards** [checkbox] → NOWHERE
+- **Scope of CC-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Create – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Edit – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Delete / Void – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Approve – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Export – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Print – CC-03 Daily fandb cost** [checkbox] → NOWHERE
+- **Scope of CC-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Create – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Edit – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Delete / Void – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Approve – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Export – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Print – CC-04 Monthly fandb cost** [checkbox] → NOWHERE
+- **Scope of CC-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Create – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Edit – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Delete / Void – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Approve – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Export – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Print – CC-05 Consumption variance** [checkbox] → NOWHERE
+- **Scope of CC-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Create – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Edit – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Delete / Void – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Approve – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Export – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Print – CC-06 Beverage control** [checkbox] → NOWHERE
+- **Scope of CC-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Create – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Edit – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Delete / Void – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Approve – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Export – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Print – CC-07 Wastage staff meals & transfers** [checkbox] → NOWHERE
+- **Scope of CC-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Create – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Edit – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Delete / Void – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Approve – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Export – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Print – CC-08 Menu engineering** [checkbox] → NOWHERE
+- **Scope of CC-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Create – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Edit – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Delete / Void – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Approve – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Export – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Print – CC-09 Expense analysis** [checkbox] → NOWHERE
+- **Scope of CC-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Create – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Edit – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Delete / Void – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Approve – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Export – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Print – MTS-01 Engineering setup home** [checkbox] → NOWHERE
+- **Scope of MTS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Create – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Edit – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Delete / Void – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Approve – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Export – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Print – MTS-02 Categories & problem codes** [checkbox] → NOWHERE
+- **Scope of MTS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Create – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Edit – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Delete / Void – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Approve – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Export – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Print – MTS-03 Sla & escalation** [checkbox] → NOWHERE
+- **Scope of MTS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Create – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Edit – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Delete / Void – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Approve – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Export – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Print – MTS-04 Technicians** [checkbox] → NOWHERE
+- **Scope of MTS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-05 Locations** [checkbox] → NOWHERE
+- **Create – MTS-05 Locations** [checkbox] → NOWHERE
+- **Edit – MTS-05 Locations** [checkbox] → NOWHERE
+- **Delete / Void – MTS-05 Locations** [checkbox] → NOWHERE
+- **Approve – MTS-05 Locations** [checkbox] → NOWHERE
+- **Export – MTS-05 Locations** [checkbox] → NOWHERE
+- **Print – MTS-05 Locations** [checkbox] → NOWHERE
+- **Scope of MTS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-06 Assets** [checkbox] → NOWHERE
+- **Create – MTS-06 Assets** [checkbox] → NOWHERE
+- **Edit – MTS-06 Assets** [checkbox] → NOWHERE
+- **Delete / Void – MTS-06 Assets** [checkbox] → NOWHERE
+- **Approve – MTS-06 Assets** [checkbox] → NOWHERE
+- **Export – MTS-06 Assets** [checkbox] → NOWHERE
+- **Print – MTS-06 Assets** [checkbox] → NOWHERE
+- **Scope of MTS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Create – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Edit – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Delete / Void – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Approve – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Export – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Print – MTS-07 Pm schedules** [checkbox] → NOWHERE
+- **Scope of MTS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Create – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Edit – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Delete / Void – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Approve – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Export – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Print – MTS-08 Guest room pm** [checkbox] → NOWHERE
+- **Scope of MTS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Create – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Edit – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Delete / Void – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Approve – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Export – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Print – MTS-09 Utility meters** [checkbox] → NOWHERE
+- **Scope of MTS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Create – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Edit – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Delete / Void – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Approve – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Export – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Print – MTS-10 Contractors & amc** [checkbox] → NOWHERE
+- **Scope of MTS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Create – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Edit – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Delete / Void – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Approve – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Export – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Print – MTS-11 Compliance items** [checkbox] → NOWHERE
+- **Scope of MTS-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Create – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Edit – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Delete / Void – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Approve – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Export – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Print – MTS-12 Limits & alerts** [checkbox] → NOWHERE
+- **Scope of MTS-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Create – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Edit – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Delete / Void – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Approve – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Export – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Print – MT-01 Engineering dashboard** [checkbox] → NOWHERE
+- **Scope of MT-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-02 Work queue** [checkbox] → NOWHERE
+- **Create – MT-02 Work queue** [checkbox] → NOWHERE
+- **Edit – MT-02 Work queue** [checkbox] → NOWHERE
+- **Delete / Void – MT-02 Work queue** [checkbox] → NOWHERE
+- **Approve – MT-02 Work queue** [checkbox] → NOWHERE
+- **Export – MT-02 Work queue** [checkbox] → NOWHERE
+- **Print – MT-02 Work queue** [checkbox] → NOWHERE
+- **Scope of MT-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Create – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Edit – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Delete / Void – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Approve – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Export – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Print – MT-03 Work order detail** [checkbox] → NOWHERE
+- **Scope of MT-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-04 Work orders** [checkbox] → NOWHERE
+- **Create – MT-04 Work orders** [checkbox] → NOWHERE
+- **Edit – MT-04 Work orders** [checkbox] → NOWHERE
+- **Delete / Void – MT-04 Work orders** [checkbox] → NOWHERE
+- **Approve – MT-04 Work orders** [checkbox] → NOWHERE
+- **Export – MT-04 Work orders** [checkbox] → NOWHERE
+- **Print – MT-04 Work orders** [checkbox] → NOWHERE
+- **Scope of MT-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Create – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Edit – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Delete / Void – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Approve – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Export – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Print – MT-05 Preventive maintenance calendar** [checkbox] → NOWHERE
+- **Scope of MT-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Create – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Edit – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Delete / Void – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Approve – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Export – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Print – MT-06 Guest room pm** [checkbox] → NOWHERE
+- **Scope of MT-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-07 Asset register** [checkbox] → NOWHERE
+- **Create – MT-07 Asset register** [checkbox] → NOWHERE
+- **Edit – MT-07 Asset register** [checkbox] → NOWHERE
+- **Delete / Void – MT-07 Asset register** [checkbox] → NOWHERE
+- **Approve – MT-07 Asset register** [checkbox] → NOWHERE
+- **Export – MT-07 Asset register** [checkbox] → NOWHERE
+- **Print – MT-07 Asset register** [checkbox] → NOWHERE
+- **Scope of MT-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Create – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Edit – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Delete / Void – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Approve – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Export – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Print – MT-08 Asset detail** [checkbox] → NOWHERE
+- **Scope of MT-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Create – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Edit – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Delete / Void – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Approve – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Export – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Print – MT-09 Utility meter readings** [checkbox] → NOWHERE
+- **Scope of MT-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Create – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Edit – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Delete / Void – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Approve – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Export – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Print – MT-10 Contractors & amc** [checkbox] → NOWHERE
+- **Scope of MT-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Create – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Edit – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Delete / Void – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Approve – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Export – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Print – MT-11 Statutory compliance register** [checkbox] → NOWHERE
+- **Scope of MT-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Create – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Edit – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Delete / Void – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Approve – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Export – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Print – MT-12 Engineering shift log** [checkbox] → NOWHERE
+- **Scope of MT-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Create – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Edit – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Delete / Void – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Approve – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Export – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Print – MT-13 Engineering reports** [checkbox] → NOWHERE
+- **Scope of MT-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Create – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Edit – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Delete / Void – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Approve – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Export – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Print – MT-14 Technician my jobs** [checkbox] → NOWHERE
+- **Scope of MT-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Create – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Edit – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Delete / Void – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Approve – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Export – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Print – DA-01 My dashboard** [checkbox] → NOWHERE
+- **Scope of DA-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Create – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Edit – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Delete / Void – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Approve – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Export – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Print – DA-02 Gm dashboard** [checkbox] → NOWHERE
+- **Scope of DA-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Create – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Edit – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Delete / Void – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Approve – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Export – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Print – DA-03 Approvals inbox** [checkbox] → NOWHERE
+- **Scope of DA-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Create – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Edit – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Delete / Void – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Approve – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Export – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Print – DA-04 Approval detail** [checkbox] → NOWHERE
+- **Scope of DA-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-05 Alerts** [checkbox] → NOWHERE
+- **Create – DA-05 Alerts** [checkbox] → NOWHERE
+- **Edit – DA-05 Alerts** [checkbox] → NOWHERE
+- **Delete / Void – DA-05 Alerts** [checkbox] → NOWHERE
+- **Approve – DA-05 Alerts** [checkbox] → NOWHERE
+- **Export – DA-05 Alerts** [checkbox] → NOWHERE
+- **Print – DA-05 Alerts** [checkbox] → NOWHERE
+- **Scope of DA-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Create – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Edit – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Delete / Void – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Approve – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Export – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Print – DA-06 Kpi scorecards** [checkbox] → NOWHERE
+- **Scope of DA-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-07 Delegation** [checkbox] → NOWHERE
+- **Create – DA-07 Delegation** [checkbox] → NOWHERE
+- **Edit – DA-07 Delegation** [checkbox] → NOWHERE
+- **Delete / Void – DA-07 Delegation** [checkbox] → NOWHERE
+- **Approve – DA-07 Delegation** [checkbox] → NOWHERE
+- **Export – DA-07 Delegation** [checkbox] → NOWHERE
+- **Print – DA-07 Delegation** [checkbox] → NOWHERE
+- **Scope of DA-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Create – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Edit – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Delete / Void – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Approve – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Export – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Print – DA-08 Daily management briefing** [checkbox] → NOWHERE
+- **Scope of DA-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Create – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Edit – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Delete / Void – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Approve – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Export – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Print – DA-09 Approval reports** [checkbox] → NOWHERE
+- **Scope of DA-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Create – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Edit – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Delete / Void – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Approve – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Export – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Print – HKS-01 Housekeeping setup home** [checkbox] → NOWHERE
+- **Scope of HKS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Create – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Edit – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Delete / Void – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Approve – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Export – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Print – HKS-02 Housekeeping status rules** [checkbox] → NOWHERE
+- **Scope of HKS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-03 Sections** [checkbox] → NOWHERE
+- **Create – HKS-03 Sections** [checkbox] → NOWHERE
+- **Edit – HKS-03 Sections** [checkbox] → NOWHERE
+- **Delete / Void – HKS-03 Sections** [checkbox] → NOWHERE
+- **Approve – HKS-03 Sections** [checkbox] → NOWHERE
+- **Export – HKS-03 Sections** [checkbox] → NOWHERE
+- **Print – HKS-03 Sections** [checkbox] → NOWHERE
+- **Scope of HKS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Create – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Edit – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Delete / Void – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Approve – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Export – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Print – HKS-04 Housekeeping staff & shifts** [checkbox] → NOWHERE
+- **Scope of HKS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Create – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Edit – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Delete / Void – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Approve – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Export – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Print – HKS-05 Task types & credits** [checkbox] → NOWHERE
+- **Scope of HKS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Create – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Edit – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Delete / Void – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Approve – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Export – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Print – HKS-06 Deep cleaning rotation** [checkbox] → NOWHERE
+- **Scope of HKS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Create – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Edit – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Delete / Void – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Approve – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Export – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Print – HKS-07 Public areas & schedules** [checkbox] → NOWHERE
+- **Scope of HKS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Create – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Edit – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Delete / Void – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Approve – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Export – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Print – HKS-08 Inspection checklists & rules** [checkbox] → NOWHERE
+- **Scope of HKS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Create – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Edit – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Delete / Void – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Approve – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Export – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Print – HKS-09 Room standards vip amenities & turndown** [checkbox] → NOWHERE
+- **Scope of HKS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Create – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Edit – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Delete / Void – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Approve – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Export – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Print – HKS-10 Allocation rules** [checkbox] → NOWHERE
+- **Scope of HKS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Create – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Edit – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Delete / Void – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Approve – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Export – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Print – HKS-11 Housekeeping codes** [checkbox] → NOWHERE
+- **Scope of HKS-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-12 Key register** [checkbox] → NOWHERE
+- **Create – HKS-12 Key register** [checkbox] → NOWHERE
+- **Edit – HKS-12 Key register** [checkbox] → NOWHERE
+- **Delete / Void – HKS-12 Key register** [checkbox] → NOWHERE
+- **Approve – HKS-12 Key register** [checkbox] → NOWHERE
+- **Export – HKS-12 Key register** [checkbox] → NOWHERE
+- **Print – HKS-12 Key register** [checkbox] → NOWHERE
+- **Scope of HKS-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Create – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Edit – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Delete / Void – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Approve – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Export – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Print – HKS-13 Attendant cleaning steps** [checkbox] → NOWHERE
+- **Scope of HKS-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Create – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Edit – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Delete / Void – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Approve – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Export – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Print – HKS-14 Mobile app settings** [checkbox] → NOWHERE
+- **Scope of HKS-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Create – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Edit – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Delete / Void – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Approve – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Export – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Print – HKS-15 Guest service settings** [checkbox] → NOWHERE
+- **Scope of HKS-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Create – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Edit – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Delete / Void – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Approve – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Export – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Print – HKS-16 Floor plans** [checkbox] → NOWHERE
+- **Scope of HKS-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Create – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Edit – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Delete / Void – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Approve – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Export – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Print – HKS-17 Housekeeping alerts & escalation** [checkbox] → NOWHERE
+- **Scope of HKS-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Create – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Edit – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Delete / Void – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Approve – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Export – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Print – LA-01 Laundry dashboard** [checkbox] → NOWHERE
+- **Scope of LA-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Create – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Edit – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Delete / Void – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Approve – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Export – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Print – LA-02 Guest laundry orders** [checkbox] → NOWHERE
+- **Scope of LA-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Create – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Edit – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Delete / Void – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Approve – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Export – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Print – LA-03 Guest laundry order** [checkbox] → NOWHERE
+- **Scope of LA-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-04 Production board** [checkbox] → NOWHERE
+- **Create – LA-04 Production board** [checkbox] → NOWHERE
+- **Edit – LA-04 Production board** [checkbox] → NOWHERE
+- **Delete / Void – LA-04 Production board** [checkbox] → NOWHERE
+- **Approve – LA-04 Production board** [checkbox] → NOWHERE
+- **Export – LA-04 Production board** [checkbox] → NOWHERE
+- **Print – LA-04 Production board** [checkbox] → NOWHERE
+- **Scope of LA-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Create – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Edit – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Delete / Void – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Approve – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Export – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Print – LA-05 Delivery & billing** [checkbox] → NOWHERE
+- **Scope of LA-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Create – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Edit – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Delete / Void – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Approve – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Export – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Print – LA-06 House linen exchange** [checkbox] → NOWHERE
+- **Scope of LA-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Create – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Edit – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Delete / Void – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Approve – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Export – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Print – LA-07 Washing batches** [checkbox] → NOWHERE
+- **Scope of LA-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Create – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Edit – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Delete / Void – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Approve – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Export – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Print – LA-08 Vendor laundry challans** [checkbox] → NOWHERE
+- **Scope of LA-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Create – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Edit – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Delete / Void – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Approve – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Export – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Print – LA-09 Uniform exchange** [checkbox] → NOWHERE
+- **Scope of LA-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Create – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Edit – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Delete / Void – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Approve – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Export – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Print – LA-10 Machines & run log** [checkbox] → NOWHERE
+- **Scope of LA-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Create – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Edit – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Delete / Void – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Approve – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Export – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Print – LA-11 Laundry reports** [checkbox] → NOWHERE
+- **Scope of LA-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Create – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Edit – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Delete / Void – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Approve – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Export – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Print – LN-01 Linen & amenities dashboard** [checkbox] → NOWHERE
+- **Scope of LN-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Create – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Edit – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Delete / Void – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Approve – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Export – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Print – LN-02 Stock by location** [checkbox] → NOWHERE
+- **Scope of LN-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Create – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Edit – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Delete / Void – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Approve – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Export – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Print – LN-03 Pantry par issue** [checkbox] → NOWHERE
+- **Scope of LN-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Create – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Edit – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Delete / Void – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Approve – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Export – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Print – LN-04 Amenity issues** [checkbox] → NOWHERE
+- **Scope of LN-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Create – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Edit – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Delete / Void – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Approve – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Export – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Print – LN-05 Linen discard** [checkbox] → NOWHERE
+- **Scope of LN-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-06 Physical count** [checkbox] → NOWHERE
+- **Create – LN-06 Physical count** [checkbox] → NOWHERE
+- **Edit – LN-06 Physical count** [checkbox] → NOWHERE
+- **Delete / Void – LN-06 Physical count** [checkbox] → NOWHERE
+- **Approve – LN-06 Physical count** [checkbox] → NOWHERE
+- **Export – LN-06 Physical count** [checkbox] → NOWHERE
+- **Print – LN-06 Physical count** [checkbox] → NOWHERE
+- **Scope of LN-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Create – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Edit – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Delete / Void – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Approve – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Export – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Print – LN-07 Par monitor & reorder** [checkbox] → NOWHERE
+- **Scope of LN-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Create – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Edit – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Delete / Void – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Approve – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Export – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Print – LN-08 Store requisitions** [checkbox] → NOWHERE
+- **Scope of LN-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Create – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Edit – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Delete / Void – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Approve – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Export – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Print – LN-09 Amenity consumption** [checkbox] → NOWHERE
+- **Scope of LN-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Create – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Edit – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Delete / Void – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Approve – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Export – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Print – LN-10 Uniform room** [checkbox] → NOWHERE
+- **Scope of LN-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Create – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Edit – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Delete / Void – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Approve – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Export – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Print – LN-11 Linen & amenities reports** [checkbox] → NOWHERE
+- **Scope of LN-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Create – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Edit – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Delete / Void – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Approve – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Export – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Print – RTS-01 Pos setup home** [checkbox] → NOWHERE
+- **Scope of RTS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Create – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Edit – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Delete / Void – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Approve – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Export – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Print – RTS-02 Outlets** [checkbox] → NOWHERE
+- **Scope of RTS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Create – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Edit – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Delete / Void – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Approve – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Export – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Print – RTS-03 Menu & items** [checkbox] → NOWHERE
+- **Scope of RTS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Create – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Edit – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Delete / Void – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Approve – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Export – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Print – RTS-04 Modifier groups** [checkbox] → NOWHERE
+- **Scope of RTS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Create – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Edit – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Delete / Void – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Approve – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Export – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Print – RTS-05 Price levels & happy hours** [checkbox] → NOWHERE
+- **Scope of RTS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Create – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Edit – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Delete / Void – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Approve – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Export – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Print – RTS-06 Sections & tables** [checkbox] → NOWHERE
+- **Scope of RTS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Create – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Edit – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Delete / Void – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Approve – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Export – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Print – RTS-07 Printers & kot routing** [checkbox] → NOWHERE
+- **Scope of RTS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Create – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Edit – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Delete / Void – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Approve – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Export – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Print – RTS-08 Discounts & complimentary** [checkbox] → NOWHERE
+- **Scope of RTS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Create – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Edit – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Delete / Void – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Approve – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Export – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Print – RTS-09 Payment modes per outlet** [checkbox] → NOWHERE
+- **Scope of RTS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Create – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Edit – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Delete / Void – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Approve – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Export – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Print – RTS-10 Bills numbering & day close** [checkbox] → NOWHERE
+- **Scope of RTS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Create – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Edit – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Delete / Void – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Approve – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Export – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Print – FNS-01 Bank accounts** [checkbox] → NOWHERE
+- **Scope of FNS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Create – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Edit – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Delete / Void – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Approve – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Export – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Print – FNS-02 Cash & imprest accounts** [checkbox] → NOWHERE
+- **Scope of FNS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Create – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Edit – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Delete / Void – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Approve – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Export – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Print – FNS-03 Credit & dunning** [checkbox] → NOWHERE
+- **Scope of FNS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Create – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Edit – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Delete / Void – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Approve – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Export – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Print – FNS-04 Matching & payments** [checkbox] → NOWHERE
+- **Scope of FNS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Create – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Edit – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Delete / Void – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Approve – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Export – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Print – FNS-05 Limits & numbering** [checkbox] → NOWHERE
+- **Scope of FNS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Create – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Edit – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Delete / Void – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Approve – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Export – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Print – FNS-06 Opening balances** [checkbox] → NOWHERE
+- **Scope of FNS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Create – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Edit – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Delete / Void – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Approve – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Export – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Print – ACS-01 Chart of accounts** [checkbox] → NOWHERE
+- **Scope of ACS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Create – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Edit – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Delete / Void – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Approve – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Export – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Print – ACS-02 Departments & cost centres** [checkbox] → NOWHERE
+- **Scope of ACS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Create – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Edit – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Delete / Void – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Approve – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Export – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Print – ACS-03 Posting rules** [checkbox] → NOWHERE
+- **Scope of ACS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Create – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Edit – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Delete / Void – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Approve – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Export – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Print – ACS-04 Vouchers limits & periods** [checkbox] → NOWHERE
+- **Scope of ACS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Create – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Edit – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Delete / Void – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Approve – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Export – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Print – ACS-05 Asset classes & export mapping** [checkbox] → NOWHERE
+- **Scope of ACS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Create – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Edit – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Delete / Void – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Approve – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Export – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Print – TXS-01 Gst registrations** [checkbox] → NOWHERE
+- **Scope of TXS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Create – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Edit – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Delete / Void – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Approve – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Export – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Print – TXS-02 Tax classes & rates** [checkbox] → NOWHERE
+- **Scope of TXS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Create – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Edit – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Delete / Void – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Approve – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Export – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Print – TXS-03 Hsn sac codes** [checkbox] → NOWHERE
+- **Scope of TXS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Create – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Edit – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Delete / Void – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Approve – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Export – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Print – TXS-04 Tax rules** [checkbox] → NOWHERE
+- **Scope of TXS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Create – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Edit – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Delete / Void – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Approve – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Export – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Print – TXS-05 E invoice settings** [checkbox] → NOWHERE
+- **Scope of TXS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Create – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Edit – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Delete / Void – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Approve – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Export – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Print – TXS-06 Tds tcs sections** [checkbox] → NOWHERE
+- **Scope of TXS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Create – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Edit – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Delete / Void – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Approve – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Export – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Print – TXS-07 Compliance calendar** [checkbox] → NOWHERE
+- **Scope of TXS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Create – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Edit – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Delete / Void – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Approve – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Export – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Print – HR-01 Hr dashboard** [checkbox] → NOWHERE
+- **Scope of HR-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-02 Employees** [checkbox] → NOWHERE
+- **Create – HR-02 Employees** [checkbox] → NOWHERE
+- **Edit – HR-02 Employees** [checkbox] → NOWHERE
+- **Delete / Void – HR-02 Employees** [checkbox] → NOWHERE
+- **Approve – HR-02 Employees** [checkbox] → NOWHERE
+- **Export – HR-02 Employees** [checkbox] → NOWHERE
+- **Print – HR-02 Employees** [checkbox] → NOWHERE
+- **Scope of HR-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Create – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Edit – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Delete / Void – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Approve – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Export – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Print – HR-03 Employee profile** [checkbox] → NOWHERE
+- **Scope of HR-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Create – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Edit – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Delete / Void – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Approve – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Export – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Print – HR-04 Joining & exit** [checkbox] → NOWHERE
+- **Scope of HR-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Create – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Edit – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Delete / Void – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Approve – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Export – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Print – HR-05 Duty roster** [checkbox] → NOWHERE
+- **Scope of HR-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-06 Attendance** [checkbox] → NOWHERE
+- **Create – HR-06 Attendance** [checkbox] → NOWHERE
+- **Edit – HR-06 Attendance** [checkbox] → NOWHERE
+- **Delete / Void – HR-06 Attendance** [checkbox] → NOWHERE
+- **Approve – HR-06 Attendance** [checkbox] → NOWHERE
+- **Export – HR-06 Attendance** [checkbox] → NOWHERE
+- **Print – HR-06 Attendance** [checkbox] → NOWHERE
+- **Scope of HR-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-07 Leave** [checkbox] → NOWHERE
+- **Create – HR-07 Leave** [checkbox] → NOWHERE
+- **Edit – HR-07 Leave** [checkbox] → NOWHERE
+- **Delete / Void – HR-07 Leave** [checkbox] → NOWHERE
+- **Approve – HR-07 Leave** [checkbox] → NOWHERE
+- **Export – HR-07 Leave** [checkbox] → NOWHERE
+- **Print – HR-07 Leave** [checkbox] → NOWHERE
+- **Scope of HR-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Create – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Edit – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Delete / Void – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Approve – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Export – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Print – HR-08 Advances & loans** [checkbox] → NOWHERE
+- **Scope of HR-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Create – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Edit – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Delete / Void – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Approve – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Export – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Print – HR-09 Payroll run** [checkbox] → NOWHERE
+- **Scope of HR-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-10 Statutory** [checkbox] → NOWHERE
+- **Create – HR-10 Statutory** [checkbox] → NOWHERE
+- **Edit – HR-10 Statutory** [checkbox] → NOWHERE
+- **Delete / Void – HR-10 Statutory** [checkbox] → NOWHERE
+- **Approve – HR-10 Statutory** [checkbox] → NOWHERE
+- **Export – HR-10 Statutory** [checkbox] → NOWHERE
+- **Print – HR-10 Statutory** [checkbox] → NOWHERE
+- **Scope of HR-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Create – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Edit – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Delete / Void – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Approve – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Export – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Print – HR-11 Employee self service** [checkbox] → NOWHERE
+- **Scope of HR-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Create – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Edit – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Delete / Void – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Approve – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Export – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Print – HR-12 Hr reports** [checkbox] → NOWHERE
+- **Scope of HR-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Create – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Edit – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Delete / Void – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Approve – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Export – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Print – MS-01 Mis dashboard** [checkbox] → NOWHERE
+- **Scope of MS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Create – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Edit – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Delete / Void – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Approve – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Export – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Print – MS-02 Budget versions** [checkbox] → NOWHERE
+- **Scope of MS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-03 Department budget** [checkbox] → NOWHERE
+- **Create – MS-03 Department budget** [checkbox] → NOWHERE
+- **Edit – MS-03 Department budget** [checkbox] → NOWHERE
+- **Delete / Void – MS-03 Department budget** [checkbox] → NOWHERE
+- **Approve – MS-03 Department budget** [checkbox] → NOWHERE
+- **Export – MS-03 Department budget** [checkbox] → NOWHERE
+- **Print – MS-03 Department budget** [checkbox] → NOWHERE
+- **Scope of MS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Create – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Edit – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Delete / Void – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Approve – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Export – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Print – MS-04 Reforecast** [checkbox] → NOWHERE
+- **Scope of MS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Create – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Edit – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Delete / Void – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Approve – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Export – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Print – MS-05 Financial statements** [checkbox] → NOWHERE
+- **Scope of MS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Create – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Edit – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Delete / Void – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Approve – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Export – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Print – MS-06 Budget vs actual** [checkbox] → NOWHERE
+- **Scope of MS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Create – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Edit – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Delete / Void – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Approve – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Export – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Print – MS-07 Kpi ratios** [checkbox] → NOWHERE
+- **Scope of MS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Create – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Edit – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Delete / Void – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Approve – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Export – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Print – MS-08 Monthly mis pack** [checkbox] → NOWHERE
+- **Scope of MS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Create – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Edit – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Delete / Void – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Approve – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Export – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Print – RSS-01 Setup home checklist** [checkbox] → NOWHERE
+- **Scope of RSS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Create – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Edit – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Delete / Void – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Approve – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Export – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Print – RSS-02 Hotel details** [checkbox] → NOWHERE
+- **Scope of RSS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-03 Room types** [checkbox] → NOWHERE
+- **Create – RSS-03 Room types** [checkbox] → NOWHERE
+- **Edit – RSS-03 Room types** [checkbox] → NOWHERE
+- **Delete / Void – RSS-03 Room types** [checkbox] → NOWHERE
+- **Approve – RSS-03 Room types** [checkbox] → NOWHERE
+- **Export – RSS-03 Room types** [checkbox] → NOWHERE
+- **Print – RSS-03 Room types** [checkbox] → NOWHERE
+- **Scope of RSS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Create – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Edit – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Delete / Void – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Approve – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Export – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Print – RSS-04 Rooms** [checkbox] → NOWHERE
+- **Scope of RSS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Create – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Edit – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Delete / Void – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Approve – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Export – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Print – RSS-05 Meal plans** [checkbox] → NOWHERE
+- **Scope of RSS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Create – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Edit – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Delete / Void – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Approve – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Export – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Print – RSS-06 Taxes** [checkbox] → NOWHERE
+- **Scope of RSS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Create – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Edit – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Delete / Void – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Approve – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Export – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Print – RSS-07 Rate plans** [checkbox] → NOWHERE
+- **Scope of RSS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Create – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Edit – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Delete / Void – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Approve – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Export – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Print – RSS-08 Rate calendar** [checkbox] → NOWHERE
+- **Scope of RSS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Create – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Edit – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Delete / Void – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Approve – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Export – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Print – RSS-09 Seasons & special dates** [checkbox] → NOWHERE
+- **Scope of RSS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Create – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Edit – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Delete / Void – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Approve – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Export – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Print – RSS-10 Restrictions** [checkbox] → NOWHERE
+- **Scope of RSS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Create – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Edit – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Delete / Void – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Approve – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Export – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Print – RSS-11 Inventory & overbooking** [checkbox] → NOWHERE
+- **Scope of RSS-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Create – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Edit – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Delete / Void – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Approve – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Export – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Print – RSS-12 Cancellation & no show policies** [checkbox] → NOWHERE
+- **Scope of RSS-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Create – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Edit – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Delete / Void – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Approve – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Export – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Print – RSS-13 Advance & guarantee policies** [checkbox] → NOWHERE
+- **Scope of RSS-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Create – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Edit – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Delete / Void – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Approve – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Export – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Print – RSS-14 Reservation parameters** [checkbox] → NOWHERE
+- **Scope of RSS-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Create – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Edit – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Delete / Void – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Approve – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Export – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Print – RSS-15 Sources segments & channels** [checkbox] → NOWHERE
+- **Scope of RSS-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Create – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Edit – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Delete / Void – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Approve – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Export – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Print – RSS-16 Channel mapping** [checkbox] → NOWHERE
+- **Scope of RSS-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Create – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Edit – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Delete / Void – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Approve – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Export – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Print – RSS-17 Add ons & packages** [checkbox] → NOWHERE
+- **Scope of RSS-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Create – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Edit – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Delete / Void – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Approve – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Export – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Print – RSS-18 Guest lists** [checkbox] → NOWHERE
+- **Scope of RSS-18** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Create – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Edit – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Delete / Void – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Approve – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Export – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Print – RSS-19 Special request codes** [checkbox] → NOWHERE
+- **Scope of RSS-19** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Create – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Edit – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Delete / Void – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Approve – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Export – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Print – RSS-20 Reason codes** [checkbox] → NOWHERE
+- **Scope of RSS-20** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Create – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Edit – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Delete / Void – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Approve – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Export – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Print – RSS-21 Message & document templates** [checkbox] → NOWHERE
+- **Scope of RSS-21** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Create – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Edit – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Delete / Void – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Approve – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Export – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Print – RSS-22 Numbering series** [checkbox] → NOWHERE
+- **Scope of RSS-22** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Create – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Edit – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Delete / Void – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Approve – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Export – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Print – RSS-23 Payment modes & currencies** [checkbox] → NOWHERE
+- **Scope of RSS-23** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Create – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Edit – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Delete / Void – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Approve – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Export – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Print – RSS-24 Users & roles** [checkbox] → NOWHERE
+- **Scope of RSS-24** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Create – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Edit – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Delete / Void – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Approve – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Export – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Print – RSS-25 Approval limits** [checkbox] → NOWHERE
+- **Scope of RSS-25** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Create – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Edit – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Delete / Void – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Approve – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Export – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Print – RSS-26 Pricing rules optional** [checkbox] → NOWHERE
+- **Scope of RSS-26** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Create – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Edit – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Delete / Void – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Approve – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Export – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Print – FDS-01 Front desk setup home** [checkbox] → NOWHERE
+- **Scope of FDS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Create – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Edit – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Approve – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Export – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Print – FDS-02 Room status settings** [checkbox] → NOWHERE
+- **Scope of FDS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Create – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Edit – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Delete / Void – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Approve – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Export – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Print – FDS-03 Room features floors blocks** [checkbox] → NOWHERE
+- **Scope of FDS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Create – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Edit – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Delete / Void – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Approve – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Export – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Print – FDS-04 Check in check out rules** [checkbox] → NOWHERE
+- **Scope of FDS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Create – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Edit – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Approve – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Export – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Print – FDS-05 Registration card settings** [checkbox] → NOWHERE
+- **Scope of FDS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Create – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Edit – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Delete / Void – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Approve – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Export – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Print – FDS-06 Id document rules** [checkbox] → NOWHERE
+- **Scope of FDS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Create – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Edit – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Approve – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Export – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Print – FDS-07 Form c form iii settings** [checkbox] → NOWHERE
+- **Scope of FDS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Create – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Edit – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Delete / Void – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Approve – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Export – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Print – FDS-08 Charge codes** [checkbox] → NOWHERE
+- **Scope of FDS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Create – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Edit – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Delete / Void – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Approve – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Export – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Print – FDS-09 Allowance paid out codes** [checkbox] → NOWHERE
+- **Scope of FDS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Create – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Edit – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Delete / Void – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Approve – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Export – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Print – FDS-10 Bill windows routing paymaster types** [checkbox] → NOWHERE
+- **Scope of FDS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Create – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Edit – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Approve – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Export – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Print – FDS-11 Invoice credit note settings** [checkbox] → NOWHERE
+- **Scope of FDS-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Create – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Edit – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Delete / Void – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Approve – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Export – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Print – FDS-12 Payment modes cards card machines** [checkbox] → NOWHERE
+- **Scope of FDS-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Create – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Edit – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Delete / Void – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Approve – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Export – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Print – FDS-13 Cashier counters shifts** [checkbox] → NOWHERE
+- **Scope of FDS-13** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Create – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Edit – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Approve – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Export – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Print – FDS-14 Foreign exchange settings** [checkbox] → NOWHERE
+- **Scope of FDS-14** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Create – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Edit – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Approve – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Export – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Print – FDS-15 Door lock key settings** [checkbox] → NOWHERE
+- **Scope of FDS-15** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Create – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Edit – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Delete / Void – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Approve – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Export – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Print – FDS-16 Devices printers** [checkbox] → NOWHERE
+- **Scope of FDS-16** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Create – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Edit – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Delete / Void – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Approve – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Export – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Print – FDS-17 Guest request complaint types** [checkbox] → NOWHERE
+- **Scope of FDS-17** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Create – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Edit – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Approve – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Export – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Print – FDS-18 Wake up call message settings** [checkbox] → NOWHERE
+- **Scope of FDS-18** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Create – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Edit – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Delete / Void – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Approve – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Export – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Print – FDS-19 Front desk reason codes** [checkbox] → NOWHERE
+- **Scope of FDS-19** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Create – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Edit – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Approve – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Export – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Print – FDS-20 Night audit settings** [checkbox] → NOWHERE
+- **Scope of FDS-20** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-21 House information** [checkbox] → NOWHERE
+- **Create – FDS-21 House information** [checkbox] → NOWHERE
+- **Edit – FDS-21 House information** [checkbox] → NOWHERE
+- **Delete / Void – FDS-21 House information** [checkbox] → NOWHERE
+- **Approve – FDS-21 House information** [checkbox] → NOWHERE
+- **Export – FDS-21 House information** [checkbox] → NOWHERE
+- **Print – FDS-21 House information** [checkbox] → NOWHERE
+- **Scope of FDS-21** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Create – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Edit – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Delete / Void – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Approve – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Export – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Print – FDS-22 Front desk roles limits** [checkbox] → NOWHERE
+- **Scope of FDS-22** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Create – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Edit – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Delete / Void – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Approve – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Export – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Print – FDS-23 Report distribution** [checkbox] → NOWHERE
+- **Scope of FDS-23** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Create – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Edit – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Approve – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Export – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Print – FDS-24 Lost found luggage locker settings** [checkbox] → NOWHERE
+- **Scope of FDS-24** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Create – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Edit – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Approve – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Export – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Print – FDS-25 Visitor log book settings** [checkbox] → NOWHERE
+- **Scope of FDS-25** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Create – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Edit – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Delete / Void – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Approve – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Export – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Print – FDS-26 Concierge transport setup** [checkbox] → NOWHERE
+- **Scope of FDS-26** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Create – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Edit – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Approve – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Export – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Print – FDS-27 Loyalty programme settings** [checkbox] → NOWHERE
+- **Scope of FDS-27** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Create – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Edit – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Delete / Void – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Approve – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Export – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Print – FDS-28 Online check in settings** [checkbox] → NOWHERE
+- **Scope of FDS-28** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Create – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Edit – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Delete / Void – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Approve – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Export – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Print – FDS-29 Finance posting mapping** [checkbox] → NOWHERE
+- **Scope of FDS-29** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Create – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Edit – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Delete / Void – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Approve – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Export – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Print – LAS-01 Laundry setup home** [checkbox] → NOWHERE
+- **Scope of LAS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-02 Service types** [checkbox] → NOWHERE
+- **Create – LAS-02 Service types** [checkbox] → NOWHERE
+- **Edit – LAS-02 Service types** [checkbox] → NOWHERE
+- **Delete / Void – LAS-02 Service types** [checkbox] → NOWHERE
+- **Approve – LAS-02 Service types** [checkbox] → NOWHERE
+- **Export – LAS-02 Service types** [checkbox] → NOWHERE
+- **Print – LAS-02 Service types** [checkbox] → NOWHERE
+- **Scope of LAS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Create – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Edit – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Delete / Void – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Approve – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Export – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Print – LAS-03 Items & price list** [checkbox] → NOWHERE
+- **Scope of LAS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Create – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Edit – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Delete / Void – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Approve – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Export – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Print – LAS-04 Posting & tax** [checkbox] → NOWHERE
+- **Scope of LAS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Create – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Edit – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Delete / Void – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Approve – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Export – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Print – LAS-05 Liability & laundry list terms** [checkbox] → NOWHERE
+- **Scope of LAS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Create – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Edit – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Delete / Void – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Approve – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Export – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Print – LAS-06 Laundry vendors & rate cards** [checkbox] → NOWHERE
+- **Scope of LAS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-07 Machines** [checkbox] → NOWHERE
+- **Create – LAS-07 Machines** [checkbox] → NOWHERE
+- **Edit – LAS-07 Machines** [checkbox] → NOWHERE
+- **Delete / Void – LAS-07 Machines** [checkbox] → NOWHERE
+- **Approve – LAS-07 Machines** [checkbox] → NOWHERE
+- **Export – LAS-07 Machines** [checkbox] → NOWHERE
+- **Print – LAS-07 Machines** [checkbox] → NOWHERE
+- **Scope of LAS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Create – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Edit – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Delete / Void – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Approve – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Export – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Print – LAS-08 Wash programmes & dosage** [checkbox] → NOWHERE
+- **Scope of LAS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Create – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Edit – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Delete / Void – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Approve – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Export – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Print – LAS-09 Linen exchange locations** [checkbox] → NOWHERE
+- **Scope of LAS-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Create – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Edit – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Delete / Void – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Approve – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Export – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Print – LAS-10 Numbering prints & alerts** [checkbox] → NOWHERE
+- **Scope of LAS-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Create – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Edit – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Delete / Void – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Approve – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Export – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Print – MBS-01 Minibar setup home** [checkbox] → NOWHERE
+- **Scope of MBS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Create – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Edit – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Delete / Void – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Approve – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Export – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Print – MBS-02 Minibar items & prices** [checkbox] → NOWHERE
+- **Scope of MBS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Create – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Edit – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Delete / Void – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Approve – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Export – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Print – MBS-03 Minibar layouts** [checkbox] → NOWHERE
+- **Scope of MBS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Create – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Edit – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Delete / Void – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Approve – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Export – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Print – MBS-04 Posting & late charge rules** [checkbox] → NOWHERE
+- **Scope of MBS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Create – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Edit – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Delete / Void – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Approve – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Export – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Print – MBS-05 Complimentary rules** [checkbox] → NOWHERE
+- **Scope of MBS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Create – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Edit – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Delete / Void – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Approve – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Export – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Print – MBS-06 Stock levels expiry & count** [checkbox] → NOWHERE
+- **Scope of MBS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Create – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Edit – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Delete / Void – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Approve – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Export – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Print – MBS-07 Locks & sensors** [checkbox] → NOWHERE
+- **Scope of MBS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Create – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Edit – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Delete / Void – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Approve – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Export – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Print – LNS-01 Linen & amenities setup home** [checkbox] → NOWHERE
+- **Scope of LNS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Create – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Edit – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Delete / Void – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Approve – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Export – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Print – LNS-02 Linen items** [checkbox] → NOWHERE
+- **Scope of LNS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Create – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Edit – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Delete / Void – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Approve – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Export – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Print – LNS-03 Amenity & supply items** [checkbox] → NOWHERE
+- **Scope of LNS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Create – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Edit – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Delete / Void – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Approve – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Export – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Print – LNS-04 Stock locations** [checkbox] → NOWHERE
+- **Scope of LNS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Create – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Edit – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Delete / Void – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Approve – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Export – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Print – LNS-05 Par levels** [checkbox] → NOWHERE
+- **Scope of LNS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Create – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Edit – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Delete / Void – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Approve – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Export – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Print – LNS-06 Discard reasons & count settings** [checkbox] → NOWHERE
+- **Scope of LNS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Create – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Edit – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Delete / Void – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Approve – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Export – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Print – LNS-07 Uniform types & entitlement** [checkbox] → NOWHERE
+- **Scope of LNS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Create – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Edit – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Delete / Void – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Approve – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Export – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Print – LFS-01 Lost & found setup home** [checkbox] → NOWHERE
+- **Scope of LFS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Create – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Edit – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Delete / Void – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Approve – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Export – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Print – LFS-02 Categories & retention** [checkbox] → NOWHERE
+- **Scope of LFS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Create – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Edit – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Delete / Void – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Approve – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Export – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Print – LFS-03 Storage locations** [checkbox] → NOWHERE
+- **Scope of LFS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Create – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Edit – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Delete / Void – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Approve – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Export – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Print – LFS-04 Disposal methods & recipients** [checkbox] → NOWHERE
+- **Scope of LFS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Create – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Edit – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Delete / Void – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Approve – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Export – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Print – LFS-05 Verification & courier** [checkbox] → NOWHERE
+- **Scope of LFS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Create – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Edit – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Delete / Void – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Approve – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Export – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Print – LFS-06 Templates & numbering** [checkbox] → NOWHERE
+- **Scope of LFS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Create – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Edit – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Delete / Void – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Approve – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Export – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Print – KTS-01 Stations & screens** [checkbox] → NOWHERE
+- **Scope of KTS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Create – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Edit – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Delete / Void – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Approve – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Export – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Print – KTS-02 Routing rules** [checkbox] → NOWHERE
+- **Scope of KTS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Create – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Edit – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Delete / Void – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Approve – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Export – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Print – KTS-03 Timers & rules** [checkbox] → NOWHERE
+- **Scope of KTS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Create – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Edit – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Delete / Void – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Approve – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Export – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Print – PRS-01 Vendor master** [checkbox] → NOWHERE
+- **Scope of PRS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Create – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Edit – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Delete / Void – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Approve – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Export – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Print – PRS-02 Vendor categories** [checkbox] → NOWHERE
+- **Scope of PRS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Create – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Edit – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Delete / Void – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Approve – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Export – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Print – PRS-03 Approval matrix** [checkbox] → NOWHERE
+- **Scope of PRS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Create – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Edit – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Delete / Void – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Approve – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Export – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Print – PRS-04 Purchase rules** [checkbox] → NOWHERE
+- **Scope of PRS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Create – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Edit – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Delete / Void – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Approve – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Export – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Print – PRS-05 Terms templates & numbering** [checkbox] → NOWHERE
+- **Scope of PRS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Create – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Edit – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Delete / Void – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Approve – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Export – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Print – PR-01 Purchase dashboard** [checkbox] → NOWHERE
+- **Scope of PR-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Create – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Edit – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Delete / Void – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Approve – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Export – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Print – PR-02 Purchase requisitions** [checkbox] → NOWHERE
+- **Scope of PR-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Create – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Edit – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Delete / Void – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Approve – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Export – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Print – PR-03 Purchase requisition** [checkbox] → NOWHERE
+- **Scope of PR-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-04 My approvals** [checkbox] → NOWHERE
+- **Create – PR-04 My approvals** [checkbox] → NOWHERE
+- **Edit – PR-04 My approvals** [checkbox] → NOWHERE
+- **Delete / Void – PR-04 My approvals** [checkbox] → NOWHERE
+- **Approve – PR-04 My approvals** [checkbox] → NOWHERE
+- **Export – PR-04 My approvals** [checkbox] → NOWHERE
+- **Print – PR-04 My approvals** [checkbox] → NOWHERE
+- **Scope of PR-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Create – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Edit – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Delete / Void – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Approve – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Export – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Print – PR-05 Quotations & comparison** [checkbox] → NOWHERE
+- **Scope of PR-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Create – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Edit – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Delete / Void – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Approve – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Export – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Print – PR-06 Purchase orders** [checkbox] → NOWHERE
+- **Scope of PR-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Create – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Edit – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Delete / Void – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Approve – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Export – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Print – PR-07 Purchase order** [checkbox] → NOWHERE
+- **Scope of PR-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Create – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Edit – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Delete / Void – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Approve – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Export – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Print – PR-08 Rate contracts** [checkbox] → NOWHERE
+- **Scope of PR-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-09 Service billing** [checkbox] → NOWHERE
+- **Create – PR-09 Service billing** [checkbox] → NOWHERE
+- **Edit – PR-09 Service billing** [checkbox] → NOWHERE
+- **Delete / Void – PR-09 Service billing** [checkbox] → NOWHERE
+- **Approve – PR-09 Service billing** [checkbox] → NOWHERE
+- **Export – PR-09 Service billing** [checkbox] → NOWHERE
+- **Print – PR-09 Service billing** [checkbox] → NOWHERE
+- **Scope of PR-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Create – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Edit – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Delete / Void – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Approve – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Export – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Print – PR-10 Pr mr po status** [checkbox] → NOWHERE
+- **Scope of PR-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Create – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Edit – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Delete / Void – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Approve – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Export – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Print – PR-11 Purchase analysis** [checkbox] → NOWHERE
+- **Scope of PR-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-01 Item master** [checkbox] → NOWHERE
+- **Create – STS-01 Item master** [checkbox] → NOWHERE
+- **Edit – STS-01 Item master** [checkbox] → NOWHERE
+- **Delete / Void – STS-01 Item master** [checkbox] → NOWHERE
+- **Approve – STS-01 Item master** [checkbox] → NOWHERE
+- **Export – STS-01 Item master** [checkbox] → NOWHERE
+- **Print – STS-01 Item master** [checkbox] → NOWHERE
+- **Scope of STS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Create – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Edit – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Delete / Void – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Approve – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Export – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Print – STS-02 Categories & gl mapping** [checkbox] → NOWHERE
+- **Scope of STS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Create – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Edit – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Delete / Void – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Approve – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Export – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Print – STS-03 Units & conversions** [checkbox] → NOWHERE
+- **Scope of STS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Create – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Edit – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Delete / Void – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Approve – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Export – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Print – STS-04 Stores & sub stores** [checkbox] → NOWHERE
+- **Scope of STS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Create – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Edit – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Delete / Void – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Approve – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Export – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Print – STS-05 Reorder & par levels** [checkbox] → NOWHERE
+- **Scope of STS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Create – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Edit – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Delete / Void – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Approve – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Export – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Print – STS-06 Valuation tolerances & close** [checkbox] → NOWHERE
+- **Scope of STS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Create – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Edit – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Delete / Void – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Approve – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Export – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Print – CCS-01 Targets & tolerances** [checkbox] → NOWHERE
+- **Scope of CCS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Create – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Edit – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Delete / Void – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Approve – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Export – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Print – CCS-02 Yield standards** [checkbox] → NOWHERE
+- **Scope of CCS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Create – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Edit – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Delete / Void – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Approve – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Export – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Print – CCS-03 Credit types** [checkbox] → NOWHERE
+- **Scope of CCS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Create – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Edit – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Delete / Void – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Approve – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Export – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Print – CCS-04 Bar control settings** [checkbox] → NOWHERE
+- **Scope of CCS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Create – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Edit – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Delete / Void – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Approve – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Export – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Print – CCS-05 Cost periods & store mapping** [checkbox] → NOWHERE
+- **Scope of CCS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Create – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Edit – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Delete / Void – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Approve – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Export – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Print – HRS-01 Establishment** [checkbox] → NOWHERE
+- **Scope of HRS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Create – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Edit – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Delete / Void – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Approve – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Export – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Print – HRS-02 Organisation** [checkbox] → NOWHERE
+- **Scope of HRS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Create – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Edit – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Delete / Void – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Approve – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Export – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Print – HRS-03 Pay components & structures** [checkbox] → NOWHERE
+- **Scope of HRS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Create – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Edit – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Delete / Void – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Approve – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Export – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Print – HRS-04 Statutory settings** [checkbox] → NOWHERE
+- **Scope of HRS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Create – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Edit – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Delete / Void – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Approve – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Export – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Print – HRS-05 Shifts & attendance** [checkbox] → NOWHERE
+- **Scope of HRS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Create – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Edit – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Delete / Void – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Approve – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Export – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Print – HRS-06 Leave & holidays** [checkbox] → NOWHERE
+- **Scope of HRS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Create – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Edit – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Delete / Void – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Approve – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Export – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Print – HRS-07 Overtime advances & approvals** [checkbox] → NOWHERE
+- **Scope of HRS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Create – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Edit – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Delete / Void – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Approve – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Export – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Print – HRS-08 Documents templates & numbering** [checkbox] → NOWHERE
+- **Scope of HRS-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Create – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Edit – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Delete / Void – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Approve – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Export – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Print – RVS-01 Segments & channel groups** [checkbox] → NOWHERE
+- **Scope of RVS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Create – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Edit – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Delete / Void – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Approve – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Export – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Print – RVS-02 Competitor set & rate shopper** [checkbox] → NOWHERE
+- **Scope of RVS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Create – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Edit – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Delete / Void – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Approve – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Export – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Print – RVS-03 Events calendar** [checkbox] → NOWHERE
+- **Scope of RVS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Create – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Edit – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Delete / Void – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Approve – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Export – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Print – RVS-04 Bar floors & ceilings** [checkbox] → NOWHERE
+- **Scope of RVS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Create – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Edit – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Delete / Void – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Approve – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Export – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Print – RVS-05 Pricing rules** [checkbox] → NOWHERE
+- **Scope of RVS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Create – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Edit – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Delete / Void – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Approve – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Export – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Print – RVS-06 Forecast & overbooking** [checkbox] → NOWHERE
+- **Scope of RVS-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Create – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Edit – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Delete / Void – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Approve – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Export – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Print – RVS-07 Kpis & alerts** [checkbox] → NOWHERE
+- **Scope of RVS-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Create – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Edit – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Delete / Void – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Approve – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Export – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Print – RV-01 Revenue dashboard** [checkbox] → NOWHERE
+- **Scope of RV-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Create – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Edit – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Delete / Void – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Approve – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Export – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Print – RV-02 Business on the books** [checkbox] → NOWHERE
+- **Scope of RV-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Create – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Edit – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Delete / Void – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Approve – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Export – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Print – RV-03 Pickup & pace** [checkbox] → NOWHERE
+- **Scope of RV-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-04 Forecast** [checkbox] → NOWHERE
+- **Create – RV-04 Forecast** [checkbox] → NOWHERE
+- **Edit – RV-04 Forecast** [checkbox] → NOWHERE
+- **Delete / Void – RV-04 Forecast** [checkbox] → NOWHERE
+- **Approve – RV-04 Forecast** [checkbox] → NOWHERE
+- **Export – RV-04 Forecast** [checkbox] → NOWHERE
+- **Print – RV-04 Forecast** [checkbox] → NOWHERE
+- **Scope of RV-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Create – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Edit – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Delete / Void – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Approve – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Export – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Print – RV-05 Demand calendar** [checkbox] → NOWHERE
+- **Scope of RV-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Create – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Edit – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Delete / Void – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Approve – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Export – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Print – RV-06 Rate grid** [checkbox] → NOWHERE
+- **Scope of RV-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Create – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Edit – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Delete / Void – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Approve – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Export – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Print – RV-07 Restrictions & overbooking** [checkbox] → NOWHERE
+- **Scope of RV-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Create – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Edit – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Delete / Void – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Approve – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Export – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Print – RV-08 Competitor rates** [checkbox] → NOWHERE
+- **Scope of RV-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Create – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Edit – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Delete / Void – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Approve – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Export – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Print – RV-09 Rate parity** [checkbox] → NOWHERE
+- **Scope of RV-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Create – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Edit – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Delete / Void – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Approve – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Export – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Print – RV-10 Group evaluation** [checkbox] → NOWHERE
+- **Scope of RV-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Create – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Edit – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Delete / Void – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Approve – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Export – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Print – RV-11 Pricing recommendations** [checkbox] → NOWHERE
+- **Scope of RV-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Create – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Edit – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Delete / Void – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Approve – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Export – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Print – RV-12 Revenue reports** [checkbox] → NOWHERE
+- **Scope of RV-12** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Create – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Edit – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Delete / Void – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Approve – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Export – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Print – DAS-01 Approval types & escalation** [checkbox] → NOWHERE
+- **Scope of DAS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Create – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Edit – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Delete / Void – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Approve – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Export – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Print – DAS-02 Dashboards & widgets** [checkbox] → NOWHERE
+- **Scope of DAS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Create – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Edit – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Delete / Void – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Approve – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Export – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Print – DAS-03 Kpi definitions & targets** [checkbox] → NOWHERE
+- **Scope of DAS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Create – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Edit – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Delete / Void – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Approve – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Export – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Print – DAS-04 Alert rules & briefing** [checkbox] → NOWHERE
+- **Scope of DAS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Create – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Edit – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Delete / Void – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Approve – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Export – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Print – ANS-01 Report registry** [checkbox] → NOWHERE
+- **Scope of ANS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ANS-02 Report access** [checkbox] → NOWHERE
+- **Create – ANS-02 Report access** [checkbox] → NOWHERE
+- **Edit – ANS-02 Report access** [checkbox] → NOWHERE
+- **Delete / Void – ANS-02 Report access** [checkbox] → NOWHERE
+- **Approve – ANS-02 Report access** [checkbox] → NOWHERE
+- **Export – ANS-02 Report access** [checkbox] → NOWHERE
+- **Print – ANS-02 Report access** [checkbox] → NOWHERE
+- **Scope of ANS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Create – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Edit – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Delete / Void – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Approve – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Export – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Print – ANS-03 Distribution & default schedules** [checkbox] → NOWHERE
+- **Scope of ANS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Create – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Edit – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Delete / Void – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Approve – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Export – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Print – ANS-04 Layouts & branding** [checkbox] → NOWHERE
+- **Scope of ANS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Create – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Edit – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Delete / Void – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Approve – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Export – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Print – ANS-05 Data sets & export rules** [checkbox] → NOWHERE
+- **Scope of ANS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Create – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Edit – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Delete / Void – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Approve – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Export – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Print – MSS-01 Statement lines & mapping** [checkbox] → NOWHERE
+- **Scope of MSS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Create – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Edit – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Delete / Void – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Approve – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Export – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Print – MSS-02 Budget templates & drivers** [checkbox] → NOWHERE
+- **Scope of MSS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Create – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Edit – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Delete / Void – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Approve – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Export – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Print – MSS-03 Allocations** [checkbox] → NOWHERE
+- **Scope of MSS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Create – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Edit – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Delete / Void – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Approve – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Export – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Print – MSS-04 Calendar thresholds & ratios** [checkbox] → NOWHERE
+- **Scope of MSS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Create – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Edit – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Delete / Void – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Approve – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Export – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Print – MSS-05 Mis pack template** [checkbox] → NOWHERE
+- **Scope of MSS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Create – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Edit – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Delete / Void – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Approve – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Export – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Print – OWS-01 Property groups** [checkbox] → NOWHERE
+- **Scope of OWS-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Create – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Edit – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Delete / Void – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Approve – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Export – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Print – OWS-02 Owner & group users** [checkbox] → NOWHERE
+- **Scope of OWS-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Create – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Edit – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Delete / Void – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Approve – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Export – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Print – OWS-03 Owner approvals & alerts** [checkbox] → NOWHERE
+- **Scope of OWS-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Create – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Edit – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Delete / Void – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Approve – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Export – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Print – OWS-04 App content & branding** [checkbox] → NOWHERE
+- **Scope of OWS-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Create – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Edit – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Delete / Void – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Approve – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Export – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Print – OWS-05 Sharing & consolidation** [checkbox] → NOWHERE
+- **Scope of OWS-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-01 Owner home** [checkbox] → NOWHERE
+- **Create – OW-01 Owner home** [checkbox] → NOWHERE
+- **Edit – OW-01 Owner home** [checkbox] → NOWHERE
+- **Delete / Void – OW-01 Owner home** [checkbox] → NOWHERE
+- **Approve – OW-01 Owner home** [checkbox] → NOWHERE
+- **Export – OW-01 Owner home** [checkbox] → NOWHERE
+- **Print – OW-01 Owner home** [checkbox] → NOWHERE
+- **Scope of OW-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Create – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Edit – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Delete / Void – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Approve – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Export – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Print – OW-02 Revenue & statistics** [checkbox] → NOWHERE
+- **Scope of OW-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Create – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Edit – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Delete / Void – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Approve – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Export – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Print – OW-03 Business on the books** [checkbox] → NOWHERE
+- **Scope of OW-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-04 Money** [checkbox] → NOWHERE
+- **Create – OW-04 Money** [checkbox] → NOWHERE
+- **Edit – OW-04 Money** [checkbox] → NOWHERE
+- **Delete / Void – OW-04 Money** [checkbox] → NOWHERE
+- **Approve – OW-04 Money** [checkbox] → NOWHERE
+- **Export – OW-04 Money** [checkbox] → NOWHERE
+- **Print – OW-04 Money** [checkbox] → NOWHERE
+- **Scope of OW-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Create – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Edit – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Delete / Void – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Approve – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Export – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Print – OW-05 Owner approvals** [checkbox] → NOWHERE
+- **Scope of OW-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Create – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Edit – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Delete / Void – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Approve – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Export – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Print – OW-06 Owner alerts** [checkbox] → NOWHERE
+- **Scope of OW-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Create – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Edit – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Delete / Void – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Approve – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Export – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Print – OW-07 Owner pack & documents** [checkbox] → NOWHERE
+- **Scope of OW-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Create – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Edit – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Delete / Void – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Approve – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Export – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Print – OW-08 Portfolio view** [checkbox] → NOWHERE
+- **Scope of OW-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – OW-09 Group reports** [checkbox] → NOWHERE
+- **Create – OW-09 Group reports** [checkbox] → NOWHERE
+- **Edit – OW-09 Group reports** [checkbox] → NOWHERE
+- **Delete / Void – OW-09 Group reports** [checkbox] → NOWHERE
+- **Approve – OW-09 Group reports** [checkbox] → NOWHERE
+- **Export – OW-09 Group reports** [checkbox] → NOWHERE
+- **Print – OW-09 Group reports** [checkbox] → NOWHERE
+- **Scope of OW-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Create – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Edit – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Delete / Void – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Approve – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Export – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Print – LG-01 Super admin home** [checkbox] → NOWHERE
+- **Scope of LG-01** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-02 Users** [checkbox] → NOWHERE
+- **Create – LG-02 Users** [checkbox] → NOWHERE
+- **Edit – LG-02 Users** [checkbox] → NOWHERE
+- **Delete / Void – LG-02 Users** [checkbox] → NOWHERE
+- **Approve – LG-02 Users** [checkbox] → NOWHERE
+- **Export – LG-02 Users** [checkbox] → NOWHERE
+- **Print – LG-02 Users** [checkbox] → NOWHERE
+- **Scope of LG-02** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-03 User form** [checkbox] → NOWHERE
+- **Create – LG-03 User form** [checkbox] → NOWHERE
+- **Edit – LG-03 User form** [checkbox] → NOWHERE
+- **Delete / Void – LG-03 User form** [checkbox] → NOWHERE
+- **Approve – LG-03 User form** [checkbox] → NOWHERE
+- **Export – LG-03 User form** [checkbox] → NOWHERE
+- **Print – LG-03 User form** [checkbox] → NOWHERE
+- **Scope of LG-03** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-04 Roles** [checkbox] → NOWHERE
+- **Create – LG-04 Roles** [checkbox] → NOWHERE
+- **Edit – LG-04 Roles** [checkbox] → NOWHERE
+- **Delete / Void – LG-04 Roles** [checkbox] → NOWHERE
+- **Approve – LG-04 Roles** [checkbox] → NOWHERE
+- **Export – LG-04 Roles** [checkbox] → NOWHERE
+- **Print – LG-04 Roles** [checkbox] → NOWHERE
+- **Scope of LG-04** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Create – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Edit – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Delete / Void – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Approve – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Export – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Print – LG-05 Permission matrix** [checkbox] → NOWHERE
+- **Scope of LG-05** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Create – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Edit – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Delete / Void – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Approve – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Export – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Print – LG-06 Limits by role** [checkbox] → NOWHERE
+- **Scope of LG-06** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-07 Login policy** [checkbox] → NOWHERE
+- **Create – LG-07 Login policy** [checkbox] → NOWHERE
+- **Edit – LG-07 Login policy** [checkbox] → NOWHERE
+- **Delete / Void – LG-07 Login policy** [checkbox] → NOWHERE
+- **Approve – LG-07 Login policy** [checkbox] → NOWHERE
+- **Export – LG-07 Login policy** [checkbox] → NOWHERE
+- **Print – LG-07 Login policy** [checkbox] → NOWHERE
+- **Scope of LG-07** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-08 Devices** [checkbox] → NOWHERE
+- **Create – LG-08 Devices** [checkbox] → NOWHERE
+- **Edit – LG-08 Devices** [checkbox] → NOWHERE
+- **Delete / Void – LG-08 Devices** [checkbox] → NOWHERE
+- **Approve – LG-08 Devices** [checkbox] → NOWHERE
+- **Export – LG-08 Devices** [checkbox] → NOWHERE
+- **Print – LG-08 Devices** [checkbox] → NOWHERE
+- **Scope of LG-08** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Create – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Edit – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Delete / Void – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Approve – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Export – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Print – LG-09 Active sessions** [checkbox] → NOWHERE
+- **Scope of LG-09** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-10 Access review** [checkbox] → NOWHERE
+- **Create – LG-10 Access review** [checkbox] → NOWHERE
+- **Edit – LG-10 Access review** [checkbox] → NOWHERE
+- **Delete / Void – LG-10 Access review** [checkbox] → NOWHERE
+- **Approve – LG-10 Access review** [checkbox] → NOWHERE
+- **Export – LG-10 Access review** [checkbox] → NOWHERE
+- **Print – LG-10 Access review** [checkbox] → NOWHERE
+- **Scope of LG-10** [select] {Own records / Department / Property / All properties} → NOWHERE
+- **View – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Create – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Edit – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Delete / Void – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Approve – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Export – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Print – LG-11 Login & activity history** [checkbox] → NOWHERE
+- **Scope of LG-11** [select] {Own records / Department / Property / All properties} → NOWHERE
+
+## lg-06-limits-by-role
+
+Table columns: Code; Limit; Head of department; Reservation Manager; Duty Manager; Front Office Manager; Executive Housekeeper; Director of Sales; Stores Manager; Purchase Manager; HR Manager; Financial Controller; General Manager; Owner (OWS-03); Defined in
+
+- **Show all details** [checkbox] → user-and-access-management:33, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Rate override – Head of department** [text] → NOWHERE
+- **Rate override – Reservation Manager** [text] = up to 15 % off BAR → NOWHERE
+- **Rate override – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Rate override – Front Office Manager** [text] = up to 25 % → NOWHERE
+- **Rate override – Executive Housekeeper** [text] → NOWHERE
+- **Rate override – Director of Sales** [text] → NOWHERE
+- **Rate override – Stores Manager** [text] → NOWHERE
+- **Rate override – Purchase Manager** [text] → NOWHERE
+- **Rate override – HR Manager** [text] → NOWHERE
+- **Rate override – Financial Controller** [text] → NOWHERE
+- **Rate override – General Manager** [text] = above 25 % → NOWHERE
+- **Discount – Head of department** [text] → NOWHERE
+- **Discount – Reservation Manager** [text] = up to 10 % → NOWHERE
+- **Discount – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Discount – Front Office Manager** [text] = up to 20 % → NOWHERE
+- **Discount – Executive Housekeeper** [text] → NOWHERE
+- **Discount – Director of Sales** [text] → NOWHERE
+- **Discount – Stores Manager** [text] → NOWHERE
+- **Discount – Purchase Manager** [text] → NOWHERE
+- **Discount – HR Manager** [text] → NOWHERE
+- **Discount – Financial Controller** [text] → NOWHERE
+- **Discount – General Manager** [text] = above 20 % → NOWHERE
+- **Complimentary room nights – Head of department** [text] → NOWHERE
+- **Complimentary room nights – Reservation Manager** [text] → NOWHERE
+- **Complimentary room nights – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Complimentary room nights – Front Office Manager** [text] = up to 2 nights → NOWHERE
+- **Complimentary room nights – Executive Housekeeper** [text] → NOWHERE
+- **Complimentary room nights – Director of Sales** [text] → NOWHERE
+- **Complimentary room nights – Stores Manager** [text] → NOWHERE
+- **Complimentary room nights – Purchase Manager** [text] → NOWHERE
+- **Complimentary room nights – HR Manager** [text] → NOWHERE
+- **Complimentary room nights – Financial Controller** [text] → NOWHERE
+- **Complimentary room nights – General Manager** [text] = more than 2 nights → NOWHERE
+- **Room upgrade – Head of department** [text] → NOWHERE
+- **Room upgrade – Reservation Manager** [text] → NOWHERE
+- **Room upgrade – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Room upgrade – Front Office Manager** [text] = value up to ₹15,000 → NOWHERE
+- **Room upgrade – Executive Housekeeper** [text] → NOWHERE
+- **Room upgrade – Director of Sales** [text] → NOWHERE
+- **Room upgrade – Stores Manager** [text] → NOWHERE
+- **Room upgrade – Purchase Manager** [text] → NOWHERE
+- **Room upgrade – HR Manager** [text] → NOWHERE
+- **Room upgrade – Financial Controller** [text] → NOWHERE
+- **Room upgrade – General Manager** [text] = above → NOWHERE
+- **Refund – Head of department** [text] → NOWHERE
+- **Refund – Reservation Manager** [text] = up to ₹10,000 → NOWHERE
+- **Refund – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Refund – Front Office Manager** [text] = up to ₹25,000 → NOWHERE
+- **Refund – Executive Housekeeper** [text] → NOWHERE
+- **Refund – Director of Sales** [text] → NOWHERE
+- **Refund – Stores Manager** [text] → NOWHERE
+- **Refund – Purchase Manager** [text] → NOWHERE
+- **Refund – HR Manager** [text] → NOWHERE
+- **Refund – Financial Controller** [text] → NOWHERE
+- **Refund – General Manager** [text] = above → NOWHERE
+- **Allowance / rebate – Head of department** [text] → NOWHERE
+- **Allowance / rebate – Reservation Manager** [text] → NOWHERE
+- **Allowance / rebate – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Allowance / rebate – Front Office Manager** [text] = up to ₹5,000 → NOWHERE
+- **Allowance / rebate – Executive Housekeeper** [text] → NOWHERE
+- **Allowance / rebate – Director of Sales** [text] → NOWHERE
+- **Allowance / rebate – Stores Manager** [text] → NOWHERE
+- **Allowance / rebate – Purchase Manager** [text] → NOWHERE
+- **Allowance / rebate – HR Manager** [text] → NOWHERE
+- **Allowance / rebate – Financial Controller** [text] → NOWHERE
+- **Allowance / rebate – General Manager** [text] = above → NOWHERE
+- **Void / cancel bill – Head of department** [text] → NOWHERE
+- **Void / cancel bill – Reservation Manager** [text] → NOWHERE
+- **Void / cancel bill – Duty Manager** [text] = up to ₹5,000 → NOWHERE
+- **Void / cancel bill – Front Office Manager** [text] = above → NOWHERE
+- **Void / cancel bill – Executive Housekeeper** [text] → NOWHERE
+- **Void / cancel bill – Director of Sales** [text] → NOWHERE
+- **Void / cancel bill – Stores Manager** [text] → NOWHERE
+- **Void / cancel bill – Purchase Manager** [text] → NOWHERE
+- **Void / cancel bill – HR Manager** [text] → NOWHERE
+- **Void / cancel bill – Financial Controller** [text] → NOWHERE
+- **Void / cancel bill – General Manager** [text] → NOWHERE
+- **Penalty / fee waiver – Head of department** [text] → NOWHERE
+- **Penalty / fee waiver – Reservation Manager** [text] → NOWHERE
+- **Penalty / fee waiver – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Penalty / fee waiver – Front Office Manager** [text] = up to ₹10,000 → NOWHERE
+- **Penalty / fee waiver – Executive Housekeeper** [text] → NOWHERE
+- **Penalty / fee waiver – Director of Sales** [text] → NOWHERE
+- **Penalty / fee waiver – Stores Manager** [text] → NOWHERE
+- **Penalty / fee waiver – Purchase Manager** [text] → NOWHERE
+- **Penalty / fee waiver – HR Manager** [text] → NOWHERE
+- **Penalty / fee waiver – Financial Controller** [text] → NOWHERE
+- **Penalty / fee waiver – General Manager** [text] = above → NOWHERE
+- **Write-off – Head of department** [text] → NOWHERE
+- **Write-off – Reservation Manager** [text] → NOWHERE
+- **Write-off – Duty Manager** [text] → NOWHERE
+- **Write-off – Front Office Manager** [text] → NOWHERE
+- **Write-off – Executive Housekeeper** [text] → NOWHERE
+- **Write-off – Director of Sales** [text] → NOWHERE
+- **Write-off – Stores Manager** [text] → NOWHERE
+- **Write-off – Purchase Manager** [text] → NOWHERE
+- **Write-off – HR Manager** [text] → NOWHERE
+- **Write-off – Financial Controller** [text] = up to ₹25,000 → NOWHERE
+- **Write-off – General Manager** [text] = above → NOWHERE
+- **Purchase requisition – Head of department** [text] = up to ₹1,00,000 → NOWHERE
+- **Purchase requisition – Reservation Manager** [text] → NOWHERE
+- **Purchase requisition – Duty Manager** [text] → NOWHERE
+- **Purchase requisition – Front Office Manager** [text] → NOWHERE
+- **Purchase requisition – Executive Housekeeper** [text] → NOWHERE
+- **Purchase requisition – Director of Sales** [text] → NOWHERE
+- **Purchase requisition – Stores Manager** [text] → NOWHERE
+- **Purchase requisition – Purchase Manager** [text] → NOWHERE
+- **Purchase requisition – HR Manager** [text] → NOWHERE
+- **Purchase requisition – Financial Controller** [text] = capital items → NOWHERE
+- **Purchase requisition – General Manager** [text] = above ₹5,00,000 → NOWHERE
+- **Purchase order – Head of department** [text] → NOWHERE
+- **Purchase order – Reservation Manager** [text] → NOWHERE
+- **Purchase order – Duty Manager** [text] → NOWHERE
+- **Purchase order – Front Office Manager** [text] → NOWHERE
+- **Purchase order – Executive Housekeeper** [text] → NOWHERE
+- **Purchase order – Director of Sales** [text] → NOWHERE
+- **Purchase order – Stores Manager** [text] → NOWHERE
+- **Purchase order – Purchase Manager** [text] = up to ₹1,00,000 → NOWHERE
+- **Purchase order – HR Manager** [text] → NOWHERE
+- **Purchase order – Financial Controller** [text] = up to ₹5,00,000 → NOWHERE
+- **Purchase order – General Manager** [text] = above → NOWHERE
+- **Payment – Head of department** [text] → NOWHERE
+- **Payment – Reservation Manager** [text] → NOWHERE
+- **Payment – Duty Manager** [text] → NOWHERE
+- **Payment – Front Office Manager** [text] → NOWHERE
+- **Payment – Executive Housekeeper** [text] → NOWHERE
+- **Payment – Director of Sales** [text] → NOWHERE
+- **Payment – Stores Manager** [text] → NOWHERE
+- **Payment – Purchase Manager** [text] → NOWHERE
+- **Payment – HR Manager** [text] → NOWHERE
+- **Payment – Financial Controller** [text] = up to ₹5,00,000 a batch → NOWHERE
+- **Payment – General Manager** [text] = above → NOWHERE
+- **Out-of-order room – Head of department** [text] → NOWHERE
+- **Out-of-order room – Reservation Manager** [text] → NOWHERE
+- **Out-of-order room – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Out-of-order room – Front Office Manager** [text] → NOWHERE
+- **Out-of-order room – Executive Housekeeper** [text] = up to 3 nights → NOWHERE
+- **Out-of-order room – Director of Sales** [text] → NOWHERE
+- **Out-of-order room – Stores Manager** [text] → NOWHERE
+- **Out-of-order room – Purchase Manager** [text] → NOWHERE
+- **Out-of-order room – HR Manager** [text] → NOWHERE
+- **Out-of-order room – Financial Controller** [text] → NOWHERE
+- **Out-of-order room – General Manager** [text] = more than 3 nights → NOWHERE
+- **Overbooking above the limit – Head of department** [text] → NOWHERE
+- **Overbooking above the limit – Reservation Manager** [text] → NOWHERE
+- **Overbooking above the limit – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Overbooking above the limit – Front Office Manager** [text] = up to 2 rooms a night → NOWHERE
+- **Overbooking above the limit – Executive Housekeeper** [text] → NOWHERE
+- **Overbooking above the limit – Director of Sales** [text] → NOWHERE
+- **Overbooking above the limit – Stores Manager** [text] → NOWHERE
+- **Overbooking above the limit – Purchase Manager** [text] → NOWHERE
+- **Overbooking above the limit – HR Manager** [text] → NOWHERE
+- **Overbooking above the limit – Financial Controller** [text] → NOWHERE
+- **Overbooking above the limit – General Manager** [text] = above → NOWHERE
+- **Rate change beyond the daily limit – Head of department** [text] → NOWHERE
+- **Rate change beyond the daily limit – Reservation Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – Duty Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – Front Office Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – Executive Housekeeper** [text] → NOWHERE
+- **Rate change beyond the daily limit – Director of Sales** [text] → NOWHERE
+- **Rate change beyond the daily limit – Stores Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – Purchase Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – HR Manager** [text] → NOWHERE
+- **Rate change beyond the daily limit – Financial Controller** [text] → NOWHERE
+- **Rate change beyond the daily limit – General Manager** [text] = above 20 % in a day → NOWHERE
+- **Setup change – Head of department** [text] = own area → NOWHERE
+- **Setup change – Reservation Manager** [text] → NOWHERE
+- **Setup change – Duty Manager** [text] → NOWHERE
+- **Setup change – Front Office Manager** [text] → NOWHERE
+- **Setup change – Executive Housekeeper** [text] → NOWHERE
+- **Setup change – Director of Sales** [text] → NOWHERE
+- **Setup change – Stores Manager** [text] → NOWHERE
+- **Setup change – Purchase Manager** [text] → NOWHERE
+- **Setup change – HR Manager** [text] → NOWHERE
+- **Setup change – Financial Controller** [text] → NOWHERE
+- **Setup change – General Manager** [text] = taxes, rates, approval limits → NOWHERE
+- **Salary advance – Head of department** [text] → NOWHERE
+- **Salary advance – Reservation Manager** [text] → NOWHERE
+- **Salary advance – Duty Manager** [text] → NOWHERE
+- **Salary advance – Front Office Manager** [text] → NOWHERE
+- **Salary advance – Executive Housekeeper** [text] → NOWHERE
+- **Salary advance – Director of Sales** [text] → NOWHERE
+- **Salary advance – Stores Manager** [text] → NOWHERE
+- **Salary advance – Purchase Manager** [text] → NOWHERE
+- **Salary advance – HR Manager** [text] = within policy → NOWHERE
+- **Salary advance – Financial Controller** [text] = above ₹25,000 → NOWHERE
+- **Salary advance – General Manager** [text] → NOWHERE
+- **Payroll – Head of department** [text] → NOWHERE
+- **Payroll – Reservation Manager** [text] → NOWHERE
+- **Payroll – Duty Manager** [text] → NOWHERE
+- **Payroll – Front Office Manager** [text] → NOWHERE
+- **Payroll – Executive Housekeeper** [text] → NOWHERE
+- **Payroll – Director of Sales** [text] → NOWHERE
+- **Payroll – Stores Manager** [text] → NOWHERE
+- **Payroll – Purchase Manager** [text] → NOWHERE
+- **Payroll – HR Manager** [text] = inputs → NOWHERE
+- **Payroll – Financial Controller** [text] = calculated → NOWHERE
+- **Payroll – General Manager** [text] = final → NOWHERE
+- **Banquet discount – Head of department** [text] → NOWHERE
+- **Banquet discount – Reservation Manager** [text] → NOWHERE
+- **Banquet discount – Duty Manager** [text] → NOWHERE
+- **Banquet discount – Front Office Manager** [text] → NOWHERE
+- **Banquet discount – Executive Housekeeper** [text] → NOWHERE
+- **Banquet discount – Director of Sales** [text] = up to 8 % → NOWHERE
+- **Banquet discount – Stores Manager** [text] → NOWHERE
+- **Banquet discount – Purchase Manager** [text] → NOWHERE
+- **Banquet discount – HR Manager** [text] → NOWHERE
+- **Banquet discount – Financial Controller** [text] → NOWHERE
+- **Banquet discount – General Manager** [text] = above → NOWHERE
+- **Laundry claim – Head of department** [text] → NOWHERE
+- **Laundry claim – Reservation Manager** [text] → NOWHERE
+- **Laundry claim – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Laundry claim – Front Office Manager** [text] = above → NOWHERE
+- **Laundry claim – Executive Housekeeper** [text] = up to ₹5,000 → NOWHERE
+- **Laundry claim – Director of Sales** [text] → NOWHERE
+- **Laundry claim – Stores Manager** [text] → NOWHERE
+- **Laundry claim – Purchase Manager** [text] → NOWHERE
+- **Laundry claim – HR Manager** [text] → NOWHERE
+- **Laundry claim – Financial Controller** [text] → NOWHERE
+- **Laundry claim – General Manager** [text] → NOWHERE
+- **Minibar reversal – Head of department** [text] → NOWHERE
+- **Minibar reversal – Reservation Manager** [text] → NOWHERE
+- **Minibar reversal – Duty Manager** [text] = night cover (FO limit) → NOWHERE
+- **Minibar reversal – Front Office Manager** [text] = above → NOWHERE
+- **Minibar reversal – Executive Housekeeper** [text] = up to ₹2,000 → NOWHERE
+- **Minibar reversal – Director of Sales** [text] → NOWHERE
+- **Minibar reversal – Stores Manager** [text] → NOWHERE
+- **Minibar reversal – Purchase Manager** [text] → NOWHERE
+- **Minibar reversal – HR Manager** [text] → NOWHERE
+- **Minibar reversal – Financial Controller** [text] → NOWHERE
+- **Minibar reversal – General Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – Head of department** [text] → NOWHERE
+- **Stock adjustment / write-off – Reservation Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – Duty Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – Front Office Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – Executive Housekeeper** [text] → NOWHERE
+- **Stock adjustment / write-off – Director of Sales** [text] → NOWHERE
+- **Stock adjustment / write-off – Stores Manager** [text] = up to ₹10,000 → NOWHERE
+- **Stock adjustment / write-off – Purchase Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – HR Manager** [text] → NOWHERE
+- **Stock adjustment / write-off – Financial Controller** [text] = up to ₹1,00,000 → NOWHERE
+- **Stock adjustment / write-off – General Manager** [text] = above → NOWHERE
+
+## lg-07-login-policy
+
+Table columns: Role; From; To; Outside the hours; Network; Name; Roles
+
+- **Minimum length *** [number] = 10 → NOWHERE
+- **Do not reuse the last *** [number] = 5 → NOWHERE
+- **Password expiry *** [select] {90 days – none for users with two-factor / 90 days for everyone / 60 days / Never} → NOWHERE
+- **Must mix capital and small letters, a number and a symbol** [checkbox] → NOWHERE
+- **Must not contain the user's name, user ID or the hotel name** [checkbox] → NOWHERE
+- **Two-factor *** [select] {Required for managers, finance, admin and remote access / Required for all / Optional} → user-and-access-management:181
+- **Single sign-on (SSO)** [select] {None / Google Workspace / Microsoft Entra ID} → NOWHERE
+- **Wrong attempts before lock *** [number] = 5 → NOWHERE
+- **Unlock after (minutes) *** [number] = 15 → NOWHERE
+- **Idle time-out (minutes) *** [number] = 20 → user-and-access-management:1
+- **Lock dormant accounts after (days) *** [number] = 60 → NOWHERE
+- **Room Attendant from** [time] = 06:00 → NOWHERE
+- **Room Attendant to** [time] = 23:00 → NOWHERE
+- **Laundry Attendant from** [time] = 06:00 → NOWHERE
+- **Laundry Attendant to** [time] = 22:00 → NOWHERE
+- **Steward from** [time] = 06:00 → NOWHERE
+- **Steward to** [time] = 23:59 → NOWHERE
+- **Captain from** [time] = 06:00 → NOWHERE
+- **Captain to** [time] = 23:59 → hr-and-payroll:1
+- **Technician from** [time] = 06:00 → NOWHERE
+- **Technician to** [time] = 23:00 → engineering-and-maintenance:1
+- **Chef from** [time] = 05:30 → NOWHERE
+- **Chef to** [time] = 23:30 → cost-control-setup:1, stores-setup:1
+
+## lg-08-devices
+
+Table columns: Device Device; Type Type; Name Name; Location Location; Assigned to Assigned to; App version App version; Last seen Last seen; Status Status; Action Action
+
+- **Sort by Device, lowest or A first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by Device, highest or Z first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, setup:6, front-desk-setup:5, reservation:5, housekeeping:4, general-ledger:2
+- **Sort by Name, lowest or A first** [radio] → setup:3, reservation:2, common:1, front-desk:1, front-desk-setup:1
+- **Sort by Name, highest or Z first** [radio] → setup:3, reservation:2, common:1, front-desk:1, front-desk-setup:1
+- **Sort by Location, lowest or A first** [radio] → front-desk:1, front-desk-setup:1, laundry:1, laundry-setup:1
+- **Sort by Location, highest or Z first** [radio] → front-desk:1, front-desk-setup:1, laundry:1, laundry-setup:1
+- **Sort by Assigned to, lowest or A first** [radio] → housekeeping:1
+- **Sort by Assigned to, highest or Z first** [radio] → housekeeping:1
+- **Sort by App version, lowest or A first** [radio] → NOWHERE
+- **Sort by App version, highest or Z first** [radio] → NOWHERE
+- **Sort by Last seen, lowest or A first** [radio] → NOWHERE
+- **Sort by Last seen, highest or Z first** [radio] → NOWHERE
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Action, lowest or A first** [radio] → front-desk:5, setup:2, system-and-audit:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Action, highest or Z first** [radio] → front-desk:5, setup:2, system-and-audit:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Show all details** [checkbox] → user-and-access-management:33, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+
+## lg-09-active-sessions
+
+Table columns: User User; Property Property; Device Device; IP address IP address; Signed in; Last action Last action; Action; Device; Where; Since; Kind
+
+- **Sort by User, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by User, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by Property, lowest or A first** [radio] → property-administration:2
+- **Sort by Property, highest or Z first** [radio] → property-administration:2
+- **Sort by Device, lowest or A first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by Device, highest or Z first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by IP address, lowest or A first** [radio] → NOWHERE
+- **Sort by IP address, highest or Z first** [radio] → NOWHERE
+- **Sort by Last action, lowest or A first** [radio] → NOWHERE
+- **Sort by Last action, highest or Z first** [radio] → NOWHERE
+- **Reason *** [select] {Choose a reason / Left the shift without signing out / Suspicious activity / Account being changed / Requested by the user / Device lost} → hr-and-payroll:192, engineering-and-maintenance:26, front-desk:26, lost-and-found:25, purchase:19, restaurant-pos:17
+
+## lg-10-access-review
+
+Table columns: User; Roles; Last login; Finding; Suggested; Decision
+
+- **Review period *** [select] {Q2 2026-27 (July – September 2026) / Q1 2026-27 (April – June 2026) – signed off 12-07-2026 / Q4 2025-26 (January – March 2026) – signed off 14-04-202} → NOWHERE
+- **Keep** [radio] = Keep → user-and-access-management:222, hr-and-payroll:203, stores-and-inventory:45, purchase:44, housekeeping:43, front-desk:34
+- **Change** [radio] = Change → user-and-access-management:221, hr-and-payroll:192, engineering-and-maintenance:42, front-desk-setup:31, front-desk:30, purchase:26
+- **Remove** [radio] = Remove → hr-and-payroll:189, housekeeping:6, user-and-access-management:6, reservation:5, restaurant-pos:5, general-ledger:4
+- **Keep all** [radio] = Keep → reservation:1
+- **I, Vikram Nathan (General Manager), sign off this review – removals ar** [checkbox] → NOWHERE
+
+## lg-11-login-and-activity-history
+
+Table columns: When When; User User; Device · IP Device · IP; Result Result; By By; User / role User / role; Change Change; Old → new Old → new; Approved by Approved by; Device Device; Module Module; Record Record; Action Action
+
+- **User All users Abdul Jacob Abdul Thomas Ajay George Ajay Mohan Akhil A** [select] {All users / Abdul Jacob / Abdul Thomas / Ajay George / Ajay Mohan / Akhil Antony / Akhil Thomas / Anand George / Anand Kumar / Ancy Joseph} → NOWHERE
+- **Period Last 7 days Today This month Last quarter** [select] {Last 7 days / Today / This month / Last quarter} → NOWHERE
+- **Property The Zeno Kochi All properties** [select] {The Zeno Kochi / All properties} → user-and-access-management:5
+- **Module All modules Reservation Setup Reservations Front Desk Setup Fro** [select] {All modules / Reservation Setup / Reservations / Front Desk Setup / Front Desk / Housekeeping Setup / Housekeeping / Laundry Setup / Laundry / Minibar} → NOWHERE
+- **Login history 10** [radio] → NOWHERE
+- **Failed logins 4** [radio] → NOWHERE
+- **Permission changes 7** [radio] → NOWHERE
+- **User activity 8** [radio] → NOWHERE
+- **Sort by When, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, housekeeping-setup:1, property-administration:1
+- **Sort by When, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, housekeeping-setup:1, property-administration:1
+- **Sort by User, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by User, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:2, reservation:1, setup:1, system-and-audit:1
+- **Sort by Device · IP, lowest or A first** [radio] → NOWHERE
+- **Sort by Device · IP, highest or Z first** [radio] → NOWHERE
+- **Sort by Result, lowest or A first** [radio] → laundry:3, housekeeping:1, reservation:1, system-and-audit:1
+- **Sort by Result, highest or Z first** [radio] → laundry:3, housekeeping:1, reservation:1, system-and-audit:1
+- **Sort by By, lowest or A first** [radio] → housekeeping:1, property-administration:1
+- **Sort by By, highest or Z first** [radio] → housekeeping:1, property-administration:1
+- **Sort by User / role, lowest or A first** [radio] → NOWHERE
+- **Sort by User / role, highest or Z first** [radio] → NOWHERE
+- **Sort by Change, lowest or A first** [radio] → front-desk:1, setup:1
+- **Sort by Change, highest or Z first** [radio] → front-desk:1, setup:1
+- **Sort by Old → new, lowest or A first** [radio] → front-desk-setup:28
+- **Sort by Old → new, highest or Z first** [radio] → front-desk-setup:28
+- **Sort by Approved by, lowest or A first** [radio] → NOWHERE
+- **Sort by Approved by, highest or Z first** [radio] → NOWHERE
+- **Sort by Device, lowest or A first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by Device, highest or Z first** [radio] → user-and-access-management:2, front-desk-setup:1
+- **Sort by Module, lowest or A first** [radio] → property-administration:2, system-and-audit:1
+- **Sort by Module, highest or Z first** [radio] → property-administration:2, system-and-audit:1
+- **Sort by Record, lowest or A first** [radio] → setup:1, system-and-audit:1
+- **Sort by Record, highest or Z first** [radio] → setup:1, system-and-audit:1
+- **Sort by Action, lowest or A first** [radio] → front-desk:5, setup:2, system-and-audit:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Action, highest or Z first** [radio] → front-desk:5, setup:2, system-and-audit:2, front-desk-setup:1, housekeeping:1, property-administration:1
+
+## lg-o01-user-access-report
+
+Table columns: User; User ID; Type; Roles; Properties; Modules and actions; Status
+
+
+## lg-o02-access-review-sign-off
+
+Table columns: User; Finding; Decision; Action; Rule; Conflict; Screens
+
+
+## lg-r01-users-and-roles
+
+Table columns: Role; Template; Users; High-risk
+
+- **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
+- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+
+## lg-r02-login-history-and-failures
+
+Table columns: When; User; Device · IP; Result
+
+- **Period** [select] {Last 7 days / This month / Last quarter} → general-ledger:17, mis-and-budgeting:12, engineering-and-maintenance:10, revenue-management:9, analytics-and-reports:8, dashboards-and-approvals:8
+- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+
+## lg-r03-permission-change-history
+
+Table columns: When; By; User / role; Change; Old → new; Approved by
+
+- **Period** [select] {Last 7 days / This month / Last quarter} → general-ledger:17, mis-and-budgeting:12, engineering-and-maintenance:10, revenue-management:9, analytics-and-reports:8, dashboards-and-approvals:8
+- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+
+## lg-r04-dormant-and-temporary-accounts
+
+Table columns: User; User ID; Type; Status; Last login; Valid; Note
+
+- **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
+- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+
+## lg-r05-segregation-of-duties-conflicts
+
+Table columns: Rule; User; Roles / permission; Action; Status; Conflict; Screens
+
+- **Date** [select] {22-10-2026 / 30-09-2026 / 30-06-2026} → hr-and-payroll:211, user-and-access-management:193, general-ledger:138, front-desk:81, stores-and-inventory:75, purchase:60
+- **Property** [select] {The Zeno Kochi / All properties} → user-and-access-management:221, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12

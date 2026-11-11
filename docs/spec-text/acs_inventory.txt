@@ -1,0 +1,249 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+General Ledger Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   ACS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                          Screen Inventory & Flows · General Ledger Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the General Ledger Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the General Ledger Setup Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance            Main      Sub-scre  Pop-up   Off-screen                     Outputs &  Total
+                             screens   ens       windows  processes                      reports    8
+ Module
+                             5         0         0        2                              1
+ General Ledger Setup (ACS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           ACS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           ACS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  ACS-P01
+                 own.
+                                                                                           ACS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 ACS-O01 /
+                                                                                           ACS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+ACS              General Ledger Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                       Page 2 of 8
+                                                                                                                            Screen Inventory & Flows · General Ledger Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the General Ledger Setup reads from other modules, what it writes, and who uses it.
+
+From  To               Data passed                                                 When
+                       Codes to map                                                On change
+All module setups      Accounts, departments, rules, periods                       On save
+General Ledger Setup   Account groups and USALI lines                              On save
+
+General Ledger Setup                                          Who uses it
+General Ledger                                                AC-X01
+
+General Ledger Setup 
+MIS & Budgeting
+
+Events and the data they write
+
+Event       Data written
+
+Rule saved  Mapping
+
+                                Page 3 of 8
+                                                          Screen Inventory & Flows · General Ledger Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen       Who  What happens                      Data written  Next
+1     ACS-01 / 02  FC   Chart and departments             Masters       ACS-03
+2     ACS-03       FC   Posting rules                     Rules         ACS-04
+3     ACS-04 / 05  FC   Vouchers, periods, assets         Settings      AC go-live
+
+                        Page 4 of 8
+                                                                                                                            Screen Inventory & Flows · General Ledger Setup
+
+SECTION 3
+
+General Ledger Setup - screen flow
+
+5 main screens · 0 sub-screens · 0 pop-up windows · 2 off-screen processes · 1 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Account
+
+Status    Meaning                       Set by                          Can move to
+Active    Usable                        FC                              Inactive
+Inactive  No new postings               FC                              Active
+
+Workflows               Screen path
+                        ACS-01  ACS-02  ACS-03  ACS-04  ACS-05  FNS-06
+ Workflow
+ Setting up the ledger
+
+                           Page 5 of 8
+                                                       Screen Inventory & Flows · General Ledger Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads                 Writes                        Sends to
+                    --                                                  --
+ACS-01 Chart of                           Saves: Code / name; Group /
+Accounts                                  parent; Type; USALI line;     --
+                                          Department required; Active   --
+ACS-02 Departments  --                                                  --
+& Cost Centres      Shows: Unmapped list  Saves: Department; Type;
+                    --                    Head                          --
+ACS-03 Posting
+Rules                                     Saves: Source; Code; Debit /
+                                          credit account; Department
+ACS-04 Vouchers,
+Limits & Periods                          Saves: Voucher types;
+                                          Numbering; Approval limits;
+ACS-05 Asset        --                    Attachment required above
+
+Classes & Export                          Saves: Asset class; Useful
+                                          life / method / residual %;
+Mapping                                   Income-tax block / rate;
+                                          Export mapping
+
+                                          Page 6 of 8
+                                                          Screen Inventory & Flows · General Ledger Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+ACS-01 Chart of Accounts
+
+Button / option  What happens                                        Goes to
+                                                                     stays on screen
+Add account      Adds a ledger                                       stays on screen
+                                                                     stays on screen
+Import           Imports a chart from Excel
+
+Load USALI template Loads a proposed USALI-aligned chart for review
+
+ACS-02 Departments & Cost Centres
+
+Button / option  What happens                                        Goes to
+                                                                     stays on screen
+Add              Adds a row                                          stays on screen
+
+Save             Saves
+
+ACS-03 Posting Rules
+
+Button / option  What happens                                        Goes to
+                                                                     stays on screen
+Map              Saves the rule                                      stays on screen
+
+Test posting     Shows the journal a sample document would create
+
+ACS-04 Vouchers, Limits & Periods
+
+Button / option  What happens                                        Goes to
+                                                                     stays on screen
+Add              Adds a row                                          stays on screen
+
+Save             Saves
+
+ACS-05 Asset Classes & Export Mapping
+
+Button / option  What happens                                        Goes to
+                                                                     stays on screen
+Add              Adds a row                                          stays on screen
+
+Save             Saves
+
+                                             Page 7 of 8
+                                                                 Screen Inventory & Flows · General Ledger Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (5)
+
+Code     Screen              Purpose                             Opened from        Leads to
+                             Account groups and ledgers.                            --
+ACS-01 Chart of Accounts                                         Menu: Chart of
+                                                                 Accounts           --
+ACS-02   Departments &       Departments used on postings.
+ACS-03   Cost Centres                                            Menu: Departments
+ACS-04   Posting Rules       Map every operational code to
+ACS-05                       accounts.                           Menu: Posting Rules --
+         Vouchers, Limits &  Voucher types, numbering, approval
+         Periods             limits, periods.                    Menu: Vouchers & --
+         Asset Classes &     Fixed asset classes and export      Periods
+         Export Mapping      mapping.
+                                                                 Menu: Assets &     --
+
+                                                                 Export
+
+Off-screen processes (2)
+
+Code     Process               Runs when                  What it does
+                                                          Lists codes used in modules without posting rules
+ACS-X01  Mapping completeness  Daily
+         check                                            Old and new values
+
+ACS-X02 Setup audit logger     Every change
+
+Outputs and reports (1)
+
+Code     Name                  Content                                           Format / filters
+                                                                                 PDF / Excel
+ACS-O01 Chart of accounts print Tree with USALI mapping
+
+                                             Page 8 of 8
+

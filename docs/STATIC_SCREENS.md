@@ -1,13 +1,13 @@
 # STATIC SCREENS – HTML + CSS only (no JavaScript)
 
-> **2026-10-28 – project restructured (read `CODE_AUDIT.md`).** Every screen now has its own folder (`reservation/rs-05-new-reservation/index.html` + `rs-05-new-reservation.css`), shared styles are only in `css/aviv/`, and the pages are edited by hand. The Python generators, the Node stamper, `static-src/` and the screenshot folder were retired to `../live screens_ARCHIVE/`. Anywhere below that mentions `docs/tools/…`, `rebuild-*.sh`, `stamp-static-pages.mjs`, `css/pages/…`, `css/aviv/screens/…` or flat file names such as `reservation/rs-05-new-reservation.html` describes the **old** workflow – use the folder layout in `README.md` instead.
+> **2026-10-28 – project restructured (read `CODE_AUDIT.md`).** Every screen now has its own folder (`reservation/rs-05-new-reservation/index.html` + `rs-05-new-reservation.css`), shared styles are only in `css/zeno/`, and the pages are edited by hand. The Python generators, the Node stamper, `static-src/` and the screenshot folder were retired to `../live screens_ARCHIVE/`. Anywhere below that mentions `docs/tools/…`, `rebuild-*.sh`, `stamp-static-pages.mjs`, `css/pages/…`, `css/zeno/screens/…` or flat file names such as `reservation/rs-05-new-reservation.html` describes the **old** workflow – use the folder layout in `README.md` instead.
 
 > **Decision by the user, 2026-10-22:** everything already built stays exactly as it is (it uses JavaScript). **Every screen that is not built yet is built with HTML and CSS only – no JavaScript, no mock service, no localStorage.** This overrides the "plain JS / mock service layer / verify harness" steps of the screen recipe in `HANDOFF.md §5` and `CLAUDE.md` for all remaining screens. It does not change the look, the screen codes, the file names, or the rule "build every sub-screen, pop-up and output".
 
 ## 1. What "static screen" means
-- A static screen shows the **layout, fields, sample data (Aviv Kochi numbers), states and messages** of the screen card, exactly as it will look when connected. Nothing is saved; buttons that would save/delete simply stay on the page (or jump to the next screen).
+- A static screen shows the **layout, fields, sample data (Zeno Kochi numbers), states and messages** of the screen card, exactly as it will look when connected. Nothing is saved; buttons that would save/delete simply stay on the page (or jump to the next screen).
 - **No `<script>` tag at all** on a static page. No `boot.js`, no `shell.js`, no module. No `js/pages/<code>.js`, no `js/verify/scenarios/<code>.js`, no `js/test/` tests, no service function and no `docs/API_CONTRACT.md` row (the screen has no data calls). The static page only needs to be rendered and checked by eye.
-- Sample data is written straight into the HTML, using the real Aviv Kochi values from `CLAUDE.md` (room types and counts, ₹ with Indian grouping, GST slabs, policies, business date **Thu 22 Oct 2026**). Money is shown as ₹1,23,456.
+- Sample data is written straight into the HTML, using the real Zeno Kochi values from `CLAUDE.md` (room types and counts, ₹ with Indian grouping, GST slabs, policies, business date **Thu 22 Oct 2026**). Money is shown as ₹1,23,456.
 - The existing JavaScript screens (CM-01, CM-02, RSS-01, the shell on those pages, `design.html`, `dev.html`, `tests.html`, `verify.html`) are **not touched and not rewritten**. Their tests and the harness keep passing. Static screens are **not** added to `js/verify/built.js` and have no scenario.
 - When a backend team connects the real API they will replace the sample rows and wire the forms; keeping the codes, file names, `data-code` markers and field names (`name="…"`) in place makes that possible.
 
@@ -40,7 +40,7 @@
 `<body data-screen="CODE" data-static="1">` · skip link · `div.app` → `aside.sidebar` + `div.app__body` → `header.topbar` + `main.app__content[data-code]` (page-header, content, `details.helpbox`). Stylesheets: `tokens`, `base`, `layout`, `components`, `static`, the page's own CSS, `print` (print only).
 
 ## 4. Rules that still apply
-- Design: Aviv Luxe (palette, Fraunces + Inter, 8 px grid, radii, soft shadows, gold focus ring, status colour + icon + label). Plain-English labels and hints. Accessible: a `<label>` for every control, headings in order, `aria-label` on icon-only links, 44 px targets, AA contrast.
+- Design: Zeno Luxe (palette, Fraunces + Inter, 8 px grid, radii, soft shadows, gold focus ring, status colour + icon + label). Plain-English labels and hints. Accessible: a `<label>` for every control, headings in order, `aria-label` on icon-only links, 44 px targets, AA contrast.
 - No frameworks, libraries, CDN links, images from the web. Fonts and icons come from `assets/` (sprite via `<svg><use href="/assets/icons/sprite.svg#name"/></svg>`).
 - Scope: Reservation Setup (RSS), Reservation (RS) and Common (CM) only. Front Desk links show a muted "Front Desk – coming in the next phase" note.
 - Business facts come from `CLAUDE.md` / `docs/DATA_MODEL.md`; nothing invented that contradicts them. Card/PDF disagreements: follow the document and note it under *Decisions* in the tracker.

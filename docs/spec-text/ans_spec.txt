@@ -1,0 +1,507 @@
+HOTEL PMS / HMS
+
+Analytics & Reports Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Analytics & Reports Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   ANS (setup for AN)
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                       Analytics & Reports Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    4.1 Report entry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    4.2 Setting up reporting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    ANS-01 Report Registry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    ANS-02 Report Access . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    ANS-03 Distribution & Default Schedules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    ANS-04 Layouts & Branding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    ANS-05 Data Sets & Export Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 12
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 13
+
+                                                                                         Page 2 of 13
+                                                            Analytics & Reports Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Analytics & Reports Setup module: report categories and the report
+registry, report access by role, distribution lists, default schedules (flash, manager's report, night-audit
+pack), report layouts and branding, data sets allowed for ad-hoc analysis, and export rules.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                        Out of scope (other modules, interfaces only)
+                                                            Users and roles (Super Admin)
+ In scope (Analytics & Reports Setup)
+ Report registry and categories; enabling / hiding reports
+ Report access by role and property
+ Distribution lists (internal users, external emails)
+ Default schedules
+ Layouts and branding (logo, header, footer, paper size)
+ Ad-hoc data sets and fields allowed
+ Export rules (formats, guest data, watermark)
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     ANS-nn main screens; ANS-nn-n sub-screens (tabs, steps, panels); ANS-Pnn pop-up windows;
+                ANS-Xnn background (off-screen) processes; ANS-Rnn reports; ANS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role            Typical person                              Main use of the module
+                                                            Registry, access, layouts
+System Administrator IT                                     Distribution, schedules, export rules
+
+GM              General Manager
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Analytics & Reports (AN) Uses all settings.
+
+Front Desk Setup FDS-23 Report distribution now managed here; FDS-23 links.
+
+                                             Page 3 of 13
+                                                              Analytics & Reports Setup - Functional Specification
+
+2. Screen Inventory
+
+The Analytics & Reports Setup has 5 main screens, 0 sub-screens, 0 pop-up windows, 1 background
+processes and 0 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                  Type            Purpose                           Opened from
+ANS-01  Report Registry         Setup list      All reports and categories.       Menu
+ANS-02  Report Access           Setup list      Access by role.                   Menu
+ANS-03  Distribution & Default  Setup list      Lists and schedules.              Menu
+        Schedules
+ANS-04  Layouts & Branding      Setup list      Report look.                      Menu
+ANS-05  Data Sets & Export      Setup list      Ad-hoc data and export controls.  Menu
+        Rules
+
+2.1 Background (off-screen) processes
+
+Code    Process                 Runs when       What it does
+
+ANS-X01 Registry sync           Module release  Adds new reports from modules
+
+                                                Page 4 of 13
+                                                                                                                       Analytics & Reports Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Analytics & Reports Setup connect. The sidebar menu
+is on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                       Figure 1. Analytics & Reports Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Registry       ANS-01  Reports and categories
+
+Access         ANS-02  Roles and properties
+
+Distribution   ANS-03  Lists and default schedules
+
+Layouts        ANS-04  Branding
+
+Data & Export  ANS-05  Data sets, export rules
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 5 of 13
+                                                           Analytics & Reports Setup - Functional Specification
+
+4. Workflows
+
+4.1 Report entry
+
+                                   Figure 2. Report entry
+
+Status   Meaning                                           Set by  Can move to
+Enabled  Visible to allowed roles                          Admin   Hidden
+Hidden   Not listed                                        Admin   Enabled
+
+4.2 Setting up reporting
+
+1. Reports are reviewed and categorised (ANS-01); access set by role (ANS-02).
+2. Distribution lists and default schedules created (ANS-03); layouts and export rules set (ANS-04,
+
+     ANS-05).
+
+Screen path: ANS-01  ANS-02  ANS-03  ANS-04  ANS-05
+
+                                   Page 6 of 13
+                                                            Analytics & Reports Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+ANS-01 Report Registry
+
+Type             Setup list
+Purpose          All reports and categories.
+Used by          Administrator
+Opened from      Menu: Registry
+
+Field                 Type        Req  Rules / validation           Default / source
+                                  .
+Report                Display          Registered by modules (code, name, module) --
+Category / enabled /  Dropdown    A
+description           / Toggle /       --                           --
+                      Text        M
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                    Goes to
+                                                                                      --
+Add                   Adds a row                                                      --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads            Shows: Report
+
+Writes           Saves: Category / enabled / description
+
+Sends to         --
+
+ANS-02 Report Access
+
+Type             Setup list
+Purpose          Access by role.
+Used by          Administrator
+Opened from      Menu: Access
+
+Field                 Type        Req  Rules / validation           Default / source
+                                  .                                 --
+Role × report         Grid             Run, schedule, export        Own
+Property scope        Dropdown    M    Own property, Selected, All
+                                                                         Goes to
+                                  M                                      --
+                                                                         --
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Add                   Adds a row
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Role × report; Property scope
+
+Sends to         --
+
+                                              Page 7 of 13
+                                                         Analytics & Reports Setup - Functional Specification
+
+ANS-03 Distribution & Default Schedules
+
+Type               Setup list
+Purpose            Lists and schedules.
+Used by            GM, Administrator
+Opened from        Menu: Distribution
+
+Field                  Type         Req  Rules / validation                             Default / source
+Distribution list                   .                                                   --
+External emails        Text + Mu    M    Flash list, Management list, Night audit pack  --
+Default schedules      lti-select        list, Owner list                               --
+                       List         O    Owner, auditors (GM approval)
+                       Grid         M    Flash 07:30 daily; manager's report 08:00;
+                                         night audit pack after audit; monthly owner
+                                         pack 3rd
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                     Goes to
+                                                                                        --
+Add                    Adds a row                                                       --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Distribution list; External emails; Default schedules
+
+Sends to           --
+
+ANS-04 Layouts & Branding
+
+Type               Setup list
+Purpose            Report look.
+Used by            Administrator
+Opened from        Menu: Layouts
+
+Field                  Type         Req  Rules / validation                             Default / source
+                       File / Text  .                                                   --
+Logo / header /                          Hotel name, address, GSTIN, confidentiality    A4
+footer                              M    note
+Paper                                    A4 portrait / landscape                             Goes to
+                       Dropdown M                                                            --
+                                                                                             --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Add                    Adds a row
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Logo / header / footer; Paper
+
+Sends to           --
+
+                                         Page 8 of 13
+                                                     Analytics & Reports Setup - Functional Specification
+
+ANS-05 Data Sets & Export Rules
+
+Type             Setup list
+Purpose          Ad-hoc data and export controls.
+Used by          GM, Administrator
+Opened from      Menu: Data & Export
+
+Field                Type         Req  Rules / validation                        Default / source
+                                  .                                              --
+Data sets            Grid         M    Data set, fields allowed, roles           All
+Export formats       Multi-selec  M    PDF, Excel, CSV
+                     t                                                           On
+Guest data export    Toggle       M    Requires GM permission per export         On
+Watermark            Toggle       O    User and time on exported PDFs
+                                                                                      Goes to
+Buttons and options (action flow)                                                     --
+                                                                                      --
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Data sets; Export formats; Guest data export; Watermark
+
+Sends to         --
+
+                                       Page 9 of 13
+                                                         Analytics & Reports Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                    Figure 3. Analytics & Reports Setup data flow with other modules
+
+From                To             Data passed                                        When
+All modules                        Report registrations                               On release
+                    Analytics &
+Analytics &         Reports Setup  Settings                                           On save
+Reports Setup
+                    Analytics &
+                    Reports
+
+Event               Data written                                 Who uses it
+Settings saved      Settings                                     AN
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+ReportCategory / ReportAccess / DistributionList / LayoutSetting / DataSet
+
+Reporting masters.
+
+Field               Type           Notes
+
+DistributionList    record         name, users, external_emails
+
+DataSet             record         name, fields, roles
+
+                                   Page 10 of 13
+                                                             Analytics & Reports Setup - Functional Specification
+
+7. Business Rules
+
+No.      Rule
+BR-01    External emails need GM approval.
+
+8. Notifications and Messages
+
+Trigger                                     Who is notified  Channel
+--                                          --               --
+
+                                            Page 11 of 13
+                                               Analytics & Reports Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                      GM                 Admin
+
+Registry and access             R                                           
+                                                                            
+Distribution and schedules                                                  
+                                                                            
+Layouts                         R
+
+Data sets and export rules      
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Distribution lists and schedule times.
+
+                                Page 12 of 13
+                                          Analytics & Reports Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                 Where it comes from  How it is covered here
+Report distribution  FDS-23               Moved here
+
+                     Page 13 of 13
+

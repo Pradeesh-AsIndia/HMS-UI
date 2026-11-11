@@ -1,0 +1,203 @@
+HOTEL PMS · FOR GM APPROVAL
+
+Integrations Module
+
+What it will do, and what we need you to approve
+
+Version 1.0 · 28 October 2026 · Phase 1 of the Hotel PMS web application
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+                                                     Integrations Module · GM Approval · The Fern Kochi, Series by Marriott
+
+Why you are receiving this
+
+The hotel software connects to many outside systems. This document shows how those connections
+are set up and watched so that nothing is lost.
+
+How to review
+· Read each section. It takes about 20 minutes.
+· Tick Approved or Change beside each item. Write any change in the space given.
+· Where we have made a proposal (approvals, limits and rules), fill in your decision if our proposal does
+
+   not suit your hotel.
+· Sign the last page and return it.
+
+What "Integrations" covers: channel manager, booking engine, payments, WhatsApp / SMS / email,
+door locks, ID scanners, e-invoice, accounting export, biometric, PBX, TV and others.
+
+SECTION 1
+
+What your team will be able to do
+
+The Integrations Module works in a web browser on any computer or tablet. Each person has their
+own login.
+
+One catalogue                                              Safe setup
+
+Every connection and its status.                           Test first, then live with sign-off.
+
+Mappings                                                   Watch
+
+Our codes matched to each partner's codes.                 Health dashboard and alerts.
+
+Nothing lost                                               Partners
+
+Failed messages retried and queued.                        API keys and webhooks controlled.
+
+SECTION 2
+
+How a connection is added
+
+1                                      2                               3
+                                   Map                             Test
+Configure
+                                           Codes matched.                  Messages both ways.
+Test connection set up.
+
+4                                      5                               6
+                                   Live                            Watch
+Approve
+                                           Running.                        Errors fixed and resent.
+Business owner signs off.
+
+What the system does by itself
+· Retries failed messages.
+· Alerts when a connection goes down.
+· Masks personal data in logs.
+
+Is this how the work should flow in your hotel?                                                  Your review
+________________________________________________
+                                                                                                  Approved
+                                                                                                  Change
+
+                                                     Page 2 of 5
+                                  Integrations Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 3
+
+Screens in the Integrations Module
+
+These are the screens your team will use. Please tick each one.
+
+Screen                 What staff can do on it                                               Your review
+Integration Catalogue  All available integrations and their status.                           Approved
+                                                                                              Change
+Connection Setup       Configure one connection.                                              Approved
+                                                                                              Change
+Code Mappings          Map our codes to the provider's codes.                                 Approved
+                                                                                              Change
+Integration Health     Live status of all connections.                                        Approved
+                                                                                              Change
+Message Log            Every message sent or received.                                        Approved
+                                                                                              Change
+Error Queue            Failed messages after retries.                                         Approved
+                                                                                              Change
+API Keys & Webhooks    Keys for partners and webhook subscriptions.                           Approved
+                                                                                              Change
+SECTION 4
+                                                                                      Your review
+Information recorded                                                                   Approved
+                                                                                       Change
+Bold items must always be filled in. Others are filled when available.
+
+Connection                                                  Message
+
+Provider, environment, schedule.                            Type, reference, status.
+
+Is any information missing that your team needs to record?
+________________________________________________
+
+                                  Page 3 of 5
+                                                    Integrations Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 5
+
+Reports and who can do what
+
+Reports you will get
+
+All reports can be viewed on screen, printed, or downloaded as PDF or Excel. Any report can be emailed automatically.
+
+  Health
+
+  Uptime and errors by connection.
+
+Do you need any other report?                                                 Your review
+________________________________________________
+                                                                               Approved
+                                                                               Change
+
+Who can do what
+
+Each person gets their own login and sees only what their job needs.  = allowed, L = allowed up to their limit (section
+6), R = view only, -- = not allowed.
+
+Action                          Super Admin                      Support      Business owner
+
+Catalogue, connection setup                                               R   R
+
+Mappings                                                                  R   
+
+Health, logs                                                      (masked)     (masked)
+
+Error queue                                                                   
+
+API keys, webhooks                                                        --  --
+
+Is this how responsibilities should be split in your hotel?                   Your review
+________________________________________________
+                                                                               Approved
+                                                                               Change
+
+SECTION 6
+
+Approvals and limits
+
+These actions go to a manager for approval when they are above the person's limit. Requests reach
+the approver on screen and on their phone. If not answered within the set time, they move to the
+next level. Every decision is recorded.
+
+Action                          Our proposal                                  Your decision
+Switching a connection to live
+                                Business owner (Revenue Manager / FC) and
+                                Super Administrator
+
+                                                    Page 4 of 5
+           Integrations Module · GM Approval · The Fern Kochi, Series by Marriott
+
+SECTION 7
+
+Hotel rules the system will follow
+
+These are our starting proposals. Please write your hotel's rule where it differs.
+
+Rule       Our proposal                                                                    Your decision
+Card data  Never stored; gateway tokens only
+Alerts     Connection down for 5 minutes  SMS to IT
+
+SECTION 8
+
+Not part of this phase
+
+These come in other modules or later phases and will connect to the Integrations Module:
+· Provider contracts
+
+Also needed from you: list of providers and their contact / account details.
+
+Approval
+
+I have reviewed this document. The Integrations Module may be built as described, with the changes
+noted in this document and below.
+
+  Other comments or changes
+
+Name       Designation
+
+Signature  Date
+
+Please return the signed copy to the project team. Development will start after approval.
+
+           Page 5 of 5
+

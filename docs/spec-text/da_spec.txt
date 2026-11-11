@@ -1,0 +1,918 @@
+HOTEL PMS / HMS
+
+Dashboards & Approvals Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Dashboards & Approvals Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   DA
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                             Dashboards & Approvals Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Approval request . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Approval request from any module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.3 Morning management routine . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    DA-01 My Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    DA-02 GM Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    DA-03 Approvals Inbox . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    DA-04 Approval Detail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    DA-05 Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    DA-06 KPI Scorecards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    DA-07 Delegation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    DA-08 Daily Management Briefing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    DA-09 Approval Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 2 of 20
+                                                                                                             Dashboards & Approvals Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 20
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 20
+
+                                                                                         Page 3 of 20
+                                                              Dashboards & Approvals Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Dashboards & Approvals module: the GM's and department heads' live
+dashboards, the single approvals inbox for every module (rates, discounts, refunds, allowances,
+write-offs, purchase requisitions and orders, payments, out-of-order rooms, overbooking, setup
+changes), approval decisions on web and mobile with delegation and escalation, exception alerts, KPI
+targets and scorecards, and the daily management briefing.
+
+Approval rules are defined in each module's setup; this module provides the common inbox, routing,
+escalation, delegation and audit. Widgets, KPI targets and alert rules come from Dashboards &
+Approvals Setup (DAS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                          Out of scope (other modules, interfaces only)
+
+ In scope (Dashboards & Approvals Module)                     Module-specific approval rules (each module setup);
+ GM dashboard (live): rooms, F&B, banquets, revenue,          detailed reports (Analytics & Reports); owner portfolio
+ collections, outstanding, staff, guest satisfaction, alerts  view (Owner App)
+
+ Department head dashboards (front office,
+ housekeeping, F&B, engineering, finance, HR, sales)
+ Approvals inbox (all modules) with filters, details,
+ attachments, history
+ Approve / reject / send back / ask question; partial
+ approval where allowed
+ Delegation when away; escalation when not answered in
+ time
+ Mobile approvals with push notifications and one-tap
+ decisions
+ Exception alerts centre (rule-based)
+ KPI targets and scorecards by department and month
+ Daily management briefing (email / WhatsApp)
+ Approval audit and turnaround reports
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    DA-nn main screens; DA-nn-n sub-screens (tabs, steps, panels); DA-Pnn pop-up windows;
+               DA-Xnn background (off-screen) processes; DA-Rnn reports; DA-Onn outputs (prints, PDFs,
+               messages). Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                        Page 4 of 20
+                                                           Dashboards & Approvals Module - Functional Specification
+
+Item              Meaning
+Shared screens
+                  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                    Typical person            Main use of the module
+                                                  GM dashboard; final approvals
+General Manager         GM                        Rooms dashboards and approvals
+
+Resident / Rooms        Management                Own dashboard and approvals within limits
+Division Manager                                  Finance dashboard and approvals
+                                                  Approvals within limits when managers are off
+Department Heads        HODs                      Read dashboards (through Owner App)
+
+Financial Controller    Finance
+
+Duty Manager            Night / duty
+
+Owner                   Owner
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+All modules             Send approval requests (RS-20, FD allowances / refunds, PR-04, FN-06, HK-P10 OOO,
+                        RV-06 rates, BQ discounts, LA claims, MB reversals, setup changes) and alert events.
+
+Analytics & Reports (AN) Drill-down reports behind widgets.
+
+MIS & Budgeting (MS)    Budgets for KPI targets.
+
+Owner App (OW)          Mobile dashboard and approvals for the owner.
+
+Dashboards & Approvals  Widgets, KPI targets, alert rules, escalation, delegation.
+Setup (DAS)
+
+                                             Page 5 of 20
+                                                            Dashboards & Approvals Module - Functional Specification
+
+2. Screen Inventory
+
+The Dashboards & Approvals Module has 9 main screens, 0 sub-screens, 0 pop-up windows, 5
+background processes and 5 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen               Type           Purpose                                   Opened from
+DA-01   My Dashboard         Dashboar                                                 Menu
+DA-02                        d              Dashboard for the signed-in user's role,
+DA-03   GM Dashboard         Dashboar       with widgets chosen in DAS.               Menu
+DA-04                        d
+DA-05   Approvals Inbox      List           Whole-hotel live view for the GM.
+DA-06                        (Mobile)
+DA-07   Approval Detail      Form           Every request waiting for my decision,    DA-02
+DA-08                        (Mobile)       from all modules.                         DA-03
+DA-09   Alerts               List                                                     DA-02
+                                            Full details of one request and the       Menu
+        KPI Scorecards       Report         decision.                                 Menu
+                                                                                      Menu
+        Delegation           Form           Exception alerts from all modules, with
+        Daily Management     Report         acknowledge and follow-up.
+        Briefing
+        Approval Reports                    Monthly KPI targets against actuals for
+                                            each department.
+
+                                            Delegate my approvals while I am away.
+
+                                            The morning briefing sent to management.
+
+                             Report         Approval analysis.                        Menu
+                             library
+
+2.1 Background (off-screen) processes
+
+Code    Process              Runs when             What it does
+DA-X01  Approval router
+                             Request from any      Finds approvers from the module's rule (value / type /
+                             module                department), applies delegation, creates inbox items,
+                                                   routes level by level, returns the decision to the
+                                                   module
+
+DA-X02  Escalation timer     Every 5 minutes       Escalates unanswered requests to the next level / duty
+                                                   manager after the set time
+
+DA-X03  Alert engine         Module events         Evaluates DAS alert rules; creates alerts and
+                                                   notifications
+
+DA-X04  Dashboard            Every 5 minutes / on  Refreshes widget figures
+        aggregator           event
+
+DA-X05  Briefing sender      Daily time            Builds and sends the management briefing
+
+2.2 Outputs and reports
+
+Code    Name                 Content                                         Format / filters
+DA-O01  Management briefing  Daily summary                                   Email / WhatsApp / PDF
+                                                                             Report: Period, module
+DA-R01  Approval register    All requests with decisions, approvers, times   Report: Period
+                                                                             Report: Period
+DA-R02  Approval turnaround  Average time per level and approver
+                                                                             Report: Period
+DA-R03  Overrides and        Discounts, refunds, write-offs, comps by
+        exceptions           approver
+
+DA-R04  Alerts summary       Alerts by type and resolution time
+
+                                              Page 6 of 20
+                                                                                                             Dashboards & Approvals Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Dashboards & Approvals Module connect. The sidebar
+menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with each
+screen in section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+              Figure 1. Dashboards & Approvals Module screen flow
+
+3.1 Main menu of the module
+
+Menu item     Screen  Sub-items
+
+My Dashboard  DA-01   Role dashboard
+
+GM Dashboard  DA-02   Whole-hotel view
+
+Approvals     DA-03   Inbox; DA-04 detail
+
+Alerts        DA-05   Exceptions
+
+Scorecards    DA-06   KPI targets vs actual
+
+Delegation    DA-07   Delegate approvals
+
+Briefing      DA-08   Daily briefing
+
+Reports       DA-09   Approval reports
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+� Approvals badge in the top bar on every screen of every module, showing pending count.
+
+                             Page 7 of 20
+                                             Dashboards & Approvals Module - Functional Specification
+
+4. Workflows
+
+4.1 Approval request
+
+                                   Figure 2. Approval request
+
+Status     Meaning                                             Set by     Can move to
+Waiting    In an approver's inbox                              DA-X01
+                                                                          Approved (level),
+Escalated  Time limit passed; moved up                         DA-X02     Rejected, Sent back,
+Sent back  Returned to requester for change                    Approver   Escalated
+
+Approved   Final level approved                                Approver   Approved, Rejected
+Rejected   Declined                                            Approver
+Cancelled  Withdrawn                                           Requester  Waiting
+                                                                          (resubmitted),
+                                                                          Cancelled
+
+                                                                          --
+
+                                                                          --
+
+                                                                          --
+
+4.2 Approval request from any module
+
+                                                               Figure 3. Approval request from any module
+
+1. A user action exceeds a limit in a module (e.g. a refund above the cashier's limit); the module sends a
+     request with context to DA-X01.
+
+2. DA-X01 finds the approver for the first level (applying delegation) and puts the item in the inbox; the
+     approver gets a push notification.
+
+3. The approver opens DA-04 on web or phone and decides; multi-level requests move to the next level.
+4. If not answered in time, DA-X02 escalates to the next level or the duty manager.
+5. The final decision returns to the module, which completes or cancels the action; everything is logged.
+
+Screen path: Module  DA-X01  DA-03  DA-04  DA-X02  Module
+
+                                                                                         Page 8 of 20
+                                                                                                             Dashboards & Approvals Module - Functional Specification
+
+4.3 Morning management routine
+
+1. At the set time DA-X05 sends the briefing (DA-O01).
+2. The GM opens DA-02, reviews alerts (DA-05) and clears approvals (DA-03).
+3. Department heads review their dashboards (DA-01) and comment on scorecard misses monthly
+
+     (DA-06).
+
+Screen path: DA-X05  DA-02  DA-05  DA-03  DA-06
+
+                                                                                         Page 9 of 20
+                                                             Dashboards & Approvals Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+DA-01 My Dashboard
+
+Type              Dashboard
+Purpose           Dashboard for the signed-in user's role, with widgets chosen in DAS.
+Used by           All managers
+Opened from       Menu: My Dashboard
+
+Field                 Type        Req   Rules / validation                                 Default / source
+Widgets               Display     .                                                        DAS-02
+                                  A     KPI tiles, charts, lists per role (e.g. Executive
+Date / period         Dropdown          Housekeeper: rooms ready, inspection score;        Today
+                                  O     Chief Engineer: open work orders, SLA; F&B:
+                                        covers, average check, food cost)
+                                        Today, MTD, YTD, custom
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                         Goes to
+                                                                                           --
+Click widget          Opens the module screen or AN report behind it                       --
+
+Personalise           Re-order / hide widgets (within role)
+
+Data flow of this screen
+
+Reads             Shows: Widgets
+
+Writes            Saves: Date / period
+
+Sends to          --
+
+DA-02 GM Dashboard
+
+Type              Dashboard
+
+Purpose           Whole-hotel live view for the GM.
+
+Used by           GM, Resident Manager, Owner (view)
+
+Opened from       Menu: GM Dashboard
+
+Leads to          DA-03, DA-05
+
+Rooms                 What it shows / does
+                      Occupancy, arrivals / departures, in-house, rooms ready, OOO, VIPs, ADR, RevPAR
+ Item                 OTB next 7 / 30 days vs budget and last year
+ Today
+ Forward
+
+Revenue               What it shows / does
+                      Rooms, F&B, banquets, other; vs budget and LY
+ Item
+ Yesterday / MTD
+
+                                        Page 10 of 20
+                                                             Dashboards & Approvals Module - Functional Specification
+
+Money                     What it shows / does
+                          By mode
+ Item                     City ledger over 60 days, high guest balances
+ Collections today / MTD  Bank and cash balances
+ Outstanding
+ Cash position
+
+Operations                What it shows / does
+                          Open, overdue
+ Item
+ Guest requests and       Rooms clean / inspected, DND over limit
+ complaints               Open work orders by priority, rooms OOO
+ Housekeeping             Covers, average check, food cost % MTD
+ Engineering
+ F&B
+
+People                    What it shows / does
+                          By department
+ Item
+ Staff present / absent
+
+Guest satisfaction        What it shows / does
+                          Average score, new reviews (from guest communication / review sources)
+ Item
+ Reviews and feedback
+
+Approvals and alerts      What it shows / does
+                          Count by module
+ Item                     Latest exceptions
+ Pending approvals
+ Alerts
+
+Buttons and options (action flow)
+
+                 DA-02 GM Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                           Goes to
+Click tile               Drill-down to the module or report                                     --
+Approvals                Opens DA-03 Approvals Inbox                                            DA-03
+Alerts                   Opens DA-05 Alerts                                                     DA-05
+
+Data flow of this screen
+
+Reads            Shows: Today; Forward; Yesterday / MTD; Collections today / MTD; Outstanding; Cash position;
+                 Guest requests and complaints; Housekeeping...
+
+Writes           Nothing (view only)
+
+Sends to         DA-03, DA-05
+
+                                      Page 11 of 20
+                                         Dashboards & Approvals Module - Functional Specification
+
+DA-03 Approvals Inbox
+
+Type             List (Mobile)
+
+Purpose          Every request waiting for my decision, from all modules.
+
+Used by          All approvers
+
+Opened from      Menu: Approvals; DA-02
+
+Leads to         DA-04
+
+Filters          Type            Req     Rules / validation                             Default / source
+                                 .
+ Field           Multi-selec             Rate / discount, Refund / allowance /          All
+ Module / type   t               O       write-off, Purchase (PR / PO), Payment, OOO /  Waiting for me
+                                         overbooking, Setup change, HR (advance,
+ Status          Dropdown O              payroll), Banquet, Other
+
+                                         Waiting for me, Escalated to me, Delegated
+                                         to me, Decided by me
+
+Request card     Type            Req     Rules / validation                             Default / source
+                 Display         .                                                      --
+ Field                                   Module, type, title (e.g. "Refund 12,000 -
+                                 A       Res. RES-2026-000145"), requester, amount,
+ Request                                 reason, age, due by (escalation time)
+
+Buttons and options (action flow)
+
+                 DA-03 Approvals Inbox: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                      Goes to
+Open             Opens DA-04 Approval Detail                                                       DA-04
+Quick approve /  One tap on mobile for items marked quick-approvable in DAS                        --
+reject
+Bulk approve     Approve several similar items (permission)                                        --
+
+Data flow of this screen
+
+Reads            Shows: Request
+
+Writes           Nothing (view only)
+
+Sends to         DA-04
+
+                                         Page 12 of 20
+                                                                Dashboards & Approvals Module - Functional Specification
+
+DA-04 Approval Detail
+
+Type             Form (Mobile)
+
+Purpose          Full details of one request and the decision.
+
+Used by          Approvers
+
+Opened from      DA-03
+
+Leads to         DA-X01
+
+Field                  Type     Req   Rules / validation                              Default / source
+Request summary        Display  .                                                     --
+Context                Display  A     Module, document link, requester, reason,       --
+                                      amount, limit exceeded, policy rule triggered
+Attachments            Display  A                                                     --
+History                Display        Module-specific: e.g. for a rate override -     --
+Decision               Radio    A     guest, stay, original rate, new rate, history;  --
+                                A     for a PO - lines, quotes, budget
+Comment                Text     M                                                     --
+                                      --
+                                C
+                                      Earlier levels and comments
+
+                                      Approve, Approve with change (where
+                                      allowed: reduce amount / quantity), Reject,
+                                      Send back, Ask question
+
+                                      Required for reject / send back / change
+
+Buttons and options (action flow)
+
+                 DA-04 Approval Detail: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                Goes to
+Submit decision                                                                                    DA-X01
+                       Records decision; routes to next level or back to the module
+Open document          (DA-X01); requester notified                                                --
+
+                       Opens the source screen in its module
+
+Data flow of this screen
+
+Reads            Shows: Request summary; Context; Attachments; History
+
+Writes           Saves: Decision; Comment
+
+Sends to         DA-X01
+
+DA-05 Alerts
+
+Type             List
+
+Purpose          Exception alerts from all modules, with acknowledge and follow-up.
+
+Used by          GM, managers
+
+Opened from      Menu: Alerts; DA-02
+
+Field                  Type     Req   Rules / validation                              Default / source
+Alert                  Display  .                                                     --
+                                      Time, module, severity (info, warning,
+                                A     critical), text (e.g. "Parity breach on OTA X
+                                      for 12-14 Nov", "Cash difference 2,300 at
+                                      FO shift 2", "VIP room not ready 1 hour
+                                      before ETA")
+
+                                           Page 13 of 20
+                                                        Dashboards & Approvals Module - Functional Specification
+
+Field                  Type         Req  Rules / validation                                     Default / source
+Status                 Display      .    New, Acknowledged, Resolved                            --
+
+                                    A
+
+Buttons and options (action flow)
+
+Button / option        DA-05 Alerts: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Acknowledge             What happens                                                            --
+Assign follow-up        Marks seen                                                              --
+Open source             Assigns to a person with due time                                       --
+                        Opens the module screen
+
+Data flow of this screen
+
+Reads              Shows: Alert; Status
+
+Writes             Nothing (view only)
+
+Sends to           --
+
+DA-06 KPI Scorecards
+
+Type               Report
+Purpose            Monthly KPI targets against actuals for each department.
+Used by            GM, HODs
+Opened from        Menu: Scorecards
+
+Field                  Type         Req  Rules / validation                                     Default / source
+                                    .                                                           Current month
+Department / month     Filters      M    --                                                     --
+KPIs                   Display      A
+                                         e.g. Rooms: occupancy, ADR, RevPAR, guest              --
+Target / actual /      Display      A    score; HK: rooms per attendant, inspection
+variance / trend                         score; Engineering: SLA met %, PM
+                                         compliance; F&B: food cost %, average
+                                         check; Finance: debtor days; HR: attrition,
+                                         overtime hours
+
+                                         Targets from DAS-03
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                             Goes to
+                                                                                                --
+Comment                HOD adds explanation for misses                                          --
+
+Export                 PDF / Excel
+
+                                         Page 14 of 20
+                                                             Dashboards & Approvals Module - Functional Specification
+
+Data flow of this screen
+
+Reads              Shows: KPIs; Target / actual / variance / trend
+
+Writes             Nothing (view only)
+
+Sends to           --
+
+DA-07 Delegation
+
+Type               Form
+Purpose            Delegate my approvals while I am away.
+Used by            Approvers
+Opened from        Menu: Delegation
+
+Field                  Type         Req    Rules / validation                           Default / source
+                                    .                                                   --
+Delegate to            Lookup       M      User with equal or higher role (DAS rules)   --
+From / to              Date-time    M      --                                           All
+Scope                  Multi-selec  M      All, or selected modules / types             On
+                       t
+Notify requesters      Toggle       O      --                                                Goes to
+                                                                                             --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Activates delegation; requests route to the delegate during the
+                       period
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Delegate to; From / to; Scope; Notify requesters
+
+Sends to           --
+
+DA-08 Daily Management Briefing
+
+Type               Report
+Purpose            The morning briefing sent to management.
+Used by            GM, management team
+Opened from        Menu: Briefing
+
+Field                  Type         Req    Rules / validation                           Default / source
+Content                Display      .                                                   --
+                                    A      Yesterday's KPIs, today's arrivals / VIPs /
+Recipients / time      Display             groups / events, OOO rooms, open             --
+                                    A      complaints, approvals pending, alerts,
+                                           weather (optional)                                Goes to
+                                           From DAS-04                                       --
+                                                                                             --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Send now               Sends the briefing
+
+Preview                Shows it
+
+                                           Page 15 of 20
+Data flow of this screen                                   Dashboards & Approvals Module - Functional Specification
+
+Reads            Shows: Content; Recipients / time                                                           Goes to
+                                                                                                                --
+Writes           Nothing (view only)
+
+Sends to         --
+
+DA-09 Approval Reports
+
+Type             Report library
+Purpose          Approval analysis.
+Used by          GM, Financial Controller, Internal audit
+Opened from      Menu: Reports
+
+Item                 What it shows / does
+Reports              DA-R01 to DA-R04
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Run                  Shows the report
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                       Page 16 of 20
+                                                                                                             Dashboards & Approvals Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                     Figure 4. Dashboards & Approvals Module data flow with other modules
+
+From                 To            Data passed                                             When
+All modules                        Approval requests, alert events, KPI figures            Live
+                     Dashboards &                                                          On change
+Dashboards &         Approvals     Widgets, targets, alert rules, escalation, delegation   On decision
+Approvals Setup                    rules                                                   Live
+Dashboards &         Dashboards &  Decisions                                               On click
+Approvals            Approvals
+Dashboards &
+Approvals            All modules
+Analytics &
+Reports              Owner App     Dashboard and approvals for owner
+
+                     Dashboards &  Drill-down reports
+                     Approvals
+
+Event                Data written                                     Who uses it
+                     Approval request, decision log                   Module, audit
+Request created /
+decided / escalated  Alert                                            Recipients
+
+Alert raised /
+resolved
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+ApprovalRequest / ApprovalStep / Delegation / Alert / KPITarget
+
+Management records.
+
+Field                Type          Notes
+
+ApprovalRequest      record        module, type, doc_ref, title, amount, reason, requester, context
+                                   (json), status, created_at
+
+ApprovalStep         record        request_id, level, approver, delegated_from, action, comment,
+                                   changed_value, at
+
+Delegation           record        from_user, to_user, from_at, to_at, scope
+
+Alert                record        rule_id, module, severity, text, ref, status, assigned_to
+
+KPITarget            record        department, kpi, month, target
+
+                                   Page 17 of 20
+                   Dashboards & Approvals Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Approval limits and levels are defined by each module's setup; DA routes and records only.
+BR-02  A requester cannot approve their own request; a delegate cannot approve a request they raised.
+BR-03  Approve with change can only reduce (amount, quantity, discount).
+BR-04  Unanswered requests escalate after the time set; at night they go to the duty manager.
+BR-05  Every decision is logged with user, time, device and comment; decisions cannot be edited.
+BR-06  Dashboards show only data the user's role may see.
+
+8. Notifications and Messages
+
+Trigger            Who is notified      Channel
+New request        Approver             Mobile push, email
+Escalated          Next approver        Mobile push
+Decision           Requester            In-app
+Critical alert     Recipients per rule  Mobile push, SMS
+
+                   Page 18 of 20
+                                                     Dashboards & Approvals Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     HOD          Fin. Ctrl      Duty Mgr              GM         Owner
+Own dashboard
+GM dashboard                                                                                     
+Approvals inbox                     --            R              R                                R
+Bulk approve                         L            L              L                               O
+Alerts                              --                          --                               --
+Scorecards                          O            O                                                R
+Delegation                          O             R             --                                R
+                                                                --                               --
+
+10. Reports
+
+Code    Report             Content                                   Filters / format   Used by
+DA-R01  Approval register  All requests with decisions, approvers,   Period, module
+DA-R02                     times                                                        Internal audit,
+DA-R03  Approval           Average time per level and approver       Period             GM
+DA-R04  turnaround
+        Overrides and      Discounts, refunds, write-offs, comps by                     GM
+        exceptions         approver
+        Alerts summary     Alerts by type and resolution time        Period             GM, Owner
+
+                                                                     Period             GM
+
+11. Non-functional Requirements
+
+Area             Requirement
+Platform
+                 Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance      screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates     (PWA).
+Offline
+Concurrency      Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security         under 10 seconds for one year of data.
+Audit
+Usability        Status changes made by one user appear on every other open screen within 5 seconds, without
+                 refreshing.
+Availability
+Multi-property   Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations     their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Mobile           Version check on every save; clear message when someone else changed the record first.
+approvals
+                 Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                 only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                 Every create, change, status change, approval, print and export is written to the audit log with
+                 user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                 Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                 column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                 screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                 99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                 outages.
+
+                 One login can see several hotels by permission; masters can be shared across properties or kept
+                 per property (setting).
+
+                 APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                 call logged with status and retry.
+
+                 Decision in two taps; works with biometric unlock; push within 10 seconds of request.
+
+                                        Page 19 of 20
+                                                        Dashboards & Approvals Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. GM dashboard contents and KPI targets by department.
+2. Approval time limits and escalation path at night.
+3. Who receives the daily briefing and at what time?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                     Where it comes from            How it is covered here
+                         Presentation slide 15 (DA      DA-02, DA-05, DA-03, DA-06
+GM and owner live        module)
+dashboard, exception                                    DA-X01 routes RS-20 requests
+alerts, approvals inbox  Reservation spec RS-20 and GM  PR-04 uses DA inbox
+and KPI targets          approval section 6             DA-03, DA-08
+
+Approvals (RS-20) and    Presentation slide 13
+approval limits in
+Reservations             Presentation slide 4
+
+Approvals in purchase
+(PR / MR / PO)
+
+Uncontrolled allowances
+and delayed MIS
+
+                         Page 20 of 20
+

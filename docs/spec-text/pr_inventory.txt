@@ -1,0 +1,424 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Purchase Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   PR
+Module group:  Department
+Application:   Hotel PMS web application
+                                                     Screen Inventory & Flows · Purchase Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Purchase Module, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Purchase Module Functional Specification and the GM approval document, and
+uses the same codes.
+
+Count at a glance      Main       Sub-scre  Pop-up   Off-screen                          Outputs &  Total
+                       screens    ens       windows  processes                           reports    28
+ Module
+                       11         0         2        5                                   10
+ Purchase Module (PR)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           PR-01
+Main screen      A full page opened from the menu or another screen. Has its own address   PR-01-1
+                 in the web app.                                                           PR-P01
+                                                                                           PR-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  PR-O01 / PR-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+PR               Purchase Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                  Page 2 of 13
+                                                                                                                                   Screen Inventory & Flows · Purchase Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Purchase Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                         When
+                        Purchase requisitions                                               On submit
+Departments  Purchase   Reorder PRs, GRNs against POs                                       Daily / on receipt
+                        Budget available                                                    Live
+Stores  Purchase
+                        Vendors, approval matrix, terms                                     On change
+MIS & Budgeting 
+Purchase                RFQs, POs, reminders                                                On send
+                        POs and service certificates for bill passing                       On approval / certify
+Purchase Setup 
+Purchase                Approval requests                                                   On submit
+
+Purchase  Vendors                                                      Who uses it
+                                                                       Purchase
+Purchase  Receivables,                                                 Vendor, Stores
+Payables & Banking                                                     Accounts
+
+Purchase  Dashboards
+& Approvals
+
+Events and the data they write
+
+Event              Data written
+
+PR approved        Approval trail
+
+PO sent            PO
+
+Service certified  Service receipt
+
+                                    Page 3 of 13
+                                                          Screen Inventory & Flows · Purchase Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen  Who         What happens                    Data written  Next
+1     PR-03   Requester   Raises PR                       PR            PR-04
+2     PR-04   HOD / FC /  Approve                         Approvals     PR-05
+              GM
+3     PR-05   Purchase    RFQ and comparison              Quotes        PR-07
+              Purchase /  PO approved and sent            PO            ST-03
+4     PR-07   approvers
+              Stores      Goods received                  GRN           FN
+5     ST-03   Accounts    Bill passed (3-way match)       Bill          Payment
+
+6     FN
+
+                          Page 4 of 13
+                                                                                                                                   Screen Inventory & Flows · Purchase Module
+
+SECTION 3
+
+Purchase Module - screen flow
+
+11 main screens · 0 sub-screens · 2 pop-up windows · 5 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Purchase requisition
+
+Status      Meaning                             Set by         Can move to
+Draft       Being prepared                      Requester      Submitted
+Submitted   In approval                         Requester      Approved, Rejected,
+                                                               Sent back
+Sent back   Returned for changes                Approver       Submitted
+Approved    Ready for PO                        Last approver  Ordered (PO),
+                                                               Cancelled
+Ordered     Converted to PO                     Purchase       Closed
+Closed /    End                                 --             --
+Rejected /
+Cancelled
+
+                                  Page 5 of 13
+                                                                 Screen Inventory & Flows · Purchase Module
+
+Purchase order
+
+Status         Meaning                          Set by           Can move to
+Draft          Being prepared                   Purchase         Pending approval
+Pending        In approval                      System           Approved, Rejected
+approval
+Approved       Ready to send                    Approver         Ordered
+Ordered        Sent to vendor                   Purchase         Part received,
+                                                                 Received, Cancelled
+Part received  Some GRNs                        Stores           Received,
+                                                                 Short-closed
+Received       Fully received                   Stores           Closed
+               Billed and closed                                 --
+Closed /                                        Accounts /
+Short-closed                                    Purchase
+
+Workflows                 Screen path
+                          PR-03  PR-04  PR-05  PR-07  ST-03  FN
+ Workflow
+ Requisition to purchase  MT-P04  PR-07  PR-09  FN
+ order
+ Service purchase
+
+Requisition to purchase order
+
+                                  Page 6 of 13
+                                                       Screen Inventory & Flows · Purchase Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                 Reads                           Writes                          Sends to
+PR-01 Purchase         Shows: Approvals pending;       Nothing (view only)             PR-02, PR-04, PR-06, PR-03
+Dashboard              PRs to process; POs due
+                       today / overdue; Spend this     Nothing (view only)             PR-03, PR-07, PR-05
+PR-02 Purchase         month; Price alerts
+Requisitions           Shows: PR no. / date /          PR, lines                       PR-04 approvals, Purchase
+                       department / requester /        Nothing (view only)             PR-P01
+PR-03 Purchase         items / estimated value /
+Requisition            required by / status / PO no.   Saves: Action; Comment          --
+PR-04 My Approvals     Items, stock (ST), rates,       Saves: Vendors; Due date;       PR-O01, PR-07
+                       budgets (MS)                    Quotes; Selected vendor /       PR-07
+PR-P01 Reject / Send   Shows: Document /               reason
+Back                   department / value / budget     Nothing (view only)             Vendor, ST-03 GRN, FN bill
+PR-05 Quotations &     status / requester / age;                                       passing
+Comparison             Detail                          PO, lines, approvals            --
+                       --                              Saves: Change; Reason           --
+PR-06 Purchase                                         Saves: Contract no. / vendor    --
+Orders                 Shows: RFQ no. / PR lines;      / period; Items / rates / unit  PR-03, PR-07, ST-03
+                       Comparison                      Saves: Work done / period;      --
+PR-07 Purchase                                         Completion certificate;
+Order                  Shows: PO no. / date /          Amount certified
+PR-P02 PO              vendor / value / delivery       Nothing (view only)
+Amendment              date / received % / billed % /  Nothing (view only)
+PR-08 Rate Contracts   status
+                       Vendors, items, contracts,
+PR-09 Service Billing  tax
+                       --
+PR-10 PR / MR / PO
+Status                 Shows: Approval
+PR-11 Purchase
+Analysis               Shows: Service PO / vendor /
+                       service
+
+                       Shows: Document chain
+
+                       Shows: Reports
+
+                       Page 7 of 13
+                                                                                                                                   Screen Inventory & Flows · Purchase Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+PR-01 Purchase Dashboard
+
+Button / option  What happens                                           Goes to
+Tile click       Opens PR-02, PR-04 or PR-06 filtered
+                                                                        PR-02 Purchase Requisitions,
+New PR           Opens PR-03 Purchase Requisition                       PR-04 My Approvals, PR-06
+                                                                        Purchase Orders
+
+                                                                        PR-03 Purchase Requisition
+
+PR-02 Purchase Requisitions
+
+Button / option  What happens                                           Goes to
+New              Opens PR-03 Purchase Requisition                       PR-03 Purchase Requisition
+Open             Opens PR-03 for the PR                                 PR-03 Purchase Requisition
+Create PO        Opens PR-07 Purchase Order from selected approved PRs  PR-07 Purchase Order
+Send RFQ         Opens PR-05 Quotations for selected PR lines           PR-05 Quotations &
+                                                                        Comparison
+
+                             Page 8 of 13
+                                                               Screen Inventory & Flows · Purchase Module
+
+PR-03 Purchase Requisition
+
+Button / option       What happens                                            Goes to
+Save draft            Saves                                                   stays on screen
+Submit                Sends for approval by the PRS matrix; status Submitted  stays on screen
+Cancel                Cancels the PR (before PO)                              stays on screen
+Copy                  Copies a previous PR                                    stays on screen
+
+PR-04 My Approvals
+
+Button / option       What happens                                            Goes to
+Approve               Moves to the next level or Approved                     stays on screen
+Reject                Opens PR-P01 Reject / Send Back                         PR-P01 Reject / Send Back
+Approve with change   Reduce quantity (only reduce) with note                 stays on screen
+
+PR-P01 Reject / Send Back                                                     Goes to
+                                                                              stays on screen
+Button / option       What happens
+
+Confirm               Updates status; requester notified
+
+PR-05 Quotations & Comparison
+
+Button / option       What happens                                            Goes to
+Send RFQ              Emails the RFQ to vendors (PR-O01)                      PR-O01 Request for quotation
+Enter quotes          Records vendor quotes                                   stays on screen
+Select and create PO  Opens PR-07 Purchase Order with the selected vendor     PR-07 Purchase Order
+
+                                    Page 9 of 13
+                                                                     Screen Inventory & Flows · Purchase Module
+
+PR-06 Purchase Orders
+
+Button / option       What happens                                                  Goes to
+New PO                Opens PR-07 Purchase Order                                    PR-07 Purchase Order
+Open                  Opens PR-07                                                   PR-07 Purchase Order
+Reminder to vendor    Sends delivery reminder                                       stays on screen
+
+PR-07 Purchase Order
+
+Button / option       What happens                                                  Goes to
+Submit for approval   Sends to approvers                                            stays on screen
+Send to vendor        After approval: emails PDF (PR-O02); status Ordered           PR-O02 Purchase order
+Amend                 Opens PR-P02 PO Amendment                                     PR-P02 PO Amendment
+Short-close / cancel  Closes remaining quantity or cancels (reason; approval if     stays on screen
+                      partly received)
+
+PR-P02 PO Amendment
+
+Button / option       What happens                                                  Goes to
+                                                                                    stays on screen
+Submit                Amendment no. created; re-approval when value
+                      increases above the approver's limit
+
+PR-08 Rate Contracts
+
+Button / option       What happens                                                  Goes to
+                                                                                    stays on screen
+New / renew           Creates a contract; approval required                         stays on screen
+
+Compare market        Shows quotes from other vendors for the same items
+
+PR-09 Service Billing
+
+Button / option       What happens                                                  Goes to
+                                                                                    stays on screen
+Certify               Service receipt recorded (like a GRN for services); bill can
+                      be passed in FN
+
+                                    Page 10 of 13
+                                                                  Screen Inventory & Flows · Purchase Module
+
+PR-10 PR / MR / PO Status
+
+Button / option  What happens                                     Goes to
+Open document    Opens the document screen (PR-03, PR-07, ST-03)  PR-03 Purchase Requisition,
+                                                                  PR-07 Purchase Order, ST-03
+PR-11 Purchase Analysis
+                                                                  Goes to
+Button / option  What happens                                     stays on screen
+
+Run              Shows the report
+
+                                   Page 11 of 13
+                                                                     Screen Inventory & Flows · Purchase Module
+
+SECTION 6
+
+Full lists
+
+Main screens (11)
+
+Code    Screen              Purpose                                  Opened from          Leads to
+                            Purchase work today.                     Menu: Dashboard      PR-02, PR-04,
+PR-01   Purchase                                                                          PR-06, PR-03
+        Dashboard           All PRs with status.                     Menu: Requisitions;  PR-03, PR-07, PR-05
+                                                                     PR-01                --
+PR-02   Purchase            Request goods or services for a          PR-01, PR-02, PR-10  PR-P01
+        Requisitions        department.                                                   PR-O01, PR-07
+                            PRs and POs waiting for my approval,     Menu: Approvals;     PR-07
+PR-03   Purchase            also on the phone.                       PR-01                PR-O02, PR-P02
+        Requisition         Request quotes from vendors and          Menu: Quotations;    --
+                            compare them.                            PR-02
+PR-04   My Approvals        All POs with delivery and bill status.   Menu: Purchase       --
+                                                                     Orders; PR-01
+PR-05   Quotations &        Order to a vendor for goods or           PR-02, PR-05,        PR-03, PR-07, ST-03
+PR-06   Comparison          services.                                PR-06, PR-10         --
+                            Agreed rates with vendors for a period   Menu: Rate
+        Purchase Orders     (fresh produce weekly, dry goods         Contracts
+                            monthly, chemicals yearly).
+PR-07   Purchase Order      Completion of service POs (contractors,  Menu: Service
+                            AMC visits, repairs) before the vendor   Billing
+PR-08   Rate Contracts      bill is passed.
+                            Where any request stands: requisition,   Menu: Status
+PR-09   Service Billing     approval, order, receipt, bill.
+                            Purchase reports.                        Menu: Analysis
+PR-10   PR / MR / PO
+PR-11   Status
+
+        Purchase Analysis
+
+Pop-up windows (2)
+
+Code    Pop-up                Opened from               Purpose
+                              PR-04                     Reject a document or send it back for changes.
+PR-P01  Reject / Send Back    PR-07                     Change an approved PO.
+
+PR-P02  PO Amendment
+
+Off-screen processes (5)
+
+Code    Process               Runs when                 What it does
+
+PR-X01  Approval router       Submit                    Routes PR / PO through levels by value, department
+                                                        and category (PRS); escalates after the time limit
+PR-X02  Budget check          PR save / approval
+                                                        Checks budget available (MS); warns or blocks per
+PR-X03  Price variance check  PO line                   setting
+
+PR-X04  Delivery follow-up    Daily                     Compares with contract / last rate; flags above
+                                                        tolerance
+PR-X05  Reorder PR generator Daily (from Stores)
+                                                        Reminds vendors and purchase for due / overdue
+                                                        deliveries
+
+                                                        Creates draft PRs for items below reorder level
+
+Outputs and reports (10)
+
+Code    Name                  Content                                Format / filters
+                                                                     Email / PDF
+PR-O01  Request for quotation Items, quantities, terms               Email / PDF
+
+PR-O02  Purchase order        PO with GST, terms, signature
+
+                                         Page 12 of 13
+                                                                    Screen Inventory & Flows · Purchase Module
+
+Code    Name                   Content                              Format / filters
+PR-O03  Comparative statement  Quotes compared                      PDF
+PR-R01  Purchase register      POs by vendor, category, department  Period
+PR-R02  Pending PRs and POs    Ageing                               Date
+PR-R03  Price trend            Item rates over time                 Period
+PR-R04  Vendor performance     On-time delivery, rejections, price  Period
+PR-R05  Spend vs budget        By department / category             Month
+PR-R06  Approval turnaround    Time per level                       Period
+PR-R07  Rate contract          Purchases off contract               Period
+        compliance
+
+                               Page 13 of 13
+

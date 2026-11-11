@@ -1,4 +1,4 @@
-/* FD-02 Arrivals: the list itself uses the shared compact-list styles (.arl in css/aviv/aviv.css). */
+/* FD-02 Arrivals: the list itself uses the shared compact-list styles (.arl in css/zeno/zeno.css). */
 
 /* ── generated filter rules: each filter hides the rows that do not match (no script) ── */
 main:has(select[name="af-month"] option[value="10"]:checked):has(input[name="af"][value="23"]:checked) .arl-t > tbody > :is(tr.ad-1022) {
@@ -53,151 +53,595 @@ main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="05"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="05"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="06"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="06"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="07"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="07"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="08"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="08"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="09"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="09"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="10"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="10"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="11"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="11"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="12"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="12"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="13"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="13"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="14"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="14"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="15"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="15"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="16"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="16"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="17"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="17"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="18"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="18"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="19"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="19"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="20"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="20"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119) {
   display: none;
 }
 
-main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="21"]:checked) .arl-t > tbody > :is(tr.ad-1022, tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="af-month"] option[value="11"]:checked):has(input[name="af"][value="21"]:checked) .arl-t > tbody > :is(tr.ad-1022,
+  tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="22"]:checked) .arl-t > tbody > :is(tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="22"]:checked) .arl-t > tbody > :is(tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="23"]:checked) .arl-t > tbody > :is(tr.ad-1024, tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="23"]:checked) .arl-t > tbody > :is(tr.ad-1024,
+  tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="24"]:checked) .arl-t > tbody > :is(tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="24"]:checked) .arl-t > tbody > :is(tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="25"]:checked) .arl-t > tbody > :is(tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="25"]:checked) .arl-t > tbody > :is(tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="26"]:checked) .arl-t > tbody > :is(tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="26"]:checked) .arl-t > tbody > :is(tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="27"]:checked) .arl-t > tbody > :is(tr.ad-1028, tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="27"]:checked) .arl-t > tbody > :is(tr.ad-1028,
+  tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="28"]:checked) .arl-t > tbody > :is(tr.ad-1029, tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="28"]:checked) .arl-t > tbody > :is(tr.ad-1029,
+  tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="29"]:checked) .arl-t > tbody > :is(tr.ad-1030, tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="29"]:checked) .arl-t > tbody > :is(tr.ad-1030,
+  tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="30"]:checked) .arl-t > tbody > :is(tr.ad-1031, tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="30"]:checked) .arl-t > tbody > :is(tr.ad-1031,
+  tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="31"]:checked) .arl-t > tbody > :is(tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="10"]:checked):has(input[name="at"][value="31"]:checked) .arl-t > tbody > :is(tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="01"]:checked) .arl-t > tbody > :is(tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="01"]:checked) .arl-t > tbody > :is(tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="02"]:checked) .arl-t > tbody > :is(tr.ad-1103, tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="02"]:checked) .arl-t > tbody > :is(tr.ad-1103,
+  tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="03"]:checked) .arl-t > tbody > :is(tr.ad-1104, tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="03"]:checked) .arl-t > tbody > :is(tr.ad-1104,
+  tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="04"]:checked) .arl-t > tbody > :is(tr.ad-1105, tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="04"]:checked) .arl-t > tbody > :is(tr.ad-1105,
+  tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="05"]:checked) .arl-t > tbody > :is(tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="05"]:checked) .arl-t > tbody > :is(tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="06"]:checked) .arl-t > tbody > :is(tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="06"]:checked) .arl-t > tbody > :is(tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="07"]:checked) .arl-t > tbody > :is(tr.ad-1108, tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="07"]:checked) .arl-t > tbody > :is(tr.ad-1108,
+  tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="08"]:checked) .arl-t > tbody > :is(tr.ad-1109, tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="08"]:checked) .arl-t > tbody > :is(tr.ad-1109,
+  tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="09"]:checked) .arl-t > tbody > :is(tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="09"]:checked) .arl-t > tbody > :is(tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
-main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="10"]:checked) .arl-t > tbody > :is(tr.ad-1111, tr.ad-1114, tr.ad-1115, tr.ad-1116, tr.ad-1117, tr.ad-1118, tr.ad-1119, tr.ad-1120) {
+main:has(select[name="at-month"] option[value="11"]:checked):has(input[name="at"][value="10"]:checked) .arl-t > tbody > :is(tr.ad-1111,
+  tr.ad-1114,
+  tr.ad-1115,
+  tr.ad-1116,
+  tr.ad-1117,
+  tr.ad-1118,
+  tr.ad-1119,
+  tr.ad-1120) {
   display: none;
 }
 
@@ -293,75 +737,399 @@ main:has(select[name="etaf"] option[value="14"]:checked) .arl-t > tbody > :is(tr
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="15"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14) {
+main:has(select[name="etaf"] option[value="15"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="16"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15) {
+main:has(select[name="etaf"] option[value="16"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="17"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16) {
+main:has(select[name="etaf"] option[value="17"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="18"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17) {
+main:has(select[name="etaf"] option[value="18"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="19"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18) {
+main:has(select[name="etaf"] option[value="19"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="20"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19) {
+main:has(select[name="etaf"] option[value="20"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="21"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20) {
+main:has(select[name="etaf"] option[value="21"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="22"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21) {
+main:has(select[name="etaf"] option[value="22"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21) {
   display: none;
 }
 
-main:has(select[name="etaf"] option[value="23"]:checked) .arl-t > tbody > :is(tr.eh-00, tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22) {
+main:has(select[name="etaf"] option[value="23"]:checked) .arl-t > tbody > :is(tr.eh-00,
+  tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="00"]:checked) .arl-t > tbody > :is(tr.eh-01, tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="00"]:checked) .arl-t > tbody > :is(tr.eh-01,
+  tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="01"]:checked) .arl-t > tbody > :is(tr.eh-02, tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="01"]:checked) .arl-t > tbody > :is(tr.eh-02,
+  tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="02"]:checked) .arl-t > tbody > :is(tr.eh-03, tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="02"]:checked) .arl-t > tbody > :is(tr.eh-03,
+  tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="03"]:checked) .arl-t > tbody > :is(tr.eh-04, tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="03"]:checked) .arl-t > tbody > :is(tr.eh-04,
+  tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="04"]:checked) .arl-t > tbody > :is(tr.eh-05, tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="04"]:checked) .arl-t > tbody > :is(tr.eh-05,
+  tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="05"]:checked) .arl-t > tbody > :is(tr.eh-06, tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="05"]:checked) .arl-t > tbody > :is(tr.eh-06,
+  tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="06"]:checked) .arl-t > tbody > :is(tr.eh-07, tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="06"]:checked) .arl-t > tbody > :is(tr.eh-07,
+  tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="07"]:checked) .arl-t > tbody > :is(tr.eh-08, tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="07"]:checked) .arl-t > tbody > :is(tr.eh-08,
+  tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
-main:has(select[name="etat"] option[value="08"]:checked) .arl-t > tbody > :is(tr.eh-09, tr.eh-10, tr.eh-11, tr.eh-12, tr.eh-13, tr.eh-14, tr.eh-15, tr.eh-16, tr.eh-17, tr.eh-18, tr.eh-19, tr.eh-20, tr.eh-21, tr.eh-22, tr.eh-23) {
+main:has(select[name="etat"] option[value="08"]:checked) .arl-t > tbody > :is(tr.eh-09,
+  tr.eh-10,
+  tr.eh-11,
+  tr.eh-12,
+  tr.eh-13,
+  tr.eh-14,
+  tr.eh-15,
+  tr.eh-16,
+  tr.eh-17,
+  tr.eh-18,
+  tr.eh-19,
+  tr.eh-20,
+  tr.eh-21,
+  tr.eh-22,
+  tr.eh-23) {
   display: none;
 }
 
@@ -466,15 +1234,15 @@ main:has(select[name="agent"] option[value="sunrise-tours-india"]:checked) .arl-
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="aviv-club-gold"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-gold) {
+main:has(select[name="gclass"] option[value="zeno-club-gold"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-gold) {
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="aviv-club-member"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-member) {
+main:has(select[name="gclass"] option[value="zeno-club-member"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-member) {
   display: none;
 }
 
-main:has(select[name="gclass"] option[value="aviv-club-silver"]:checked) .arl-t > tbody > tr:not(.gc-aviv-club-silver) {
+main:has(select[name="gclass"] option[value="zeno-club-silver"]:checked) .arl-t > tbody > tr:not(.gc-zeno-club-silver) {
   display: none;
 }
 

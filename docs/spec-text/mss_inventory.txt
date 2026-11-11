@@ -1,0 +1,233 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+MIS & Budgeting Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   MSS
+Module group:  Management
+Application:   Hotel PMS web application
+                                                           Screen Inventory & Flows · MIS & Budgeting Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the MIS & Budgeting Setup, with the screen flow, action flow, workflows and data flow
+between them. It is built from the MIS & Budgeting Setup Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance
+
+Module             Main                 Sub-scre  Pop-up   Off-screen                    Outputs &  Total
+                   screens              ens       windows  processes                     reports    6
+
+MIS & Budgeting Setup (MSS) 5           0         0        1                             0
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           MSS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           MSS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  MSS-P01
+                 own.
+                                                                                           MSS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 MSS-O01 /
+                                                                                           MSS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+MSS              MIS & Budgeting Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                        Page 2 of 8
+                                                                                                                          Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the MIS & Budgeting Setup reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                   When
+                        Accounts                                                      On change
+General Ledger Setup                                                                  On save
+MIS & Budgeting Setup   Structures, templates, thresholds, pack
+                                                                 Who uses it
+MIS & Budgeting Setup                                            MS
+MIS & Budgeting
+
+Events and the data they write
+
+Event          Data written
+
+Mapping saved  Structure
+
+                                Page 3 of 8
+                                                          Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen       Who      What happens                  Data written  Next
+1     MSS-01       FC       Statement mapping             Lines         MSS-02
+2     MSS-02 - 05  FC / GM  Templates, calendar, pack     Settings      MS go-live
+
+                            Page 4 of 8
+                                                                                                                          Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 3
+
+MIS & Budgeting Setup - screen flow
+
+5 main screens · 0 sub-screens · 0 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Structure version
+
+Status           Meaning                Set by                          Can move to
+Draft            Edited                 FC                              Active
+Active           In use                 FC                              Superseded
+Superseded       Replaced               FC                              --
+
+Workflows                  Screen path
+                           ACS  MSS-01  MSS-02  MSS-03  MSS-04  MSS-05
+ Workflow
+ Setting up MIS
+
+                           Page 5 of 8
+                                               Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                     Writes                        Sends to
+MSS-01 Statement     Shows: Unmapped accounts                                --
+Lines & Mapping      --                        Saves: Statement; Line; GL    --
+MSS-02 Budget        --                        accounts / groups             --
+Templates & Drivers  --                                                      --
+MSS-03 Allocations                             Saves: Department; Lines
+                     --                        and default method            --
+MSS-04 Calendar,
+Thresholds & Ratios                            Saves: Cost / basis / target
+                                               departments
+MSS-05 MIS Pack
+Template                                       Saves: Budget calendar;
+                                               Approvers; Variance
+                                               threshold; Ratios
+
+                                               Saves: Sections; Branding;
+                                               Recipients; Due day
+
+                     Page 6 of 8
+                                                   Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+MSS-01 Statement Lines & Mapping
+
+Button / option     What happens                   Goes to
+                                                   stays on screen
+Add                 Adds a row                     stays on screen
+
+Save                Saves
+
+MSS-02 Budget Templates & Drivers
+
+Button / option     What happens                   Goes to
+                                                   stays on screen
+Add                 Adds a row                     stays on screen
+
+Save                Saves
+
+MSS-03 Allocations
+
+Button / option     What happens                   Goes to
+                                                   stays on screen
+Add                 Adds a row                     stays on screen
+
+Save                Saves
+
+MSS-04 Calendar, Thresholds & Ratios
+
+Button / option     What happens                   Goes to
+                                                   stays on screen
+Add                 Adds a row                     stays on screen
+
+Save                Saves
+
+MSS-05 MIS Pack Template
+
+Button / option     What happens                   Goes to
+                                                   stays on screen
+Add                 Adds a row                     stays on screen
+
+Save                Saves
+
+                                      Page 7 of 8
+                                                                  Screen Inventory & Flows · MIS & Budgeting Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (5)
+
+Code    Screen             Purpose                                Opened from        Leads to
+MSS-01                     Statement structures.                  Menu: Statement    --
+        Statement Lines &  Templates per department.              Lines              --
+        Mapping            Internal allocation rules (optional).  Menu: Budget       --
+                           Budget calendar and thresholds.        Templates          --
+MSS-02  Budget Templates                                          Menu: Allocations
+        & Drivers          Pack contents and recipients.          Menu: Calendar &   --
+                                                                  Thresholds
+MSS-03 Allocations
+                                                                  Menu: MIS Pack
+MSS-04  Calendar,
+        Thresholds &
+        Ratios
+
+MSS-05 MIS Pack Template
+
+Off-screen processes (1)
+
+Code    Process            Runs when               What it does
+                                                   Lists GL accounts not mapped to a statement line
+MSS-X01 Mapping check      Daily
+
+                                      Page 8 of 8
+

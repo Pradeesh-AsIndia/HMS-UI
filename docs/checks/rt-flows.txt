@@ -1,6 +1,6 @@
 # RT Part F workflows – checked by: python tools/flow-check.py docs/checks/rt-flows.txt
 F1a Open a table and order: /restaurant-pos/rt-02-table-layout/ -> #p01-t1 -> /restaurant-pos/rt-03-order-entry/check-4610.html#opened -> #add-mn-097 -> #sent
-F1b KOT and kitchen: /restaurant-pos/rt-03-order-entry/ -> #sent -> /housekeeping-setup/coming-next/#KT-02
+F1b KOT and kitchen: /restaurant-pos/rt-03-order-entry/ -> #sent -> /kitchen-display/kt-02-station-display/
 F1c Print bill and settle to the room: /restaurant-pos/rt-03-order-entry/ -> /restaurant-pos/rt-05-bill-and-settlement/check-4609.html -> #settled -> /front-desk/fd-08-guest-folio/
 F1d Discount: /restaurant-pos/rt-03-order-entry/ -> #rt-p04 -> #discounted
 F2a Room service: /restaurant-pos/rt-06-room-service-orders/ -> #new -> #ordered

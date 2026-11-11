@@ -46,7 +46,7 @@ function safeNext(next) {
 const next = safeNext(new URLSearchParams(location.search).get("next"));
 
 /** @param {string | undefined} roleId */
-const home = (roleId) => next ?? (roleId === "role-admin" ? screenUrl("RSS-01") : screenUrl("RS-01"));
+const home = (roleId) => next ?? screenUrl("CM-06"); // the welcome page; the start page is a hotel-setup option (RSS-02)
 
 function showError(/** @type {string} */ message) {
   errorBox.textContent = message;
@@ -90,7 +90,7 @@ form.addEventListener("submit", async (ev) => {
   fieldError(emailEl, "email-err", "");
   fieldError(passEl, "password-err", "");
   if (!emailEl.value.trim()) { fieldError(emailEl, "email-err", "Enter your email."); emailEl.focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) { fieldError(emailEl, "email-err", "Enter a full email address, for example name@avivkochi.example."); emailEl.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) { fieldError(emailEl, "email-err", "Enter a full email address, for example name@zenokochi.example."); emailEl.focus(); return; }
   if (!passEl.value) { fieldError(passEl, "password-err", "Enter your password."); passEl.focus(); return; }
   busy(submitBtn, true);
   try {

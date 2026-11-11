@@ -131,7 +131,7 @@ body:has(#saved-rec:target) #t-rec { display: flex; animation: av-rise 320ms var
   min-width: 200px;
   padding: 10px 12px;
   border-radius: 10px;
-  border-top: 4px solid var(--hk);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hk) 40%, var(--line));
   background: color-mix(in srgb, var(--hk) 8%, var(--surface));
   font-size: 12.5px;
 }

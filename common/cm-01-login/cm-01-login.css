@@ -15,7 +15,7 @@ body[data-screen="CM-01"] {
   flex-direction: column;
   justify-content: flex-end;
   padding: 56px 64px;
-  background: radial-gradient(80% 60% at 20% 10%, rgb(43 117 97 / 0.55), transparent 60%), radial-gradient(60% 50% at 100% 100%, rgb(198 164 94 / 0.22), transparent 60%), linear-gradient(160deg, var(--em-800), var(--em-950));
+  background: radial-gradient(80% 60% at 20% 10%, rgb(var(--em-500-rgb, 43 117 97) / 0.55), transparent 60%), radial-gradient(60% 50% at 100% 100%, rgb(var(--br-400-rgb, 198 164 94) / 0.22), transparent 60%), linear-gradient(160deg, var(--em-800), var(--em-950));
   color: #fff;
   overflow: hidden;
   position: sticky;
@@ -23,13 +23,13 @@ body[data-screen="CM-01"] {
   height: 100vh;
 }
 
-.login__aviv {
+.login__zeno {
   position: absolute;
   right: -40px;
   top: 8%;
   width: min(420px, 60%);
   height: auto;
-  stroke: rgb(220 197 143 / 0.28);
+  stroke: rgb(var(--br-300-rgb, 220 197 143) / 0.28);
   fill: none;
 }
 
@@ -93,7 +93,7 @@ body[data-screen="CM-01"] {
   height: 46px;
   border-radius: 14px;
   background: linear-gradient(145deg, var(--em-700), var(--em-900));
-  box-shadow: inset 0 0 0 1px rgb(220 197 143 / 0.45);
+  box-shadow: inset 0 0 0 1px rgb(var(--br-300-rgb, 220 197 143) / 0.45);
 }
 
 .login__mark svg {

@@ -16,7 +16,7 @@ import { at, pad, fyShort } from "./helpers.js";
  */
 export function buildExtras(src) {
   const { today, masters: M, bookings: B, guests } = src;
-  const rng = createRandom("aviv-extras-v1");
+  const rng = createRandom("zeno-extras-v1");
   const reservations = B.reservations;
   const fy = fyShort(today);
   const guestById = new Map(guests.map((g) => [g.id, g]));
@@ -64,7 +64,7 @@ export function buildExtras(src) {
   // quote messages for quoted / converted enquiries
   /** @type {any[]} */ const enquiryMessages = [];
   enquiries.filter((e) => e.status !== "open").forEach((e, i) => {
-    enquiryMessages.push({ id: `MSG-E${pad(i + 1, 4)}`, enquiryId: e.id, guestId: e.guestId, templateId: i % 2 ? "mt-quote-e" : "mt-quote-w", channel: i % 2 ? "email" : "whatsapp", to: i % 2 ? e.email : e.phone, ...(i % 2 ? { subject: "Your quote from The Aviv Kochi" } : {}), preview: `Quote ${formatMoney(e.quotedAmount ?? 0)} for ${e.from} to ${e.to}`, status: rng.pick(["delivered", "read", "sent"]), at: at(e.createdAt.slice(0, 10), 15, 30) });
+    enquiryMessages.push({ id: `MSG-E${pad(i + 1, 4)}`, enquiryId: e.id, guestId: e.guestId, templateId: i % 2 ? "mt-quote-e" : "mt-quote-w", channel: i % 2 ? "email" : "whatsapp", to: i % 2 ? e.email : e.phone, ...(i % 2 ? { subject: "Your quote from The Zeno Kochi" } : {}), preview: `Quote ${formatMoney(e.quotedAmount ?? 0)} for ${e.from} to ${e.to}`, status: rng.pick(["delivered", "read", "sent"]), at: at(e.createdAt.slice(0, 10), 15, 30) });
   });
 
   /* ───────── waitlist for the sold-out suites ───────── */
@@ -74,7 +74,7 @@ export function buildExtras(src) {
     return { id: `WL-${pad(0, 1)}`, guestName: name, phone: g.phone, email: g.email, guestId: g.id, roomTypeId: rt, from: addDays(soldOutFrom, shiftDays), to: addDays(soldOutFrom, shiftDays + nights), rooms: 1, adults: 2, status, createdAt: at(addDays(today, -daysAgo), rng.int(9, 20), rng.int(0, 59)) };
   };
   const waitlist = [
-    wl("Rekha Pillai", "rt-fcs", "waiting", 3), wl("Daniel Hughes", "rt-fcs", "waiting", 2, 0, 2), wl("Arvind Shetty", "rt-fcs", "waiting", 1, 1, 2), wl("Meenakshi Iyer", "rt-fps", "waiting", 4),
+    wl("Rekha Prem", "rt-fcs", "waiting", 3), wl("Daniel Hughes", "rt-fcs", "waiting", 2, 0, 2), wl("Arvind Shaan", "rt-fcs", "waiting", 1, 1, 2), wl("Meenakshi Ishaan", "rt-fps", "waiting", 4),
     wl("Thomas Abraham", "rt-fcs", "notified", 6), wl("Sandra Mueller", "rt-fps", "expired", 14, -9),
   ].map((w, i) => ({ ...w, id: `WL-${pad(i + 1, 4)}` }));
 
@@ -157,8 +157,8 @@ export function buildExtras(src) {
   });
   channelMessages.push(
     { id: "CMSG-F1", channelId: "ch-booking", type: "booking", externalRef: "BO-481920377", receivedAt: at(today, 8, 48), status: "failed", error: "Room code BOO-STE-PRM with rate code BAR-RO is not mapped to a hotel room type and rate plan.", summary: { guest: "Hannah Brooks", from: addDays(today, 18), to: addDays(today, 21), roomCode: "BOO-STE-PRM", rateCode: "BAR-RO", amount: rupees(76800) } },
-    { id: "CMSG-F2", channelId: "ch-agoda", type: "booking", externalRef: "AG-770215964", receivedAt: at(addDays(today, -1), 21, 14), status: "failed", error: "Rate code PKG-DINNER is not mapped to a hotel rate plan.", summary: { guest: "Kunal Mehta", from: addDays(today, 9), to: addDays(today, 11), roomCode: "AGO-DLX-POOL", rateCode: "PKG-DINNER", amount: rupees(21400) } },
-    { id: "CMSG-Q1", channelId: "ch-mmt", type: "modification", externalRef: "MM-559103482", receivedAt: at(today, 9, 40), status: "queued", summary: { guest: "Swathi Rao", from: addDays(today, 6), to: addDays(today, 8), roomCode: "MMT-DLX-GDN", rateCode: "BAR-BF" } },
+    { id: "CMSG-F2", channelId: "ch-agoda", type: "booking", externalRef: "AG-770215964", receivedAt: at(addDays(today, -1), 21, 14), status: "failed", error: "Rate code PKG-DINNER is not mapped to a hotel rate plan.", summary: { guest: "Kunal Manav", from: addDays(today, 9), to: addDays(today, 11), roomCode: "AGO-DLX-POOL", rateCode: "PKG-DINNER", amount: rupees(21400) } },
+    { id: "CMSG-Q1", channelId: "ch-mmt", type: "modification", externalRef: "MM-559103482", receivedAt: at(today, 9, 40), status: "queued", summary: { guest: "Swathi Ranjan", from: addDays(today, 6), to: addDays(today, 8), roomCode: "MMT-DLX-GDN", rateCode: "BAR-BF" } },
   );
   /** @type {any[]} */ const channelSyncLogs = [];
   let ls = 0;

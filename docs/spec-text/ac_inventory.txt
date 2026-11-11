@@ -1,0 +1,447 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+General Ledger Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   AC
+Module group:  Department
+Application:   Hotel PMS web application
+                                                           Screen Inventory & Flows · General Ledger Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the General Ledger Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the General Ledger Module Functional Specification and the GM approval
+document, and uses the same codes.
+
+Count at a glance            Main       Sub-scre  Pop-up   Off-screen                    Outputs &  Total
+                             screens    ens       windows  processes                     reports    28
+ Module
+                             12         0         1        5                             10
+ General Ledger Module (AC)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           AC-01
+Main screen      A full page opened from the menu or another screen. Has its own address   AC-01-1
+                 in the web app.                                                           AC-P01
+                                                                                           AC-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  AC-O01 / AC-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+AC               General Ledger Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                        Page 2 of 12
+                                                                                                                         Screen Inventory & Flows · General Ledger Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the General Ledger Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                              When
+                         Night audit revenue, tax, payments, deposits, transfers  Daily
+Front Desk  General      Outlet revenue, tax, payments                            Day close
+Ledger
+                         Inventory, cost of sales                                 Month close
+Restaurant POS /         Receipts, bills, payments, bank                          On save
+Banquets / Minibar /
+Laundry  General         Payroll journal                                          Monthly
+Ledger                   Chart of accounts, departments, posting rules, periods   On change
+                         Balances by account and department                       Live / month close
+Stores / Cost Control    GST and TDS ledgers                                      Live
+General Ledger
+
+Receivables, Payables &
+Banking  General
+Ledger
+
+HR & Payroll  General
+Ledger
+
+General Ledger Setup 
+General Ledger
+
+General Ledger  MIS &
+Budgeting
+
+General Ledger  Tax &
+Compliance
+
+Events and the data they write
+
+Event           Data written                  Who uses it
+                                              Ledgers, MS
+Journal posted  Journal lines                 All modules (postings blocked)
+
+Period locked   Lock
+
+                                Page 3 of 12
+                                                          Screen Inventory & Flows · General Ledger Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who         What happens              Data written      Next
+1     AC-X01         System      Daily postings            Journals          AC-02
+2     AC-02          Income      Review, fix mapping       --                AC-04
+                     auditor
+3     AC-04 / AC-05  Accountant  Vouchers and adjustments  Journals          AC-07
+                     FC          Depreciation              Journal           AC-10
+4     AC-P01         FC          Month close and lock      Lock              MS
+                     FC          Year close                Opening balances  New year
+5     AC-10
+
+6     AC-11
+
+                                 Page 4 of 12
+                                                                                                                         Screen Inventory & Flows · General Ledger Module
+
+SECTION 3
+
+General Ledger Module - screen flow
+
+12 main screens · 0 sub-screens · 1 pop-up windows · 5 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Voucher
+
+Status    Meaning                           Set by           Can move to
+Draft     Being prepared                    Accountant       Pending approval,
+                                                             Posted
+Pending   Waiting                           System           Posted, Rejected
+approval
+Posted    In the books                      Approver / user  Reversed
+                                            within limit
+Reversed  Cancelled by a reversing voucher  Accountant       --
+Rejected  Not approved                      Approver         Draft
+
+          Page 5 of 12
+                                                Screen Inventory & Flows · General Ledger Module
+
+Accounting period
+
+Status       Meaning                            Set by          Can move to
+Open         Postings allowed                   System          Locked
+Locked       Only FC with reason                FC              Open (unlock),
+                                                                Closed
+Closed       Year closed                        FC              --
+
+Workflows                 Screen path
+                          FD-21 / RT-10  AC-X01  AC-02  ACS-03
+ Workflow                 AC-10  AC-05  AC-P01  AC-07  MS
+ Daily automatic posting  AC-10  AC-11
+ Month close
+ Year end
+
+Daily automatic posting
+
+Month close
+
+                                  Page 6 of 12
+                                                       Screen Inventory & Flows · General Ledger Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                            Writes                       Sends to
+AC-01 GL Dashboard    Shows: Posting status;           Nothing (view only)          AC-02, AC-03, AC-10
+                      Suspense / unmapped;                                          ACS-03
+AC-02 Automatic       Periods; Approvals               Nothing (view only)          AC-04
+Postings              Shows: Date / source /                                        --
+                      document range / debit /         Nothing (view only)          --
+AC-03 Vouchers        credit / status (posted, error,                               --
+                      reversed); Error                 Saves: Type; Date; Lines;    --
+AC-04 Voucher         Shows: Voucher no. / type /      Party; Bank / cash account;  --
+                      date / narration / amount /      Reference / cheque / UTR;    AC-P01
+AC-05 Ledger          status (draft, pending           Narration; Attachment
+Adjustments           approval, posted, reversed)      Saves: Adjustment type;      --
+AC-06 Account         --                               Lines; Auto-reverse on;      --
+Ledger / Summary                                       Recurring
+AC-07 Trial Balance   --                               Nothing (view only)          --
+AC-08 Day Book,                                                                     --
+Cash Book & Bank      Shows: Summary; Ledger
+Book
+AC-09 Fixed Asset     Shows: Lines                     Nothing (view only)
+Register              --                               Saves: Book
+
+AC-P01 Depreciation   Shows: Asset no. / name /        Saves: Engineering asset
+Run                   class / location / department    link
+AC-10 Transaction     / purchase date / put-to-use
+Lock & Month Close    date / cost / vendor bill /      Saves: Book
+                      useful life / residual value /
+AC-11 Financial Year  method (SLM / WDV) /
+Closing               accumulated depreciation /
+AC-12 Export to       book value
+External Package
+                      Shows: Preview
+
+                      Shows: Front Desk night          Saves: Lock date
+                      audits posted for all days;
+                      Outlets day close posted;        Saves: Profit transfer
+                      Stores month close done; FN      account
+                      documents posted; BRS            Saves: Target
+                      done for all banks; Payroll
+                      journal posted; Depreciation
+                      run; Suspense = 0; GST and
+                      TDS ledgers reconciled with
+                      TX
+
+                      Shows: Year; Checks
+
+                      Shows: Mapping
+
+                                    Page 7 of 12
+                                                                                                                         Screen Inventory & Flows · General Ledger Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+AC-01 GL Dashboard
+
+Button / option   What happens                                      Goes to
+Tile click        Opens AC-02, AC-03 or AC-10
+                                                                    AC-02 Automatic Postings,
+                                                                    AC-03 Vouchers, AC-10
+                                                                    Transaction Lock & Month
+                                                                    Close
+
+AC-02 Automatic Postings
+
+ Button / option  What happens                                      Goes to
+ Open journal     Shows lines with drill-down to source documents   stays on screen
+ Fix mapping      Opens ACS-03 Posting Rules for the unmapped code  ACS-03
+ Re-post          Re-posts after the mapping is fixed               stays on screen
+
+AC-03 Vouchers
+
+Button / option   What happens                                      Goes to
+New voucher       Opens AC-04 Voucher                               AC-04 Voucher
+
+                                       Page 8 of 12
+                                                           Screen Inventory & Flows · General Ledger Module
+
+ Button / option     What happens                                            Goes to
+ Reverse                                                                     stays on screen
+                     Creates a reversing voucher (posted vouchers are never
+AC-04 Voucher        edited)
+
+Button / option      What happens                                            Goes to
+Save draft           Saves                                                   stays on screen
+Submit               Approval as per ACS (by type and value); posted on      stays on screen
+                     approval                                                stays on screen
+Post                 Posts directly when within the user's limit
+                                                                             Goes to
+AC-05 Ledger Adjustments                                                     stays on screen
+
+Button / option      What happens                                            Goes to
+                                                                             stays on screen
+Submit               Approval by FC; posts                                   stays on screen
+
+AC-06 Account Ledger / Summary                                               Goes to
+                                                                             stays on screen
+Button / option      What happens
+                                                                             Goes to
+Drill down           Opens the voucher or source document                    stays on screen
+
+Export               Excel / PDF
+
+AC-07 Trial Balance
+
+Button / option      What happens
+
+Export               Excel / PDF
+
+AC-08 Day Book, Cash Book & Bank Book
+
+Button / option      What happens
+
+Export               Excel / PDF
+
+AC-09 Fixed Asset Register
+
+Button / option      What happens                                            Goes to
+Add asset            From a passed capital bill (FN) or manual               stays on screen
+Run depreciation     Opens AC-P01 Depreciation Run                           AC-P01 Depreciation Run
+Dispose / transfer   Records sale / scrap / transfer with gain or loss       stays on screen
+
+AC-P01 Depreciation Run                                                      Goes to
+                                                                             stays on screen
+Button / option      What happens
+
+Post                 Posts depreciation journal (Companies Act book);
+                     income-tax book kept for tax computation
+
+                                            Page 9 of 12
+                                                               Screen Inventory & Flows · General Ledger Module
+
+AC-10 Transaction Lock & Month Close
+
+Button / option  What happens                                              Goes to
+Lock period                                                                stays on screen
+                 Locks; MS financial statements for the month become
+Unlock           final                                                     stays on screen
+
+                 FC with reason (logged); GM notified
+
+AC-11 Financial Year Closing
+
+Button / option  What happens                                              Goes to
+                                                                           stays on screen
+Close year       Transfers P&L balances, creates opening balances for the
+                 new year, starts new number series
+
+AC-12 Export to External Package
+
+Button / option  What happens                                              Goes to
+                                                                           stays on screen
+Export           Creates the file; marks vouchers as exported
+
+                                      Page 10 of 12
+                                                                     Screen Inventory & Flows · General Ledger Module
+
+SECTION 6
+
+Full lists
+
+Main screens (12)
+
+Code    Screen              Purpose                                  Opened from          Leads to
+                            Accounting status.                       Menu: Dashboard      AC-02, AC-03,
+AC-01   GL Dashboard                                                                      AC-10
+                                                                                          ACS-03
+AC-02   Automatic           Journals created automatically by other  Menu: Postings;      AC-04
+AC-03   Postings            modules, grouped by source and date.     AC-01                --
+AC-04   Vouchers                                                     Menu: Vouchers;      --
+AC-05                       Manual vouchers.                         AC-01
+        Voucher                                                      AC-03                --
+AC-06                       Create a journal, payment, receipt or                         --
+AC-07   Ledger              contra voucher.                          Menu: Adjustments    --
+AC-08   Adjustments                                                                       AC-P01
+AC-09                       Month-end accruals, prepayments,         Menu: Ledgers        --
+AC-10   Account Ledger /    provisions and reclassifications, with
+        Summary             auto-reversal option.                    Menu: Trial Balance  --
+AC-11   Trial Balance                                                                     --
+AC-12                       Balances and transactions of accounts    Menu: Books
+        Day Book, Cash      with drill-down.
+        Book & Bank Book                                             Menu: Fixed Assets
+        Fixed Asset         Trial balance for any period and
+        Register            department.                              Menu: Period Lock;
+        Transaction Lock &                                           AC-01
+        Month Close         Books of account.
+                                                                     Menu: Year End
+        Financial Year      Fixed assets, additions, transfers,
+        Closing             disposals and depreciation.              Menu: Export
+        Export to External
+        Package             Close the month: check all sources
+                            posted, run adjustments, lock the
+                            period.
+
+                            Close the financial year (April-March)
+                            and carry balances forward.
+
+                            Export vouchers and masters to an
+                            external accounting package when
+                            used.
+
+Pop-up windows (1)
+
+Code    Pop-up              Opened from              Purpose
+                            AC-09                    Calculate and post depreciation.
+AC-P01  Depreciation Run
+
+Off-screen processes (5)
+
+Code    Process             Runs when                What it does
+AC-X01  Posting engine
+                            Each source event / day  Converts operational documents into balanced
+                            close                    journals using ACS posting rules (charge code 
+                                                     revenue account and department; payment mode 
+                                                     clearing account; tax  GST output ledgers)
+
+AC-X02  Suspense handler    Unmapped item            Posts to suspense and alerts the accountant
+
+AC-X03  Auto-reversal       Period start             Reverses accruals marked auto-reverse
+
+AC-X04  Recurring journals  Schedule                 Posts recurring entries
+
+AC-X05  Period lock guard   Every posting            Blocks posting into locked periods
+
+Outputs and reports (10)
+
+Code    Name                Content                                           Format / filters
+                                                                              PDF
+AC-O01  Voucher print       Voucher with approvals
+
+                                                Page 11 of 12
+                                                Screen Inventory & Flows · General Ledger Module
+
+Code    Name                     Content                                    Format / filters
+AC-O02                           --                                         PDF / Excel
+        Ledger / trial balance
+AC-O03  prints                   Companies Act format                       PDF / Excel
+AC-R01                           --                                         Period
+AC-R02  Fixed asset schedule     --                                         Period, account
+AC-R03                           --                                         Period
+AC-R04  Trial balance            Rooms, F&B, other operated, undistributed  Month
+
+AC-R05  General ledger           --                                         Date
+
+AC-R06  Day / cash / bank books  --                                         Year
+
+AC-R07  Department revenue       --                                         Period
+        and expense (USALI
+        schedules data)
+
+        Suspense and
+        unmapped
+
+        Fixed asset register
+        and depreciation
+
+        Voucher register with
+        approvals
+
+                                 Page 12 of 12
+

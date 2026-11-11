@@ -7,10 +7,10 @@
 export const DATA_MODE = "mock";
 
 /** localStorage key of the mock database (one versioned key). */
-export const STORE_KEY = "avivpms.v1";
+export const STORE_KEY = "zenopms.v1";
 
 /** Bump when the seed / data shape changes; store.migrate() upgrades older data. */
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 /** Simulated network delay for mock services, in milliseconds (min, max). */
 export const MOCK_DELAY = Object.freeze({ min: 150, max: 400 });

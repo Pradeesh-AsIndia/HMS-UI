@@ -4,4 +4,4 @@ import { currentUser } from "../core/auth.js";
 import { screenUrl } from "../core/screens.js";
 
 const s = currentUser();
-location.replace(s ? (s.roleId === "role-admin" ? screenUrl("RSS-01") : screenUrl("RS-01")) : "/common/cm-01-login/");
+location.replace(s ? screenUrl("CM-06") : "/common/cm-01-login/");

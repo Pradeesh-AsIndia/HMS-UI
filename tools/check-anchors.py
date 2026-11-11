@@ -20,7 +20,7 @@ for m in mods:
     for a,h in re.findall(r'\b(href|formaction|action)="([^"]*#[^"]+)"',s):
         if 'sprite.svg' in h: continue
         p,_,f=h.partition('#')
-        p=p or url
+        p=p.split('?')[0] or url
         if not p.startswith('/'): continue
         i=ids(p)
         if i is None or f not in i:

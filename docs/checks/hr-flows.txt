@@ -1,0 +1,20 @@
+# HR – HR & Payroll workflows (Part F) – python tools/flow-check.py docs/checks/hr-flows.txt
+F1a Monthly payroll – regularise: /hr-and-payroll/hr-01-hr-dashboard/ -> /hr-and-payroll/hr-06-attendance/ -> #hr-p03 -> /hr-and-payroll/hr-06-attendance/#reg-sent
+F1b Monthly payroll – overtime: /hr-and-payroll/hr-06-attendance/ -> #hr-p04 -> #ot-ok-0176 -> #ot-no-0177
+F1c Monthly payroll – import and lock: /hr-and-payroll/hr-06-attendance/ -> #hr-x01 -> #imported -> #hr-lock -> /hr-and-payroll/hr-06-attendance/#locked
+F1d Monthly payroll – calculate: /hr-and-payroll/hr-01-hr-dashboard/ -> /hr-and-payroll/hr-09-payroll-run/ -> #hr-x02 -> /hr-and-payroll/hr-09-payroll-run/#calculated
+F1e Monthly payroll – payslips: /hr-and-payroll/hr-09-payroll-run/ -> /hr-and-payroll/hr-o01-payslip/ -> #exported
+F1f Monthly payroll – bank file: /hr-and-payroll/hr-09-payroll-run/ -> /hr-and-payroll/hr-o02-bank-salary-file/ -> #exported
+F1g Monthly payroll – statutory files: /hr-and-payroll/hr-09-payroll-run/ -> /hr-and-payroll/hr-10-statutory/ -> #exp-ecr -> /hr-and-payroll/hr-o04-statutory-files/ -> #exported
+F1h Monthly payroll – TDS to TX: /hr-and-payroll/hr-10-statutory/ -> #sent
+F2a Joining: /hr-and-payroll/hr-02-employees/ -> /hr-and-payroll/hr-04-joining-and-exit/#joining -> /hr-and-payroll/hr-04-joining-and-exit/#joined
+F2b Exit: /hr-and-payroll/hr-02-employees/ -> /hr-and-payroll/hr-03-employee-profile/emp-3013.html -> /hr-and-payroll/hr-04-joining-and-exit/#exit -> /hr-and-payroll/hr-04-joining-and-exit/#exited
+F2c Letters: /hr-and-payroll/hr-04-joining-and-exit/ -> /hr-and-payroll/hr-o03-letters/ -> #relieving -> #exported
+F3a Leave – apply: /hr-and-payroll/hr-11-employee-self-service/ -> /hr-and-payroll/hr-11-employee-self-service/#applied
+F3b Leave – approve: /hr-and-payroll/hr-01-hr-dashboard/ -> /hr-and-payroll/hr-07-leave/ -> #lv-ok-0421 -> #lv-no-0422
+F3c Leave – roster: /hr-and-payroll/hr-07-leave/ -> /hr-and-payroll/hr-05-duty-roster/ -> /hr-and-payroll/hr-05-duty-roster/#published
+P1 Profile – salary revision: /hr-and-payroll/hr-02-employees/ -> /hr-and-payroll/hr-03-employee-profile/emp-2008.html -> #hr-p01 -> /hr-and-payroll/hr-03-employee-profile/emp-2008.html#revision-sent
+P2 Profile – job change: /hr-and-payroll/hr-03-employee-profile/emp-2008.html -> #hr-p02 -> /hr-and-payroll/hr-03-employee-profile/emp-2008.html#job-sent
+A1 Advances: /hr-and-payroll/hr-01-hr-dashboard/ -> /hr-and-payroll/hr-08-advances-and-loans/ -> #ad-ok-0048 -> /hr-and-payroll/hr-08-advances-and-loans/#requested
+R1 Reports: /hr-and-payroll/hr-12-hr-reports/ -> /hr-and-payroll/hr-r05-payroll-register/ -> #exported
+R2 Reports: /hr-and-payroll/hr-12-hr-reports/ -> /hr-and-payroll/hr-r09-document-expiry/ -> #exported

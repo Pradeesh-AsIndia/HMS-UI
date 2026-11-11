@@ -42,7 +42,7 @@
   border-radius: 14px;
   background: var(--em-900);
   color: #fff;
-  box-shadow: 0 18px 40px -16px rgb(6 28 22 / 0.7);
+  box-shadow: 0 18px 40px -16px rgb(var(--em-950-rgb, 6 28 22) / 0.7);
 }
 
 .tdw:has(.rt__sel:checked) .td-bulk {
@@ -54,8 +54,20 @@
   color: var(--ink-2);
   font-size: 13px;
 }
-.tdw:has(#td-t:checked) .hv__v[for="td-t"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.tdw:has(#td-y:checked) .hv__v[for="td-y"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.tdw:has(#td-t:checked) .hv__v[for="td-t"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.tdw:has(#td-y:checked) .hv__v[for="td-y"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .tdw:has(#td-t:checked) .td.is-y, .tdw:has(#td-y:checked) .td.is-t { display: none; }
 body:has(#tdone-111:target) #td-t-111 > td { background: var(--ok-bg); }
 body:has(#tdone-111:target) #td-t-111 .gs-now { display: flex; }

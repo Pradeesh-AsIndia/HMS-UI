@@ -1,0 +1,545 @@
+HOTEL PMS / HMS
+
+Owner App & Multi-property Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Owner App & Multi-property Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   OWS (setup for OW)
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                          Owner App & Multi-property Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Owner user . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up owner access . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    OWS-01 Property Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    OWS-02 Owner & Group Users . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    OWS-03 Owner Approvals & Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    OWS-04 App Content & Branding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    OWS-05 Sharing & Consolidation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 14
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 14
+
+                                                                                         Page 2 of 14
+                                                           Owner App & Multi-property Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Owner App & Multi-property Setup module: property groups (brands,
+regions, owners), owner and group users with property access, owner approval limits, owner alerts, KPI
+tiles shown in the app, consolidation rules, data sharing between properties (guest profiles, companies,
+rates overview), and app branding.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+
+ In scope (Owner App & Multi-property Setup)               Property creation (Super Admin - Property
+ Property groups and hierarchy                             Administration)
+
+ Owner and group users and their property access
+ Owner-level approval types and limits (registered in DA)
+ Owner alerts and summary time
+ Owner app KPI tiles and pack visibility
+ Consolidation rules (currency, calendar, inclusion)
+ Data sharing between properties (profiles, companies,
+ blacklists)
+ App branding
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     OWS-nn main screens; OWS-nn-n sub-screens (tabs, steps, panels); OWS-Pnn pop-up windows;
+                OWS-Xnn background (off-screen) processes; OWS-Rnn reports; OWS-Onn outputs (prints,
+                PDFs, messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                  Typical person                       Main use of the module
+                                                           All settings
+Group Head / Owner's  Group
+representative                                             Users, branding
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+                                             Page 3 of 14
+                                               Owner App & Multi-property Setup - Functional Specification
+
+Module                  What is shared
+                        Uses all settings.
+Owner App &
+Multi-property (OW)     Properties and users.
+                        Owner approval types.
+Super Admin
+
+Dashboards & Approvals
+Setup (DAS)
+
+                        Page 4 of 14
+                                           Owner App & Multi-property Setup - Functional Specification
+
+2. Screen Inventory
+
+The Owner App & Multi-property Setup has 5 main screens, 0 sub-screens, 0 pop-up windows, 1
+background processes and 0 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen               Type          Purpose                         Opened from
+OWS-01                       Setup list    Groups of properties.           Menu
+OWS-02  Property Groups      Setup list    Owner access.                   Menu
+OWS-03                       Setup list    Owner-level limits and alerts.  Menu
+        Owner & Group Users
+OWS-04                       Setup list    What the owner app shows.       Menu
+        Owner Approvals &
+OWS-05  Alerts               Setup list    Cross-property data rules.      Menu
+
+        App Content &
+        Branding
+
+        Sharing &
+        Consolidation
+
+2.1 Background (off-screen) processes
+
+Code    Process              Runs when     What it does
+
+OWS-X01 Setup audit logger   Every change  Old and new values
+
+                                           Page 5 of 14
+                                                                                                          Owner App & Multi-property Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Owner App & Multi-property Setup connect. The
+sidebar menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with
+each screen in section 5. Every button and its target is listed in each screen's action-flow table in
+section 5.
+
+                    Figure 1. Owner App & Multi-property Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Groups              OWS-01  Property groups
+
+Owner Users         OWS-02  Owners and access
+
+Approvals & Alerts  OWS-03  Owner limits and alerts
+
+App Content         OWS-04  Tiles, pack, branding
+
+Sharing &           OWS-05  Shared data and consolidation
+Consolidation
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 14
+                            Owner App & Multi-property Setup - Functional Specification
+
+4. Workflows
+
+4.1 Owner user
+
+                            Figure 2. Owner user
+
+Status     Meaning                                Set by  Can move to
+Active     Can use the app                        Admin   Suspended
+Suspended  Blocked                                Admin   Active
+
+4.2 Setting up owner access
+
+1. Properties are grouped (OWS-01); owner and group users get access (OWS-02).
+2. Owner approval limits and alerts are agreed (OWS-03); app content set (OWS-04); sharing and
+
+     consolidation decided (OWS-05).
+3. The owner installs the app and registers the phone.
+
+Screen path: OWS-01  OWS-02  OWS-03  OWS-04  OWS-05
+
+                            Page 7 of 14
+                                                         Owner App & Multi-property Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+OWS-01 Property Groups
+
+Type             Setup list
+Purpose          Groups of properties.
+Used by          Group Head, Administrator
+Opened from      Menu: Groups
+
+Field                Type         Req  Rules / validation                Default / source
+Group                             .    e.g. Owner group, Region, Brand   --
+Properties           Text         M    From Super Admin properties       --
+Parent group         Multi-selec  M    Hierarchy                         --
+                     t
+                     Lookup       O
+
+Buttons and options (action flow)
+
+Button / option      What happens                                        Goes to
+                                                                         --
+Add                  Adds a row                                          --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Group; Properties; Parent group
+
+Sends to         --
+
+OWS-02 Owner & Group Users
+
+Type             Setup list
+Purpose          Owner access.
+Used by          Administrator
+Opened from      Menu: Owner Users
+
+Field                Type         Req  Rules / validation                Default / source
+                                  .                                      --
+User                 Lookup       M    Super Admin user                  --
+Role                 Dropdown     M    Owner, Group Head, Group Finance  --
+Properties / groups  Multi-selec  M    --
+                     t                                                   --
+Device               Display      A    Registered phone
+                                                                              Goes to
+Buttons and options (action flow)                                             --
+                                                                              --
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+                                            Page 8 of 14
+                                                         Owner App & Multi-property Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Device
+
+Writes           Saves: User; Role; Properties / groups
+
+Sends to         --
+
+OWS-03 Owner Approvals & Alerts
+
+Type             Setup list
+Purpose          Owner-level limits and alerts.
+Used by          Group Head
+Opened from      Menu: Approvals & Alerts
+
+Field                Type         Req  Rules / validation                          Default / source
+                                  .                                                --
+Approval types to    Grid         M    Type × amount above which it goes to the    --
+owner                                  owner after GM                              08:00
+                     Grid         M    Alert rule, threshold, channel
+Owner alerts         Time         M    --                                               Goes to
+                                                                                        --
+Daily summary time                                                                      --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Approval types to owner; Owner alerts; Daily summary time
+
+Sends to         --
+
+OWS-04 App Content & Branding
+
+Type             Setup list
+Purpose          What the owner app shows.
+Used by          Group Head, Administrator
+Opened from      Menu: App Content
+
+Field                Type         Req  Rules / validation                          Default / source
+KPI tiles                         .    --
+                     Multi-selec                                                   Occupancy, ADR,
+                     t + order    M                                                RevPAR, revenue,
+                                                                                   collections,
+Pack visibility      Multi-selec M     MIS pack, budget, audit reports, documents  outstanding, cash
+Branding             t                 Logo, colours (light)                       All
+
+                     File /       O                                                --
+
+                     colour                                                             Goes to
+                                                                                        --
+Buttons and options (action flow)                                                       --
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+                                                 Page 9 of 14
+                                                              Owner App & Multi-property Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: KPI tiles; Pack visibility; Branding
+
+Sends to         --
+
+OWS-05 Sharing & Consolidation
+
+Type             Setup list
+Purpose          Cross-property data rules.
+Used by          Group Head
+Opened from      Menu: Sharing & Consolidation
+
+Field                 Type        Req  Rules / validation                       Default / source
+                      Toggle      .                                             Off
+Share guest profiles  Toggle      O    Across properties in the group (privacy  Off
+                                       notice required)                         Off
+Share company                     O    --                                       INR
+accounts / contracts                                                            All
+Share blacklist       Toggle      O    --
+Consolidation
+currency              Dropdown M       --
+Include properties
+                      Multi-selec M    In group totals
+                      t
+
+Buttons and options (action flow)
+
+Button / option       What happens                                              Goes to
+                                                                                --
+Add                   Adds a row                                                --
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Share guest profiles; Share company accounts / contracts; Share blacklist; Consolidation
+                 currency; Include properties
+
+Sends to         --
+
+                                                Page 10 of 14
+                                                                                                          Owner App & Multi-property Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                Figure 3. Owner App & Multi-property Setup data flow with other modules
+
+From            To                Data passed                                            When
+Super Admin                       Properties, users                                      On change
+                Owner App &
+Owner App &     Multi-property    Access, limits, alerts, sharing                        On save
+Multi-property  Setup
+Setup
+                Owner App &
+                Multi-property /
+                Dashboards &
+                Approvals
+
+Event           Data written                                       Who uses it
+Access changed  User access                                        OW
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+PropertyGroup / OwnerAccess / OwnerLimit / SharingSetting
+
+Owner masters.
+
+Field           Type              Notes
+
+PropertyGroup   record            name, properties, parent
+
+OwnerAccess     record            user_id, role, scope
+
+SharingSetting  record            profiles, companies, blacklist, currency, include
+
+                                  Page 11 of 14
+                   Owner App & Multi-property Setup - Functional Specification
+
+7. Business Rules
+
+No.      Rule
+BR-01    Sharing guest profiles needs a privacy notice and consent text in guest documents.
+
+8. Notifications and Messages
+
+Trigger            Who is notified                                                           Channel
+--                 --                                                                        --
+
+                   Page 12 of 14
+                                                      Owner App & Multi-property Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                Group Head                      Admin
+Groups
+Owner users                                                                        
+Limits and alerts                                  R                               
+Content and branding                                                               R
+Sharing                                                                            
+                                                                                   R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                      Page 13 of 14
+                                            Owner App & Multi-property Setup - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Owner users; owner approval limits; sharing between properties.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                 Where it comes from    How it is covered here
+                     Presentation slide 15  OWS
+Owner app and group
+view
+
+                     Page 14 of 14
+

@@ -1,0 +1,871 @@
+HOTEL PMS / HMS
+
+Tax & Compliance Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Tax & Compliance Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   TX
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                       Tax & Compliance Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Return period . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Monthly GST . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.3 TDS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TX-01 Tax Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TX-02 GST Outward Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    TX-03 GST Inward Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    TX-04 GSTR-1 & GSTR-3B Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    TX-05 ITC Reconciliation (GSTR-2B) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    TX-06 E-invoice Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    TX-07 TDS Deducted, Challans & Returns . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    TX-08 TDS Receivable (26AS / AIS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    TX-09 Tax Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+                                                                                         Page 2 of 18
+                                                                                                                       Tax & Compliance Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                              Tax & Compliance Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Tax & Compliance module: GST sales and purchase registers from all
+modules, GSTR-1 and GSTR-3B preparation data, input tax credit (ITC) reconciliation with GSTR-2B,
+e-invoice (IRN / QR) status and exceptions, credit / debit note registers, reverse charge, HSN / SAC
+summary, TDS deducted register and challans, TDS return data (24Q / 26Q), TDS receivable (26AS / AIS
+reconciliation), TCS where applicable, and the compliance calendar.
+
+Tax rates, HSN / SAC, GST registration, TDS sections and rules come from Tax Setup (TXS). The module
+prepares data and files for the hotel's tax practitioner or the GST / TDS portals; it does not replace
+professional advice.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                          Out of scope (other modules, interfaces only)
+                                                              Direct filing on government portals (export files are
+ In scope (Tax & Compliance Module)                           prepared for upload by the practitioner)
+ Tax dashboard and compliance calendar (due dates for         Income tax computation of the company
+ GSTR-1, GSTR-3B, TDS payments and returns, e-invoice)
+                                                              Payroll TDS calculation (HR & Payroll - feeds 24Q data)
+ GST outward register (B2B, B2C large / small, credit /
+ debit notes, advances and adjustments, exports / SEZ)
+
+ GST inward register with ITC eligibility, blocked credits,
+ RCM
+
+ GSTR-1 preparation data and JSON / Excel export
+
+ GSTR-3B summary
+
+ ITC reconciliation with GSTR-2B (import), mismatch
+ follow-up with vendors
+
+ E-invoice register: IRN status, failed, cancelled within 24
+ hours
+
+ HSN / SAC summary
+
+ TDS deducted register, challan (ITNS 281) entry, 24Q /
+ 26Q data export, Form 16A generation data
+
+ TDS receivable register and 26AS / AIS reconciliation
+
+ Tax audit / reports for the practitioner
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    TX-nn main screens; TX-nn-n sub-screens (tabs, steps, panels); TX-Pnn pop-up windows; TX-Xnn
+               background (off-screen) processes; TX-Rnn reports; TX-Onn outputs (prints, PDFs, messages).
+               Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                        Page 4 of 18
+                                                            Tax & Compliance Module - Functional Specification
+
+Item               Meaning
+Shared screens
+                   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                   profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                   specified.
+
+1.4 Users and roles
+
+Role                     Typical person       Main use of the module
+                                              Registers, reconciliation, exports, challans
+Tax Accountant           Accounts             Review and sign-off
+                                              Read and export access
+Financial Controller     Finance head
+
+Tax Practitioner / CA    External
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Front Desk (FD)          Room invoices, credit notes, advances, e-invoices (FD-16, FD-X03, FD-X22).
+
+Restaurant POS /         Outlet and banquet invoices.
+Banquets / Laundry /
+Minibar
+
+Receivables, Payables &  Purchase bills, ITC, RCM, TDS deducted and receivable.
+Banking (FN)
+
+HR & Payroll (HR)        Salary TDS for 24Q.
+
+General Ledger (AC)      GST and TDS ledgers reconciled with registers.
+
+Tax Setup (TXS)          Rates, HSN / SAC, registrations, sections, rules.
+
+                                              Page 5 of 18
+                                                         Tax & Compliance Module - Functional Specification
+
+2. Screen Inventory
+
+The Tax & Compliance Module has 9 main screens, 0 sub-screens, 0 pop-up windows, 4 background
+processes and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type         Purpose                                       Opened from
+TX-01   Tax Dashboard         Dashboar     Tax position and due dates.                   Menu
+TX-02                         d                                                          TX-01
+TX-03   GST Outward Register  Report /     All outward supplies with tax from every      Menu
+TX-04                         List         module.                                       Menu
+TX-05   GST Inward Register   Report /     Purchase bills with GST and ITC eligibility.  Menu
+TX-06                         List                                                       Menu
+TX-07   GSTR-1 & GSTR-3B      Form         Prepare return data for the month.            Menu
+TX-08   Data                                                                             TX-01
+TX-09   ITC Reconciliation    Form         Match purchase register with GSTR-2B.         Menu
+        (GSTR-2B)
+        E-invoice Register    List         IRN status of e-invoices from all modules.
+        TDS Deducted,         Form         TDS deducted from vendors and staff;
+        Challans & Returns                 challans; quarterly return data.
+        TDS Receivable (26AS  Form         TDS deducted by customers on payments
+        / AIS)                             to the hotel.
+        Tax Reports           Report       Tax reports.
+                              library
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when               What it does
+TX-X01  Tax register builder
+                              Every invoice / bill /  Adds lines to outward and inward registers with GST
+                              note                    break-up
+
+TX-X02  GSTIN validator       Customer / vendor save Checks format and (optionally) live status
+                              and invoice
+
+TX-X03  Due date reminder     Daily                   Reminds of GST and TDS due dates
+
+TX-X04  Period tax lock       Return marked filed     Prevents changes to invoices of the filed period
+                                                      (amendments through notes)
+
+2.2 Outputs and reports
+
+Code    Name                  Content                    Format / filters
+TX-O01  GSTR-1 JSON / Excel   Return data                File
+                                                         File
+TX-O02  26Q / 24Q return data Return utility file        Email / PDF
+                                                         Report: Month
+TX-O03  ITC mismatch letter   To vendor
+                                                         Report: Month
+TX-R01  GST outward summary --                           Report: Month
+        by rate and SAC                                  Report: Period
+                                                         Report: Quarter
+TX-R02  GST inward and ITC    --
+                                                         Report: Year
+TX-R03  HSN / SAC summary     --
+                                                         Report: Month
+TX-R04  E-invoice exceptions  --
+
+TX-R05  TDS deducted and      --
+
+        deposited
+
+TX-R06  TDS receivable        --
+
+        reconciliation
+
+TX-R07  GST ledger vs register --
+        reconciliation
+
+                                           Page 6 of 18
+                                                                                                                       Tax & Compliance Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Tax & Compliance Module connect. The sidebar menu
+is on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                           Figure 1. Tax & Compliance Module screen flow
+
+3.1 Main menu of the module
+
+Menu item           Screen  Sub-items
+
+Dashboard           TX-01   Due dates, liabilities, exceptions
+
+GST Sales           TX-02   Outward register
+
+GST Purchases       TX-03   Inward register and ITC
+
+GSTR-1 / 3B         TX-04   Return data
+
+ITC Reconciliation  TX-05   GSTR-2B match
+
+E-invoices          TX-06   IRN register
+
+TDS                 TX-07   TDS deducted, challans, returns
+
+TDS Receivable      TX-08   26AS / AIS reconciliation
+
+Reports             TX-09   Tax reports
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 18
+                                                         Tax & Compliance Module - Functional Specification
+
+4. Workflows
+
+4.1 Return period
+
+                                Figure 2. Return period
+
+Status    Meaning                                        Set by          Can move to
+Draft     Data collecting                                System          Reviewed
+Reviewed  Checked by FC                                  FC              Exported
+Exported  File prepared                                  Tax Accountant  Filed
+Filed     ARN recorded; locked                           Tax Accountant  --
+
+4.2 Monthly GST
+
+                                                                                Figure 3. Monthly GST
+
+1. All invoices, notes and bills of the month build the registers automatically (TX-X01).
+2. Exceptions are cleared: failed e-invoices, invalid GSTINs, wrong place of supply.
+3. GSTR-2B is imported and ITC reconciled (TX-05).
+4. GSTR-1 and 3B data are reviewed by the FC and exported (TX-04); after filing the ARN is recorded and
+
+     the period locked.
+
+Screen path: TX-02  TX-06  TX-05  TX-04  TX-X04
+
+4.3 TDS
+
+1. TDS is deducted at bill passing (FN-05) and payroll (HR); the register builds in TX-07.
+2. Challans are paid by the 7th and entered; quarterly return data are exported; Form 16A data
+
+     generated.
+3. TDS deducted by customers is reconciled with 26AS / AIS (TX-08).
+
+Screen path: FN-05 / HR  TX-07  TX-08
+
+                                Page 8 of 18
+                                                                      Tax & Compliance Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+TX-01 Tax Dashboard
+
+Type               Dashboard
+Purpose            Tax position and due dates.
+Used by            Tax Accountant, Financial Controller
+Opened from        Menu: Dashboard
+Leads to           TX-02, TX-08
+
+Item                  What it shows / does
+Calendar
+                      GSTR-1 (11th), GSTR-3B (20th), TDS payment (7th), TDS returns (quarterly), e-invoice
+Liability this month  IRN within the time limit; days left
+Exceptions
+                      Output GST by rate, ITC available, net payable
+
+                      E-invoices failed, invoices without GSTIN validation, ITC mismatches, TDS not
+                      deposited
+
+Buttons and options (action flow)
+
+                   TX-01 Tax Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                                 Goes to
+Tile click            Opens TX-02 to TX-08 filtered                                                TX-02, TX-08
+
+Data flow of this screen
+
+Reads              Shows: Calendar; Liability this month; Exceptions
+
+Writes             Nothing (view only)
+
+Sends to           TX-02, TX-08
+
+TX-02 GST Outward Register
+
+Type               Report / List
+Purpose            All outward supplies with tax from every module.
+Used by            Tax Accountant
+Opened from        Menu: GST Sales; TX-01
+Leads to           FD-16, RT-05, BQ-08
+
+Field                 Type       Req    Rules / validation                    Default / source
+                      Filters    .                                            Month
+Period / module /                       B2B, B2C, credit notes, debit notes,
+type                             M      advances, exempt / nil
+
+                                        Page 9 of 18
+                                                               Tax & Compliance Module - Functional Specification
+
+Field            Type     Req              Rules / validation                            Default / source
+Lines            Display  .                                                              --
+Validation       Display  A                Invoice no., date, customer, GSTIN, place of  --
+                                           supply, HSN / SAC, taxable, rate, CGST,
+                          A                SGST, IGST, cess, IRN
+                                           GSTIN format / status, place of supply, rate
+                                           vs SAC rules
+
+Buttons and options (action flow)
+
+                 TX-02 GST Outward Register: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                            Goes to
+Open source      Opens the source invoice (FD-16, RT-05, BQ-08)
+                                                                                         FD-16, RT-05,
+Export           Excel                                                                   BQ-08
+
+                                                                                         --
+
+Data flow of this screen
+
+Reads            Shows: Lines; Validation
+
+Writes           Nothing (view only)
+
+Sends to         FD-16, RT-05, BQ-08
+
+TX-03 GST Inward Register
+
+Type             Report / List
+Purpose          Purchase bills with GST and ITC eligibility.
+Used by          Tax Accountant
+Opened from      Menu: GST Purchases
+
+Field            Type     Req              Rules / validation                            Default / source
+Lines            Display  .                                                              --
+                                           Vendor, GSTIN, invoice, date, taxable, tax,
+                          A                ITC eligible / blocked (sec. 17(5)), RCM,          Goes to
+                                           claimed month                                      --
+                                                                                              --
+Buttons and options (action flow)
+
+Button / option  What happens
+
+Change ITC flag  With reason (FC)
+
+Export           Excel
+
+                                           Page 10 of 18
+                                                               Tax & Compliance Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+TX-04 GSTR-1 & GSTR-3B Data
+
+Type             Form
+Purpose          Prepare return data for the month.
+Used by          Tax Accountant, Financial Controller
+Opened from      Menu: GSTR-1 / 3B
+
+Field                Type       Req   Rules / validation                          Default / source
+Period               Dropdown   .                                                 Last month
+GSTR-1 tables        Display    M     --                                          --
+                                A     B2B (4A), B2CL (5), B2CS (7), CDNR / CDNUR
+GSTR-3B summary      Display          (9B), advances (11A / 11B), HSN summary     --
+Status               Dropdown   A     (12), documents issued (13)                 Draft
+                                      3.1 outward and RCM, 4 ITC available /
+                                M     reversed, 5 exempt, 6 payment
+                                      Draft, Reviewed, Exported, Filed (ARN
+                                      entered)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                 Goes to
+                                                                                  --
+Export JSON / Excel Creates the GSTN offline-tool format file                     --
+
+Mark filed           Records ARN and filing date; locks the period's tax data
+
+Data flow of this screen
+
+Reads            Shows: GSTR-1 tables; GSTR-3B summary
+
+Writes           Saves: Status
+
+Sends to         --
+
+TX-05 ITC Reconciliation (GSTR-2B)
+
+Type             Form
+Purpose          Match purchase register with GSTR-2B.
+Used by          Tax Accountant
+Opened from      Menu: ITC Reconciliation
+
+Field                Type       Req   Rules / validation                          Default / source
+Import GSTR-2B       File       .                                                 --
+Results              Display    M     JSON / Excel from the portal                --
+Action               Dropdown   A     Matched, In books not in 2B, In 2B not in   --
+                                      books, Amount / date mismatch
+                                C     Follow up vendor, Defer ITC, Book missing        Goes to
+                                      bill, Ignore (not ours)                          --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Auto-match           Matches by GSTIN, invoice no., date, amount
+
+                                      Page 11 of 18
+                                                               Tax & Compliance Module - Functional Specification
+
+Button / option         What happens                                                                  Goes to
+Email vendor            Sends mismatch list to the vendor                                             --
+
+Data flow of this screen
+
+Reads            Shows: Results
+
+Writes           Saves: Import GSTR-2B; Action
+
+Sends to         --
+
+TX-06 E-invoice Register
+
+Type             List
+Purpose          IRN status of e-invoices from all modules.
+Used by          Tax Accountant, Front Office Manager
+Opened from      Menu: E-invoices
+Leads to         FD-X22, FD-P59
+
+Field                   Type     Req  Rules / validation                 Default / source
+                                 .    --                                 --
+Invoice / module /      Display
+IRN / ack no. / date /           A
+status (generated,
+failed, cancelled) /
+error
+
+Buttons and options (action flow)
+
+                 TX-06 E-invoice Register: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                  Goes to
+Retry                   Re-sends failed invoices to the IRP (FD-X22)                                  FD-X22
+Cancel IRN              Within the IRP time limit, with reason (FD-P59)                               FD-P59
+
+Data flow of this screen
+
+Reads            Shows: Invoice / module / IRN / ack no. / date / status (generated, failed, cancelled) / error
+
+Writes           Nothing (view only)
+
+Sends to         FD-X22, FD-P59
+
+                                                Page 12 of 18
+                                                                      Tax & Compliance Module - Functional Specification
+
+TX-07 TDS Deducted, Challans & Returns
+
+Type               Form
+
+Purpose            TDS deducted from vendors and staff; challans; quarterly return data.
+
+Used by            Tax Accountant
+
+Opened from        Menu: TDS
+
+Deducted                 Type      Req  Rules / validation                                Default / source
+                         Display   .                                                      --
+ Field                                  Deductee, PAN, section, payment / credit
+                                   A    date, amount, rate, TDS, higher-rate flag (no
+ Lines                                  PAN)
+
+Challans                 Type      Req  Rules / validation                                Default / source
+                         Form      .                                                      --
+ Field                   Display   M    Period, section, amount, BSR code, challan        --
+ Challan                                serial, date, CIN
+ Allocation                        A    Deductions covered by the challan
+
+Returns                  Type      Req  Rules / validation                                Default / source
+                                   .
+ Field                   Dropdown       26Q (non-salary), 24Q (salary, from HR)           --
+                         Display   M    File for the return preparation utility; Form     --
+ Quarter / form                         16A data
+ Export                            A
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                     Goes to
+                                                                                          --
+Add challan              Records challan and allocates deductions                         --
+
+Export return data       Creates the file for the practitioner / RPU
+
+Data flow of this screen
+
+Reads              Shows: Lines; Allocation; Export
+
+Writes             Saves: Challan; Quarter / form
+
+Sends to           --
+
+TX-08 TDS Receivable (26AS / AIS)
+
+Type               Form
+Purpose            TDS deducted by customers on payments to the hotel.
+Used by            Tax Accountant
+Opened from        Menu: TDS Receivable; TX-01
+
+Field                    Type      Req  Rules / validation                                Default / source
+                                   .
+Import 26AS / AIS        File           --                                                --
+Match                    Display   M    Receipts with TDS (FN-04) vs 26AS entries;        --
+                                        missing / mismatched
+                                   A
+
+                                                     Page 13 of 18
+                                                          Tax & Compliance Module - Functional Specification
+
+Buttons and options (action flow)
+
+             TX-08 TDS Receivable (26AS / AIS): opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                      Goes to
+Follow up customer   Sends a request for TDS certificate / correction  --
+
+Data flow of this screen
+
+Reads            Shows: Match
+
+Writes           Saves: Import 26AS / AIS
+
+Sends to         --
+
+TX-09 Tax Reports
+
+Type             Report library
+Purpose          Tax reports.
+Used by          Tax Accountant, FC, Practitioner
+Opened from      Menu: Reports
+
+Item                 What it shows / does
+Reports              TX-R01 to TX-R07
+
+Buttons and options (action flow)
+
+Button / option      What happens                                      Goes to
+                                                                       --
+Run                  Shows the report
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                           Page 14 of 18
+                                                  Tax & Compliance Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 4. Tax & Compliance Module data flow with other modules
+
+From             To                Data passed                                     When
+                 Tax & Compliance  Invoices, notes, e-invoice status               On issue
+Front Desk /
+Outlets /        Tax & Compliance Bills, ITC, RCM, TDS deducted / receivable       On save
+Banquets
+                 Tax & Compliance  Salary TDS                                      Monthly
+Receivables,     Tax & Compliance  Rates, SAC / HSN, registrations, sections       On change
+Payables &       Practitioner /    Return files                                    Monthly / quarterly
+Banking          portals                                                           Monthly
+                 General Ledger    Reconciliation
+HR & Payroll
+
+Tax Setup
+
+Tax &
+Compliance
+
+Tax &
+Compliance
+
+Event            Data written                                         Who uses it
+Return filed     ARN, lock                                            All modules
+Challan entered  Challan                                              TDS returns
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+TaxLine / ReturnPeriod / ITCMatch / TDSDeduction / Challan / TDSReceivable
+
+Tax records.
+
+Field            Type              Notes
+
+TaxLine          record            doc_type, doc_id, gstin, pos, sac_hsn, taxable, rate, cgst, sgst, igst,
+                                   cess, irn, direction
+
+ReturnPeriod     record            form, period, status, arn, filed_at
+
+ITCMatch         record            bill_id, gstr2b_ref, result, action
+
+TDSDeduction     record            deductee, pan, section, date, amount, rate, tds, challan_id
+
+Challan          record            period, section, amount, bsr, serial, date
+
+TDSReceivable    record            customer, receipt_id, amount, as26_ref, status
+
+                                   Page 15 of 18
+                                   Tax & Compliance Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Tax data come only from source documents; corrections after filing are made through credit / debit notes.
+BR-02  B2B invoices need a valid GSTIN; place of supply decides CGST + SGST or IGST.
+BR-03  E-invoices are generated when the hotel's turnover requires; cancellations only within the IRP time limit.
+BR-04  Blocked credits are not claimed as ITC (as configured in TXS).
+BR-05  TDS without PAN at the higher rate (sec. 206AA); lower-deduction certificates applied within limit and
+       validity.
+BR-06  Rates and rules are configured in TXS and should be confirmed by the hotel's tax practitioner.
+
+8. Notifications and Messages
+
+Trigger             Who is notified                 Channel
+Due date in 3 days  Tax Accountant, FC              In-app, email
+E-invoice failed    Tax Accountant, document owner  In-app
+ITC mismatch        Tax Accountant                  In-app
+
+                    Page 16 of 18
+                                                                  Tax & Compliance Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       Tax Acct.             Fin. Ctrl                    Practitioner
+Registers
+Return preparation / export                                                                       R
+Mark filed / lock                                                                                 
+ITC flags                                      --                                                 --
+Challans                                       L                                                  R
+                                                                                                  R
+
+10. Reports
+
+Code    Report               Content                                   Filters / format  Used by
+TX-R01                       --                                        Month             FC
+        GST outward
+TX-R02  summary by rate      --                                        Month             FC
+TX-R03  and SAC              --                                        Month             Practitioner
+TX-R04                       --                                        Period            Tax Accountant
+TX-R05  GST inward and       --                                        Quarter           FC
+TX-R06  ITC                  --                                        Year              FC
+TX-R07                       --                                        Month             FC
+        HSN / SAC
+        summary
+
+        E-invoice
+        exceptions
+
+        TDS deducted and
+        deposited
+
+        TDS receivable
+        reconciliation
+
+        GST ledger vs
+        register
+        reconciliation
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+Audit
+Usability     Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+Availability
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+              Every create, change, status change, approval, print and export is written to the audit log with
+              user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+              Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+              column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+              screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+              99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+              outages.
+
+                                                   Page 17 of 18
+                                                          Tax & Compliance Module - Functional Specification
+
+Area            Requirement
+Multi-property
+                One login can see several hotels by permission; masters can be shared across properties or kept
+Integrations    per property (setting).
+ready
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. GSTIN(s) and whether e-invoicing applies to the hotel's turnover.
+2. GST rates applied on rooms, restaurant and banquets (confirm with the tax practitioner; rates
+
+     changed from 22 September 2025).
+3. TDS sections commonly used and lower-deduction certificates.
+4. Who files returns (in-house or practitioner)?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from            How it is covered here
+                           Presentation slide 14 (TX      TX-02, TX-04, TX-06, TX-07, TXS
+GST registers and          module)
+returns data, e-invoicing                                 TX-02 / TX-03, TX-09, TX-07
+with IRN / QR, TDS         Presentation slide 14          TX-06
+register, HSN / SAC                                       TXS registration
+codes                      Front Desk FD-X22, FD-P59
+                           Reservation Setup GM approval
+Key screens: GST
+registers, GST / tax
+report, TDS register
+
+E-invoice connector and
+cancel IRN
+
+GSTIN of the hotel
+32AACCE1226H1Z9
+(Kerala)
+
+13.1 Research sources
+
+� GST Council / CBIC rate notifications (confirm current rates with practitioner) - https://cbic-gst.gov.in
+
+                           Page 18 of 18
+

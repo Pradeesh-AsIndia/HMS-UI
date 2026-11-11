@@ -1,4 +1,4 @@
-/* FD-14 Departures: the list uses the shared compact-list styles (.arl in css/aviv/aviv.css). */
+/* FD-14 Departures: the list uses the shared compact-list styles (.arl in css/zeno/zeno.css). */
 
 /* ── generated filter rules: each filter hides the rows that do not match (no script) ── */
 
@@ -50,163 +50,570 @@ main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="04"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="04"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="05"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="05"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="06"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="06"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="07"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="07"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="08"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="08"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="09"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="09"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="10"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="10"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="11"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="11"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="12"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="12"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="13"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="13"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="14"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="14"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="15"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="15"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="16"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="16"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="17"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="17"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="18"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="18"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="19"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="19"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="20"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="20"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119) {
   display: none;
 }
 
-main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="21"]:checked) .arl-t > tbody > :is(tr.dd-1022, tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120) {
+main:has(select[name="df-month"] option[value="11"]:checked):has(input[name="df"][value="21"]:checked) .arl-t > tbody > :is(tr.dd-1022,
+  tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="22"]:checked) .arl-t > tbody > :is(tr.dd-1023, tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="22"]:checked) .arl-t > tbody > :is(tr.dd-1023,
+  tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="23"]:checked) .arl-t > tbody > :is(tr.dd-1024, tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="23"]:checked) .arl-t > tbody > :is(tr.dd-1024,
+  tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="24"]:checked) .arl-t > tbody > :is(tr.dd-1025, tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="24"]:checked) .arl-t > tbody > :is(tr.dd-1025,
+  tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="25"]:checked) .arl-t > tbody > :is(tr.dd-1026, tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="25"]:checked) .arl-t > tbody > :is(tr.dd-1026,
+  tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="26"]:checked) .arl-t > tbody > :is(tr.dd-1027, tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="26"]:checked) .arl-t > tbody > :is(tr.dd-1027,
+  tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="27"]:checked) .arl-t > tbody > :is(tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="27"]:checked) .arl-t > tbody > :is(tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="28"]:checked) .arl-t > tbody > :is(tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="28"]:checked) .arl-t > tbody > :is(tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="29"]:checked) .arl-t > tbody > :is(tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="29"]:checked) .arl-t > tbody > :is(tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="30"]:checked) .arl-t > tbody > :is(tr.dd-1031, tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="30"]:checked) .arl-t > tbody > :is(tr.dd-1031,
+  tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="31"]:checked) .arl-t > tbody > :is(tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="10"]:checked):has(input[name="dt"][value="31"]:checked) .arl-t > tbody > :is(tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="01"]:checked) .arl-t > tbody > :is(tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="01"]:checked) .arl-t > tbody > :is(tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="02"]:checked) .arl-t > tbody > :is(tr.dd-1103, tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="02"]:checked) .arl-t > tbody > :is(tr.dd-1103,
+  tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="03"]:checked) .arl-t > tbody > :is(tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="03"]:checked) .arl-t > tbody > :is(tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="04"]:checked) .arl-t > tbody > :is(tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="04"]:checked) .arl-t > tbody > :is(tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="05"]:checked) .arl-t > tbody > :is(tr.dd-1106, tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="05"]:checked) .arl-t > tbody > :is(tr.dd-1106,
+  tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="06"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="06"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="07"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="07"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="08"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="08"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="09"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="09"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="10"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="10"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="11"]:checked) .arl-t > tbody > :is(tr.dd-1112, tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="11"]:checked) .arl-t > tbody > :is(tr.dd-1112,
+  tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 
-main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="12"]:checked) .arl-t > tbody > :is(tr.dd-1113, tr.dd-1114, tr.dd-1115, tr.dd-1117, tr.dd-1118, tr.dd-1119, tr.dd-1120, tr.dd-1121) {
+main:has(select[name="dt-month"] option[value="11"]:checked):has(input[name="dt"][value="12"]:checked) .arl-t > tbody > :is(tr.dd-1113,
+  tr.dd-1114,
+  tr.dd-1115,
+  tr.dd-1117,
+  tr.dd-1118,
+  tr.dd-1119,
+  tr.dd-1120,
+  tr.dd-1121) {
   display: none;
 }
 

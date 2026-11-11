@@ -3,7 +3,7 @@
 | Item | Result |
 |---|---|
 | Tracker rows (`docs/MB_BUILD_TRACKER.md`) | **34 / 34 Done** with evidence – 9 main screens, 4 tabs (MB-03-1…4), 6 pop-ups (MB-P01…P06), 5 background processes (static equivalents + System notes), 3 outputs, 7 reports |
-| Pages in `minibar/` | 19 folders (9 screens + 3 outputs + 7 reports), each `index.html` + its stylesheet; shared `css/aviv/minibar.css` (+ the housekeeping-family patterns of `laundry.css`) |
+| Pages in `minibar/` | 19 folders (9 screens + 3 outputs + 7 reports), each `index.html` + its stylesheet; shared `css/zeno/minibar.css` (+ the housekeeping-family patterns of `laundry.css`) |
 | JavaScript | 0 pages with `<script` (HTML + CSS only) |
 | Links | `python tools/check-links.py`: 338 pages, 0 broken; `python tools/check-anchors.py minibar housekeeping`: 0 missing `#ids` |
 | Workflows (Part F) | F1 … F4 + locks + reports – 14 / 14 click paths PASS (`docs/checks/mb-flows.txt`), see `docs/MB_FLOW_INDEX.md` |

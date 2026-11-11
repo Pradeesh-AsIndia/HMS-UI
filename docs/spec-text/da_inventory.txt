@@ -1,0 +1,343 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Dashboards & Approvals Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   DA
+Module group:  Management
+Application:   Hotel PMS web application
+                                                Screen Inventory & Flows · Dashboards & Approvals Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Dashboards & Approvals Module, with the screen flow, action flow, workflows and data
+flow between them. It is built from the Dashboards & Approvals Module Functional Specification and
+the GM approval document, and uses the same codes.
+
+Count at a glance        Main     Sub-scre      Pop-up   Off-screen                      Outputs &  Total
+                         screens  ens           windows  processes                       reports    19
+ Module
+                         9        0             0        5                               5
+ Dashboards & Approvals
+ Module (DA)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           DA-01
+Main screen      A full page opened from the menu or another screen. Has its own address   DA-01-1
+                 in the web app.                                                           DA-P01
+                                                                                           DA-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  DA-O01 / DA-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+DA               Dashboards & Approvals Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                  Page 2 of 10
+                                                                                                           Screen Inventory & Flows · Dashboards & Approvals Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Dashboards & Approvals Module reads from other modules, what it writes, and who uses it.
+
+From  To                    Data passed                                                  When
+                            Approval requests, alert events, KPI figures                 Live
+All modules                 Widgets, targets, alert rules, escalation, delegation rules  On change
+Dashboards & Approvals
+                            Decisions                                                    On decision
+Dashboards & Approvals      Dashboard and approvals for owner                            Live
+Setup  Dashboards &         Drill-down reports                                           On click
+Approvals
+
+Dashboards & Approvals
+ All modules
+
+Dashboards & Approvals
+ Owner App
+
+Analytics & Reports 
+Dashboards & Approvals
+
+Events and the data they write
+
+Event                Data written                    Who uses it
+                                                     Module, audit
+Request created /    Approval request, decision log
+decided / escalated                                  Recipients
+
+Alert raised /       Alert
+resolved
+
+                                   Page 3 of 10
+                                               Screen Inventory & Flows · Dashboards & Approvals Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who       What happens                  Data written     Next
+1     Module         User      Action above limit            Request          DA-X01
+2     DA-03 / DA-04  Approver  Decides                       Decision         Module
+3     DA-X02         System    Escalates                     Escalation       DA-03
+4     DA-02 / DA-05  GM        Reviews dashboard and alerts  Acknowledgement  DA-06
+                                                             s
+5     DA-X05         System    Daily briefing                Briefing         Email
+
+                               Page 4 of 10
+                                                                                                           Screen Inventory & Flows · Dashboards & Approvals Module
+SECTION 3
+
+Dashboards & Approvals Module - screen flow
+
+9 main screens · 0 sub-screens · 0 pop-up windows · 5 off-screen processes · 5 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Approval request
+
+Status     Meaning                           Set by     Can move to
+Waiting    In an approver's inbox            DA-X01
+                                                        Approved (level),
+Escalated  Time limit passed; moved up       DA-X02     Rejected, Sent back,
+Sent back  Returned to requester for change  Approver   Escalated
+
+Approved   Final level approved              Approver   Approved, Rejected
+Rejected   Declined                          Approver
+Cancelled  Withdrawn                         Requester  Waiting
+                                                        (resubmitted),
+                                                        Cancelled
+
+                                                        --
+
+                                                        --
+
+                                                        --
+
+           Page 5 of 10
+                                  Screen Inventory & Flows · Dashboards & Approvals Module
+
+Workflows               Screen path
+                        Module  DA-X01  DA-03  DA-04  DA-X02  Module
+ Workflow
+                        DA-X05  DA-02  DA-05  DA-03  DA-06
+ Approval request from
+ any module
+
+ Morning management
+ routine
+
+Approval request from any module
+
+                                  Page 6 of 10
+                                                  Screen Inventory & Flows · Dashboards & Approvals Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads                         Writes                        Sends to
+DA-01 My Dashboard  Shows: Widgets                Saves: Date / period          --
+DA-02 GM Dashboard  Shows: Today; Forward;        Nothing (view only)           DA-03, DA-05
+                    Yesterday / MTD; Collections
+DA-03 Approvals     today / MTD; Outstanding;     Nothing (view only)           DA-04
+Inbox               Cash position; Guest          Saves: Decision; Comment      DA-X01
+DA-04 Approval      requests and complaints;
+Detail              Housekeeping...               Nothing (view only)           --
+                    Shows: Request                Nothing (view only)           --
+DA-05 Alerts                                      Saves: Delegate to; From /    --
+DA-06 KPI           Shows: Request summary;       to; Scope; Notify requesters  --
+Scorecards          Context; Attachments;         Nothing (view only)
+DA-07 Delegation    History                                                     --
+                    Shows: Alert; Status          Nothing (view only)
+DA-08 Daily         Shows: KPIs; Target / actual
+Management          / variance / trend
+Briefing            --
+DA-09 Approval
+Reports             Shows: Content; Recipients /
+                    time
+
+                    Shows: Reports
+
+                    Page 7 of 10
+                                                        Screen Inventory & Flows · Dashboards & Approvals Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+DA-01 My Dashboard
+
+Button / option  What happens                                            Goes to
+                                                                         stays on screen
+Click widget     Opens the module screen or AN report behind it          stays on screen
+
+Personalise      Re-order / hide widgets (within role)
+
+DA-02 GM Dashboard
+
+Button / option  What happens                                            Goes to
+Click tile       Drill-down to the module or report                      stays on screen
+Approvals        Opens DA-03 Approvals Inbox                             DA-03 Approvals Inbox
+Alerts           Opens DA-05 Alerts                                      DA-05 Alerts
+
+DA-03 Approvals Inbox
+
+Button / option  What happens                                            Goes to
+Open             Opens DA-04 Approval Detail                             DA-04 Approval Detail
+Quick approve /  One tap on mobile for items marked quick-approvable in  stays on screen
+reject           DAS
+Bulk approve     Approve several similar items (permission)              stays on screen
+
+DA-04 Approval Detail
+
+Button / option  What happens                                            Goes to
+Submit decision                                                          DA-X01 Approval router
+                 Records decision; routes to next level or back to the
+Open document    module (DA-X01); requester notified                     stays on screen
+
+                 Opens the source screen in its module
+
+                               Page 8 of 10
+                                                     Screen Inventory & Flows · Dashboards & Approvals Module
+
+DA-05 Alerts
+
+Button / option   What happens                                          Goes to
+Acknowledge       Marks seen                                            stays on screen
+Assign follow-up  Assigns to a person with due time                     stays on screen
+Open source       Opens the module screen                               stays on screen
+
+DA-06 KPI Scorecards                                                    Goes to
+                                                                        stays on screen
+Button / option   What happens                                          stays on screen
+
+Comment           HOD adds explanation for misses                       Goes to
+                                                                        stays on screen
+Export            PDF / Excel
+                                                                        Goes to
+DA-07 Delegation  What happens                                          stays on screen
+                                                                        stays on screen
+ Button / option  Activates delegation; requests route to the delegate
+ Save             during the period                                     Goes to
+                                                                        stays on screen
+DA-08 Daily Management Briefing
+
+Button / option   What happens
+
+Send now          Sends the briefing
+
+Preview           Shows it
+
+DA-09 Approval Reports
+
+Button / option   What happens
+
+Run               Shows the report
+
+                                      Page 9 of 10
+                                                    Screen Inventory & Flows · Dashboards & Approvals Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code    Screen             Purpose                                   Opened from          Leads to
+                           Dashboard for the signed-in user's role,  Menu: My             --
+DA-01   My Dashboard       with widgets chosen in DAS.               Dashboard            DA-03, DA-05
+                                                                     Menu: GM             DA-04
+DA-02   GM Dashboard       Whole-hotel live view for the GM.         Dashboard            DA-X01
+                                                                     Menu: Approvals;     --
+DA-03   Approvals Inbox    Every request waiting for my decision,    DA-02                --
+                           from all modules.                         DA-03                --
+DA-04   Approval Detail                                                                   --
+                           Full details of one request and the       Menu: Alerts; DA-02  --
+DA-05   Alerts             decision.
+                                                                     Menu: Scorecards
+DA-06   KPI Scorecards     Exception alerts from all modules, with
+                           acknowledge and follow-up.                Menu: Delegation
+DA-07   Delegation
+                           Monthly KPI targets against actuals for   Menu: Briefing
+DA-08   Daily Management   each department.
+DA-09   Briefing                                                     Menu: Reports
+                           Delegate my approvals while I am
+        Approval Reports   away.
+
+                           The morning briefing sent to
+                           management.
+
+                           Approval analysis.
+
+Off-screen processes (5)
+
+Code    Process               Runs when             What it does
+                                                    Finds approvers from the module's rule (value / type
+DA-X01  Approval router       Request from any      / department), applies delegation, creates inbox
+                              module                items, routes level by level, returns the decision to
+                                                    the module
+DA-X02  Escalation timer      Every 5 minutes
+DA-X03                                              Escalates unanswered requests to the next level /
+DA-X04  Alert engine          Module events         duty manager after the set time
+DA-X05
+        Dashboard aggregator  Every 5 minutes / on  Evaluates DAS alert rules; creates alerts and
+        Briefing sender       event                 notifications
+
+                              Daily time            Refreshes widget figures
+
+                                                    Builds and sends the management briefing
+
+Outputs and reports (5)
+
+Code    Name                  Content                                            Format / filters
+DA-O01  Management briefing   Daily summary                                      Email / WhatsApp / PDF
+                                                                                 Period, module
+DA-R01  Approval register     All requests with decisions, approvers, times      Period
+                                                                                 Period
+DA-R02  Approval turnaround   Average time per level and approver
+                                                                                 Period
+DA-R03  Overrides and         Discounts, refunds, write-offs, comps by approver
+        exceptions
+
+DA-R04  Alerts summary        Alerts by type and resolution time
+
+                                         Page 10 of 10
+

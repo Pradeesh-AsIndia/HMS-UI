@@ -1,0 +1,346 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Tax & Compliance Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   TX
+Module group:  Department
+Application:   Hotel PMS web application
+                                                       Screen Inventory & Flows · Tax & Compliance Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Tax & Compliance Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Tax & Compliance Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance         Main     Sub-scre  Pop-up    Off-screen                        Outputs &  Total
+                          screens  ens       windows   processes                         reports    23
+ Module
+                          9        0         0         4                                 10
+ Tax & Compliance Module
+ (TX)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           TX-01
+Main screen      A full page opened from the menu or another screen. Has its own address   TX-01-1
+                 in the web app.                                                           TX-P01
+                                                                                           TX-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  TX-O01 / TX-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+TX               Tax & Compliance Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                          Page 2 of 9
+                                                                                                                     Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Tax & Compliance Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                                      When
+                         Invoices, notes, e-invoice status                                On issue
+Front Desk / Outlets /
+Banquets  Tax &          Bills, ITC, RCM, TDS deducted / receivable                       On save
+Compliance
+                         Salary TDS                                                       Monthly
+Receivables, Payables &  Rates, SAC / HSN, registrations, sections                        On change
+Banking  Tax &           Return files                                                     Monthly / quarterly
+Compliance               Reconciliation                                                   Monthly
+
+HR & Payroll  Tax &                                                  Who uses it
+Compliance                                                           All modules
+                                                                     TDS returns
+Tax Setup  Tax &
+Compliance
+
+Tax & Compliance 
+Practitioner / portals
+
+Tax & Compliance 
+General Ledger
+
+Events and the data they write
+
+Event            Data written
+
+Return filed     ARN, lock
+
+Challan entered  Challan
+
+                                Page 3 of 9
+                                                          Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen      Who         What happens                       Data written   Next
+1     TX-X01                  Registers built                    Tax lines      TX-02 / 03
+2     TX-06       System      E-invoice exceptions               --             TX-05
+
+3     TX-05       Tax         ITC reconciliation                 Matches        TX-04
+                  Accountant
+4     TX-04                   Review, export, filed              Return period  Lock
+                  Tax         TDS challans, returns, receivable  Challans       Practition
+5     TX-07 / 08  Accountant                                                    er
+
+                  FC
+
+                  Tax
+                  Accountant
+
+                              Page 4 of 9
+                                                                                                                     Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 3
+
+Tax & Compliance Module - screen flow
+
+9 main screens · 0 sub-screens · 0 pop-up windows · 4 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Return period
+
+ Status       Meaning                             Set by          Can move to
+ Draft        Data collecting                     System          Reviewed
+ Reviewed     Checked by FC                       FC              Exported
+ Exported     File prepared                       Tax Accountant  Filed
+ Filed        ARN recorded; locked                Tax Accountant  --
+
+Workflows     Screen path
+              TX-02  TX-06  TX-05  TX-04  TX-X04
+ Workflow     FN-05 / HR  TX-07  TX-08
+ Monthly GST
+ TDS
+
+Monthly GST
+
+                                    Page 5 of 9
+                                                                 Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                          Writes                     Sends to
+                     Shows: Calendar; Liability     Nothing (view only)        TX-02, TX-08
+TX-01 Tax            this month; Exceptions         Nothing (view only)        FD-16, RT-05, BQ-08
+Dashboard            Shows: Lines; Validation       Nothing (view only)        --
+                                                    Saves: Status              --
+TX-02 GST Outward    Shows: Lines                   Saves: Import GSTR-2B;     --
+Register                                            Action
+                     Shows: GSTR-1 tables;          Nothing (view only)        FD-X22, FD-P59
+TX-03 GST Inward     GSTR-3B summary
+Register             Shows: Results                 Saves: Challan; Quarter /  --
+                                                    form                       --
+TX-04 GSTR-1 &       Shows: Invoice / module /      Saves: Import 26AS / AIS
+GSTR-3B Data         IRN / ack no. / date / status                             --
+                     (generated, failed,            Nothing (view only)
+TX-05 ITC            cancelled) / error
+Reconciliation       Shows: Lines; Allocation;
+(GSTR-2B)            Export
+                     Shows: Match
+TX-06 E-invoice
+Register             Shows: Reports
+
+TX-07 TDS Deducted,
+Challans & Returns
+
+TX-08 TDS
+Receivable (26AS /
+AIS)
+
+TX-09 Tax Reports
+
+                                                    Page 6 of 9
+                                                                                                                     Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+TX-01 Tax Dashboard
+
+Button / option  What happens                                              Goes to
+Tile click       Opens TX-02 to TX-08 filtered
+                                                                           TX-02 GST Outward Register,
+                                                                           TX-08 TDS Receivable (26AS /
+                                                                           AIS)
+
+TX-02 GST Outward Register
+
+Button / option  What happens                                              Goes to
+Open source      Opens the source invoice (FD-16, RT-05, BQ-08)            FD-16, RT-05, BQ-08
+Export           Excel                                                     stays on screen
+
+TX-03 GST Inward Register                                                  Goes to
+                                                                           stays on screen
+Button / option  What happens                                              stays on screen
+
+Change ITC flag  With reason (FC)                                          Goes to
+                                                                           stays on screen
+Export           Excel                                                     stays on screen
+
+TX-04 GSTR-1 & GSTR-3B Data                                                Goes to
+                                                                           stays on screen
+Button / option  What happens                                              stays on screen
+
+Export JSON / Excel Creates the GSTN offline-tool format file
+
+Mark filed       Records ARN and filing date; locks the period's tax data
+
+TX-05 ITC Reconciliation (GSTR-2B)
+
+Button / option  What happens
+
+Auto-match       Matches by GSTIN, invoice no., date, amount
+
+Email vendor     Sends mismatch list to the vendor
+
+                                    Page 7 of 9
+                                                                 Screen Inventory & Flows · Tax & Compliance Module
+
+TX-06 E-invoice Register
+
+Button / option     What happens                                      Goes to
+Retry               Re-sends failed invoices to the IRP (FD-X22)      FD-X22
+Cancel IRN          Within the IRP time limit, with reason (FD-P59)   FD-P59
+
+TX-07 TDS Deducted, Challans & Returns                                Goes to
+                                                                      stays on screen
+Button / option     What happens                                      stays on screen
+
+Add challan         Records challan and allocates deductions
+
+Export return data  Creates the file for the practitioner / RPU
+
+TX-08 TDS Receivable (26AS / AIS)
+
+Button / option     What happens                                      Goes to
+Follow up customer  Sends a request for TDS certificate / correction  stays on screen
+
+TX-09 Tax Reports   What happens                                      Goes to
+                    Shows the report                                  stays on screen
+ Button / option
+ Run
+
+                                      Page 8 of 9
+                                                        Screen Inventory & Flows · Tax & Compliance Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code    Screen                Purpose                                Opened from        Leads to
+TX-01   Tax Dashboard         Tax position and due dates.            Menu: Dashboard    TX-02, TX-08
+                              All outward supplies with tax from     Menu: GST Sales;   FD-16, RT-05,
+TX-02   GST Outward           every module.                          TX-01              BQ-08
+        Register              Purchase bills with GST and ITC        Menu: GST          --
+                              eligibility.                           Purchases
+TX-03   GST Inward            Prepare return data for the month.     Menu: GSTR-1 / 3B  --
+        Register
+                              Match purchase register with GSTR-2B.  Menu: ITC          --
+TX-04   GSTR-1 & GSTR-3B                                             Reconciliation
+        Data                  IRN status of e-invoices from all      Menu: E-invoices   FD-X22, FD-P59
+                              modules.
+TX-05   ITC Reconciliation    TDS deducted from vendors and staff;   Menu: TDS          --
+        (GSTR-2B)             challans; quarterly return data.
+                              TDS deducted by customers on           Menu: TDS          --
+TX-06   E-invoice Register    payments to the hotel.                 Receivable; TX-01
+                              Tax reports.                           Menu: Reports      --
+TX-07   TDS Deducted,
+TX-08   Challans & Returns
+TX-09
+        TDS Receivable
+        (26AS / AIS)
+
+        Tax Reports
+
+Off-screen processes (4)
+
+Code    Process               Runs when                 What it does
+TX-X01  Tax register builder                            Adds lines to outward and inward registers with GST
+                              Every invoice / bill /    break-up
+                              note                      Checks format and (optionally) live status
+
+TX-X02  GSTIN validator       Customer / vendor save    Reminds of GST and TDS due dates
+                              and invoice               Prevents changes to invoices of the filed period
+                                                        (amendments through notes)
+TX-X03  Due date reminder     Daily
+
+TX-X04  Period tax lock       Return marked filed
+
+Outputs and reports (10)
+
+Code    Name                  Content                                Format / filters
+TX-O01  GSTR-1 JSON / Excel   Return data                            File
+                                                                     File
+TX-O02  26Q / 24Q return data Return utility file                    Email / PDF
+                                                                     Month
+TX-O03  ITC mismatch letter   To vendor
+                                                                     Month
+TX-R01  GST outward summary --                                       Month
+        by rate and SAC                                              Period
+                                                                     Quarter
+TX-R02  GST inward and ITC    --
+                                                                     Year
+TX-R03  HSN / SAC summary     --
+                                                                     Month
+TX-R04  E-invoice exceptions  --
+
+TX-R05  TDS deducted and      --
+
+        deposited
+
+TX-R06  TDS receivable        --
+
+        reconciliation
+
+TX-R07  GST ledger vs register --
+        reconciliation
+
+                                           Page 9 of 9
+

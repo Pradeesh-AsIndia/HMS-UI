@@ -1,0 +1,311 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Owner App & Multi-property Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   OW
+Module group:  Management
+Application:   Hotel PMS web application
+                                                    Screen Inventory & Flows · Owner App & Multi-property Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Owner App & Multi-property Module, with the screen flow, action flow, workflows and data
+flow between them. It is built from the Owner App & Multi-property Module Functional Specification and
+the GM approval document, and uses the same codes.
+
+Count at a glance            Main     Sub-scre      Pop-up   Off-screen                  Outputs &  Total
+                             screens  ens           windows  processes                   reports    19
+ Module
+                             9        0             0        4                           6
+ Owner App & Multi-property
+ Module (OW)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           OW-01
+Main screen      A full page opened from the menu or another screen. Has its own address   OW-01-1
+                 in the web app.                                                           OW-P01
+                                                                                           OW-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  OW-O01 / OW-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+OW               Owner App & Multi-property Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 10
+                                                                                                      Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Owner App & Multi-property Module reads from other modules, what it writes, and who
+uses it.
+
+From  To                Data passed                                            When
+                        KPIs, revenue, OTB, money                              Night audit / hourly
+Each property  Owner    Owner-level approvals and alerts                       Live
+App & Multi-property                                                           On publish
+                        MIS packs                                              On decision
+Dashboards & Approvals                                                         On change
+ Owner App &            Owner decisions
+Multi-property                                            Who uses it
+                        Groups, access, sharing           DA, module
+MIS & Budgeting                                           GM, FC
+Owner App &
+Multi-property
+
+Owner App &
+Multi-property 
+Dashboards & Approvals
+
+Owner App &
+Multi-property Setup 
+Owner App &
+Multi-property
+
+Events and the data they write
+
+Event           Data written
+
+Owner decision  Decision
+
+Pack opened /   Comment
+commented
+
+                                Page 3 of 10
+                             Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who     What happens                 Data written  Next
+1     OW-X01         System  Aggregate KPIs               Group KPIs    OW-01
+2     OW-01 / OW-08  Owner   Review                       --            OW-05
+3     OW-05          Owner   Approvals                    Decisions     DA
+4     OW-07          Owner   MIS pack                     Comments      GM / FC
+
+                             Page 4 of 10
+                                                                                                      Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 3
+
+Owner App & Multi-property Module - screen flow
+
+9 main screens · 0 sub-screens · 0 pop-up windows · 4 off-screen processes · 6 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Owner approval
+
+Status              Meaning                       Set by  Can move to
+Waiting             With owner                    DA-X01  Approved, Rejected,
+                                                          Question asked
+Question asked      Owner asked GM                Owner   Waiting (answered)
+                    Decided                       Owner   --
+Approved /
+Rejected
+
+Workflows           Screen path
+                    FD-21  OW-X01  OW-01  OW-05  OW-07
+ Workflow
+
+ Owner's daily and
+ monthly view
+
+                                    Page 5 of 10
+                                Screen Inventory & Flows · Owner App & Multi-property Module
+
+Owner's daily and monthly view
+
+                                Page 6 of 10
+                                                Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads                       Writes                   Sends to
+OW-01 Owner Home    Shows: KPI cards; Trend;    Saves: Property / group  OW-02, OW-03, OW-04,
+                    Pending approvals / alerts  Nothing (view only)      OW-05
+OW-02 Revenue &     Shows: Lines                Nothing (view only)      AN-03
+Statistics                                      Nothing (view only)
+OW-03 Business on   Shows: By month / week      Nothing (view only)      --
+the Books                                       Nothing (view only)
+OW-04 Money         Shows: Collections;         Nothing (view only)      --
+                    Outstanding; Cash and bank  Nothing (view only)
+OW-05 Owner         Shows: Request              Nothing (view only)      --
+Approvals
+OW-06 Owner Alerts  Shows: Alert                                         --
+OW-07 Owner Pack &  Shows: Packs; Documents                              --
+Documents
+OW-08 Portfolio     Shows: Hotels; Ranking;                              OW-01
+View                Consolidated totals
+OW-09 Group         Shows: Reports                                       --
+Reports
+
+                    Page 7 of 10
+                                                                                                      Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+OW-01 Owner Home
+
+Button / option  What happens                        Goes to
+Tap a card       Opens OW-02, OW-03 or OW-04
+                                                     OW-02 Revenue & Statistics,
+Approvals        Opens OW-05 Owner Approvals         OW-03 Business on the Books,
+Switch property  Changes the selected hotel / group  OW-04 Money
+
+                                                     OW-05 Owner Approvals
+
+                                                     stays on screen
+
+OW-02 Revenue & Statistics
+
+Button / option  What happens                        Goes to
+Flash report     Opens the latest AN-03 flash (PDF)  AN-03
+
+OW-03 Business on the Books
+
+                             Page 8 of 10
+ Button / option        What happens                    Screen Inventory & Flows · Owner App & Multi-property Module
+ Change period          30 / 60 / 90 days
+                                                                                              Goes to
+OW-04 Money                                                                                   stays on screen
+
+Button / option         What happens                                          Goes to
+Ageing detail           Shows debtor list                                     stays on screen
+
+OW-05 Owner Approvals
+
+Button / option         What happens                                          Goes to
+Approve / reject / ask  Decision recorded in DA; module completes the action  stays on screen
+
+OW-06 Owner Alerts                                                            Goes to
+                                                                              stays on screen
+Button / option         What happens
+                                                                              Goes to
+Open                    Opens detail / related report                         stays on screen
+                                                                              stays on screen
+OW-07 Owner Pack & Documents
+
+Button / option         What happens
+
+Open / download         PDF
+
+Comment                 Owner comment sent to GM / FC
+
+OW-08 Portfolio View
+
+Button / option         What happens                                          Goes to
+Open hotel              Switches to that hotel (OW-01)                        OW-01 Owner Home
+Export                  PDF / Excel                                           stays on screen
+
+OW-09 Group Reports                                                           Goes to
+                                                                              stays on screen
+Button / option         What happens
+
+Run                     Shows the report
+
+                                           Page 9 of 10
+                                                        Screen Inventory & Flows · Owner App & Multi-property Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code    Screen               Purpose                                  Opened from       Leads to
+                             Today and month at a glance for one      Menu: Home;       OW-02, OW-03,
+OW-01   Owner Home           hotel or the group.                      OW-08             OW-04, OW-05
+                             Revenue and statistics for day, MTD      Menu: Revenue;    AN-03
+OW-02   Revenue &            and YTD vs budget and last year.         OW-01
+OW-03   Statistics           Forward bookings for 30 / 90 days.       Menu: On the      --
+OW-04                                                                 Books; OW-01
+        Business on the      Collections, outstanding and cash.       Menu: Money;      --
+        Books                                                         OW-01
+                             Requests needing the owner's decision    Menu: Approvals;  --
+        Money                (above GM limits).                       OW-01
+                             Alerts chosen for the owner.             Menu: Alerts      --
+OW-05   Owner Approvals      Monthly MIS packs and important          Menu: Owner Pack  --
+                             documents.
+OW-06   Owner Alerts         All hotels of the group side by side.    Menu: Portfolio   OW-01
+OW-07   Owner Pack &         Consolidated reports across properties.  Menu: Group       --
+        Documents                                                     Reports
+OW-08   Portfolio View
+OW-09   Group Reports
+
+Off-screen processes (4)
+
+Code    Process                Runs when                What it does
+OW-X01  Group aggregator
+                               Night audit of each      Collects KPIs from each property into the group data
+                               property / hourly        set
+
+OW-X02  Currency and calendar  Aggregation              Aligns business dates (and currency if any property
+        alignment                                       uses another)
+
+OW-X03  Owner notifier         Approval / alert / pack  Push notifications to the owner app
+
+OW-X04  Shared profile sync    Profile change           Shares guest / company profiles across properties
+        (optional)                                      when enabled in OWS
+
+Outputs and reports (6)
+
+Code    Name                   Content                                Format / filters
+OW-O01  Portfolio summary      Group KPIs                             PDF
+                                                                      Date
+OW-R01  Group flash            All hotels yesterday                   Period
+
+OW-R02  Group revenue and      MTD / YTD vs budget                    Date
+        statistics                                                    Next 90 days
+                                                                      Month
+OW-R03  Group outstanding      By hotel and ageing
+
+OW-R04  Group forward business OTB by hotel
+
+OW-R05  Group GOP              After month close
+
+                                             Page 10 of 10
+

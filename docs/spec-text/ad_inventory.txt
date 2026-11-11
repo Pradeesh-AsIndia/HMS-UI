@@ -1,0 +1,327 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Property Administration Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   AD
+Module group:  Super Admin
+Application:   Hotel PMS web application
+                                                 Screen Inventory & Flows · Property Administration Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Property Administration Module, with the screen flow, action flow, workflows and data
+flow between them. It is built from the Property Administration Module Functional Specification and the
+GM approval document, and uses the same codes.
+
+Count at a glance         Main     Sub-scre      Pop-up   Off-screen                     Outputs &  Total
+                          screens  ens           windows  processes                      reports    19
+ Module
+                          9        0             1        4                              5
+ Property Administration
+ Module (AD)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           AD-01
+Main screen      A full page opened from the menu or another screen. Has its own address   AD-01-1
+                 in the web app.                                                           AD-P01
+                                                                                           AD-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  AD-O01 / AD-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+AD               Property Administration Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                   Page 2 of 9
+                                                                                                             Screen Inventory & Flows · Property Administration Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Property Administration Module reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                               When
+                         Property details, parameters, masters, series, templates  On save
+Property Administration  Setup status for go-live                                  Live
+ All modules             Properties                                                On save
+
+All setup modules 
+Property Administration
+
+Property Administration
+ Owner App setup
+
+Events and the data they write
+
+Event  Data written                               Who uses it
+                                                  All modules
+Parameter changed Parameter                       Modules sending documents
+
+Template activated Template version
+
+                                     Page 3 of 9
+                                               Screen Inventory & Flows · Property Administration Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who          What happens               Data written  Next
+1     AD-02 / AD-03  Super Admin  Property, parameters       Property      AD-04
+2     AD-04 - AD-07  Admin        Modules, masters, series,  Settings      Module
+                                  templates                                setups
+3     AD-09          Admin        Imports                    Data          AD-08
+                     GM / Admin   Go-live sign-off           Sign-off      Live
+4     AD-08
+
+                                  Page 4 of 9
+                                                                                                             Screen Inventory & Flows · Property Administration Module
+
+SECTION 3
+
+Property Administration Module - screen flow
+
+9 main screens · 0 sub-screens · 1 pop-up windows · 4 off-screen processes · 5 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Property
+
+Status             Meaning                             Set by            Can move to
+Setup              Being configured                    Super Admin       Live
+Live               In operation                        Go-live sign-off  Inactive
+Inactive           Closed / sold; data kept read-only  Super Admin       --
+
+Workflows          Screen path
+
+ Workflow          AD-02  AD-03  AD-04  AD-05  AD-06  AD-07  module setups  AD-09 
+                   AD-08
+ Setting up a new
+ property
+
+Setting up a new property
+
+                           Page 5 of 9
+                                                  Screen Inventory & Flows · Property Administration Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen               Reads                        Writes                        Sends to
+AD-01 Properties     Shows: Property code /       Nothing (view only)           AD-02
+                     name / city / status /                                     --
+AD-02 Property Form  modules / go-live date       Saves: Property code / name
+                     Shows: Number of rooms       / brand; Legal entity name /  --
+AD-03 Property                                    PAN / CIN; GSTIN / state
+Parameters           Shows: Business date         code; Address / PIN /         --
+                                                  geo-location; Phones /        --
+AD-04 Modules &      Shows: Module; Licence /     emails / website; Star        --
+Licence              users / valid until          category / licences; Logos /  AD-P01
+AD-05 Common         --                           photos                        --
+Masters              Shows: Series; Owner setup;  Saves: Time zone; Base        --
+AD-06 Number         Gaps check                   currency; Financial year;     --
+Series Registry      Shows: Template              Night audit window; Date /
+AD-07 Template       --                           number format; Languages
+Library              Shows: Module rows; Data     for documents; Units
+AD-P01 Template      imports                      Saves: Enabled; Go-live date
+Editor               Shows: Result
+AD-08 Go-live                                     Saves: Entries
+Checklist
+AD-09 Data Import                                 Nothing (view only)
+Centre
+                                                  Saves: Editor; WhatsApp
+                                                  templates
+                                                  Saves: Content; Activate
+                                                  from
+                                                  Saves: Tests; Sign-off
+
+                                                  Saves: Import type; File;
+                                                  Mode
+
+                     Page 6 of 9
+                                                                                                             Screen Inventory & Flows · Property Administration Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+AD-01 Properties
+
+Button / option  What happens                                              Goes to
+New property     Opens AD-02 Property Form                                 AD-02 Property Form
+Edit             Opens AD-02                                               AD-02 Property Form
+Deactivate       Stops new transactions (data kept)                        stays on screen
+
+AD-02 Property Form
+
+Button / option  What happens                                              Goes to
+Save             Saves; GM approval for legal / tax fields                 stays on screen
+
+AD-03 Property Parameters                                                  Goes to
+                                                                           stays on screen
+Button / option  What happens
+                                                                           Goes to
+Save             Saves with approval                                       stays on screen
+
+AD-04 Modules & Licence                                                    Goes to
+                                                                           stays on screen
+Button / option  What happens                                              stays on screen
+
+Save             Saves                                                     Goes to
+                                                                           stays on screen
+AD-05 Common Masters
+
+Button / option  What happens
+
+Add / edit /     Maintains entries (in-use entries cannot be deleted)
+deactivate
+
+Import           Updates from standard lists
+
+AD-06 Number Series Registry
+
+Button / option  What happens
+
+Edit             Changes prefix / reset rule (before first use or at year
+                 start only)
+
+AD-07 Template Library
+
+                                      Page 7 of 9
+                                                            Screen Inventory & Flows · Property Administration Module
+
+Button / option      What happens                                                Goes to
+Edit / new version   Opens AD-P01 Template Editor                                AD-P01 Template Editor
+Preview / test send  Renders with sample data; sends a test                      stays on screen
+
+AD-P01 Template Editor                                                           Goes to
+                                                                                 stays on screen
+Button / option      What happens
+                                                                                 Goes to
+Save draft / activate Versioned; old versions kept                               stays on screen
+                                                                                 stays on screen
+AD-08 Go-live Checklist
+                                                                                 Goes to
+Button / option      What happens                                                stays on screen
+                                                                                 stays on screen
+Open module setup Opens the module's setup home
+
+Sign off             Records go-live approval
+
+AD-09 Data Import Centre
+
+Button / option      What happens
+
+Validate             Checks the file
+
+Import               Imports valid rows; log kept; rollback within 24 hours (if
+                     no transactions since)
+
+                                               Page 8 of 9
+                                                     Screen Inventory & Flows · Property Administration Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code    Screen               Purpose                                 Opened from        Leads to
+                             Hotels on this system.                  Menu: Properties   AD-02
+AD-01   Properties           Details of a property.                  AD-01              --
+                             Time, money and format settings of a    Menu: Parameters   --
+AD-02   Property Form        property.                                                  --
+                             Modules enabled for the property and    Menu: Modules      --
+AD-03   Property             licence status.                                            --
+        Parameters           Lists shared by all modules.            Menu: Common       AD-P01
+                                                                     Masters            --
+AD-04   Modules & Licence                                            Menu: Number       --
+                                                                     Series
+AD-05   Common Masters                                               Menu: Templates
+
+AD-06   Number Series        All document number series of all       Menu: Go-live
+AD-07   Registry             modules in one view.
+AD-08   Template Library                                             Menu: Data Import
+AD-09                        All document and message templates
+        Go-live Checklist    with branding and versions.
+
+        Data Import          Readiness of every module's setup,
+        Centre               data imports and tests before go-live.
+
+                             Import data with templates, validation
+                             and logs.
+
+Pop-up windows (1)
+
+Code    Pop-up                   Opened from   Purpose
+                                 AD-07         Edit a template with live preview.
+AD-P01  Template Editor
+
+Off-screen processes (4)
+
+Code    Process              Runs when               What it does
+                                                     Pushes parameters and masters to all modules and
+AD-X01  Parameter publisher  On save                 apps
+                                                     Reminds before property licences expire
+AD-X02  Licence / document   Daily
+        expiry monitor                               Gives the next number atomically; reports gaps
+AD-X03                       Every document          Validates and loads data in batches; logs
+AD-X04  Number series guard  Import
+
+        Import engine
+
+Outputs and reports (5)
+
+Code    Name                 Content                                 Format / filters
+AD-O01  Property profile     Property details                        PDF
+                                                                     PDF
+AD-O02  Go-live sign-off     Checklist results and signatures        Date
+                                                                     Year
+AD-R01  Template versions    --
+                                                                     Period
+AD-R02  Number series and    --
+
+        gaps
+
+AD-R03  Import logs          --
+
+                                        Page 9 of 9
+

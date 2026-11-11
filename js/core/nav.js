@@ -69,6 +69,7 @@ export const NAV = [
     { code: "RS-21", label: "Reports", icon: "bar-chart" },
   ] },
   { id: "setup", label: "Setup", items: [
+    { code: "CM-07", label: "Home Launcher Setup", icon: "image", href: "/common/cm-07-home-launcher-setup/" },
     { code: "RSS-01", label: "Reservation Setup", icon: "clipboard-check" },
     { code: "FDS-01", label: "Front Desk Setup", icon: "sliders" },
     { code: "HKS-01", label: "Housekeeping Setup", icon: "broom", href: "/housekeeping-setup/hks-01-housekeeping-setup-home/" },
@@ -80,6 +81,18 @@ export const NAV = [
     { code: "RTS-01", label: "Restaurant POS Setup", icon: "utensils", href: "/restaurant-pos-setup/rts-01-pos-setup-home/" },
     { code: "KTS-01", label: "Kitchen Display Setup", icon: "monitor", href: "/kitchen-display-setup/kts-01-stations-and-screens/" },
     { code: "BQS-01", label: "Banquets Setup", icon: "calendar-range", href: "/banquets-and-events-setup/bqs-01-venues-and-set-ups/" },
+    { code: "PRS-01", label: "Purchase Setup", icon: "package", href: "/purchase-setup/prs-01-vendor-master/" },
+    { code: "STS-01", label: "Stores Setup", icon: "warehouse", href: "/stores-setup/sts-01-item-master/" },
+    { code: "CCS-01", label: "Cost Control Setup", icon: "percent", href: "/cost-control-setup/ccs-01-targets-and-tolerances/" },
+    { code: "FNS-01", label: "Finance Setup", icon: "banknote", href: "/finance-setup/fns-01-bank-accounts/" },
+    { code: "ACS-01", label: "General Ledger Setup", icon: "book-open", href: "/general-ledger-setup/acs-01-chart-of-accounts/" },
+    { code: "TXS-01", label: "Tax Setup", icon: "percent", href: "/tax-setup/txs-01-gst-registrations/" },
+    { code: "HRS-01", label: "HR & Payroll Setup", icon: "users", href: "/hr-and-payroll-setup/hrs-01-establishment/" },
+    { code: "RVS-01", label: "Revenue Setup", icon: "trending-up", href: "/revenue-management-setup/rvs-01-segments-and-channel-groups/" },
+    { code: "DAS-01", label: "Approvals Setup", icon: "clipboard-check", href: "/dashboards-and-approvals-setup/das-01-approval-types-and-escalation/" },
+    { code: "ANS-01", label: "Reports Setup", icon: "file-text", href: "/analytics-and-reports-setup/ans-01-report-registry/" },
+    { code: "MSS-01", label: "MIS Setup", icon: "bar-chart", href: "/mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/" },
+    { code: "OWS-01", label: "Owner App Setup", icon: "building-2", href: "/owner-app-and-multi-property-setup/ows-01-property-groups/" },
   ] },
   { id: "housekeeping", label: "Housekeeping", items: [
     { code: "HK-01", label: "Dashboard", icon: "layout-dashboard", href: "/housekeeping/hk-01-housekeeping-dashboard/" },
@@ -186,6 +199,184 @@ export const NAV = [
     { code: "BQ-08", label: "Billing", icon: "receipt", href: "/banquets-and-events/bq-08-banquet-billing/" },
     { code: "BQ-09", label: "Reports", icon: "bar-chart", href: "/banquets-and-events/bq-09-banquet-reports/" },
   ] },
+  { id: "purchase", label: "Purchase", items: [
+    { code: "PR-01", label: "Dashboard", icon: "layout-dashboard", href: "/purchase/pr-01-purchase-dashboard/" },
+    { code: "PR-02", label: "Requisitions", icon: "clipboard-list", href: "/purchase/pr-02-purchase-requisitions/" },
+    { code: "PR-04", label: "Approvals", icon: "user-check", href: "/purchase/pr-04-my-approvals/" },
+    { code: "PR-05", label: "Quotations", icon: "columns", href: "/purchase/pr-05-quotations-and-comparison/" },
+    { code: "PR-06", label: "Purchase Orders", icon: "file-text", href: "/purchase/pr-06-purchase-orders/" },
+    { code: "PR-08", label: "Rate Contracts", icon: "tag", href: "/purchase/pr-08-rate-contracts/" },
+    { code: "PR-09", label: "Service Billing", icon: "clipboard-check", href: "/purchase/pr-09-service-billing/" },
+    { code: "PR-10", label: "Status", icon: "history", href: "/purchase/pr-10-pr-mr-po-status/" },
+    { code: "PR-11", label: "Analysis", icon: "bar-chart", href: "/purchase/pr-11-purchase-analysis/" },
+  ] },
+  { id: "stores", label: "Stores", items: [
+    { code: "ST-01", label: "Dashboard", icon: "layout-dashboard", href: "/stores-and-inventory/st-01-stores-dashboard/" },
+    { code: "ST-02", label: "Requisitions", icon: "clipboard-list", href: "/stores-and-inventory/st-02-material-requisitions/" },
+    { code: "ST-03", label: "Goods Received", icon: "package", href: "/stores-and-inventory/st-03-goods-received-note/" },
+    { code: "ST-04", label: "Issues", icon: "send", href: "/stores-and-inventory/st-04-issue/" },
+    { code: "ST-05", label: "Transfers & Returns", icon: "arrow-left-right", href: "/stores-and-inventory/st-05-transfers-and-returns/" },
+    { code: "ST-06", label: "Stock", icon: "layers", href: "/stores-and-inventory/st-06-stock-on-hand/" },
+    { code: "ST-07", label: "Verification", icon: "clipboard-check", href: "/stores-and-inventory/st-07-physical-verification/" },
+    { code: "ST-08", label: "Cash Book", icon: "banknote", href: "/stores-and-inventory/st-08-stores-cash-book/" },
+    { code: "ST-09", label: "Documents", icon: "file-text", href: "/stores-and-inventory/st-09-document-detail-view/" },
+    { code: "ST-10", label: "Month Close", icon: "lock", href: "/stores-and-inventory/st-10-inventory-month-close/" },
+  ] },
+  { id: "cost-control", label: "Cost Control", items: [
+    { code: "CC-01", label: "Dashboard", icon: "layout-dashboard", href: "/cost-control/cc-01-cost-control-dashboard/" },
+    { code: "CC-02", label: "Recipes", icon: "book-open", href: "/cost-control/cc-02-recipe-cards/" },
+    { code: "CC-03", label: "Daily Cost", icon: "calendar", href: "/cost-control/cc-03-daily-fandb-cost/" },
+    { code: "CC-04", label: "Monthly Cost", icon: "calendar-range", href: "/cost-control/cc-04-monthly-fandb-cost/" },
+    { code: "CC-05", label: "Variance", icon: "bar-chart", href: "/cost-control/cc-05-consumption-variance/" },
+    { code: "CC-06", label: "Beverage", icon: "gauge", href: "/cost-control/cc-06-beverage-control/" },
+    { code: "CC-07", label: "Wastage & Meals", icon: "utensils", href: "/cost-control/cc-07-wastage-staff-meals-and-transfers/" },
+    { code: "CC-08", label: "Menu Engineering", icon: "star", href: "/cost-control/cc-08-menu-engineering/" },
+    { code: "CC-09", label: "Expenses", icon: "wallet", href: "/cost-control/cc-09-expense-analysis/" },
+  ] },
+  { id: "finance", label: "Finance", items: [
+    { code: "FN-01", label: "Dashboard", icon: "layout-dashboard", href: "/receivables-payables-and-banking/fn-01-finance-dashboard/" },
+    { code: "FN-02", label: "City Ledger", icon: "building-2", href: "/receivables-payables-and-banking/fn-02-city-ledger/" },
+    { code: "FN-04", label: "Receipts", icon: "receipt", href: "/receivables-payables-and-banking/fn-04-receipt/" },
+    { code: "FN-05", label: "Bill Passing", icon: "file-text", href: "/receivables-payables-and-banking/fn-05-bill-passing/" },
+    { code: "FN-06", label: "Payments", icon: "send", href: "/receivables-payables-and-banking/fn-06-payments/" },
+    { code: "FN-07", label: "Banking", icon: "banknote", href: "/receivables-payables-and-banking/fn-07-bank-reconciliation/" },
+    { code: "FN-08", label: "Petty Cash", icon: "wallet", href: "/receivables-payables-and-banking/fn-08-petty-cash-and-cash-handovers/" },
+    { code: "FN-09", label: "Ageing", icon: "clock", href: "/receivables-payables-and-banking/fn-09-ageing/" },
+    { code: "FN-10", label: "Reports", icon: "bar-chart", href: "/receivables-payables-and-banking/fn-10-finance-reports/" },
+  ] },
+  { id: "general-ledger", label: "General Ledger", items: [
+    { code: "AC-01", label: "Dashboard", icon: "layout-dashboard", href: "/general-ledger/ac-01-gl-dashboard/" },
+    { code: "AC-02", label: "Postings", icon: "refresh", href: "/general-ledger/ac-02-automatic-postings/" },
+    { code: "AC-03", label: "Vouchers", icon: "file-text", href: "/general-ledger/ac-03-vouchers/" },
+    { code: "AC-05", label: "Adjustments", icon: "sliders", href: "/general-ledger/ac-05-ledger-adjustments/" },
+    { code: "AC-06", label: "Ledgers", icon: "book-open", href: "/general-ledger/ac-06-account-ledger-summary/" },
+    { code: "AC-07", label: "Trial Balance", icon: "columns", href: "/general-ledger/ac-07-trial-balance/" },
+    { code: "AC-08", label: "Books", icon: "list", href: "/general-ledger/ac-08-day-book-cash-book-and-bank-book/" },
+    { code: "AC-09", label: "Fixed Assets", icon: "building", href: "/general-ledger/ac-09-fixed-asset-register/" },
+    { code: "AC-10", label: "Period Lock", icon: "lock", href: "/general-ledger/ac-10-transaction-lock-and-month-close/" },
+    { code: "AC-11", label: "Year End", icon: "calendar", href: "/general-ledger/ac-11-financial-year-closing/" },
+    { code: "AC-12", label: "Export", icon: "upload", href: "/general-ledger/ac-12-export-to-external-package/" },
+  ] },
+  { id: "tax", label: "Tax & Compliance", items: [
+    { code: "TX-01", label: "Dashboard", icon: "layout-dashboard", href: "/tax-and-compliance/tx-01-tax-dashboard/" },
+    { code: "TX-02", label: "GST Sales", icon: "receipt", href: "/tax-and-compliance/tx-02-gst-outward-register/" },
+    { code: "TX-03", label: "GST Purchases", icon: "package", href: "/tax-and-compliance/tx-03-gst-inward-register/" },
+    { code: "TX-04", label: "GSTR-1 / 3B", icon: "file-text", href: "/tax-and-compliance/tx-04-gstr-1-and-gstr-3b-data/" },
+    { code: "TX-05", label: "ITC Reconciliation", icon: "arrow-left-right", href: "/tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/" },
+    { code: "TX-06", label: "E-invoices", icon: "qr-code", href: "/tax-and-compliance/tx-06-e-invoice-register/" },
+    { code: "TX-07", label: "TDS", icon: "percent", href: "/tax-and-compliance/tx-07-tds-deducted-challans-and-returns/" },
+    { code: "TX-08", label: "TDS Receivable", icon: "coins", href: "/tax-and-compliance/tx-08-tds-receivable-26as-ais/" },
+    { code: "TX-09", label: "Reports", icon: "bar-chart", href: "/tax-and-compliance/tx-09-tax-reports/" },
+  ] },
+  { id: "hr", label: "HR & Payroll", items: [
+    { code: "HR-01", label: "Dashboard", icon: "layout-dashboard", href: "/hr-and-payroll/hr-01-hr-dashboard/" },
+    { code: "HR-02", label: "Employees", icon: "users", href: "/hr-and-payroll/hr-02-employees/" },
+    { code: "HR-04", label: "Joining & Exit", icon: "user-plus", href: "/hr-and-payroll/hr-04-joining-and-exit/" },
+    { code: "HR-05", label: "Roster", icon: "calendar-range", href: "/hr-and-payroll/hr-05-duty-roster/" },
+    { code: "HR-06", label: "Attendance", icon: "clock", href: "/hr-and-payroll/hr-06-attendance/" },
+    { code: "HR-07", label: "Leave", icon: "calendar", href: "/hr-and-payroll/hr-07-leave/" },
+    { code: "HR-08", label: "Advances", icon: "wallet", href: "/hr-and-payroll/hr-08-advances-and-loans/" },
+    { code: "HR-09", label: "Payroll", icon: "banknote", href: "/hr-and-payroll/hr-09-payroll-run/" },
+    { code: "HR-10", label: "Statutory", icon: "shield-check", href: "/hr-and-payroll/hr-10-statutory/" },
+    { code: "HR-11", label: "Self-service", icon: "smartphone", href: "/hr-and-payroll/hr-11-employee-self-service/" },
+    { code: "HR-12", label: "Reports", icon: "bar-chart", href: "/hr-and-payroll/hr-12-hr-reports/" },
+  ] },
+  { id: "rv", label: "Revenue Management", items: [
+    { code: "RV-01", label: "Dashboard", icon: "layout-dashboard", href: "/revenue-management/rv-01-revenue-dashboard/" },
+    { code: "RV-02", label: "On the Books", icon: "layers", href: "/revenue-management/rv-02-business-on-the-books/" },
+    { code: "RV-03", label: "Pickup & Pace", icon: "trending-up", href: "/revenue-management/rv-03-pickup-and-pace/" },
+    { code: "RV-04", label: "Forecast", icon: "gauge", href: "/revenue-management/rv-04-forecast/" },
+    { code: "RV-05", label: "Demand Calendar", icon: "calendar", href: "/revenue-management/rv-05-demand-calendar/" },
+    { code: "RV-06", label: "Rate Grid", icon: "banknote", href: "/revenue-management/rv-06-rate-grid/" },
+    { code: "RV-07", label: "Restrictions", icon: "sliders", href: "/revenue-management/rv-07-restrictions-and-overbooking/" },
+    { code: "RV-08", label: "Competitors", icon: "building-2", href: "/revenue-management/rv-08-competitor-rates/" },
+    { code: "RV-09", label: "Parity", icon: "arrow-left-right", href: "/revenue-management/rv-09-rate-parity/" },
+    { code: "RV-10", label: "Group Evaluation", icon: "users", href: "/revenue-management/rv-10-group-evaluation/" },
+    { code: "RV-11", label: "Recommendations", icon: "sparkles", href: "/revenue-management/rv-11-pricing-recommendations/" },
+    { code: "RV-12", label: "Reports", icon: "bar-chart", href: "/revenue-management/rv-12-revenue-reports/" },
+  ] },
+  { id: "da", label: "Dashboards & Approvals", items: [
+    { code: "DA-01", label: "My Dashboard", icon: "layout-dashboard", href: "/dashboards-and-approvals/da-01-my-dashboard/" },
+    { code: "DA-02", label: "GM Dashboard", icon: "gauge", href: "/dashboards-and-approvals/da-02-gm-dashboard/" },
+    { code: "DA-03", label: "Approvals", icon: "clipboard-check", href: "/dashboards-and-approvals/da-03-approvals-inbox/" },
+    { code: "DA-05", label: "Alerts", icon: "bell-ring", href: "/dashboards-and-approvals/da-05-alerts/" },
+    { code: "DA-06", label: "Scorecards", icon: "bar-chart", href: "/dashboards-and-approvals/da-06-kpi-scorecards/" },
+    { code: "DA-07", label: "Delegation", icon: "users", href: "/dashboards-and-approvals/da-07-delegation/" },
+    { code: "DA-08", label: "Briefing", icon: "mail", href: "/dashboards-and-approvals/da-08-daily-management-briefing/" },
+    { code: "DA-09", label: "Reports", icon: "file-text", href: "/dashboards-and-approvals/da-09-approval-reports/" },
+  ] },
+  { id: "an", label: "Analytics & Reports", items: [
+    { code: "AN-01", label: "Library", icon: "folder", href: "/analytics-and-reports/an-01-report-library/" },
+    { code: "AN-02", label: "Viewer", icon: "file-text", href: "/analytics-and-reports/an-02-report-viewer/" },
+    { code: "AN-03", label: "Flash Report", icon: "sparkles", href: "/analytics-and-reports/an-03-flash-report/" },
+    { code: "AN-04", label: "Manager's Report", icon: "briefcase", href: "/analytics-and-reports/an-04-manager-s-report/" },
+    { code: "AN-05", label: "Statistics", icon: "bar-chart", href: "/analytics-and-reports/an-05-occupancy-and-revenue-statistics/" },
+    { code: "AN-06", label: "Guests", icon: "users", href: "/analytics-and-reports/an-06-guest-statistics/" },
+    { code: "AN-07", label: "Collections", icon: "coins", href: "/analytics-and-reports/an-07-collections-and-outstanding/" },
+    { code: "AN-08", label: "Audit Trail", icon: "history", href: "/analytics-and-reports/an-08-audit-trail-reports/" },
+    { code: "AN-09", label: "Schedules", icon: "clock", href: "/analytics-and-reports/an-09-my-scheduled-reports/" },
+    { code: "AN-10", label: "Analysis", icon: "layers", href: "/analytics-and-reports/an-10-ad-hoc-analysis/" },
+  ] },
+  { id: "ms", label: "MIS & Budgeting", items: [
+    { code: "MS-01", label: "MIS Dashboard", icon: "layout-dashboard", href: "/mis-and-budgeting/ms-01-mis-dashboard/" },
+    { code: "MS-02", label: "Budget", icon: "wallet", href: "/mis-and-budgeting/ms-02-budget-versions/" },
+    { code: "MS-04", label: "Reforecast", icon: "trending-up", href: "/mis-and-budgeting/ms-04-reforecast/" },
+    { code: "MS-05", label: "Statements", icon: "file-text", href: "/mis-and-budgeting/ms-05-financial-statements/" },
+    { code: "MS-06", label: "Variance", icon: "bar-chart", href: "/mis-and-budgeting/ms-06-budget-vs-actual/" },
+    { code: "MS-07", label: "Ratios", icon: "percent", href: "/mis-and-budgeting/ms-07-kpi-ratios/" },
+    { code: "MS-08", label: "MIS Pack", icon: "send", href: "/mis-and-budgeting/ms-08-monthly-mis-pack/" },
+  ] },
+  { id: "ow", label: "Owner App", items: [
+    { code: "OW-01", label: "Owner Home", icon: "home", href: "/owner-app-and-multi-property/ow-01-owner-home/" },
+    { code: "OW-02", label: "Revenue", icon: "trending-up", href: "/owner-app-and-multi-property/ow-02-revenue-and-statistics/" },
+    { code: "OW-03", label: "On the Books", icon: "calendar-range", href: "/owner-app-and-multi-property/ow-03-business-on-the-books/" },
+    { code: "OW-04", label: "Money", icon: "wallet", href: "/owner-app-and-multi-property/ow-04-money/" },
+    { code: "OW-05", label: "Approvals", icon: "inbox", href: "/owner-app-and-multi-property/ow-05-owner-approvals/" },
+    { code: "OW-06", label: "Alerts", icon: "bell-ring", href: "/owner-app-and-multi-property/ow-06-owner-alerts/" },
+    { code: "OW-07", label: "Owner Pack", icon: "folder", href: "/owner-app-and-multi-property/ow-07-owner-pack-and-documents/" },
+    { code: "OW-08", label: "Portfolio", icon: "building-2", href: "/owner-app-and-multi-property/ow-08-portfolio-view/" },
+    { code: "OW-09", label: "Group Reports", icon: "bar-chart", href: "/owner-app-and-multi-property/ow-09-group-reports/" },
+  ] },
+  { id: "lg", label: "User & Access", items: [
+    { code: "LG-01", label: "Super Admin Home", icon: "shield", href: "/user-and-access-management/lg-01-super-admin-home/" },
+    { code: "LG-02", label: "Users", icon: "users", href: "/user-and-access-management/lg-02-users/" },
+    { code: "LG-04", label: "Roles", icon: "id-card", href: "/user-and-access-management/lg-04-roles/" },
+    { code: "LG-06", label: "Limits", icon: "sliders", href: "/user-and-access-management/lg-06-limits-by-role/" },
+    { code: "LG-07", label: "Login Policy", icon: "lock", href: "/user-and-access-management/lg-07-login-policy/" },
+    { code: "LG-08", label: "Devices", icon: "smartphone", href: "/user-and-access-management/lg-08-devices/" },
+    { code: "LG-09", label: "Sessions", icon: "monitor", href: "/user-and-access-management/lg-09-active-sessions/" },
+    { code: "LG-10", label: "Access Review", icon: "shield-check", href: "/user-and-access-management/lg-10-access-review/" },
+    { code: "LG-11", label: "Activity", icon: "history", href: "/user-and-access-management/lg-11-login-and-activity-history/" },
+  ] },
+  { id: "ad", label: "Property Admin", items: [
+    { code: "AD-01", label: "Properties", icon: "building-2", href: "/property-administration/ad-01-properties/" },
+    { code: "AD-03", label: "Parameters", icon: "sliders", href: "/property-administration/ad-03-property-parameters/" },
+    { code: "AD-04", label: "Modules", icon: "layers", href: "/property-administration/ad-04-modules-and-licence/" },
+    { code: "AD-05", label: "Common Masters", icon: "list", href: "/property-administration/ad-05-common-masters/" },
+    { code: "AD-06", label: "Number Series", icon: "hash", href: "/property-administration/ad-06-number-series-registry/" },
+    { code: "AD-07", label: "Templates", icon: "file-text", href: "/property-administration/ad-07-template-library/" },
+    { code: "AD-08", label: "Go-live", icon: "clipboard-check", href: "/property-administration/ad-08-go-live-checklist/" },
+    { code: "AD-09", label: "Data Import", icon: "upload", href: "/property-administration/ad-09-data-import-centre/" },
+  ] },
+  { id: "in", label: "Integrations", items: [
+    { code: "IN-01", label: "Catalogue", icon: "layers", href: "/integrations/in-01-integration-catalogue/" },
+    { code: "IN-02", label: "Connection", icon: "link", href: "/integrations/in-02-connection-setup/" },
+    { code: "IN-03", label: "Mappings", icon: "arrow-left-right", href: "/integrations/in-03-code-mappings/" },
+    { code: "IN-04", label: "Health", icon: "gauge", href: "/integrations/in-04-integration-health/" },
+    { code: "IN-05", label: "Message Log", icon: "list", href: "/integrations/in-05-message-log/" },
+    { code: "IN-06", label: "Error Queue", icon: "alert", href: "/integrations/in-06-error-queue/" },
+    { code: "IN-07", label: "API & Webhooks", icon: "key", href: "/integrations/in-07-api-keys-and-webhooks/" },
+  ] },
+  { id: "sy", label: "System & Audit", items: [
+    { code: "SY-01", label: "Dashboard", icon: "monitor", href: "/system-and-audit/sy-01-system-dashboard/" },
+    { code: "SY-02", label: "Audit Log", icon: "history", href: "/system-and-audit/sy-02-audit-log-search/" },
+    { code: "SY-03", label: "Retention", icon: "archive", href: "/system-and-audit/sy-03-retention-schedules/" },
+    { code: "SY-04", label: "Privacy", icon: "shield-check", href: "/system-and-audit/sy-04-privacy-centre/" },
+    { code: "SY-05", label: "Backups", icon: "download", href: "/system-and-audit/sy-05-backups/" },
+    { code: "SY-06", label: "Jobs", icon: "timer", href: "/system-and-audit/sy-06-scheduled-jobs/" },
+    { code: "SY-07", label: "Licence & Releases", icon: "key", href: "/system-and-audit/sy-07-licence-and-releases/" },
+    { code: "SY-08", label: "Announcements", icon: "bell-ring", href: "/system-and-audit/sy-08-announcements/" },
+  ] },
   { id: "tools", label: "Tools", items: [
     { code: "CM-03", label: "Address Book", icon: "book-open" },
     { code: "CM-04", label: "Help & Support", icon: "help" },
@@ -209,7 +400,7 @@ export const PARENT = {
 
 /** @param {string} code  e.g. "FD-03-2" or "RSS-04" → code of the sidebar item to highlight ("" = none) */
 export function navParent(code) {
-  const main = code.replace(/^((?:FD|FDS|BQS|BQ|KTS|KT|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
+  const main = code.replace(/^((?:FD|FDS|SY|IN|AD|LG|OW|OWS|MS|MSS|AN|ANS|DA|DAS|RV|RVS|HRS|HR|TXS|TX|ACS|AC|FNS|FN|CCS|CC|STS|ST|PRS|PR|BQS|BQ|KTS|KT|RTS|RT|MTS|MT|LFS|LF|LNS|LN|HKS|HK|LAS|LA|MBS|MB|RSS|RS|CM)-\d+)(?:-.*|[a-z])?$/, "$1");
   if (NAV.some((g) => g.items.some((i) => i.code === main))) return main;
   if (main in PARENT) return PARENT[main];
   if (main.startsWith("RSS-")) return "RSS-01";
@@ -223,6 +414,18 @@ export function navParent(code) {
   if (main.startsWith("RTS-")) return "RTS-01";
   if (main.startsWith("KTS-")) return "KTS-01";
   if (main.startsWith("BQS-")) return "BQS-01";
+  if (main.startsWith("PRS-")) return "PRS-01";
+  if (main.startsWith("STS-")) return "STS-01";
+  if (main.startsWith("CCS-")) return "CCS-01";
+  if (main.startsWith("FNS-")) return "FNS-01";
+  if (main.startsWith("ACS-")) return "ACS-01";
+  if (main.startsWith("TXS-")) return "TXS-01";
+  if (main.startsWith("HRS-")) return "HRS-01";
+  if (main.startsWith("RVS-")) return "RVS-01";
+  if (main.startsWith("DAS-")) return "DAS-01";
+  if (main.startsWith("ANS-")) return "ANS-01";
+  if (main.startsWith("MSS-")) return "MSS-01";
+  if (main.startsWith("OWS-")) return "OWS-01";
   if (main.startsWith("HK-")) return "HK-01";
   if (main.startsWith("LA-")) return "LA-01";
   if (main.startsWith("MB-")) return "MB-01";
@@ -231,6 +434,14 @@ export function navParent(code) {
   if (main.startsWith("MT-")) return "MT-01";
   if (main.startsWith("RT-")) return "RT-01";
   if (main.startsWith("KT-")) return "KT-02";
+  if (main.startsWith("ST-")) return main;
+  if (main.startsWith("AC-")) return main === "AC-04" ? "AC-03" : main;
+  if (main.startsWith("TX-")) return main;
+  if (main.startsWith("HR-")) return main === "HR-03" ? "HR-02" : main;
+  if (main.startsWith("AC-")) return main === "AC-04" ? "AC-03" : main;
+  if (main.startsWith("FN-")) return main === "FN-03" ? "FN-02" : main;
+  if (main.startsWith("CC-")) return main;
+  if (main.startsWith("PR-")) return main === "PR-03" ? "PR-02" : main === "PR-07" ? "PR-06" : main;
   if (main.startsWith("BQ-")) return main === "BQ-05" ? "BQ-04" : main;
   return "";
 }

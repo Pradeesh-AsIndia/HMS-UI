@@ -1,0 +1,283 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Stores Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   STS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                   Screen Inventory & Flows · Stores Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Stores Setup, with the screen flow, action flow, workflows and data flow between them. It
+is built from the Stores Setup Functional Specification and the GM approval document, and uses the
+same codes.
+
+Count at a glance    Main       Sub-scre  Pop-up   Off-screen                            Outputs &  Total
+                     screens    ens       windows  processes                             reports    8
+ Module
+                     6          0         1        1                                     0
+ Stores Setup (STS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           STS-01
+Main screen      A full page opened from the menu or another screen. Has its own address   STS-01-1
+                 in the web app.                                                           STS-P01
+                                                                                           STS-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  STS-O01 / STS-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+STS              Stores Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                Page 2 of 8
+                                                                                                                                         Screen Inventory & Flows · Stores Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Stores Setup reads from other modules, what it writes, and who uses it.
+
+From  To                 Data passed                                        When
+                         GL accounts                                        On change
+General Ledger Setup                                                        On change
+Stores Setup             HSN, tax classes                                   On save
+                         Items, units, stores, levels
+Tax Setup  Stores Setup                                Who uses it
+                                                       All users of items
+Stores Setup  Stores,
+Purchase, Cost Control,
+Minibar, Linen,
+Engineering
+
+Events and the data they write
+
+Event       Data written
+
+Item saved  Item
+
+                                Page 3 of 8
+                                                            Screen Inventory & Flows · Stores Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen            Who          What happens           Data written  Next
+1     STS-02 / 03                    Categories, units      Masters       STS-01
+                        Cost Ctrl /  Items, stores, levels  Masters       STS-06
+2     STS-01 / 04 / 05  Stores       Valuation, close       Settings      ST go-live
+
+3     STS-06            Stores
+                        Manager
+
+                        Fin. Ctrl
+
+                                     Page 4 of 8
+                                                                                                                                         Screen Inventory & Flows · Stores Setup
+
+SECTION 3
+
+Stores Setup - screen flow
+
+6 main screens · 0 sub-screens · 1 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Item
+
+Status              Meaning                             Set by          Can move to
+Active              Usable                              Stores Manager  Inactive
+Inactive            Not for new documents               Stores Manager  Active
+
+Workflows           Screen path
+                    STS-02  STS-03  STS-01  STS-04  STS-05  STS-06  ST-07
+ Workflow
+ Setting up stores
+
+                                           Page 5 of 8
+                                                                      Screen Inventory & Flows · Stores Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads  Writes                                     Sends to
+STS-01 Item Master  --                                                STS-P01
+                           Saves: Item code / name;
+STS-P01 Item Form --       Category / sub-category;                   --
+                           Stock unit / purchase unit /               --
+STS-02 Categories & --     conversion; HSN / tax class;               --
+GL Mapping                 Batch / expiry tracked; Shelf
+                           life (days); Preferred vendor
+STS-03 Units &      --     / last rate; Storage...
+
+                           Saves: Fields
+
+                           Saves: Category; Inventory
+                           GL / consumption GL; Cost
+                           type
+
+                           Saves: Unit; Conversion
+
+Conversions
+
+STS-04 Stores &     --     Saves: Store; Type;                        --
+
+Sub-stores                 Responsible; Tracked as
+
+                           stock
+
+STS-05 Reorder &    --     Saves: Store × item; Lead                  --
+
+Par Levels                 time (days)
+
+STS-06 Valuation,   --     Saves: Valuation method;                   --
+
+Tolerances & Close         Negative stock; Receipt
+
+                           tolerance (%); Count
+
+                           variance tolerance (%);
+
+                           Numbering; Month close day
+
+                           Page 6 of 8
+                                                                                                                                         Screen Inventory & Flows · Stores Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+STS-01 Item Master
+
+Button / option    What happens                          Goes to
+Add item           Opens STS-P01 Item Form               STS-P01 Item Form
+Import             Imports from Excel                    stays on screen
+
+STS-P01 Item Form                                        Goes to
+                                                         stays on screen
+Button / option    What happens                          stays on screen
+
+Save               Saves the record                      Goes to
+                                                         stays on screen
+Cancel             Closes without saving                 stays on screen
+
+STS-02 Categories & GL Mapping                           Goes to
+                                                         stays on screen
+Button / option    What happens                          stays on screen
+
+Add                Adds a row                            Goes to
+                                                         stays on screen
+Save               Saves                                 stays on screen
+
+STS-03 Units & Conversions                               Goes to
+                                                         stays on screen
+Button / option    What happens                          stays on screen
+
+Add                Adds a row                            Goes to
+                                                         stays on screen
+Save               Saves
+
+STS-04 Stores & Sub-stores
+
+Button / option    What happens
+
+Add                Adds a row
+
+Save               Saves
+
+STS-05 Reorder & Par Levels
+
+Button / option    What happens
+
+Add                Adds a row
+
+Save               Saves
+
+STS-06 Valuation, Tolerances & Close
+
+Button / option    What happens
+
+Save               Saves
+
+                                            Page 7 of 8
+                                                                Screen Inventory & Flows · Stores Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (6)
+
+Code     Screen              Purpose                            Opened from       Leads to
+STS-01   Item Master         Items used across the hotel.       Menu: Items       STS-P01
+                             Item categories with GL accounts.  Menu: Categories  --
+STS-02   Categories & GL     Units of measure.
+         Mapping             Stores and department sub-stores.
+                             Levels per store and item.
+STS-03   Units &             Valuation and closing rules.       Menu: Units       --
+         Conversions
+
+STS-04   Stores &                                               Menu: Stores      --
+         Sub-stores
+
+STS-05   Reorder & Par                                          Menu: Levels      --
+         Levels
+
+STS-06   Valuation,                                             Menu: Valuation & --
+         Tolerances & Close                                     Close
+
+Pop-up windows (1)
+
+Code     Pop-up              Opened from  Purpose
+                             STS-01       Create or edit an item.
+STS-P01  Item Form
+
+Off-screen processes (1)
+
+Code     Process             Runs when               What it does
+
+STS-X01 Item validation      Item save               HSN, category, units present; duplicate name
+                                                     warning
+
+                                        Page 8 of 8
+

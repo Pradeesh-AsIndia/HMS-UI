@@ -1,0 +1,18 @@
+# OW – Owner App & Multi-property workflows – python tools/flow-check.py docs/checks/ow-flows.txt
+F1a Owner's daily view: /owner-app-and-multi-property/ow-01-owner-home/ -> /owner-app-and-multi-property/ow-05-owner-approvals/ -> #ok-oa-2026-0031
+F1b Switch hotel: /owner-app-and-multi-property/ow-01-owner-home/ -> #h-zmn -> #h-g04 -> #h-zkc
+F1c Cards to detail: /owner-app-and-multi-property/ow-01-owner-home/ -> /owner-app-and-multi-property/ow-02-revenue-and-statistics/#h-zkc -> /analytics-and-reports/an-03-flash-report/
+F1d On the books: /owner-app-and-multi-property/ow-01-owner-home/ -> /owner-app-and-multi-property/ow-03-business-on-the-books/#h-zkc -> /owner-app-and-multi-property/ow-r04-group-forward-business/
+F1e Money: /owner-app-and-multi-property/ow-01-owner-home/ -> /owner-app-and-multi-property/ow-04-money/#h-zmn -> /owner-app-and-multi-property/ow-r03-group-outstanding/
+F1f Reject or ask: /owner-app-and-multi-property/ow-05-owner-approvals/ -> #no-oa-2026-0032 -> #ask-oa-2026-0029
+F1g Not yet with the owner: /owner-app-and-multi-property/ow-05-owner-approvals/ -> /dashboards-and-approvals/da-03-approvals-inbox/
+F1h Alerts: /owner-app-and-multi-property/ow-06-owner-alerts/ -> /owner-app-and-multi-property/ow-05-owner-approvals/
+F1i Alert to documents: /owner-app-and-multi-property/ow-06-owner-alerts/ -> /owner-app-and-multi-property/ow-07-owner-pack-and-documents/#pk-docs
+F1j Monthly pack: /owner-app-and-multi-property/ow-07-owner-pack-and-documents/ -> /mis-and-budgeting/ms-o01-monthly-mis-pack/
+F1k Comment on the pack: /owner-app-and-multi-property/ow-07-owner-pack-and-documents/ -> #cm-p0 -> #dl-p0
+F2a Portfolio: /owner-app-and-multi-property/ow-08-portfolio-view/ -> /owner-app-and-multi-property/ow-01-owner-home/#h-zmn
+F2b Portfolio print: /owner-app-and-multi-property/ow-08-portfolio-view/ -> /owner-app-and-multi-property/ow-o01-portfolio-summary/ -> /owner-app-and-multi-property/ow-08-portfolio-view/
+F2c Group reports: /owner-app-and-multi-property/ow-09-group-reports/ -> /owner-app-and-multi-property/ow-r01-group-flash/ -> /owner-app-and-multi-property/ow-09-group-reports/
+F2d GOP report: /owner-app-and-multi-property/ow-09-group-reports/ -> /owner-app-and-multi-property/ow-r05-group-gop/ -> #exported
+F3 Setup to app: /owner-app-and-multi-property-setup/ows-04-app-content-and-branding/ -> /owner-app-and-multi-property/ow-01-owner-home/
+F4 Limits from the app: /owner-app-and-multi-property/ow-05-owner-approvals/ -> /owner-app-and-multi-property-setup/ows-03-owner-approvals-and-alerts/

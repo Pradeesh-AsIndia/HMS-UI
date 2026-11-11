@@ -1,3 +1,5 @@
+/* step-2-settlement.css – styles of FD-15-2 Check-out & Settlement – the “step 2 settlement” tab / step (laptop rules; phone rules sit in max-width media queries). */
+
 .variants > .variant:has(.fd-toast:target) {
   display: block;
 }

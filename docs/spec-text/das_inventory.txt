@@ -1,0 +1,230 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Dashboards & Approvals Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   DAS
+Module group:  Management
+Application:   Hotel PMS web application
+                                               Screen Inventory & Flows · Dashboards & Approvals Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Dashboards & Approvals Setup, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Dashboards & Approvals Setup Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance        Main     Sub-scre     Pop-up   Off-screen                       Outputs &  Total
+                         screens  ens          windows  processes                        reports    5
+ Module
+                         4        0            0        1                                0
+ Dashboards & Approvals
+ Setup (DAS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           DAS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           DAS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  DAS-P01
+                 own.
+                                                                                           DAS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 DAS-O01 /
+                                                                                           DAS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+DAS              Dashboards & Approvals Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                  Page 2 of 8
+                                                                                                              Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Dashboards & Approvals Setup reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                        When
+                        Approval types, KPIs, events                       On release
+All modules                                                                On change
+Dashboards & Approvals  Budgets for targets                                On save
+Setup
+                        Settings                      Who uses it
+MIS & Budgeting                                       DA
+Dashboards & Approvals
+Setup
+
+Dashboards & Approvals
+Setup  Dashboards &
+Approvals
+
+Events and the data they write
+
+Event           Data written
+
+Settings saved  Settings
+
+                                Page 3 of 8
+                                              Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen       Who           What happens             Data written  Next
+1     DAS-01       GM / Admin    Approval types           Settings      DAS-02
+2     DAS-02 / 03  Admin / GM /  Dashboards, targets      Settings      DAS-04
+                   FC
+3     DAS-04       GM            Alerts, briefing         Rules         DA go-live
+
+                                 Page 4 of 8
+                                                                                                              Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 3
+
+Dashboards & Approvals Setup - screen flow
+
+4 main screens · 0 sub-screens · 0 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Alert rule
+
+Status    Meaning                                       Set by  Can move to
+Active    Firing                                        GM      Inactive
+Inactive  Off                                           GM      Active
+
+Workflows               Screen path
+                        DAS-01  DAS-02  DAS-03  DAS-04
+ Workflow
+
+ Setting up management
+ tools
+
+                        Page 5 of 8
+                                                           Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                 Reads                  Writes                        Sends to
+                                                                            --
+DAS-01 Approval        Shows: Approval type;  Saves: Escalate after; Night
+Types & Escalation     Limits defined in      routing; Quick-approve on     --
+                                              mobile; Delegation allowed    --
+DAS-02 Dashboards --                                                        --
+& Widgets                                     Saves: Role; Widgets;
+                                              Default period
+DAS-03 KPI             --
+                                              Saves: KPI; Department;
+Definitions & Targets                         Monthly targets; Direction
+
+DAS-04 Alert Rules & --                       Saves: Alert rule; Briefing
+Briefing
+
+                                              Page 6 of 8
+                                                 Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+DAS-01 Approval Types & Escalation
+
+Button / option  What happens                    Goes to
+                                                 stays on screen
+Add              Adds a row                      stays on screen
+
+Save             Saves
+
+DAS-02 Dashboards & Widgets
+
+Button / option  What happens                    Goes to
+                                                 stays on screen
+Add              Adds a row                      stays on screen
+
+Save             Saves
+
+DAS-03 KPI Definitions & Targets
+
+Button / option  What happens                    Goes to
+                                                 stays on screen
+Add              Adds a row                      stays on screen
+
+Save             Saves
+
+DAS-04 Alert Rules & Briefing
+
+Button / option  What happens                    Goes to
+                                                 stays on screen
+Add              Adds a row                      stays on screen
+
+Save             Saves
+
+                                    Page 7 of 8
+                                                        Screen Inventory & Flows · Dashboards & Approvals Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (4)
+
+Code    Screen             Purpose                      Opened from       Leads to
+DAS-01                     Registry of approval types.                    --
+        Approval Types &   Widgets per role.            Menu: Approval
+        Escalation         KPIs and monthly targets.    Types             --
+                           Alert rules and briefing.
+DAS-02  Dashboards &                                    Menu: Dashboards
+        Widgets
+
+DAS-03  KPI Definitions &                               Menu: KPI Targets --
+        Targets
+
+DAS-04  Alert Rules &                                   Menu: Alerts &    --
+        Briefing
+                                                        Briefing
+
+Off-screen processes (1)
+
+Code    Process            Runs when                    What it does
+                                                        Registers new approval types from modules
+DAS-X01 Registry sync      Module release
+
+                                           Page 8 of 8
+

@@ -1,0 +1,1673 @@
+# Setup fields of `setup` and how far each label travels
+
+
+## rss-01-setup-home-checklist
+
+Table columns: Code Code; Step Step; Group Group; Required? Required?; Status; What was found What was found; When When; Who Who; What What; Record Record; Action Action; Change Change; Screen Screen
+
+- **Show: All steps** [radio] → NOWHERE
+- **Show: Needs attention** [radio] → NOWHERE
+- **Show: Not started** [radio] → NOWHERE
+- **Show: Done** [radio] → NOWHERE
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Step, lowest or A first** [radio] → front-desk:1, front-desk-setup:1, housekeeping-setup:1
+- **Sort by Step, highest or Z first** [radio] → front-desk:1, front-desk-setup:1, housekeeping-setup:1
+- **Sort by Group, lowest or A first** [radio] → reservation:2, general-ledger-setup:1, housekeeping-setup:1, setup:1
+- **Sort by Group, highest or Z first** [radio] → reservation:2, general-ledger-setup:1, housekeeping-setup:1, setup:1
+- **Sort by Required?, lowest or A first** [radio] → NOWHERE
+- **Sort by Required?, highest or Z first** [radio] → NOWHERE
+- **Sort by What was found, lowest or A first** [radio] → NOWHERE
+- **Sort by What was found, highest or Z first** [radio] → NOWHERE
+- **Sort by When, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, housekeeping-setup:1, property-administration:1
+- **Sort by When, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, housekeeping:2, reservation:2, housekeeping-setup:1, property-administration:1
+- **Sort by Who, lowest or A first** [radio] → NOWHERE
+- **Sort by Who, highest or Z first** [radio] → NOWHERE
+- **Sort by What, lowest or A first** [radio] → NOWHERE
+- **Sort by What, highest or Z first** [radio] → NOWHERE
+- **Sort by Record, lowest or A first** [radio] → system-and-audit:1, user-and-access-management:1
+- **Sort by Record, highest or Z first** [radio] → system-and-audit:1, user-and-access-management:1
+- **Sort by Action, lowest or A first** [radio] → front-desk:5, system-and-audit:2, user-and-access-management:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Action, highest or Z first** [radio] → front-desk:5, system-and-audit:2, user-and-access-management:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Change, lowest or A first** [radio] → front-desk:1, user-and-access-management:1
+- **Sort by Change, highest or Z first** [radio] → front-desk:1, user-and-access-management:1
+- **Sort by Screen, lowest or A first** [radio] → setup:1
+- **Sort by Screen, highest or Z first** [radio] → setup:1
+
+## rss-02-hotel-details
+
+Table columns: Name Name; Category Category; Location; Hours Hours; Owner; Role Role; Email; Phone; Coverage Coverage; Escalation Escalation; Type Type; Reference Reference; Authority Authority; Expiry; Owner Owner; Status Status; System System; Provider Provider; External ID; State; Evidence; Season; Dates; Factor on the rack rate; Room type; Meal plan; Single (SGL); Double (DBL); Triple (TPL); Extra adult (bed + meals); Channel; Rate plan sent; Adjustment; Commission; Last pushed; Status
+
+- **Identity** [radio] → hr-and-payroll:187, property-administration:7, hr-and-payroll-setup:1, system-and-audit:1, user-and-access-management:1
+- **Location** [radio] → engineering-and-maintenance:54, lost-and-found:22, housekeeping-setup:10, user-and-access-management:10, housekeeping:9, front-desk:7
+- **Operations** [radio] → general-ledger:93, mis-and-budgeting:16, mis-and-budgeting-setup:3, receivables-payables-and-banking:2, dashboards-and-approvals:1, general-ledger-setup:1
+- **Spaces** [radio] → NOWHERE
+- **People** [radio] → hr-and-payroll:4, analytics-and-reports:3, front-desk:3, lost-and-found-setup:3, housekeeping:2, housekeeping-setup:2
+- **Finance** [radio] → user-and-access-management:218, receivables-payables-and-banking:44, general-ledger:27, front-desk:9, finance-setup:6, front-desk-setup:6
+- **Guests** [radio] → front-desk:47, reservation:16, front-desk-setup:12, restaurant-pos:10, user-and-access-management:9, analytics-and-reports:6
+- **Systems** [radio] → purchase:29, engineering-and-maintenance:16, front-desk:14, mis-and-budgeting:10, reservation:6, tax-and-compliance:4
+- **Rates & distribution** [radio] → NOWHERE
+- **Review** [radio] → user-and-access-management:191, front-desk-setup:30, front-desk:26, cost-control:22, stores-and-inventory:21, lost-and-found:20
+- **Hotel name *** [text] = The Zeno Kochi → analytics-and-reports-setup:1, restaurant-pos-setup:1, revenue-management-setup:1, user-and-access-management:1
+- **Short name *** [text] = The Zeno Kochi → NOWHERE
+- **Property code** [text] → property-administration:8
+- **Property type** [select] {Hotel / Resort / Serviced apartments / Boutique hotel} → property-administration:2
+- **Legal entity name** [text] → property-administration:7, hr-and-payroll-setup:1, tax-setup:1
+- **Owning group** [text] → NOWHERE
+- **Brand** [select] {Zeno Hotels / Other} → lost-and-found:22, property-administration:10, revenue-management:6, stores-setup:4, cost-control:3, owner-app-and-multi-property-setup:3
+- **Other brand name** [text] → NOWHERE
+- **Brand code** [text] → NOWHERE
+- **Operating model** [select] {Select… / Owned and operated / Franchise / Management contract / Lease} → NOWHERE
+- **Service positioning** [select] {Select… / Luxury / Upper upscale / Upscale / Select service / Economy} → NOWHERE
+- **Total rooms** [number] = 92 → mis-and-budgeting:3, front-desk:1, housekeeping:1, reservation:1, revenue-management-setup:1
+- **Official classification** [select] {Not classified / 3 star / 4 star / 5 star / 5 star deluxe} → NOWHERE
+- **Classification authority** [text] → NOWHERE
+- **Classification evidence reference** [text] → NOWHERE
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030 / 2031 / 2032 / 2033} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **1** [radio] = 01 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Website** [url] = https://zenokochi.example → reservation:11, integrations:7, property-administration:7, setup:5, dashboards-and-approvals:4, mis-and-budgeting:3
+- **Guest-facing description** [textarea] → NOWHERE
+- **Owner name *** [text] → NOWHERE
+- **Owning company / entity** [text] → NOWHERE
+- **Designation** [text] = Managing Director → hr-and-payroll:189, hr-and-payroll-setup:2, linen-and-amenities-setup:2, reservation:2, housekeeping-setup:1
+- **Owner mobile** [tel] → NOWHERE
+- **Owner email** [email] → mis-and-budgeting-setup:1
+- **Owner PAN** [text] → NOWHERE
+- **Property owner entity** [text] → NOWHERE
+- **Operator entity** [text] → NOWHERE
+- **Central system property code** [text] → NOWHERE
+- **Accept Zeno Club members** [checkbox] → NOWHERE
+- **Street address *** [text] = Bristow Road, Willingdon Islan → NOWHERE
+- **City *** [text] = Kochi → receivables-payables-and-banking:28, general-ledger:26, user-and-access-management:13, front-desk:10, analytics-and-reports:6, restaurant-pos:6
+- **District** [text] = Ernakulam → NOWHERE
+- **State *** [text] = Kerala → receivables-payables-and-banking:35, front-desk:34, purchase:25, mis-and-budgeting:19, user-and-access-management:12, reservation:11
+- **Postal code *** [text] = 682003 → NOWHERE
+- **Country** [text] = India → front-desk:3, reservation:3, setup:2, front-desk-setup:1, lost-and-found-setup:1, owner-app-and-multi-property:1
+- **Latitude** [number] = 9.9672 → property-administration:7
+- **Longitude** [number] = 76.2685 → property-administration:7
+- **Nearest airport** [text] = Cochin International Airport → NOWHERE
+- **Airport IATA code** [text] = COK → NOWHERE
+- **Airport distance** [text] → NOWHERE
+- **Transfer time** [text] → front-desk:1
+- **Rail / metro station** [text] → NOWHERE
+- **Airport transfer** [select] {Available / On request / Not available} → front-desk:8, front-desk-setup:4, setup:4, reservation:3, general-ledger:2, general-ledger-setup:2
+- **Arrival directions** [textarea] → front-desk:1
+- **Check-in time** [time] = 15:00 → front-desk-setup:2, setup:2, front-desk:1, reservation:1
+- **Check-out time** [time] = 12:00 → front-desk-setup:5, front-desk:2, setup:2, laundry:1
+- **Night audit time** [time] = 02:00 → analytics-and-reports:3, front-desk-setup:2
+- **Time zone** [text] = Asia/Kolkata → user-and-access-management:181, property-administration:2, setup:2, front-desk-setup:1
+- **Base currency** [text] = INR – Indian rupee (₹) → setup:2, property-administration:1
+- **Business-day rollover** [select] {After night audit / At midnight / Manual} → NOWHERE
+- **Early check-in handling** [select] {Subject to availability / Charged as extra night / Not offered} → NOWHERE
+- **Late check-out handling** [select] {Subject to availability / Half-day charge / Full-day charge / Not offered} → NOWHERE
+- **Primary language** [select] {English / Hindi / Malayalam} → NOWHERE
+- **Additional languages** [text] = Hindi, Malayalam → NOWHERE
+- **Front desk coverage** [select] {24 hours / Limited hours} → NOWHERE
+- **Welcome page A greeting and the module menu in sections – no figures, ** [radio] → NOWHERE
+- **Blank page Only the top bar and the side menu** [radio] → NOWHERE
+- **Reservation dashboard Arrivals, departures and in-house figures (RS-01** [radio] → NOWHERE
+- **The screen the user used last Opens where the user stopped yesterday** [radio] → NOWHERE
+- **Let each user choose their own start page in My Profile** [checkbox] → NOWHERE
+- **Show a greeting with the user's name** [checkbox] → NOWHERE
+- **Property lifecycle** [select] {Pre-opening / Operating / Under renovation / Temporarily closed} → NOWHERE
+- **Operating notes** [textarea] → NOWHERE
+- **Declared physical keys** [number] = 92 → NOWHERE
+- **Buildings** [number] = 1 → NOWHERE
+- **Guest floors** [number] = 5 → engineering-and-maintenance:1
+- **Accessible rooms** [number] → front-desk-setup:1
+- **Connecting pairs** [number] → NOWHERE
+- **Elevators** [number] → purchase-setup:2
+- **Meeting rooms** [number] = 2 → NOWHERE
+- **Largest event capacity** [number] → NOWHERE
+- **Reconciliation note** [textarea] → NOWHERE
+- **Sort by Name, lowest or A first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Name, highest or Z first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Category, lowest or A first** [radio] → front-desk-setup:4, front-desk:3
+- **Sort by Category, highest or Z first** [radio] → front-desk-setup:4, front-desk:3
+- **Sort by Hours, lowest or A first** [radio] → NOWHERE
+- **Sort by Hours, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **Reservations phone *** [tel] = +91 484 000 0000 → NOWHERE
+- **Reservations email *** [email] = reservations@zenokochi.example → NOWHERE
+- **Sort by Role, lowest or A first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Role, highest or Z first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Coverage, lowest or A first** [radio] → NOWHERE
+- **Sort by Coverage, highest or Z first** [radio] → NOWHERE
+- **Sort by Escalation, lowest or A first** [radio] → NOWHERE
+- **Sort by Escalation, highest or Z first** [radio] → NOWHERE
+- **GSTIN *** [text] = 32AACCE1226H1Z9 → purchase:45, receivables-payables-and-banking:36, stores-and-inventory:31, front-desk:30, cost-control:27, general-ledger:24
+- **PAN** [text] = AACCE1226H → hr-and-payroll:201, front-desk:60, engineering-and-maintenance:25, purchase:24, reservation:21, lost-and-found:20
+- **GST state code** [text] = 32 → property-administration:1, setup:1
+- **Tax registration status** [select] {Registered / Composition / Unregistered / Applied for} → NOWHERE
+- **Company registration number** [text] → NOWHERE
+- **Tax jurisdiction** [text] = Kerala → NOWHERE
+- **Invoice legal name** [text] → NOWHERE
+- **Financial year begins** [select] {1 April / 1 January} → NOWHERE
+- **Invoice prefix** [text] = FK → NOWHERE
+- **Finance policy reference** [text] → NOWHERE
+- **E-invoice (IRN) applicable** [select] {Applies to bills for GST-registered companies / Not applicable yet} → tax-setup:2
+- **Tax rounding** [select] {Per night, nearest paisa / Per invoice, nearest paisa / Per night, nearest rupee} → NOWHERE
+- **Tax rate changes use the date of** [select] {The stay night / The invoice / The payment} → NOWHERE
+- **Initial authorised administrator** [text] → NOWHERE
+- **Who approves changes to this page** [text] → NOWHERE
+- **Billing address** [textarea] = Bristow Road, Willingdon Islan → banquets-and-events:1, reservation:1
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Reference, lowest or A first** [radio] → receivables-payables-and-banking:2, front-desk:1, integrations:1
+- **Sort by Reference, highest or Z first** [radio] → receivables-payables-and-banking:2, front-desk:1, integrations:1
+- **Sort by Authority, lowest or A first** [radio] → NOWHERE
+- **Sort by Authority, highest or Z first** [radio] → NOWHERE
+- **Sort by Owner, lowest or A first** [radio] → banquets-and-events:1, front-desk:1
+- **Sort by Owner, highest or Z first** [radio] → banquets-and-events:1, front-desk:1
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Minimum check-in age** [number] = 18 → NOWHERE
+- **Smoking policy** [select] {Non-smoking property / Designated areas only / Smoking rooms available} → NOWHERE
+- **Pet policy** [select] {Not allowed / Allowed / Allowed on request} → NOWHERE
+- **Pet conditions** [text] → NOWHERE
+- **Service animal policy** [select] {Welcome / On request} → NOWHERE
+- **Parking and EV details** [text] → NOWHERE
+- **Guest internet** [select] {Free Wi-Fi / Paid Wi-Fi / Not available} → NOWHERE
+- **Children / extra bed policy reference** [text] → NOWHERE
+- **Accessibility contact** [text] → NOWHERE
+- **Assessment owner** [text] → NOWHERE
+- **Evidence reference** [text] → NOWHERE
+- **Accessibility statement** [textarea] → NOWHERE
+- **Step-free entrance** [checkbox] → NOWHERE
+- **Accessible lift** [checkbox] → NOWHERE
+- **Accessible bathroom** [checkbox] → NOWHERE
+- **Accessible parking** [checkbox] → NOWHERE
+- **Visual alarms** [checkbox] → NOWHERE
+- **Brand review state** [select] {Not started / In review / Approved / Changes requested} → NOWHERE
+- **Brand standard reference** [text] → NOWHERE
+- **Brand evidence** [text] → NOWHERE
+- **Brand contact** [text] → NOWHERE
+- **Privacy contact** [text] → NOWHERE
+- **Privacy notice URL** [url] → NOWHERE
+- **Retention policy reference** [text] → NOWHERE
+- **Security contact** [text] → NOWHERE
+- **Incident plan reference** [text] → NOWHERE
+- **Integration notes** [textarea] → NOWHERE
+- **Sort by System, lowest or A first** [radio] → NOWHERE
+- **Sort by System, highest or Z first** [radio] → NOWHERE
+- **Sort by Provider, lowest or A first** [radio] → NOWHERE
+- **Sort by Provider, highest or Z first** [radio] → NOWHERE
+- **Single (SGL)** [checkbox] → hr-and-payroll:187, reservation:6, stores-setup:4, laundry:3, setup:3, linen-and-amenities:2
+- **Double (DBL)** [checkbox] → reservation:5, setup:5, analytics-and-reports:3, housekeeping:2, banquets-and-events:1, banquets-and-events-setup:1
+- **Triple (TPL)** [checkbox] → reservation:3, setup:2, cost-control-setup:1
+- **Extra bed** [checkbox] → housekeeping:7, reservation:6, setup:6, front-desk-setup:3, front-desk:2, housekeeping-setup:2
+- **EP** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:99, stores-and-inventory:89, purchase:68
+- **CP** [checkbox] → hr-and-payroll:188, front-desk:20, reservation:18, stores-and-inventory:10, setup:7, engineering-and-maintenance:6
+- **MAP** [checkbox] → integrations:25, reservation:16, mis-and-budgeting:15, front-desk:14, general-ledger:14, property-administration:9
+- **AP** [checkbox] → user-and-access-management:227, hr-and-payroll:215, general-ledger:138, front-desk:77, stores-and-inventory:73, purchase:67
+- **GDLX EP Single (SGL)** [text] = 7,200 → reservation:2
+- **GDLX EP Double (DBL)** [text] = 8,700 → reservation:2
+- **GDLX EP Triple (TPL)** [text] = 10,200 → reservation:2
+- **GDLX CP Single (SGL)** [text] = 7,999 → reservation:2
+- **GDLX CP Double (DBL)** [text] = 10,298 → reservation:2
+- **GDLX CP Triple (TPL)** [text] = 12,597 → reservation:2
+- **GDLX MAP Single (SGL)** [text] = 9,099 → reservation:2
+- **GDLX MAP Double (DBL)** [text] = 12,498 → reservation:2
+- **GDLX MAP Triple (TPL)** [text] = 15,897 → reservation:2
+- **GDLX AP Single (SGL)** [text] = 10,049 → reservation:2
+- **GDLX AP Double (DBL)** [text] = 14,398 → reservation:2
+- **GDLX AP Triple (TPL)** [text] = 18,747 → reservation:2
+- **PDLX EP Single (SGL)** [text] = 7,700 → reservation:2
+- **PDLX EP Double (DBL)** [text] = 9,200 → reservation:2
+- **PDLX EP Triple (TPL)** [text] = 10,700 → reservation:2
+- **PDLX CP Single (SGL)** [text] = 8,499 → reservation:2
+- **PDLX CP Double (DBL)** [text] = 10,798 → reservation:2
+- **PDLX CP Triple (TPL)** [text] = 13,097 → reservation:2
+- **PDLX MAP Single (SGL)** [text] = 9,599 → reservation:2
+- **PDLX MAP Double (DBL)** [text] = 12,998 → reservation:2
+- **PDLX MAP Triple (TPL)** [text] = 16,397 → reservation:2
+- **PDLX AP Single (SGL)** [text] = 10,549 → reservation:2
+- **PDLX AP Double (DBL)** [text] = 14,898 → reservation:2
+- **PDLX AP Triple (TPL)** [text] = 19,247 → reservation:2
+- **DLXS EP Single (SGL)** [text] = 15,200 → reservation:2
+- **DLXS EP Double (DBL)** [text] = 16,700 → reservation:2
+- **DLXS EP Triple (TPL)** [text] = 18,200 → reservation:2
+- **DLXS CP Single (SGL)** [text] = 15,999 → reservation:2
+- **DLXS CP Double (DBL)** [text] = 18,298 → reservation:2
+- **DLXS CP Triple (TPL)** [text] = 20,597 → reservation:2
+- **DLXS MAP Single (SGL)** [text] = 17,099 → reservation:2
+- **DLXS MAP Double (DBL)** [text] = 20,498 → reservation:2
+- **DLXS MAP Triple (TPL)** [text] = 23,897 → reservation:2
+- **DLXS AP Single (SGL)** [text] = 18,049 → reservation:2
+- **DLXS AP Double (DBL)** [text] = 22,398 → reservation:2
+- **DLXS AP Triple (TPL)** [text] = 26,747 → reservation:2
+- **PRMS EP Single (SGL)** [text] = 23,201 → reservation:2
+- **PRMS EP Double (DBL)** [text] = 24,701 → reservation:2
+- **PRMS EP Triple (TPL)** [text] = 26,201 → reservation:2
+- **PRMS CP Single (SGL)** [text] = 24,000 → reservation:2
+- **PRMS CP Double (DBL)** [text] = 26,299 → reservation:2
+- **PRMS CP Triple (TPL)** [text] = 28,598 → reservation:2
+- **PRMS MAP Single (SGL)** [text] = 25,100 → reservation:2
+- **PRMS MAP Double (DBL)** [text] = 28,499 → reservation:2
+- **PRMS MAP Triple (TPL)** [text] = 31,898 → reservation:2
+- **PRMS AP Single (SGL)** [text] = 26,050 → reservation:2
+- **PRMS AP Double (DBL)** [text] = 30,399 → reservation:2
+- **PRMS AP Triple (TPL)** [text] = 34,748 → reservation:2
+- **Send rates** [checkbox] → NOWHERE
+- **Send availability** [checkbox] → NOWHERE
+- **Send restrictions (min stay, closed, CTA / CTD)** [checkbox] → NOWHERE
+- **Bring OTA bookings back into the Channel Booking Queue** [checkbox] → NOWHERE
+- **Send to Booking.com** [checkbox] → NOWHERE
+- **Send to Expedia** [checkbox] → NOWHERE
+- **Send to MakeMyTrip / Goibibo** [checkbox] → NOWHERE
+- **Send to Agoda** [checkbox] → NOWHERE
+- **Send to Cleartrip** [checkbox] → NOWHERE
+- **Send to Zeno website and mobile app** [checkbox] → NOWHERE
+- **Send to Corporate booking page** [checkbox] → NOWHERE
+- **Review owner** [select] {Vikram Nathan / Meera Prem / Anita Mohan} → mis-and-budgeting-setup:1
+- **Handover notes** [textarea] → front-desk:2, reservation:1
+- **I have reviewed these details and they are correct** [checkbox] → NOWHERE
+
+## rss-03-room-types
+
+- **Show All statuses Active Inactive** [select] {All statuses / Active / Inactive} → NOWHERE
+- **Photos** [file] → lost-and-found:24, engineering-and-maintenance:13, property-administration:7, housekeeping:3, system-and-audit:3, housekeeping-setup:2
+- **Base occupancy** [number] = 2 → NOWHERE
+- **Maximum occupancy** [number] = 4 → front-desk:2
+- **Max adults** [number] = 3 → NOWHERE
+- **Max children (11 and under)** [number] = 2 → NOWHERE
+- **Area (m²)** [number] → housekeeping:14, lost-and-found:13, user-and-access-management:13, front-desk:10, housekeeping-setup:10, engineering-and-maintenance:7
+- **King** [checkbox] → user-and-access-management:218, front-desk:55, integrations:29, banquets-and-events:27, reservation:27, setup:22
+- **Twin** [checkbox] → housekeeping:4, reservation:4, front-desk:3, housekeeping-setup:2, setup:2, front-desk-setup:1
+- **Extra bed allowed (₹1,500 / night)** [checkbox] → NOWHERE
+- **Wi-Fi** [checkbox] → engineering-and-maintenance:17, front-desk:7, front-desk-setup:5, engineering-setup:3, stores-setup:3, restaurant-pos-setup:2
+- **Air conditioning** [checkbox] → dashboards-and-approvals:2, general-ledger-setup:1, owner-app-and-multi-property:1
+- **Tea / coffee maker** [checkbox] → NOWHERE
+- **Work desk** [checkbox] → front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Garden view** [checkbox] → front-desk:2, reservation:2, setup:2, front-desk-setup:1, housekeeping:1
+- **Pool view** [checkbox] → reservation:5, front-desk:3, setup:2, front-desk-setup:1, housekeeping:1
+- **Bathtub** [checkbox] → housekeeping-setup:2, front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Lounge area** [checkbox] → housekeeping-setup:2, front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Balcony** [checkbox] → housekeeping:4, housekeeping-setup:4, front-desk:2, front-desk-setup:1, reservation:1, setup:1
+- **Active – can be sold** [checkbox] → setup:1
+- **Usable capacity (guests)** [number] = 4 → NOWHERE
+- **Minimum guests** [number] = 1 → NOWHERE
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **1** [radio] = 01 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Accessible** [checkbox] → housekeeping:3, setup:2, front-desk:1, front-desk-setup:1, linen-and-amenities:1, minibar:1
+- **Connecting possible** [checkbox] → NOWHERE
+
+## rss-04-rooms
+
+Table columns: Room Room; Floor Floor; Type Type; View View; Bed Bed; Features Features; Status Status; Row; Room; Problem; Floor; Type; View; Beds Beds
+
+- **Floor All floors First Second Third Fourth Fifth** [select] {All floors / First / Second / Third / Fourth / Fifth} → front-desk:1
+- **Type All types GDLX PDLX DLXS PRMS** [select] {All types / GDLX / PDLX / DLXS / PRMS} → front-desk:4, housekeeping:1
+- **Status All statuses Active Out of order Inactive** [select] {All statuses / Active / Out of order / Inactive} → NOWHERE
+- **Sort by Room, lowest or A first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:2
+- **Sort by Room, highest or Z first** [radio] → front-desk:16, housekeeping:8, reservation:5, housekeeping-setup:2
+- **Sort by Floor, lowest or A first** [radio] → housekeeping:1, housekeeping-setup:1
+- **Sort by Floor, highest or Z first** [radio] → housekeeping:1, housekeeping-setup:1
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by View, lowest or A first** [radio] → NOWHERE
+- **Sort by View, highest or Z first** [radio] → NOWHERE
+- **Sort by Bed, lowest or A first** [radio] → NOWHERE
+- **Sort by Bed, highest or Z first** [radio] → NOWHERE
+- **Sort by Features, lowest or A first** [radio] → NOWHERE
+- **Sort by Features, highest or Z first** [radio] → NOWHERE
+- **Sort by Status, lowest or A first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Sort by Status, highest or Z first** [radio] → front-desk:19, housekeeping:7, reservation:7, cost-control:5, banquets-and-events:3, general-ledger:3
+- **Select room 101** [checkbox] → housekeeping:1
+- **Select room 102** [checkbox] → housekeeping:1
+- **Select room 103** [checkbox] → housekeeping:1
+- **Select room 104** [checkbox] → housekeeping:1
+- **Select room 105** [checkbox] → housekeeping:1
+- **Select room 106** [checkbox] → housekeeping:1
+- **Select room 107** [checkbox] → housekeeping:1
+- **Select room 108** [checkbox] → housekeeping:1
+- **Select room 109** [checkbox] → housekeeping:1
+- **Select room 110** [checkbox] → housekeeping:1
+- **Select room 111** [checkbox] → housekeeping:2
+- **Select room 112** [checkbox] → housekeeping:1
+- **Select room 113** [checkbox] → housekeeping:1
+- **Select room 114** [checkbox] → housekeeping:1
+- **Select room 115** [checkbox] → housekeeping:1
+- **Select room 116** [checkbox] → housekeeping:1
+- **Select room 117** [checkbox] → housekeeping:1
+- **Select room 118** [checkbox] → housekeeping:1
+- **Select room 119** [checkbox] → housekeeping:1
+- **Select room 201** [checkbox] → housekeeping:2
+- **Select room 202** [checkbox] → housekeeping:1
+- **Select room 203** [checkbox] → housekeeping:1
+- **Select room 204** [checkbox] → housekeeping:1
+- **Select room 205** [checkbox] → housekeeping:1
+- **Select room 206** [checkbox] → housekeeping:1
+- **Select room 207** [checkbox] → housekeeping:1
+- **Select room 208** [checkbox] → housekeeping:1
+- **Select room 209** [checkbox] → housekeeping:1
+- **Select room 210** [checkbox] → housekeeping:1
+- **Select room 211** [checkbox] → housekeeping:1
+- **Select room 212** [checkbox] → housekeeping:1
+- **Select room 213** [checkbox] → housekeeping:1
+- **Select room 214** [checkbox] → housekeeping:1
+- **Select room 215** [checkbox] → housekeeping:1
+- **Select room 216** [checkbox] → housekeeping:1
+- **Select room 217** [checkbox] → housekeeping:1
+- **Select room 218** [checkbox] → housekeeping:1
+- **Select room 219** [checkbox] → housekeeping:1
+- **Select room 301** [checkbox] → housekeeping:1
+- **Select room 302** [checkbox] → housekeeping:1
+- **Select room 303** [checkbox] → housekeeping:2
+- **Select room 304** [checkbox] → housekeeping:1
+- **Select room 305** [checkbox] → housekeeping:1
+- **Select room 306** [checkbox] → housekeeping:1
+- **Select room 307** [checkbox] → housekeeping:1
+- **Select room 308** [checkbox] → housekeeping:1
+- **Select room 309** [checkbox] → housekeeping:1
+- **Select room 310** [checkbox] → housekeeping:1
+- **Select room 311** [checkbox] → housekeeping:1
+- **Select room 312** [checkbox] → housekeeping:1
+- **Select room 313** [checkbox] → housekeeping:1
+- **Select room 314** [checkbox] → housekeeping:1
+- **Select room 315** [checkbox] → housekeeping:1
+- **Select room 316** [checkbox] → housekeeping:1
+- **Select room 317** [checkbox] → housekeeping:1
+- **Select room 318** [checkbox] → housekeeping:1
+- **Select room 319** [checkbox] → housekeeping:1
+- **Select room 401** [checkbox] → housekeeping:1
+- **Select room 402** [checkbox] → housekeeping:1
+- **Select room 403** [checkbox] → housekeeping:1
+- **Select room 404** [checkbox] → housekeeping:1
+- **Select room 405** [checkbox] → housekeeping:1
+- **Select room 406** [checkbox] → housekeeping:1
+- **Select room 407** [checkbox] → housekeeping:1
+- **Select room 408** [checkbox] → housekeeping:2
+- **Select room 409** [checkbox] → housekeeping:1
+- **Select room 410** [checkbox] → housekeeping:1
+- **Select room 411** [checkbox] → housekeeping:1
+- **Select room 412** [checkbox] → housekeeping:1
+- **Select room 413** [checkbox] → housekeeping:1
+- **Select room 414** [checkbox] → housekeeping:1
+- **Select room 415** [checkbox] → housekeeping:1
+- **Select room 416** [checkbox] → housekeeping:1
+- **Select room 417** [checkbox] → housekeeping:1
+- **Select room 418** [checkbox] → housekeeping:1
+- **Select room 501** [checkbox] → housekeeping:1
+- **Select room 502** [checkbox] → housekeeping:1
+- **Select room 503** [checkbox] → housekeeping:1
+- **Select room 504** [checkbox] → housekeeping:2
+- **Select room 505** [checkbox] → housekeeping:1
+- **Select room 506** [checkbox] → housekeeping:1
+- **Select room 507** [checkbox] → housekeeping:1
+- **Select room 508** [checkbox] → housekeeping:1
+- **Select room 509** [checkbox] → housekeeping:1
+- **Select room 510** [checkbox] → housekeeping:1
+- **Select room 511** [checkbox] → housekeeping:1
+- **Select room 512** [checkbox] → housekeeping:2
+- **Select room 513** [checkbox] → housekeeping:1
+- **Select room 514** [checkbox] → housekeeping:2
+- **Select room 515** [checkbox] → housekeeping:2
+- **Select room 516** [checkbox] → housekeeping:2
+- **Select room 517** [checkbox] → housekeeping:2
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **Room number *** [text] = 101 → front-desk:3, reservation:3, restaurant-pos-setup:2, front-desk-setup:1, housekeeping-setup:1, laundry:1
+- **Floor number *** [number] = 1 → front-desk-setup:1
+- **Room type *** [select] {Garden Deluxe Room / Pool Deluxe Room / Deluxe Suite / Premium Suite / No change} → front-desk:20, reservation:20, setup:11, housekeeping-setup:10, property-administration:9, housekeeping:8
+- **View** [select] {Garden / Pool / No change} → user-and-access-management:222, hr-and-payroll:191, stores-and-inventory:55, front-desk:39, front-desk-setup:30, cost-control:23
+- **Bed** [select] {King / Twin} → engineering-and-maintenance:17, housekeeping:17, linen-and-amenities:13, front-desk:10, laundry:9, reservation:9
+- **Connecting room** [select] {None / 101 / 102 / 103 / 104 / 105 / 106 / 107 / 108 / 109} → housekeeping:2, reservation:1
+- **Door lock ID** [text] = LK-101 → NOWHERE
+- **Readiness** [select] {Ready / Preparing / Inspection} → engineering-setup:1, housekeeping-setup:1, laundry-setup:1, linen-and-amenities-setup:1, minibar-setup:1, property-administration:1
+- **Garden view** [checkbox] → front-desk:2, reservation:2, setup:2, front-desk-setup:1, housekeeping:1
+- **Pool view** [checkbox] → reservation:5, front-desk:3, setup:2, front-desk-setup:1, housekeeping:1
+- **King bed** [checkbox] → front-desk:4, reservation:3, front-desk-setup:1, laundry:1, setup:1
+- **Twin beds** [checkbox] → reservation:4, front-desk:2, front-desk-setup:1, housekeeping:1, housekeeping-setup:1, linen-and-amenities:1
+- **Bathtub** [checkbox] → housekeeping-setup:2, front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Balcony** [checkbox] → housekeeping:4, housekeeping-setup:4, front-desk:2, front-desk-setup:1, reservation:1, setup:1
+- **Work desk** [checkbox] → front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Lounge area** [checkbox] → housekeeping-setup:2, front-desk:1, front-desk-setup:1, reservation:1, setup:1
+- **Accessible room** [checkbox] → housekeeping:3, front-desk:1, front-desk-setup:1, linen-and-amenities:1, minibar:1, reservation:1
+- **Connecting door** [checkbox] → front-desk:1, front-desk-setup:1, reservation:1
+- **Active – can be sold** [checkbox] → setup:1
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Default housekeeping state** [select] {Clean / Dirty / Inspected} → NOWHERE
+- **Excel file (.xlsx)** [file] → owner-app-and-multi-property:6, housekeeping:3, housekeeping-setup:2, linen-and-amenities:1, stores-setup:1
+- **Room CSV** [textarea] → NOWHERE
+- **Room *** [text] = 214 → user-and-access-management:224, general-ledger:101, front-desk:96, engineering-and-maintenance:59, housekeeping:43, lost-and-found:33
+- **Reason *** [select] {Repair / Renovation} → hr-and-payroll:192, engineering-and-maintenance:26, front-desk:26, lost-and-found:25, purchase:19, restaurant-pos:17
+- **Rooms (comma-separated)** [text] → general-ledger:96, front-desk:34, housekeeping:32, mis-and-budgeting:32, banquets-and-events:24, reservation:24
+- **Floor** [checkbox] → user-and-access-management:220, engineering-and-maintenance:27, housekeeping:24, housekeeping-setup:17, front-desk:13, stores-and-inventory:11
+- **Type** [checkbox] → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Beds** [checkbox] → engineering-and-maintenance:14, reservation:5, setup:5, housekeeping:3, housekeeping-setup:3, stores-setup:3
+- **Features** [checkbox] → user-and-access-management:4, front-desk-setup:3, setup:3, front-desk:1, housekeeping:1, housekeeping-setup:1
+- **Sort by Beds, lowest or A first** [radio] → NOWHERE
+- **Sort by Beds, highest or Z first** [radio] → NOWHERE
+- **Room type All room types GDLX · Garden Deluxe Room PDLX · Pool Deluxe ** [select] {All room types / GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → reservation:3, front-desk:2, housekeeping:1, setup:1
+- **Status Active and inactive Active only Inactive only** [select] {Active and inactive / Active only / Inactive only} → NOWHERE
+- **Bed type All bed types King Twin** [select] {All bed types / King / Twin} → NOWHERE
+- **Columns As shown on screen All columns including features** [select] {As shown on screen / All columns including features} → NOWHERE
+- **Format Excel (.xlsx) CSV PDF** [select] {Excel (.xlsx) / CSV / PDF} → NOWHERE
+
+## rss-05-meal-plans
+
+- **Breakfast included** [checkbox] → reservation:3, front-desk:2
+- **Breakfast price per person** [text] = 799 → NOWHERE
+- **Lunch included** [checkbox] → NOWHERE
+- **Lunch price per person** [text] = 1,199 → NOWHERE
+- **Dinner included** [checkbox] → NOWHERE
+- **Dinner price per person** [text] = 1,399 → NOWHERE
+- **Child meal price (% of adult)** [number] = 50 → NOWHERE
+- **Child age counted on** [select] {Arrival date / Each night of the stay} → setup:1
+
+## rss-06-taxes
+
+- **Room rate from *** [text] = 0.00 → NOWHERE
+- **Up to (blank = no limit)** [text] = 7,500.00 → hr-and-payroll:190, user-and-access-management:29, purchase:21, engineering-and-maintenance:13, front-desk:11, dashboards-and-approvals:10
+- **GST rate (%)** [number] = 5 → front-desk-setup:1, laundry-setup:1, minibar-setup:1, setup:1
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **1** [radio] = 01 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **CGST (%)** [number] = 2.5 → purchase:35, restaurant-pos:16, general-ledger:14, tax-and-compliance:10, front-desk:8, front-desk-setup:5
+- **SGST (%)** [number] = 2.5 → purchase:35, restaurant-pos:16, general-ledger:14, tax-and-compliance:10, front-desk:8, front-desk-setup:5
+- **IGST (%)** [number] = 5 → general-ledger:10, tax-and-compliance:10, banquets-and-events:4, front-desk:3, general-ledger-setup:3, purchase:3
+- **Pricing mode** [select] {Exclusive / Inclusive} → NOWHERE
+- **Price basis** [select] {Tax added on top / Tax included in the price} → NOWHERE
+- **Rounding** [select] {Per night, nearest paisa / Per invoice, nearest paisa / Per night, nearest rupee} → general-ledger:8, general-ledger-setup:4, mis-and-budgeting:3, setup:2, front-desk:1, front-desk-setup:1
+- **Jurisdiction** [select] {Kerala (32) / Other state – IGST} → front-desk-setup:2, front-desk:1, setup:1
+- **Room rate** [checkbox] → front-desk:10, front-desk-setup:4, reservation:4, banquets-and-events:1
+- **Meals** [checkbox] → general-ledger:17, reservation:12, front-desk:7, setup:6, cost-control:5, mis-and-budgeting:5
+- **Extra bed** [checkbox] → housekeeping:7, reservation:6, setup:6, front-desk-setup:3, front-desk:2, housekeeping-setup:2
+- **Airport transfer** [checkbox] → front-desk:8, front-desk-setup:4, setup:4, reservation:3, general-ledger:2, general-ledger-setup:2
+- **Other extras** [checkbox] → NOWHERE
+- **When the rate changes, which date decides?** [select] {Date of the stay night / Invoice date / Date the payment was received} → NOWHERE
+- **Finance approval reference** [text] → NOWHERE
+
+## rss-07-rate-plans
+
+Table columns: Code Code; Rate plan Rate plan; Type Type; Meals Meals; Price rule Price rule; Visible to Visible to; Status
+
+- **Type All types Best available Member Advance purchase Corporate Travel** [select] {All types / Best available / Member / Advance purchase / Corporate / Travel agent / Package / Group / Complimentary} → NOWHERE
+- **Status All statuses Active Inactive** [select] {All statuses / Active / Inactive} → housekeeping-setup:3
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Rate plan, lowest or A first** [radio] → reservation:5, front-desk:2
+- **Sort by Rate plan, highest or Z first** [radio] → reservation:5, front-desk:2
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Meals, lowest or A first** [radio] → reservation:1
+- **Sort by Meals, highest or Z first** [radio] → reservation:1
+- **Sort by Price rule, lowest or A first** [radio] → NOWHERE
+- **Sort by Price rule, highest or Z first** [radio] → NOWHERE
+- **Sort by Visible to, lowest or A first** [radio] → NOWHERE
+- **Sort by Visible to, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Basic** [radio] → hr-and-payroll:200, general-ledger:4, hr-and-payroll-setup:3, general-ledger-setup:1, tax-setup:1
+- **Prices & extras** [radio] → NOWHERE
+- **Inclusions** [radio] → setup:1
+- **Policies** [radio] → user-and-access-management:19, hr-and-payroll-setup:9, banquets-and-events-setup:7, setup:3, reservation:2, banquets-and-events:1
+- **Channels & window** [radio] → NOWHERE
+- **Type** [select] {Best available / Member / Advance purchase / Corporate / Travel agent / Package / Group / Complimentary} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Meal plan** [select] {EP – Room only / CP – Room with breakfast / MAP – Breakfast and dinner / AP – All meals} → reservation:12, user-and-access-management:5, front-desk:4, setup:4, front-desk-setup:2, integrations:1
+- **GDLX** [checkbox] → front-desk:34, reservation:25, housekeeping:19, setup:10, housekeeping-setup:8, revenue-management:6
+- **PDLX** [checkbox] → front-desk:35, reservation:25, housekeeping:19, setup:9, housekeeping-setup:8, revenue-management:6
+- **DLXS** [checkbox] → reservation:23, front-desk:22, housekeeping:14, housekeeping-setup:10, setup:9, minibar-setup:5
+- **PRMS** [checkbox] → front-desk:31, reservation:23, housekeeping:12, housekeeping-setup:9, setup:9, minibar-setup:5
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Price priority** [select] {Contract → promotion → season → derived → manual} → NOWHERE
+- **Child age counted on** [select] {Arrival date / Each night of the stay} → setup:1
+- **Children's meals and extra bed** [select] {Free up to age 11 with existing beds / Charge meals only / Charge meals and extra bed} → NOWHERE
+- **Extra adult / night** [text] = 1,800 → NOWHERE
+- **Extra child (above 11) / night** [text] = 0 → NOWHERE
+- **Extra bed / night** [text] = 1,500 → NOWHERE
+- **Breakfast** [checkbox] → restaurant-pos:24, front-desk:18, reservation:11, front-desk-setup:6, kitchen-display:6, general-ledger:5
+- **Lunch** [checkbox] → banquets-and-events:11, front-desk:9, restaurant-pos:8, cost-control:6, lost-and-found:6, kitchen-display:4
+- **Dinner** [checkbox] → banquets-and-events:20, front-desk:11, reservation:8, receivables-payables-and-banking:6, setup:4, banquets-and-events-setup:2
+- **Wi-Fi** [checkbox] → engineering-and-maintenance:17, front-desk:7, front-desk-setup:5, engineering-setup:3, stores-setup:3, restaurant-pos-setup:2
+- **Parking** [checkbox] → front-desk-setup:6, banquets-and-events:2, banquets-and-events-setup:2, front-desk:2, setup:1
+- **Late check-out on request** [checkbox] → NOWHERE
+- **Daily Ayurveda therapy** [checkbox] → setup:1
+- **Other inclusions** [textarea] → NOWHERE
+- **Cancellation policy** [select] {Standard – free until 72 hours / Peak season – free until 7 days / Non-refundable / Group – staged charges} → front-desk:2, reservation:2, front-desk-setup:1, setup:1
+- **Advance / guarantee policy** [select] {Standard – one night advance / Full payment at booking / Group – 25% at confirmation / Company credit – no advance} → NOWHERE
+- **Zeno mobile app (CRS)** [checkbox] → reservation:11, front-desk:8, setup:4, analytics-and-reports:1, revenue-management:1, revenue-management-setup:1
+- **Zeno website booking engine** [checkbox] → setup:3, reservation:1
+- **Booking.com** [checkbox] → reservation:13, front-desk:11, receivables-payables-and-banking:8, general-ledger:7, setup:5, mis-and-budgeting:4
+- **Agoda** [checkbox] → reservation:13, dashboards-and-approvals:5, revenue-management:5, setup:5, front-desk:3, analytics-and-reports:2
+- **Expedia** [checkbox] → reservation:13, front-desk:10, setup:5, revenue-management:4, analytics-and-reports:1, housekeeping:1
+- **MakeMyTrip / Goibibo** [checkbox] → reservation:13, front-desk:9, setup:5, revenue-management:3, analytics-and-reports:1, revenue-management-setup:1
+- **EaseMyTrip** [checkbox] → reservation:9, setup:4, revenue-management:2, analytics-and-reports:1, front-desk:1, housekeeping:1
+- **Trip.com** [checkbox] → reservation:9, revenue-management:4, setup:4, analytics-and-reports:1, front-desk:1, housekeeping:1
+- **Visible to** [select] {Everyone / Club members / Corporate accounts / Travel agents / Staff only} → owner-app-and-multi-property-setup:2, stores-and-inventory:2, analytics-and-reports:1, analytics-and-reports-setup:1, finance-setup:1
+- **Promo code** [text] → NOWHERE
+- **Book at least (days ahead)** [number] = 0 → NOWHERE
+- **Book at most (days ahead)** [number] = 365 → NOWHERE
+- **Minimum stay (nights)** [number] = 1 → revenue-management:4, setup:3, revenue-management-setup:2
+- **Source plan** [select] {BAR-CP / BAR-EP / BAR-MAP / BAR-AP / CLUB / ADV15 / CORP / AGENT / GROUP / PKG-AYUR} → NOWHERE
+- **New code *** [text] = BAR-CP2 → common:1, housekeeping-setup:1, hr-and-payroll-setup:1, setup:1
+- **New name *** [text] = Best available rate – with bre → front-desk-setup:1, purchase-setup:1
+- **Follows rate plan** [select] {BAR-CP} → NOWHERE
+- **Rule** [select] {Same as base / Percent / Amount (₹)} → user-and-access-management:195, hr-and-payroll:192, front-desk-setup:23, purchase:18, dashboards-and-approvals:14, housekeeping-setup:13
+- **Value** [text] = 0 → user-and-access-management:221, hr-and-payroll:219, general-ledger:140, stores-and-inventory:78, purchase:61, receivables-payables-and-banking:42
+- **Adjustment (%)** [number] → stores-and-inventory:11, user-and-access-management:11, general-ledger:4, minibar:3, property-administration:2, cost-control:1
+
+## rss-08-rate-calendar
+
+Table columns: Date Date; Room type Room type; Before Before; After (+5%) After (+5%); Thu 22 Oct Thu 22 Oct; Weekend night Weekend night
+
+- **From 22 Oct 2026** [select] {22 Oct 2026} → NOWHERE
+- **Show 14 days 30 days 90 days** [select] {14 days / 30 days / 90 days} → revenue-management:2
+- **BAR-CP** [radio] → front-desk:12, reservation:11, setup:5, revenue-management:3, dashboards-and-approvals:2, integrations:2
+- **BAR-EP** [radio] → front-desk:11, reservation:10, setup:4, revenue-management:2, analytics-and-reports:1, housekeeping-setup:1
+- **CLUB** [radio] → front-desk:29, reservation:16, setup:8, restaurant-pos:5, front-desk-setup:4, analytics-and-reports:3
+- **ADV15** [radio] → reservation:11, front-desk:10, revenue-management:3, setup:3, analytics-and-reports:1, housekeeping-setup:1
+- **CORP** [radio] → purchase:23, receivables-payables-and-banking:20, reservation:17, front-desk:12, property-administration:11, restaurant-pos:11
+- **AGENT** [radio] → user-and-access-management:218, front-desk:26, reservation:18, setup:10, receivables-payables-and-banking:9, mis-and-budgeting:8
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **1** [radio] = 01 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Room types** [select] {All room types / GDLX, PDLX / DLXS, PRMS} → setup:9, housekeeping-setup:7, property-administration:7, reservation:6, user-and-access-management:5, front-desk:3
+- **Rate plan** [select] {BAR-CP / BAR-EP / CLUB / ADV15 / CORP / AGENT} → reservation:11, setup:9, front-desk:6, user-and-access-management:5, integrations:4, analytics-and-reports:3
+- **Change by** [select] {Percent (+ / −) / Amount (₹ + / −) / Set exact price} → setup:1, system-and-audit:1
+- **Value** [number] = 5 → user-and-access-management:221, hr-and-payroll:219, general-ledger:140, stores-and-inventory:78, purchase:61, receivables-payables-and-banking:42
+- **Mon** [checkbox] → hr-and-payroll:208, user-and-access-management:169, front-desk:48, mis-and-budgeting:32, purchase:26, reservation:24
+- **Tue** [checkbox] → hr-and-payroll:189, front-desk:14, reservation:14, revenue-management:12, housekeeping:5, housekeeping-setup:5
+- **Wed** [checkbox] → hr-and-payroll:190, user-and-access-management:40, banquets-and-events:35, front-desk:32, front-desk-setup:31, cost-control:24
+- **Thu** [checkbox] → hr-and-payroll:197, front-desk:29, housekeeping:20, reservation:19, laundry:12, revenue-management:12
+- **Fri** [checkbox] → hr-and-payroll:189, front-desk:24, engineering-and-maintenance:17, reservation:16, revenue-management:11, housekeeping:6
+- **Sat** [checkbox] → user-and-access-management:216, hr-and-payroll:198, front-desk:24, lost-and-found:20, reservation:18, engineering-and-maintenance:16
+- **Sun** [checkbox] → hr-and-payroll:208, lost-and-found:20, reservation:20, stores-and-inventory:20, front-desk:18, housekeeping:15
+- **Replace prices that already exist** [checkbox] → NOWHERE
+- **Sort by Date, lowest or A first** [radio] → receivables-payables-and-banking:8, front-desk:5, housekeeping:5, cost-control:2, reservation:2, front-desk-setup:1
+- **Sort by Date, highest or Z first** [radio] → receivables-payables-and-banking:8, front-desk:5, housekeeping:5, cost-control:2, reservation:2, front-desk-setup:1
+- **Sort by Room type, lowest or A first** [radio] → reservation:11, front-desk:5, housekeeping-setup:1, setup:1
+- **Sort by Room type, highest or Z first** [radio] → reservation:11, front-desk:5, housekeeping-setup:1, setup:1
+- **Sort by Before, lowest or A first** [radio] → NOWHERE
+- **Sort by Before, highest or Z first** [radio] → NOWHERE
+- **Sort by After (+5%), lowest or A first** [radio] → NOWHERE
+- **Sort by After (+5%), highest or Z first** [radio] → NOWHERE
+- **Sort by Thu 22 Oct, lowest or A first** [radio] → NOWHERE
+- **Sort by Thu 22 Oct, highest or Z first** [radio] → NOWHERE
+- **Sort by Weekend night, lowest or A first** [radio] → NOWHERE
+- **Sort by Weekend night, highest or Z first** [radio] → NOWHERE
+- **Period** [select] {Shown dates (14 days) / Next 90 days / Next 365 days} → general-ledger:17, mis-and-budgeting:12, engineering-and-maintenance:10, revenue-management:9, analytics-and-reports:8, dashboards-and-approvals:8
+- **All rate plans** [checkbox] → setup:1
+- **Room type All room types GDLX · Garden Deluxe Room PDLX · Pool Deluxe ** [select] {All room types / GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → reservation:3, front-desk:2, housekeeping:1, setup:1
+- **Rate plan All rate plans BAR-CP BAR-EP BAR-MAP BAR-AP ADV15 CORP AGENT** [select] {All rate plans / BAR-CP / BAR-EP / BAR-MAP / BAR-AP / ADV15 / CORP / AGENT / GROUP} → NOWHERE
+- **Include Rates only Rates and restrictions (min stay, closed, CTA / CTD** [select] {Rates only / Rates and restrictions (min stay, closed, CTA / CTD) / Rates, restrictions and inventory} → NOWHERE
+- **Occupancy Single, double and triple Single Double Triple** [select] {Single, double and triple / Single / Double / Triple} → NOWHERE
+- **Format Excel (.xlsx) CSV PDF** [select] {Excel (.xlsx) / CSV / PDF} → NOWHERE
+
+## rss-09-seasons-and-special-dates
+
+Table columns: Season Season; Kind Kind; From From; To To; Price change Price change; Now Now; Notes Notes; Name Name; Min stay Min stay; Dates Dates
+
+- **Sort by Season, lowest or A first** [radio] → NOWHERE
+- **Sort by Season, highest or Z first** [radio] → NOWHERE
+- **Sort by Kind, lowest or A first** [radio] → front-desk:1, setup:1
+- **Sort by Kind, highest or Z first** [radio] → front-desk:1, setup:1
+- **Sort by From, lowest or A first** [radio] → front-desk:1, housekeeping:1, receivables-payables-and-banking:1
+- **Sort by From, highest or Z first** [radio] → front-desk:1, housekeeping:1, receivables-payables-and-banking:1
+- **Sort by To, lowest or A first** [radio] → cost-control-setup:1, housekeeping:1
+- **Sort by To, highest or Z first** [radio] → cost-control-setup:1, housekeeping:1
+- **Sort by Price change, lowest or A first** [radio] → NOWHERE
+- **Sort by Price change, highest or Z first** [radio] → NOWHERE
+- **Sort by Now, lowest or A first** [radio] → reservation:2
+- **Sort by Now, highest or Z first** [radio] → reservation:2
+- **Sort by Notes, lowest or A first** [radio] → housekeeping:1, reservation:1
+- **Sort by Notes, highest or Z first** [radio] → housekeeping:1, reservation:1
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Name, lowest or A first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Name, highest or Z first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Min stay, lowest or A first** [radio] → setup:1
+- **Sort by Min stay, highest or Z first** [radio] → setup:1
+- **Sort by Dates, lowest or A first** [radio] → reservation:2, banquets-and-events:1, front-desk:1, setup:1
+- **Sort by Dates, highest or Z first** [radio] → reservation:2, banquets-and-events:1, front-desk:1, setup:1
+- **Kind** [select] {Regular / Peak / Monsoon / Shoulder / Festival / Event / Holiday} → lost-and-found:8, housekeeping-setup:3, setup:3, front-desk:2, dashboards-and-approvals-setup:1, finance-setup:1
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Price change (%)** [number] = 0 → setup:3, laundry:1, minibar-setup:1, reservation:1, revenue-management-setup:1
+- **Priority** [number] = 1 → engineering-and-maintenance:30, purchase:17, front-desk:8, user-and-access-management:8, housekeeping:6, setup:4
+- **Minimum stay (nights)** [number] → revenue-management:4, setup:3, revenue-management-setup:2
+- **If two seasons or special dates overlap, the winner is** [select] {The one with the higher priority / The shorter period / The special date} → NOWHERE
+- **Dates are approximate – hotel to confirm** [checkbox] → NOWHERE
+
+## rss-10-restrictions
+
+Table columns: Dates Dates; Applies to Applies to; Days Days; Min stay Min stay; Rules Rules; Reason Reason
+
+- **Room type All room types GDLX PDLX DLXS PRMS** [select] {All room types / GDLX / PDLX / DLXS / PRMS} → housekeeping-setup:2, reservation:2, front-desk:1, minibar:1, revenue-management:1
+- **Rate plan All rate plans BAR-CP BAR-EP BAR-MAP BAR-AP CLUB** [select] {All rate plans / BAR-CP / BAR-EP / BAR-MAP / BAR-AP / CLUB} → NOWHERE
+- **Sort by Dates, lowest or A first** [radio] → reservation:2, banquets-and-events:1, front-desk:1, setup:1
+- **Sort by Dates, highest or Z first** [radio] → reservation:2, banquets-and-events:1, front-desk:1, setup:1
+- **Sort by Applies to, lowest or A first** [radio] → front-desk-setup:3, housekeeping-setup:1
+- **Sort by Applies to, highest or Z first** [radio] → front-desk-setup:3, housekeeping-setup:1
+- **Sort by Days, lowest or A first** [radio] → NOWHERE
+- **Sort by Days, highest or Z first** [radio] → NOWHERE
+- **Sort by Min stay, lowest or A first** [radio] → setup:1
+- **Sort by Min stay, highest or Z first** [radio] → setup:1
+- **Sort by Rules, lowest or A first** [radio] → front-desk-setup:1
+- **Sort by Rules, highest or Z first** [radio] → front-desk-setup:1
+- **Sort by Reason, lowest or A first** [radio] → front-desk:2, cost-control:1, housekeeping:1, laundry:1, reservation:1, setup:1
+- **Sort by Reason, highest or Z first** [radio] → front-desk:2, cost-control:1, housekeeping:1, laundry:1, reservation:1, setup:1
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Room type** [select] {All room types / Garden Deluxe Room / Pool Deluxe Room / Deluxe Suite / Premium Suite} → front-desk:20, reservation:20, setup:11, housekeeping-setup:10, property-administration:9, housekeeping:8
+- **Rate plan** [select] {All rate plans / BAR-CP / BAR-EP / BAR-MAP / BAR-AP / CLUB / ADV15 / CORP / AGENT / GROUP} → reservation:11, setup:9, front-desk:6, user-and-access-management:5, integrations:4, analytics-and-reports:3
+- **Minimum stay (nights)** [number] = 2 → revenue-management:4, setup:3, revenue-management-setup:2
+- **Maximum stay (nights)** [number] → front-desk-setup:1, revenue-management:1
+- **Sun** [checkbox] → hr-and-payroll:208, lost-and-found:20, reservation:20, stores-and-inventory:20, front-desk:18, housekeeping:15
+- **Mon** [checkbox] → hr-and-payroll:208, user-and-access-management:169, front-desk:48, mis-and-budgeting:32, purchase:26, reservation:24
+- **Tue** [checkbox] → hr-and-payroll:189, front-desk:14, reservation:14, revenue-management:12, housekeeping:5, housekeeping-setup:5
+- **Wed** [checkbox] → hr-and-payroll:190, user-and-access-management:40, banquets-and-events:35, front-desk:32, front-desk-setup:31, cost-control:24
+- **Thu** [checkbox] → hr-and-payroll:197, front-desk:29, housekeeping:20, reservation:19, laundry:12, revenue-management:12
+- **Fri** [checkbox] → hr-and-payroll:189, front-desk:24, engineering-and-maintenance:17, reservation:16, revenue-management:11, housekeeping:6
+- **Sat** [checkbox] → user-and-access-management:216, hr-and-payroll:198, front-desk:24, lost-and-found:20, reservation:18, engineering-and-maintenance:16
+- **Closed to arrival** [checkbox] → revenue-management:1
+- **Closed to departure** [checkbox] → NOWHERE
+- **Stop-sell** [checkbox] → reservation:1, revenue-management:1, setup:1
+- **Reason *** [text] = New Year's Eve gala – minimum  → hr-and-payroll:192, engineering-and-maintenance:26, front-desk:26, lost-and-found:25, purchase:19, restaurant-pos:17
+- **Priority (1 is strongest)** [number] = 1 → engineering-and-maintenance:30, purchase:17, front-desk:8, user-and-access-management:8, housekeeping:6, setup:4
+- **Applies to** [select] {All sales channels / Booking sites only / Direct only} → housekeeping-setup:5, restaurant-pos:5, front-desk-setup:4, reservation:4, setup:4, cost-control-setup:2
+
+## rss-11-inventory-and-overbooking
+
+Table columns: Room type Room type; Rooms Rooms; Out of order Out of order; Sold Sold; Left Left; Overbooking allowed Overbooking allowed; Group unpicked; Room type; Kind; From; To; Rooms; Notes
+
+- **Allow over-booking (taking a booking when no room is free)** [checkbox] → NOWHERE
+- **Allow waitlist bookings (RS-16)** [checkbox] → NOWHERE
+- **Move a waitlist booking up automatically when a room becomes free** [checkbox] → NOWHERE
+- **Sort by Room type, lowest or A first** [radio] → reservation:11, front-desk:5, housekeeping-setup:1, setup:1
+- **Sort by Room type, highest or Z first** [radio] → reservation:11, front-desk:5, housekeeping-setup:1, setup:1
+- **Sort by Rooms, lowest or A first** [radio] → reservation:6, housekeeping:3, front-desk:2, housekeeping-setup:2, front-desk-setup:1, property-administration:1
+- **Sort by Rooms, highest or Z first** [radio] → reservation:6, housekeeping:3, front-desk:2, housekeeping-setup:2, front-desk-setup:1, property-administration:1
+- **Sort by Out of order, lowest or A first** [radio] → NOWHERE
+- **Sort by Out of order, highest or Z first** [radio] → NOWHERE
+- **Sort by Sold, lowest or A first** [radio] → cost-control:2, reservation:1
+- **Sort by Sold, highest or Z first** [radio] → cost-control:2, reservation:1
+- **Sort by Left, lowest or A first** [radio] → reservation:2, front-desk:1
+- **Sort by Left, highest or Z first** [radio] → reservation:2, front-desk:1
+- **Sort by Overbooking allowed, lowest or A first** [radio] → NOWHERE
+- **Sort by Overbooking allowed, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Room type *** [select] {Garden Deluxe Room / Pool Deluxe Room / Deluxe Suite / Premium Suite} → front-desk:20, reservation:20, setup:11, housekeeping-setup:10, property-administration:9, housekeeping:8
+- **Kind** [select] {Overbooking / Allotment / Held back} → lost-and-found:8, housekeeping-setup:3, setup:3, front-desk:2, dashboards-and-approvals-setup:1, finance-setup:1
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Rooms *** [number] = 2 → general-ledger:96, front-desk:34, housekeeping:32, mis-and-budgeting:32, banquets-and-events:24, reservation:24
+- **Channel (for allotments)** [select] {– / Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
+- **Rooms held back from sale** [number] = 0 → NOWHERE
+- **Allotment type** [select] {Shared pool / Exclusive to a channel} → NOWHERE
+- **Overbooking cap (rooms)** [number] = 2 → NOWHERE
+- **Tentative with auto release** [checkbox] → setup:1
+- **Group blocks (deducting)** [checkbox] → analytics-and-reports:2, owner-app-and-multi-property:1, reservation:1, revenue-management:1, setup:1
+- **Waitlist offers with a timed hold** [checkbox] → setup:1
+
+## rss-12-cancellation-and-no-show-policies
+
+Table columns: Hours before arrival (from); Charge; Amount
+
+- **Hours, rule 1** [text] = 72 → NOWHERE
+- **Charge type, rule 1** [select] {None (free) / Nights / Percent of stay} → NOWHERE
+- **Amount, rule 1** [text] = 0 → NOWHERE
+- **Hours, rule 2** [text] = 0 → NOWHERE
+- **Charge type, rule 2** [select] {None (free) / Nights / Percent of stay} → NOWHERE
+- **Amount, rule 2** [text] = 1 → NOWHERE
+- **No-show charge** [select] {Nights / Percent of stay} → front-desk-setup:2, reservation:2, front-desk:1, setup:1
+- **Amount** [number] = 1 → hr-and-payroll:205, general-ledger:42, receivables-payables-and-banking:34, front-desk:33, stores-and-inventory:31, engineering-and-maintenance:23
+- **Non-refundable** [checkbox] → reservation:4, setup:1
+- **Text shown to the guest** [textarea] = Free cancellation until 72 hou → setup:1
+- **Deadline is counted from** [select] {Check-in time, property time (IST) / Midnight of the arrival date / Arrival time given by the guest} → NOWHERE
+- **Charge basis** [select] {Nights / Percent of the stay / Fixed amount} → reservation:1
+- **Maximum charge** [select] {Total of the booking / Total of the room lines cancelled / One night} → reservation:1
+- **Applies to** [select] {The room lines or nights being cancelled / The whole booking} → housekeeping-setup:5, restaurant-pos:5, front-desk-setup:4, reservation:4, setup:4, cost-control-setup:2
+- **Who can waive the charge** [select] {Reservation Manager / Front Office Manager / General Manager} → NOWHERE
+- **No-show cut-off** [select] {02:00 on the business date / 04:00 on the business date / Midnight} → NOWHERE
+- **Late-arrival exception (hours after the arrival time)** [number] = 4 → reservation:1
+- **Hours, rule 3** [text] = 0 → NOWHERE
+- **Charge type, rule 3** [select] {None (free) / Nights / Percent of stay} → NOWHERE
+- **Amount, rule 3** [text] = 2 → NOWHERE
+
+## rss-13-advance-and-guarantee-policies
+
+- **Advance is** [select] {Nights / Percent of stay / None / Fixed amount (₹)} → banquets-and-events:6, front-desk:2, reservation:2, setup:2
+- **Value** [number] = 1 → user-and-access-management:221, hr-and-payroll:219, general-ledger:140, stores-and-inventory:78, purchase:61, receivables-payables-and-banking:42
+- **Due** [select] {At booking / Days after booking / Days before arrival} → hr-and-payroll:194, engineering-and-maintenance:61, front-desk:40, purchase:29, receivables-payables-and-banking:28, housekeeping:19
+- **Days** [number] = 3 → hr-and-payroll:209, purchase:58, receivables-payables-and-banking:33, lost-and-found:28, integrations:23, engineering-and-maintenance:20
+- **If the advance is not paid** [select] {Alert the desk / Release the rooms / Cancel the booking} → NOWHERE
+- **Card** [checkbox] → user-and-access-management:81, front-desk:57, engineering-and-maintenance:52, lost-and-found:32, integrations:28, cost-control:23
+- **Advance payment** [checkbox] → reservation:2, receivables-payables-and-banking:1
+- **Company** [checkbox] → hr-and-payroll:189, front-desk:33, reservation:16, user-and-access-management:13, receivables-payables-and-banking:12, banquets-and-events:9
+- **Travel agent** [checkbox] → reservation:14, front-desk:12, user-and-access-management:11, receivables-payables-and-banking:9, mis-and-budgeting:8, revenue-management:5
+- **Text shown to the guest** [textarea] = One night's charge is due with → setup:1
+- **Smallest amount that counts as a guarantee** [select] {The full advance / 50% of the advance / Any payment} → NOWHERE
+- **Part payment** [select] {Does not satisfy the guarantee (stays Pending) / Satisfies the guarantee} → reservation:3, receivables-payables-and-banking:1
+- **Deadline (exact time, IST)** [select] {10:00 on the due day / End of the due day / At booking} → mis-and-budgeting:3, dashboards-and-approvals:2, reservation:2, setup:2, hr-and-payroll-setup:1, mis-and-budgeting-setup:1
+- **Methods that guarantee** [select] {UPI, bank transfer, payment link, card via gateway / Card via gateway only / Any method} → NOWHERE
+- **Waiver** [select] {Not allowed / Allowed with approval and a reason} → reservation:5, user-and-access-management:4, dashboards-and-approvals:3, setup:3, front-desk:2, front-desk-setup:2
+
+## rss-14-reservation-parameters
+
+Table columns: ID ID; Decision needed Decision needed; Suggested owner Suggested owner; Status; Action; Scenario Scenario; Expected result Expected result; Result
+
+- **Check-in time** [time] = 15:00 → front-desk-setup:2, setup:2, front-desk:1, reservation:1
+- **Check-out time** [time] = 12:00 → front-desk-setup:5, front-desk:2, setup:2, laundry:1
+- **Minimum guest age** [number] = 18 → NOWHERE
+- **Children stay free up to age** [number] = 11 → NOWHERE
+- **Free children per room (max)** [number] = 2 → NOWHERE
+- **Allowed (not allowed at The Zeno Kochi)** [checkbox] → user-and-access-management:34, front-desk-setup:15, front-desk:13, receivables-payables-and-banking:11, restaurant-pos:7, setup:6
+- **Extra bed charge / night** [text] = 1,500 → NOWHERE
+- **Extra beds per room (max)** [number] = 1 → NOWHERE
+- **Auto release after (days)** [number] = 3 → NOWHERE
+- **Booking horizon (days)** [number] = 365 → NOWHERE
+- **Tentative hold duration (hours)** [number] = 72 → NOWHERE
+- **Longest stay (nights)** [number] = 30 → reservation:1
+- **Rooms per individual booking (max)** [number] = 5 → reservation:1
+- **Sun** [checkbox] → hr-and-payroll:208, lost-and-found:20, reservation:20, stores-and-inventory:20, front-desk:18, housekeeping:15
+- **Mon** [checkbox] → hr-and-payroll:208, user-and-access-management:169, front-desk:48, mis-and-budgeting:32, purchase:26, reservation:24
+- **Tue** [checkbox] → hr-and-payroll:189, front-desk:14, reservation:14, revenue-management:12, housekeeping:5, housekeeping-setup:5
+- **Wed** [checkbox] → hr-and-payroll:190, user-and-access-management:40, banquets-and-events:35, front-desk:32, front-desk-setup:31, cost-control:24
+- **Thu** [checkbox] → hr-and-payroll:197, front-desk:29, housekeeping:20, reservation:19, laundry:12, revenue-management:12
+- **Fri** [checkbox] → hr-and-payroll:189, front-desk:24, engineering-and-maintenance:17, reservation:16, revenue-management:11, housekeeping:6
+- **Sat** [checkbox] → user-and-access-management:216, hr-and-payroll:198, front-desk:24, lost-and-found:20, reservation:18, engineering-and-maintenance:16
+- **Weekend uplift (%)** [number] = 10 → setup:1
+- **Default booking source** [select] {Zeno mobile app / Zeno website / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com / Walk-in / Phone} → NOWHERE
+- **Default segment** [select] {Leisure (FIT) / Corporate / Conference & events / Wedding / Travel agent / Online travel agency / Club member / Government / Long stay / Complimentary} → NOWHERE
+- **Sign out after idle (minutes)** [number] = 20 → NOWHERE
+- **Rooms are released automatically after** [select] {24 hours / 48 hours / 72 hours (3 days) – preset / 96 hours / 7 days} → NOWHERE
+- **Release moment** [select] {Same time of day the booking was saved / A fixed time on the release day} → NOWHERE
+- **Warn the owner before release (hours)** [number] = 12 → NOWHERE
+- **Who can extend a hold** [select] {Reservation Agent / Reservation Manager / Front Office Manager} → NOWHERE
+- **Extensions allowed** [number] = 1 → NOWHERE
+- **Release not-guaranteed bookings with no arrival time at** [select] {Do not release automatically / 16:00 on the arrival day / 18:00 on the arrival day} → NOWHERE
+- **Late arrival hold (hours after the arrival time)** [number] = 4 → NOWHERE
+- **Tentative with auto release** [checkbox] → setup:1
+- **Tentative without release time (not allowed)** [checkbox] → NOWHERE
+- **Group blocks (deducting)** [checkbox] → analytics-and-reports:2, owner-app-and-multi-property:1, reservation:1, revenue-management:1, setup:1
+- **Waitlist offers with a timed hold** [checkbox] → setup:1
+- **Property time zone** [select] {Asia/Kolkata (IST, UTC+05:30)} → NOWHERE
+- **Business date moves at** [select] {02:00 (night audit) / 03:00 / 04:00} → NOWHERE
+- **Base currency** [select] {INR – Indian rupee} → setup:2, property-administration:1
+- **Selling horizon (days ahead)** [number] = 365 → setup:1
+- **Child age is counted on** [select] {Arrival date / Each night of the stay} → NOWHERE
+- **Meals and extra bed for children above the free age** [select] {Charged as an extra adult / Charged at the child price / Not charged} → NOWHERE
+- **Day-use rooms (check-in and check-out on the same day)** [checkbox] → housekeeping-setup:2
+- **Dormitory or bed-wise selling** [checkbox] → NOWHERE
+- **Automatic pricing (see Pricing Rules)** [checkbox] → NOWHERE
+- **Turn the booking into a group when a 6th room is added** [checkbox] → NOWHERE
+- **Group rates: enter a price for every room, for single, double and trip** [checkbox] → NOWHERE
+- **Group stays may use a different meal plan on each day** [checkbox] → NOWHERE
+- **Allow rooms to be allocated before the guest arrives (RS-25)** [checkbox] → NOWHERE
+- **Allow a room that is still dirty** [checkbox] → NOWHERE
+- **Keep rooms of one booking on the same floor when possible** [checkbox] → NOWHERE
+- **Give a repeat guest their last room when it is free** [checkbox] → reservation:1
+- **In-house and checked-in bookings may be extended or modified** [checkbox] → NOWHERE
+- **Show the day-by-day rate and the total when a stay is extended** [checkbox] → NOWHERE
+- **Block the extension when no room of the type is free (no over-booking)** [checkbox] → NOWHERE
+- **Sort by ID, lowest or A first** [radio] → front-desk:1
+- **Sort by ID, highest or Z first** [radio] → front-desk:1
+- **Sort by Decision needed, lowest or A first** [radio] → NOWHERE
+- **Sort by Decision needed, highest or Z first** [radio] → NOWHERE
+- **Sort by Suggested owner, lowest or A first** [radio] → NOWHERE
+- **Sort by Suggested owner, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Scenario, lowest or A first** [radio] → NOWHERE
+- **Sort by Scenario, highest or Z first** [radio] → NOWHERE
+- **Sort by Expected result, lowest or A first** [radio] → NOWHERE
+- **Sort by Expected result, highest or Z first** [radio] → NOWHERE
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **Decision** [select] {D01 – Room register and counts / D02 – Selling horizon and tentative holds / D03 – Occupancy and commercial values / D04 – Guarantee and advance polic} → dashboards-and-approvals:13, hr-and-payroll:4, front-desk:3, minibar:2, reservation:2, revenue-management:2
+- **Chosen value or rule *** [text] → NOWHERE
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Approved by *** [text] → purchase:40, general-ledger:39, stores-and-inventory:19, front-desk:10, property-administration:9, housekeeping-setup:5
+- **Evidence** [text] → reservation:4, setup:2
+- **Screens affected** [text] → NOWHERE
+
+## rss-15-sources-segments-and-channels
+
+Table columns: Code Code; Source Source; Type Type; Linked channel Linked channel; Status; Segment Segment; Channel Channel; Commission Commission; Connection Connection; Account type Account type; Details asked for Details asked for; Default rates Default rates
+
+- **Sources** [radio] → user-and-access-management:5, front-desk:2, general-ledger:2, reservation:2, cost-control-setup:1, engineering-and-maintenance:1
+- **Segments** [radio] → user-and-access-management:5, analytics-and-reports:1, reservation:1, revenue-management:1, revenue-management-setup:1, setup:1
+- **Channels** [radio] → integrations:20, revenue-management:6, setup:6, reservation:5, user-and-access-management:5, front-desk:3
+- **Corporate account types** [radio] → NOWHERE
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Source, lowest or A first** [radio] → reservation:3, front-desk:2
+- **Sort by Source, highest or Z first** [radio] → reservation:3, front-desk:2
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Linked channel, lowest or A first** [radio] → NOWHERE
+- **Sort by Linked channel, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Segment, lowest or A first** [radio] → NOWHERE
+- **Sort by Segment, highest or Z first** [radio] → NOWHERE
+- **Sort by Channel, lowest or A first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Sort by Channel, highest or Z first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Sort by Commission, lowest or A first** [radio] → NOWHERE
+- **Sort by Commission, highest or Z first** [radio] → NOWHERE
+- **Sort by Connection, lowest or A first** [radio] → front-desk-setup:1, integrations:1
+- **Sort by Connection, highest or Z first** [radio] → front-desk-setup:1, integrations:1
+- **Sort by Account type, lowest or A first** [radio] → NOWHERE
+- **Sort by Account type, highest or Z first** [radio] → NOWHERE
+- **Sort by Details asked for, lowest or A first** [radio] → NOWHERE
+- **Sort by Details asked for, highest or Z first** [radio] → NOWHERE
+- **Sort by Default rates, lowest or A first** [radio] → NOWHERE
+- **Sort by Default rates, highest or Z first** [radio] → NOWHERE
+- **What are you adding?** [select] {Source / Segment / Channel} → NOWHERE
+- **Type** [select] {Brand site / Direct / OTA / Walk-in / Agent / Corporate / Website} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Who collects the payment** [select] {Hotel / OTA – prepaid / OTA – virtual card / Depends on the booking} → NOWHERE
+- **Commission paid on** [select] {Room charge only / Room and meals / Total bill} → reservation:1
+- **Bookings are ordered by** [select] {External ID and message version} → NOWHERE
+- **Commission (%)** [number] = 0 → general-ledger:12, mis-and-budgeting:11, front-desk-setup:5, receivables-payables-and-banking:5, general-ledger-setup:4, reservation:4
+- **Connection** [select] {Central reservation system (CRS) / Direct / Channel manager} → integrations:29, front-desk-setup:3, setup:2, minibar-setup:1, restaurant-pos-setup:1, revenue-management:1
+- **Contact email** [email] = app@channels.zenokochi.example → reservation:2
+
+## rss-16-channel-mapping
+
+Table columns: Channel; Rate rule; Commission; GDLX; PDLX; DLXS; PRMS; Net to hotel · GDLX; Auto-update; Last push; Channel Channel; Channel room Channel room; Channel rate code Channel rate code; Hotel room type Hotel room type; Hotel rate plan Hotel rate plan; Status; Rule; Now; After saving
+
+- **Channel All channels Zeno mobile app (CRS) Zeno website booking engine** [select] {All channels / Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → NOWHERE
+- **Status All statuses Mapped Inactive** [select] {All statuses / Mapped / Inactive} → NOWHERE
+- **Update OTAs automatically when the channel manager rate changes** [checkbox] → NOWHERE
+- **Send hotel rate changes (RSS-08) to the channel manager** [checkbox] → NOWHERE
+- **Alert when a channel shows a different rate (rate parity)** [checkbox] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Channel, lowest or A first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Sort by Channel, highest or Z first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Sort by Channel room, lowest or A first** [radio] → NOWHERE
+- **Sort by Channel room, highest or Z first** [radio] → NOWHERE
+- **Sort by Channel rate code, lowest or A first** [radio] → NOWHERE
+- **Sort by Channel rate code, highest or Z first** [radio] → NOWHERE
+- **Sort by Hotel room type, lowest or A first** [radio] → NOWHERE
+- **Sort by Hotel room type, highest or Z first** [radio] → NOWHERE
+- **Sort by Hotel rate plan, lowest or A first** [radio] → NOWHERE
+- **Sort by Hotel rate plan, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **Channel *** [select] {Zeno mobile app (CRS) / Zeno website booking engine / Booking.com / Agoda / Expedia / MakeMyTrip / Goibibo / EaseMyTrip / Trip.com} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
+- **Channel room code *** [text] = APP-DLX-GDN → reservation:1
+- **Channel room name** [text] = Deluxe Garden View → NOWHERE
+- **Channel rate code *** [text] = BAR-BF → reservation:1
+- **Hotel room type *** [select] {Garden Deluxe Room / Pool Deluxe Room / Deluxe Suite / Premium Suite} → reservation:1
+- **Hotel rate plan *** [select] {BAR-CP / BAR-EP / BAR-MAP / BAR-AP / CLUB / ADV15 / CORP / AGENT / GROUP / PKG-AYUR} → reservation:1
+- **Connection test** [select] {Not tested yet / Passed / Failed} → front-desk-setup:1, minibar-setup:1, tax-setup:1
+- **Last good update** [text] = – → reservation:2
+- **Waiting to be sent** [text] = 0 changes → reservation:1
+- **Room type** [select] {GDLX · Garden Deluxe Room / PDLX · Pool Deluxe Room / DLXS · Deluxe Suite / PRMS · Premium Suite} → front-desk:20, reservation:20, setup:11, housekeeping-setup:10, property-administration:9, housekeeping:8
+- **Rate plan** [select] {BAR-CP – with breakfast / BAR-EP – room only / BAR-MAP / ADV15} → reservation:11, setup:9, front-desk:6, user-and-access-management:5, integrations:4, analytics-and-reports:3
+- **Dates** [text] = Thu 22 Oct – Sat 31 Oct 2026 → hr-and-payroll:190, engineering-and-maintenance:26, purchase:18, banquets-and-events:15, reservation:13, receivables-payables-and-banking:12
+- **New channel manager rate (double)** [text] = 8,499.00 → reservation:1
+
+## rss-17-add-ons-and-packages
+
+Table columns: Code Code; Add-on Add-on; Price Price; Charged Charged; GST GST; Department Department; Posted Posted; Status; Package Package; Room types Room types; Includes Includes; Min nights Min nights; Valid Valid
+
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Add-on, lowest or A first** [radio] → reservation:1
+- **Sort by Add-on, highest or Z first** [radio] → reservation:1
+- **Sort by Price, lowest or A first** [radio] → front-desk:2, cost-control:1, reservation:1
+- **Sort by Price, highest or Z first** [radio] → front-desk:2, cost-control:1, reservation:1
+- **Sort by Charged, lowest or A first** [radio] → NOWHERE
+- **Sort by Charged, highest or Z first** [radio] → NOWHERE
+- **Sort by GST, lowest or A first** [radio] → front-desk:4, reservation:3
+- **Sort by GST, highest or Z first** [radio] → front-desk:4, reservation:3
+- **Sort by Department, lowest or A first** [radio] → front-desk:4, front-desk-setup:3, cost-control:1, setup:1
+- **Sort by Department, highest or Z first** [radio] → front-desk:4, front-desk-setup:3, cost-control:1, setup:1
+- **Sort by Posted, lowest or A first** [radio] → NOWHERE
+- **Sort by Posted, highest or Z first** [radio] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Package, lowest or A first** [radio] → front-desk:1
+- **Sort by Package, highest or Z first** [radio] → front-desk:1
+- **Sort by Room types, lowest or A first** [radio] → NOWHERE
+- **Sort by Room types, highest or Z first** [radio] → NOWHERE
+- **Sort by Includes, lowest or A first** [radio] → NOWHERE
+- **Sort by Includes, highest or Z first** [radio] → NOWHERE
+- **Sort by Min nights, lowest or A first** [radio] → NOWHERE
+- **Sort by Min nights, highest or Z first** [radio] → NOWHERE
+- **Sort by Valid, lowest or A first** [radio] → NOWHERE
+- **Sort by Valid, highest or Z first** [radio] → NOWHERE
+- **Price (before GST)** [text] = 1,500 → purchase:44, cost-control:24, setup:12, reservation:11, front-desk:7, restaurant-pos:7
+- **Charged** [select] {Per night / Per person / Per person per night / Per item / Per stay} → stores-and-inventory:13, engineering-and-maintenance:11, general-ledger:10, reservation:6, setup:6, front-desk:5
+- **GST (%)** [number] = 18 → front-desk:58, stores-and-inventory:52, purchase:49, general-ledger:43, banquets-and-events:37, receivables-payables-and-banking:37
+- **Department** [select] {F&B / Housekeeping / Spa / Transport / Front-office / Front-Office} → user-and-access-management:215, hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, mis-and-budgeting:29, purchase:26
+- **Outlet** [select] {– / Travancore Restaurant / Seafood Grill / Cochin Trade Bar / In-room Dining / Ayurvedic Centre / Periyar Hall / Meenachil Hall} → user-and-access-management:217, general-ledger:29, restaurant-pos:29, front-desk:12, restaurant-pos-setup:10, kitchen-display:7
+- **Posts to the bill** [select] {Daily / On the date / At check-in / At check-out} → NOWHERE
+- **Quantity basis** [select] {Per item / Per person / Per night / Per person per night / Per stay} → NOWHERE
+- **Service available** [select] {Every day / Selected days / Seasonal (e.g. October to March)} → NOWHERE
+- **Posts to department** [select] {Front office / Food and beverage / Transport / Ayurvedic centre / Housekeeping} → NOWHERE
+- **Needs advance booking by (hours)** [number] = 0 → NOWHERE
+- **Maximum per day** [number] → NOWHERE
+- **Minimum nights** [number] = 3 → NOWHERE
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030 / 2031 / 2032 / 2033} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **GDLX** [checkbox] → front-desk:34, reservation:25, housekeeping:19, setup:10, housekeeping-setup:8, revenue-management:6
+- **PDLX** [checkbox] → front-desk:35, reservation:25, housekeeping:19, setup:9, housekeeping-setup:8, revenue-management:6
+- **DLXS** [checkbox] → reservation:23, front-desk:22, housekeeping:14, housekeeping-setup:10, setup:9, minibar-setup:5
+- **PRMS** [checkbox] → front-desk:31, reservation:23, housekeeping:12, housekeeping-setup:9, setup:9, minibar-setup:5
+- **Add-on** [select] {Extra bed / Breakfast / Airport transfer (one way) / Gala dinner / Ayurveda therapy session / Seafood Grill dinner / Early check-in / Late check-out (} → reservation:4, setup:4, restaurant-pos-setup:3, front-desk:1
+- **Quantity** [number] = 3 → purchase:54, cost-control:25, stores-and-inventory:23, engineering-and-maintenance:12, minibar:7, dashboards-and-approvals:6
+
+## rss-18-guest-lists
+
+Table columns: Code Code; Level Level; Status; Preference Preference; Group Group; Title Title; Country Country; Dial code Dial code; State State; GST state code GST state code; Guest class Guest class; How it is given How it is given; Shown on Shown on
+
+- **VIP levels** [radio] → housekeeping-setup:4, minibar-setup:1, setup:1
+- **Preferences** [radio] → reservation:4, front-desk:3, front-desk-setup:2, system-and-audit:2, housekeeping:1, restaurant-pos:1
+- **Titles** [radio] → property-administration:1, setup:1
+- **Countries & states** [radio] → NOWHERE
+- **Guest classes** [radio] → front-desk:1, reservation:1
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Level, lowest or A first** [radio] → NOWHERE
+- **Sort by Level, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Preference, lowest or A first** [radio] → NOWHERE
+- **Sort by Preference, highest or Z first** [radio] → NOWHERE
+- **Sort by Group, lowest or A first** [radio] → reservation:2, general-ledger-setup:1, housekeeping-setup:1, setup:1
+- **Sort by Group, highest or Z first** [radio] → reservation:2, general-ledger-setup:1, housekeeping-setup:1, setup:1
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Title, lowest or A first** [radio] → NOWHERE
+- **Sort by Title, highest or Z first** [radio] → NOWHERE
+- **Sort by Country, lowest or A first** [radio] → NOWHERE
+- **Sort by Country, highest or Z first** [radio] → NOWHERE
+- **Sort by Dial code, lowest or A first** [radio] → NOWHERE
+- **Sort by Dial code, highest or Z first** [radio] → NOWHERE
+- **Sort by State, lowest or A first** [radio] → housekeeping:4, front-desk:3, reservation:1, system-and-audit:1
+- **Sort by State, highest or Z first** [radio] → housekeeping:4, front-desk:3, reservation:1, system-and-audit:1
+- **Sort by GST state code, lowest or A first** [radio] → NOWHERE
+- **Sort by GST state code, highest or Z first** [radio] → NOWHERE
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **Sort by Guest class, lowest or A first** [radio] → reservation:4, front-desk:1
+- **Sort by Guest class, highest or Z first** [radio] → reservation:4, front-desk:1
+- **Sort by How it is given, lowest or A first** [radio] → NOWHERE
+- **Sort by How it is given, highest or Z first** [radio] → NOWHERE
+- **Sort by Shown on, lowest or A first** [radio] → NOWHERE
+- **Sort by Shown on, highest or Z first** [radio] → NOWHERE
+- **List** [select] {VIP levels / Preferences / Titles / Countries / States} → user-and-access-management:203, front-desk:40, front-desk-setup:28, reservation:19, housekeeping:18, housekeeping-setup:17
+- **Group** [text] = Room → user-and-access-management:199, hr-and-payroll:188, front-desk:21, reservation:17, owner-app-and-multi-property:14, setup:14
+- **Dial code** [text] = +91 → NOWHERE
+- **GST state code** [text] = 10 → property-administration:1, setup:1
+
+## rss-19-special-request-codes
+
+Table columns: Code Code; Request Request; Department Department; Notifies; Status
+
+- **Department All departments Housekeeping F&B Transport Front office Spa** [select] {All departments / Housekeeping / F&B / Transport / Front office / Spa / Engineering} → NOWHERE
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Request, lowest or A first** [radio] → reservation:1, system-and-audit:1
+- **Sort by Request, highest or Z first** [radio] → reservation:1, system-and-audit:1
+- **Sort by Department, lowest or A first** [radio] → front-desk:4, front-desk-setup:3, cost-control:1, setup:1
+- **Sort by Department, highest or Z first** [radio] → front-desk:4, front-desk-setup:3, cost-control:1, setup:1
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Request *** [text] = Flowers in room → user-and-access-management:200, stores-and-inventory:53, purchase:43, front-desk:31, engineering-and-maintenance:27, dashboards-and-approvals:19
+- **Department** [select] {Housekeeping / F&B / Transport / Front office / Spa / Engineering} → user-and-access-management:215, hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, mis-and-budgeting:29, purchase:26
+- **Notify the department when a booking carries this request** [checkbox] → NOWHERE
+
+## rss-20-reason-codes
+
+Table columns: Type Type; Code Code; Reason Reason; Remarks required Remarks required; Status
+
+- **Type All types Cancellation No-show Discount Rate change Upgrade Lost ** [select] {All types / Cancellation / No-show / Discount / Rate change / Upgrade / Lost enquiry / Refund / Waiver / Overbooking} → NOWHERE
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Reason, lowest or A first** [radio] → front-desk:2, cost-control:1, housekeeping:1, laundry:1, reservation:1, setup:1
+- **Sort by Reason, highest or Z first** [radio] → front-desk:2, cost-control:1, housekeeping:1, laundry:1, reservation:1, setup:1
+- **Sort by Remarks required, lowest or A first** [radio] → NOWHERE
+- **Sort by Remarks required, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **Type *** [select] {Cancellation / No-show / Discount / Rate change / Upgrade / Lost enquiry / Refund / Waiver / Overbooking / Out of order} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Reason *** [text] = Change of plans → hr-and-payroll:192, engineering-and-maintenance:26, front-desk:26, lost-and-found:25, purchase:19, restaurant-pos:17
+- **Staff must also type remarks** [checkbox] → NOWHERE
+- **Needs approval when used** [select] {No / Yes – Reservation Manager / Yes – Front Office Manager} → NOWHERE
+- **Counts as** [select] {Discount / Rate change / Waiver / Cancellation / Refund} → hr-and-payroll:3, front-desk-setup:2, user-and-access-management:2, housekeeping-setup:1, reservation:1, setup:1
+
+## rss-21-message-and-document-templates
+
+Table columns: Code Code; Template Template; Kind Kind; Channel Channel; Language; Status
+
+- **Channel All channels Email WhatsApp SMS** [select] {All channels / Email / WhatsApp / SMS} → NOWHERE
+- **Kind All kinds Advance Reminder Amendment Cancellation Confirmation Gr** [select] {All kinds / Advance Reminder / Amendment / Cancellation / Confirmation / Group Confirmation / Option Expiry / Payment Link / Pre Arrival / Quote} → NOWHERE
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Template, lowest or A first** [radio] → front-desk-setup:1, property-administration:1, user-and-access-management:1
+- **Sort by Template, highest or Z first** [radio] → front-desk-setup:1, property-administration:1, user-and-access-management:1
+- **Sort by Kind, lowest or A first** [radio] → front-desk:1, setup:1
+- **Sort by Kind, highest or Z first** [radio] → front-desk:1, setup:1
+- **Sort by Channel, lowest or A first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Sort by Channel, highest or Z first** [radio] → reservation:3, setup:2, system-and-audit:1
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Kind** [select] {Advance Reminder / Amendment / Cancellation / Confirmation / Group Confirmation / Option Expiry / Payment Link / Pre Arrival / Quote / Receipt} → lost-and-found:8, housekeeping-setup:3, setup:3, front-desk:2, dashboards-and-approvals-setup:1, finance-setup:1
+- **Channel** [select] {Email / Whatsapp / SMS} → integrations:29, lost-and-found:19, user-and-access-management:15, reservation:12, revenue-management:10, setup:10
+- **Language** [select] {English / Malayalam / Hindi} → user-and-access-management:181, property-administration:13, housekeeping-setup:4, housekeeping:3, common:1, front-desk:1
+- **Subject (email only)** [text] → front-desk-setup:3, front-desk:2, common:1, dashboards-and-approvals:1, finance-setup:1, purchase-setup:1
+- **Message** [textarea] = Dear {{guest.name}}, thank you → integrations:27, lost-and-found:27, front-desk:16, user-and-access-management:11, reservation:10, front-desk-setup:9
+- **Sender** [select] {Hotel business WhatsApp / email / Hotel SMS sender} → lost-and-found:2, dashboards-and-approvals:1, dashboards-and-approvals-setup:1
+- **Needs the guest's consent** [select] {Stay messages only / Marketing – explicit opt-in / No consent needed (legal notice)} → NOWHERE
+- **Send a test to** [text] → property-administration:1
+
+## rss-22-numbering-series
+
+Table columns: Code Code; Document Document; Prefix Prefix; Year in number Year in number; Digits Digits; Restarts Restarts; Next number looks like Next number looks like; Status
+
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Document, lowest or A first** [radio] → front-desk:1, property-administration:1
+- **Sort by Document, highest or Z first** [radio] → front-desk:1, property-administration:1
+- **Sort by Prefix, lowest or A first** [radio] → property-administration:1
+- **Sort by Prefix, highest or Z first** [radio] → property-administration:1
+- **Sort by Year in number, lowest or A first** [radio] → NOWHERE
+- **Sort by Year in number, highest or Z first** [radio] → NOWHERE
+- **Sort by Digits, lowest or A first** [radio] → property-administration:1
+- **Sort by Digits, highest or Z first** [radio] → property-administration:1
+- **Sort by Restarts, lowest or A first** [radio] → NOWHERE
+- **Sort by Restarts, highest or Z first** [radio] → NOWHERE
+- **Sort by Next number looks like, lowest or A first** [radio] → NOWHERE
+- **Sort by Next number looks like, highest or Z first** [radio] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Document *** [text] = Booking number → hr-and-payroll:193, stores-and-inventory:90, general-ledger:88, user-and-access-management:48, front-desk-setup:30, purchase:30
+- **Prefix *** [text] = FK- → property-administration:2, engineering-setup:1, front-desk-setup:1, general-ledger-setup:1, restaurant-pos-setup:1, setup:1
+- **Year in number** [select] {No year / Calendar year / Financial year} → NOWHERE
+- **Digits** [number] = 5 → hr-and-payroll:187, lost-and-found:19, front-desk-setup:7, front-desk:5, setup:2, tax-setup:2
+- **Restarts** [select] {Never / Each 1 January / Each 1 April / Every financial year (1 April) / Every calendar year} → finance-setup:1, general-ledger-setup:1, laundry:1, setup:1, stores-setup:1
+- **Next number** [number] = 10248 → front-desk:3, housekeeping-setup:2, banquets-and-events-setup:1, finance-setup:1, general-ledger-setup:1, hr-and-payroll-setup:1
+- **Gaps allowed** [select] {No – a cancelled number stays used} → NOWHERE
+
+## rss-23-payment-modes-and-currencies
+
+Table columns: Code Code; Mode Mode; Type Type; Card types Card types; Needs reference Needs reference; Refund allowed Refund allowed; Status; Currency Currency; Symbol Symbol; Role Role; Today's rate (₹ per unit) Today's rate (₹ per unit)
+
+- **Payment modes** [radio] → user-and-access-management:6, front-desk-setup:5, restaurant-pos-setup:2, general-ledger-setup:1, integrations:1, setup:1
+- **Currencies & rates** [radio] → NOWHERE
+- **Sort by Code, lowest or A first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Code, highest or Z first** [radio] → setup:9, front-desk:1, front-desk-setup:1, general-ledger-setup:1, housekeeping-setup:1, property-administration:1
+- **Sort by Mode, lowest or A first** [radio] → front-desk:6, receivables-payables-and-banking:1, reservation:1
+- **Sort by Mode, highest or Z first** [radio] → front-desk:6, receivables-payables-and-banking:1, reservation:1
+- **Sort by Type, lowest or A first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Type, highest or Z first** [radio] → front-desk:6, front-desk-setup:5, reservation:5, setup:5, housekeeping:4, general-ledger:2
+- **Sort by Card types, lowest or A first** [radio] → NOWHERE
+- **Sort by Card types, highest or Z first** [radio] → NOWHERE
+- **Sort by Needs reference, lowest or A first** [radio] → NOWHERE
+- **Sort by Needs reference, highest or Z first** [radio] → NOWHERE
+- **Sort by Refund allowed, lowest or A first** [radio] → front-desk-setup:1
+- **Sort by Refund allowed, highest or Z first** [radio] → front-desk-setup:1
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by Currency, lowest or A first** [radio] → front-desk:3, front-desk-setup:1
+- **Sort by Currency, highest or Z first** [radio] → front-desk:3, front-desk-setup:1
+- **Sort by Symbol, lowest or A first** [radio] → NOWHERE
+- **Sort by Symbol, highest or Z first** [radio] → NOWHERE
+- **Sort by Role, lowest or A first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Role, highest or Z first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Today's rate (₹ per unit), lowest or A first** [radio] → NOWHERE
+- **Sort by Today's rate (₹ per unit), highest or Z first** [radio] → NOWHERE
+- **Type** [select] {Cash / Card / UPI / Link / Bank / Cheque / Credit / Prepaid / Voucher} → hr-and-payroll:194, user-and-access-management:192, front-desk:51, general-ledger:43, purchase:36, front-desk-setup:26
+- **Card types** [text] → front-desk-setup:3
+- **Staff must enter a reference** [checkbox] → NOWHERE
+- **Refunds can go back to this mode** [checkbox] → NOWHERE
+- **Kind** [select] {Tender taken at the hotel / Collected by a channel for the hotel / Online gateway} → lost-and-found:8, housekeeping-setup:3, setup:3, front-desk:2, dashboards-and-approvals-setup:1, finance-setup:1
+- **Reference needed** [select] {Yes – must be unique / No} → reservation:1, setup:1
+- **Provider** [text] → integrations:24, reservation:2, setup:2, property-administration:1, revenue-management:1, revenue-management-setup:1
+- **Currency** [select] {USD / EUR / GBP / AED / SGD / AUD} → front-desk:9, front-desk-setup:7, restaurant-pos:5, setup:3, owner-app-and-multi-property:2, property-administration:2
+- **Month** [select] {Jan / Feb / Mar / Apr / May / Jun / Jul / Aug / Sep / Oct} → hr-and-payroll:207, front-desk:39, mis-and-budgeting:32, purchase:26, receivables-payables-and-banking:17, user-and-access-management:16
+- **Year** [select] {2024 / 2025 / 2026 / 2027 / 2028 / 2029 / 2030} → hr-and-payroll:202, front-desk:40, mis-and-budgeting:31, reservation:15, engineering-and-maintenance:14, setup:13
+- **2** [radio] = 02 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] = 03 → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] = 04 → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **5** [radio] = 05 → user-and-access-management:229, hr-and-payroll:221, general-ledger:106, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:72
+- **6** [radio] = 06 → hr-and-payroll:221, general-ledger:141, user-and-access-management:106, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:70
+- **7** [radio] = 07 → hr-and-payroll:221, general-ledger:108, user-and-access-management:107, front-desk:102, stores-and-inventory:83, engineering-and-maintenance:70
+- **8** [radio] = 08 → user-and-access-management:229, hr-and-payroll:221, general-ledger:112, front-desk:102, stores-and-inventory:91, engineering-and-maintenance:72
+- **9** [radio] = 09 → user-and-access-management:229, hr-and-payroll:221, front-desk:102, general-ledger:93, stores-and-inventory:93, engineering-and-maintenance:73
+- **10** [radio] = 10 → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:76, purchase:60
+- **11** [radio] = 11 → hr-and-payroll:108, front-desk:93, user-and-access-management:71, general-ledger:64, engineering-and-maintenance:57, purchase:50
+- **12** [radio] = 12 → hr-and-payroll:221, front-desk:94, general-ledger:82, user-and-access-management:79, purchase:57, stores-and-inventory:57
+- **13** [radio] = 13 → front-desk:85, hr-and-payroll:80, general-ledger:51, housekeeping:35, stores-and-inventory:32, user-and-access-management:31
+- **14** [radio] = 14 → user-and-access-management:223, hr-and-payroll:212, front-desk:86, general-ledger:61, engineering-and-maintenance:52, purchase:44
+- **15** [radio] = 15 → hr-and-payroll:216, front-desk:96, general-ledger:66, purchase:51, stores-and-inventory:46, engineering-and-maintenance:40
+- **16** [radio] = 16 → front-desk:88, hr-and-payroll:82, general-ledger:56, stores-and-inventory:37, housekeeping:36, user-and-access-management:36
+- **17** [radio] = 17 → front-desk:83, hr-and-payroll:73, general-ledger:68, user-and-access-management:61, housekeeping:39, front-desk-setup:31
+- **18** [radio] = 18 → hr-and-payroll:215, front-desk:93, general-ledger:65, purchase:55, user-and-access-management:47, engineering-and-maintenance:41
+- **19** [radio] = 19 → hr-and-payroll:136, front-desk:86, general-ledger:57, engineering-and-maintenance:49, user-and-access-management:45, housekeeping:34
+- **20** [radio] = 20 → hr-and-payroll:221, general-ledger:141, front-desk:101, stores-and-inventory:93, engineering-and-maintenance:71, purchase:70
+- **21** [radio] = 21 → hr-and-payroll:206, front-desk:97, user-and-access-management:81, engineering-and-maintenance:57, general-ledger:55, stores-and-inventory:54
+- **22** [radio] = 22 → hr-and-payroll:221, user-and-access-management:214, general-ledger:131, front-desk:99, stores-and-inventory:74, purchase:59
+- **23** [radio] = 23 → hr-and-payroll:203, user-and-access-management:107, front-desk:81, engineering-and-maintenance:38, general-ledger:38, stores-and-inventory:28
+- **24** [radio] = 24 → hr-and-payroll:104, front-desk:75, purchase:56, general-ledger:34, stores-and-inventory:34, engineering-and-maintenance:28
+- **25** [radio] = 25 → hr-and-payroll:207, front-desk:91, engineering-and-maintenance:45, general-ledger:44, purchase:43, stores-and-inventory:32
+- **26** [radio] = 26 → hr-and-payroll:221, general-ledger:141, front-desk:98, stores-and-inventory:93, purchase:70, user-and-access-management:61
+- **27** [radio] = 27 → general-ledger:98, front-desk:77, hr-and-payroll:68, stores-and-inventory:33, engineering-and-maintenance:32, mis-and-budgeting:32
+- **28** [radio] = 28 → front-desk:74, hr-and-payroll:65, stores-and-inventory:35, general-ledger:31, mis-and-budgeting:31, reservation:26
+- **29** [radio] = 29 → front-desk:69, hr-and-payroll:61, user-and-access-management:38, general-ledger:33, purchase:27, reservation:25
+- **30** [radio] = 30 → hr-and-payroll:218, user-and-access-management:205, front-desk:100, stores-and-inventory:69, general-ledger:65, purchase:64
+- **31** [radio] = 31 → front-desk:82, hr-and-payroll:65, general-ledger:44, purchase:41, engineering-and-maintenance:38, user-and-access-management:38
+- **Rate (₹ per unit)** [text] = 88.00 → hr-and-payroll:202, stores-and-inventory:67, purchase:63, front-desk:41, user-and-access-management:30, integrations:29
+- **Source** [text] = Demo rate – enter the hotel's  → general-ledger:89, receivables-payables-and-banking:27, purchase:20, reservation:13, dashboards-and-approvals:11, user-and-access-management:7
+
+## rss-24-users-and-roles
+
+Table columns: Name Name; Email Email; Role Role; Second step Second step; Last sign-in; Status; What it is for What it is for; Permissions Permissions; Users Users; Screen Screen; General Manager; Admin; Front Office Manager Front Office Manager; Reservation Manager Reservation Manager; Reservation Agent Reservation Agent; Revenue Manager Revenue Manager; Sales Manager Sales Manager; Accounts Accounts; View; Create; Modify; Cancel; Record receipts; Refund; Edit setup; Approve; User User
+
+- **Users** [radio] → user-and-access-management:224, laundry:10, laundry-setup:5, owner-app-and-multi-property-setup:5, system-and-audit:4, analytics-and-reports:3
+- **Roles** [radio] → user-and-access-management:223, front-desk-setup:6, analytics-and-reports-setup:4, housekeeping-setup:4, front-desk:3, housekeeping:3
+- **Permissions matrix** [radio] → NOWHERE
+- **Actions** [radio] → user-and-access-management:217, front-desk-setup:24, housekeeping:11, receivables-payables-and-banking:11, front-desk:7, general-ledger:5
+- **Sort by Name, lowest or A first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Name, highest or Z first** [radio] → reservation:2, setup:2, common:1, front-desk:1, front-desk-setup:1, user-and-access-management:1
+- **Sort by Email, lowest or A first** [radio] → common:1
+- **Sort by Email, highest or Z first** [radio] → common:1
+- **Sort by Role, lowest or A first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Role, highest or Z first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Second step, lowest or A first** [radio] → NOWHERE
+- **Sort by Second step, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **Sort by What it is for, lowest or A first** [radio] → NOWHERE
+- **Sort by What it is for, highest or Z first** [radio] → NOWHERE
+- **Sort by Permissions, lowest or A first** [radio] → NOWHERE
+- **Sort by Permissions, highest or Z first** [radio] → NOWHERE
+- **Sort by Users, lowest or A first** [radio] → user-and-access-management:1
+- **Sort by Users, highest or Z first** [radio] → user-and-access-management:1
+- **Sort by Screen, lowest or A first** [radio] → setup:1
+- **Sort by Screen, highest or Z first** [radio] → setup:1
+- **Sort by Front Office Manager, lowest or A first** [radio] → front-desk-setup:1
+- **Sort by Front Office Manager, highest or Z first** [radio] → front-desk-setup:1
+- **Sort by Reservation Manager, lowest or A first** [radio] → NOWHERE
+- **Sort by Reservation Manager, highest or Z first** [radio] → NOWHERE
+- **Sort by Reservation Agent, lowest or A first** [radio] → NOWHERE
+- **Sort by Reservation Agent, highest or Z first** [radio] → NOWHERE
+- **Sort by Revenue Manager, lowest or A first** [radio] → NOWHERE
+- **Sort by Revenue Manager, highest or Z first** [radio] → NOWHERE
+- **Sort by Sales Manager, lowest or A first** [radio] → NOWHERE
+- **Sort by Sales Manager, highest or Z first** [radio] → NOWHERE
+- **Sort by Accounts, lowest or A first** [radio] → NOWHERE
+- **Sort by Accounts, highest or Z first** [radio] → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **4** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:125, front-desk:102, stores-and-inventory:90, engineering-and-maintenance:73
+- **General Manager: View** [checkbox] → NOWHERE
+- **General Manager: Create** [checkbox] → NOWHERE
+- **General Manager: Modify** [checkbox] → NOWHERE
+- **General Manager: Cancel** [checkbox] → NOWHERE
+- **General Manager: Record receipts** [checkbox] → NOWHERE
+- **General Manager: Refund** [checkbox] → setup:1
+- **General Manager: Edit setup** [checkbox] → NOWHERE
+- **General Manager: Approve** [checkbox] → user-and-access-management:36, owner-app-and-multi-property:2, revenue-management-setup:2, housekeeping-setup:1, mis-and-budgeting-setup:1, owner-app-and-multi-property-setup:1
+- **Admin: View** [checkbox] → NOWHERE
+- **Admin: Create** [checkbox] → user-and-access-management:1
+- **Admin: Modify** [checkbox] → NOWHERE
+- **Admin: Cancel** [checkbox] → NOWHERE
+- **Admin: Record receipts** [checkbox] → NOWHERE
+- **Admin: Refund** [checkbox] → NOWHERE
+- **Admin: Edit setup** [checkbox] → NOWHERE
+- **Admin: Approve** [checkbox] → NOWHERE
+- **Front Office Manager: View** [checkbox] → NOWHERE
+- **Front Office Manager: Create** [checkbox] → NOWHERE
+- **Front Office Manager: Modify** [checkbox] → NOWHERE
+- **Front Office Manager: Cancel** [checkbox] → NOWHERE
+- **Front Office Manager: Record receipts** [checkbox] → NOWHERE
+- **Front Office Manager: Refund** [checkbox] → setup:1, user-and-access-management:1
+- **Front Office Manager: Edit setup** [checkbox] → NOWHERE
+- **Front Office Manager: Approve** [checkbox] → front-desk:1
+- **Reservation Manager: View** [checkbox] → NOWHERE
+- **Reservation Manager: Create** [checkbox] → NOWHERE
+- **Reservation Manager: Modify** [checkbox] → NOWHERE
+- **Reservation Manager: Cancel** [checkbox] → NOWHERE
+- **Reservation Manager: Record receipts** [checkbox] → NOWHERE
+- **Reservation Manager: Refund** [checkbox] → setup:1, user-and-access-management:1
+- **Reservation Manager: Edit setup** [checkbox] → NOWHERE
+- **Reservation Manager: Approve** [checkbox] → NOWHERE
+- **Reservation Agent: View** [checkbox] → NOWHERE
+- **Reservation Agent: Create** [checkbox] → user-and-access-management:1
+- **Reservation Agent: Modify** [checkbox] → NOWHERE
+- **Reservation Agent: Cancel** [checkbox] → NOWHERE
+- **Reservation Agent: Record receipts** [checkbox] → NOWHERE
+- **Reservation Agent: Refund** [checkbox] → setup:1
+- **Reservation Agent: Edit setup** [checkbox] → NOWHERE
+- **Reservation Agent: Approve** [checkbox] → NOWHERE
+- **Revenue Manager: View** [checkbox] → NOWHERE
+- **Revenue Manager: Create** [checkbox] → user-and-access-management:1
+- **Revenue Manager: Modify** [checkbox] → NOWHERE
+- **Revenue Manager: Cancel** [checkbox] → NOWHERE
+- **Revenue Manager: Record receipts** [checkbox] → NOWHERE
+- **Revenue Manager: Refund** [checkbox] → NOWHERE
+- **Revenue Manager: Edit setup** [checkbox] → NOWHERE
+- **Revenue Manager: Approve** [checkbox] → NOWHERE
+- **Sales Manager: View** [checkbox] → NOWHERE
+- **Sales Manager: Create** [checkbox] → NOWHERE
+- **Sales Manager: Modify** [checkbox] → NOWHERE
+- **Sales Manager: Cancel** [checkbox] → NOWHERE
+- **Sales Manager: Record receipts** [checkbox] → NOWHERE
+- **Sales Manager: Refund** [checkbox] → NOWHERE
+- **Sales Manager: Edit setup** [checkbox] → NOWHERE
+- **Sales Manager: Approve** [checkbox] → NOWHERE
+- **Accounts: View** [checkbox] → user-and-access-management:10
+- **Accounts: Create** [checkbox] → user-and-access-management:10, front-desk-setup:1
+- **Accounts: Modify** [checkbox] → NOWHERE
+- **Accounts: Cancel** [checkbox] → NOWHERE
+- **Accounts: Record receipts** [checkbox] → NOWHERE
+- **Accounts: Refund** [checkbox] → setup:1
+- **Accounts: Edit setup** [checkbox] → NOWHERE
+- **Accounts: Approve** [checkbox] → user-and-access-management:10
+- **Full name *** [text] = Vikram Nathan → reservation:2, front-desk:1
+- **Work email (login) *** [email] = vikram.nathan@zenokochi.exampl → NOWHERE
+- **Phone** [tel] = +91 9847011001 → lost-and-found:34, engineering-and-maintenance:28, integrations:27, housekeeping:22, front-desk:19, housekeeping-setup:18
+- **Role** [select] {General Manager / Admin / Front Office Manager / Reservation Manager / Reservation Agent / Revenue Manager / Sales Manager / Accounts} → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
+- **Property** [select] {The Zeno Kochi} → user-and-access-management:222, general-ledger:94, integrations:21, property-administration:20, mis-and-budgeting:15, owner-app-and-multi-property:12
+- **Second step at sign-in** [select] {One-time code (OTP) / PIN} → user-and-access-management:1
+- **Access to ID documents** [select] {No / View only / View and download} → NOWHERE
+- **Send a password-reset code** [radio] → NOWHERE
+- **Unlock the account (5 wrong passwords)** [radio] → user-and-access-management:1
+- **Sort by User, lowest or A first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:3, reservation:1, system-and-audit:1
+- **Sort by User, highest or Z first** [radio] → front-desk-setup:28, front-desk:3, user-and-access-management:3, reservation:1, system-and-audit:1
+
+## rss-25-approval-limits
+
+Table columns: Role Role; Action Action; Own limit Own limit; Escalate after Escalate after; Next approver Next approver
+
+- **Role All roles General Manager Admin Front Office Manager Reservation ** [select] {All roles / General Manager / Admin / Front Office Manager / Reservation Manager / Reservation Agent / Revenue Manager / Sales Manager / Accounts} → NOWHERE
+- **Action All actions Discount Rate override Refund Penalty waiver Overbo** [select] {All actions / Discount / Rate override / Refund / Penalty waiver / Overbooking / Complimentary nights / Void payment} → NOWHERE
+- **Sort by Role, lowest or A first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Role, highest or Z first** [radio] → setup:3, user-and-access-management:1
+- **Sort by Action, lowest or A first** [radio] → front-desk:5, system-and-audit:2, user-and-access-management:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Action, highest or Z first** [radio] → front-desk:5, system-and-audit:2, user-and-access-management:2, front-desk-setup:1, housekeeping:1, property-administration:1
+- **Sort by Own limit, lowest or A first** [radio] → NOWHERE
+- **Sort by Own limit, highest or Z first** [radio] → NOWHERE
+- **Sort by Escalate after, lowest or A first** [radio] → NOWHERE
+- **Sort by Escalate after, highest or Z first** [radio] → NOWHERE
+- **Sort by Next approver, lowest or A first** [radio] → NOWHERE
+- **Sort by Next approver, highest or Z first** [radio] → NOWHERE
+- **Rows per page 10 15 20 25 30** [select] {10 / 15 / 20 / 25 / 30} → front-desk:61, front-desk-setup:18, setup:17, reservation:11, housekeeping-setup:9, common:1
+- **1** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **2** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+- **3** [radio] → user-and-access-management:229, hr-and-payroll:221, general-ledger:115, front-desk:102, stores-and-inventory:86, engineering-and-maintenance:73
+- **Role** [select] {General Manager / Admin / Front Office Manager / Reservation Manager / Reservation Agent / Revenue Manager / Sales Manager / Accounts} → user-and-access-management:225, hr-and-payroll:129, receivables-payables-and-banking:11, front-desk-setup:7, banquets-and-events:6, front-desk:6
+- **Action** [select] {Discount / Rate override / Refund / Penalty waiver / Overbooking / Complimentary nights / Void payment} → user-and-access-management:224, engineering-and-maintenance:26, front-desk:26, front-desk-setup:24, housekeeping:13, receivables-payables-and-banking:12
+- **Own limit** [number] = 5 → cost-control:1, reservation:1
+- **Escalate after (minutes)** [number] = 30 → dashboards-and-approvals:2, housekeeping-setup:2, dashboards-and-approvals-setup:1, housekeeping:1
+- **Next approver** [select] {– / General Manager / Admin / Front Office Manager / Reservation Manager / Reservation Agent / Revenue Manager / Sales Manager / Accounts} → front-desk:5, reservation:2, front-desk-setup:1, setup:1
+- **Can approve their own request** [select] {No / Yes, below a small limit} → dashboards-and-approvals:1
+- **Substitute approver** [select] {None / Front Office Manager / General Manager} → reservation:1
+- **Request expires after (hours)** [number] = 24 → NOWHERE
+
+## rss-26-pricing-rules-optional
+
+- **When occupancy is** [select] {Above / Below} → setup:1
+- **Threshold (%)** [number] = 85 → mis-and-budgeting-setup:5, mis-and-budgeting:4, housekeeping-setup:2, revenue-management:2, revenue-management-setup:2, tax-setup:2
+- **Looking ahead (days)** [number] = 14 → NOWHERE
+- **Change by** [select] {Percent / Amount (₹)} → setup:1, system-and-audit:1
+- **Value** [number] = 10 → user-and-access-management:221, hr-and-payroll:219, general-ledger:140, stores-and-inventory:78, purchase:61, receivables-payables-and-banking:42
+- **Never below (₹)** [text] → NOWHERE
+- **Never above (₹)** [text] = 30,000 → NOWHERE
+- **GDLX** [checkbox] → front-desk:34, reservation:25, housekeeping:19, setup:10, housekeeping-setup:8, revenue-management:6
+- **PDLX** [checkbox] → front-desk:35, reservation:25, housekeeping:19, setup:9, housekeeping-setup:8, revenue-management:6
+- **DLXS** [checkbox] → reservation:23, front-desk:22, housekeeping:14, housekeeping-setup:10, setup:9, minibar-setup:5
+- **PRMS** [checkbox] → front-desk:31, reservation:23, housekeeping:12, housekeeping-setup:9, setup:9, minibar-setup:5
+- **Never move the price more than (% in one day)** [number] = 10 → NOWHERE
+- **Needs approval above (%)** [number] = 20 → front-desk:2

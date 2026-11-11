@@ -48,7 +48,12 @@
   box-shadow: inset 0 0 0 1.5px var(--em-600);
 }
 
-.sk:has(.sk-c:checked) .sk-r:not(:is(.sk:has(#c-bed:checked) .c-bed, .sk:has(#c-bath:checked) .c-bath, .sk:has(#c-fb:checked) .c-fb, .sk:has(#c-am:checked) .c-am, .sk:has(#c-sup:checked) .c-sup, .sk:has(#c-un:checked) .c-un)) {
+.sk:has(.sk-c:checked) .sk-r:not(:is(.sk:has(#c-bed:checked) .c-bed,
+  .sk:has(#c-bath:checked) .c-bath,
+  .sk:has(#c-fb:checked) .c-fb,
+  .sk:has(#c-am:checked) .c-am,
+  .sk:has(#c-sup:checked) .c-sup,
+  .sk:has(#c-un:checked) .c-un)) {
   display: none;
 }
 

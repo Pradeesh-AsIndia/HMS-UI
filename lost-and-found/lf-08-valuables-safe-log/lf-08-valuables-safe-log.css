@@ -1,20 +1,4 @@
 /* lf-08-valuables-safe-log.css: alert for a valuable not yet in the safe, figure strip, safe log, safe access entry LF-P07 (two different people) and the added entry. */
-.loc-k {
-  display: flex;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.loc-k li {
-  color: var(--ink-3);
-}
-
-.loc-k b {
-  color: var(--ink);
-}
 
 .lf-same {
   display: none;

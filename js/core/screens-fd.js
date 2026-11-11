@@ -809,6 +809,18 @@ export const FD_SCREENS = [
   "leadsTo": "FD-P46"
  },
  {
+  "code": "FD-39",
+  "title": "Shift Handover",
+  "file": "/front-desk/fd-39-shift-handover/",
+  "module": "fd",
+  "kind": "main",
+  "tab": "",
+  "parent": "",
+  "purpose": "Handover notes between shifts: tag staff, assign an owner, send to the mobile app, escalate if nobody answers",
+  "openedFrom": "Sidebar, FD-27",
+  "leadsTo": "DAS-01"
+},
+ {
   "code": "CM-03",
   "title": "Address Book",
   "file": "/common/cm-03-address-book/",
@@ -845,6 +857,18 @@ export const FD_SCREENS = [
   "leadsTo": "CM-P12"
  },
  {
+  "code": "CM-07",
+  "title": "Home Launcher Setup",
+  "file": "/common/cm-07-home-launcher-setup/",
+  "module": "common",
+  "kind": "main",
+  "tab": "",
+  "parent": "",
+  "purpose": "Choose the home screen: default scene, one of five designs, or the hotel's own wallpaper",
+  "openedFrom": "Setup menu",
+  "leadsTo": "CM-06"
+ },
+ {
   "code": "CM-06",
   "title": "Home Launcher",
   "file": "/common/cm-06-home-launcher/",
@@ -852,7 +876,7 @@ export const FD_SCREENS = [
   "kind": "main",
   "tab": "",
   "parent": "",
-  "purpose": "Module tiles, support contact, change property, recently used screens",
+  "purpose": "Welcome scene or wallpaper after sign-in; no content, modules open from the menu",
   "openedFrom": "Logo / Home icon; after login for multi-module users",
   "leadsTo": "FD-01, RS-01, RSS-01, FDS-01, CM-03, CM-04"
  },
@@ -1710,4 +1734,4 @@ export const FD_SCREENS = [
  }
 ];
 /** Codes whose page body exists (the page is built). */
-export const FD_BUILT = ["CM-03", "CM-04", "CM-05", "CM-06", "FD-01", "FD-02", "FD-02-2", "FD-02-3", "FD-03", "FD-03-2", "FD-03-3", "FD-03-4", "FD-03-5", "FD-03-6", "FD-03-7", "FD-04", "FD-04-2", "FD-05", "FD-05-2", "FD-06", "FD-06-2", "FD-07", "FD-08", "FD-09", "FD-10", "FD-11", "FD-12", "FD-13", "FD-14", "FD-14-2", "FD-14-3", "FD-15", "FD-15-2", "FD-15-3", "FD-15-4", "FD-16", "FD-16-2", "FD-16-3", "FD-17", "FD-17-2", "FD-18", "FD-18-2", "FD-18-3", "FD-18-4", "FD-19", "FD-20", "FD-20-2", "FD-20-3", "FD-21", "FD-21-10", "FD-21-11", "FD-21-12", "FD-21-2", "FD-21-3", "FD-21-4", "FD-21-5", "FD-21-6", "FD-21-7", "FD-21-8", "FD-21-9", "FD-22", "FD-22-1", "FD-23", "FD-23-2", "FD-23-3", "FD-24", "FD-24-2", "FD-25", "FD-25-2", "FD-26", "FD-26-2", "FD-27", "FD-27-2", "FD-28", "FD-29", "FD-30", "FD-31", "FD-32", "FD-33", "FD-34", "FD-34-2", "FD-35", "FD-35-2", "FD-36", "FD-37", "FD-37-2", "FD-37-3", "FD-38", "FD-O01", "FD-O02", "FD-O03", "FD-O04", "FD-O05", "FD-O06", "FD-O07", "FD-O08", "FD-O09", "FD-O10", "FD-O11", "FD-O12", "FD-O13", "FD-O14", "FD-O15", "FD-O16", "FD-O17", "FD-O18", "FDS-01", "FDS-02", "FDS-03", "FDS-04", "FDS-05", "FDS-06", "FDS-07", "FDS-08", "FDS-09", "FDS-10", "FDS-11", "FDS-12", "FDS-13", "FDS-14", "FDS-15", "FDS-16", "FDS-17", "FDS-18", "FDS-19", "FDS-20", "FDS-21", "FDS-22", "FDS-23", "FDS-24", "FDS-25", "FDS-26", "FDS-27", "FDS-28", "FDS-29", "FDS-O01", "FDS-O02", "FDS-O03", "FDS-O04", "FDS-O05", "FDS-O06", "FDS-O07"];
+export const FD_BUILT = ["CM-03", "CM-04", "CM-05", "CM-06", "FD-01", "FD-02", "FD-02-2", "FD-02-3", "FD-03", "FD-03-2", "FD-03-3", "FD-03-4", "FD-03-5", "FD-03-6", "FD-03-7", "FD-04", "FD-04-2", "FD-05", "FD-05-2", "FD-06", "FD-06-2", "FD-07", "FD-08", "FD-09", "FD-10", "FD-11", "FD-12", "FD-13", "FD-14", "FD-14-2", "FD-14-3", "FD-15", "FD-15-2", "FD-15-3", "FD-15-4", "FD-16", "FD-16-2", "FD-16-3", "FD-17", "FD-17-2", "FD-18", "FD-18-2", "FD-18-3", "FD-18-4", "FD-19", "FD-20", "FD-20-2", "FD-20-3", "FD-21", "FD-21-10", "FD-21-11", "FD-21-12", "FD-21-2", "FD-21-3", "FD-21-4", "FD-21-5", "FD-21-6", "FD-21-7", "FD-21-8", "FD-21-9", "FD-22", "FD-22-1", "FD-23", "FD-23-2", "FD-23-3", "FD-24", "FD-24-2", "FD-25", "FD-25-2", "FD-26", "FD-26-2", "FD-27", "FD-27-2", "FD-28", "FD-29", "FD-30", "FD-31", "FD-32", "FD-33", "FD-34", "FD-34-2", "FD-35", "FD-35-2", "FD-36", "FD-37", "FD-37-2", "FD-37-3", "FD-38", "FD-39", "FD-O01", "FD-O02", "FD-O03", "FD-O04", "FD-O05", "FD-O06", "FD-O07", "FD-O08", "FD-O09", "FD-O10", "FD-O11", "FD-O12", "FD-O13", "FD-O14", "FD-O15", "FD-O16", "FD-O17", "FD-O18", "FDS-01", "FDS-02", "FDS-03", "FDS-04", "FDS-05", "FDS-06", "FDS-07", "FDS-08", "FDS-09", "FDS-10", "FDS-11", "FDS-12", "FDS-13", "FDS-14", "FDS-15", "FDS-16", "FDS-17", "FDS-18", "FDS-19", "FDS-20", "FDS-21", "FDS-22", "FDS-23", "FDS-24", "FDS-25", "FDS-26", "FDS-27", "FDS-28", "FDS-29", "FDS-O01", "FDS-O02", "FDS-O03", "FDS-O04", "FDS-O05", "FDS-O06", "FDS-O07"];

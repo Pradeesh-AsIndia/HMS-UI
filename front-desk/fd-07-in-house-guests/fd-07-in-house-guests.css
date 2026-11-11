@@ -1,3 +1,5 @@
+/* fd-07-in-house-guests.css – styles of FD-07 In-house Guests (laptop rules; phone rules sit in max-width media queries). */
+
 .ih:has(#f-dot:target) .ih-r:not(.r-dot) {
   display: none;
 }

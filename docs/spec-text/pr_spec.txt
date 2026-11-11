@@ -1,0 +1,1182 @@
+HOTEL PMS / HMS
+
+Purchase Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Purchase Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   PR
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                     Purchase Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Purchase requisition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Purchase order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Requisition to purchase order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Service purchase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    PR-01 Purchase Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    PR-02 Purchase Requisitions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    PR-03 Purchase Requisition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    PR-04 My Approvals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    PR-P01 Reject / Send Back . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    PR-05 Quotations & Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    PR-06 Purchase Orders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    PR-07 Purchase Order . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    PR-P02 PO Amendment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    PR-08 Rate Contracts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    PR-09 Service Billing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    PR-10 PR / MR / PO Status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    PR-11 Purchase Analysis . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+                                                                                         Page 2 of 26
+                                                                                                                                     Purchase Module - Functional Specification
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 26
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 26
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+
+                                                                                         Page 3 of 26
+                                                                 Purchase Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Purchase module: purchase requisitions from departments, multi-level
+approval, vendor quotations and comparison, purchase orders (goods and services), rate contracts, PO
+amendments and cancellation, delivery follow-up, service billing (work done by contractors), PR / MR /
+PO status tracking and purchase analysis. Goods receipt and stock are in Stores (ST); vendor bills are
+passed in Receivables, Payables & Banking (FN).
+
+Vendors, item-vendor rates, approval matrices, budgets, terms and templates come from Purchase
+Setup (PRS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1
+
+In scope (Purchase Module)                                 Out of scope (other modules, interfaces only)
+
+Purchase dashboard                                         Goods receipt, stock and issues (Stores - ST)
+
+Purchase requisition (PR) from any department, for stock   Vendor bill passing, payments, TDS (Receivables,
+and non-stock items and services, with budget check        Payables & Banking - FN; Tax - TX)
+
+Approvals for PR / PO by value, department and category    Vendor and item masters (Purchase Setup / Stores
+(multi-level, mobile)                                      Setup)
+
+Request for quotation (RFQ), vendor quotes, comparative Budgets preparation (MIS & Budgeting - MS)
+statement and vendor selection
+
+Purchase orders: from PR, direct (with permission), from
+rate contract; taxes; delivery schedule; terms
+
+Rate contracts (annual / periodic) for fresh produce, dry
+goods, beverages, chemicals
+
+PO amendment, short-close and cancellation
+
+Delivery follow-up and vendor reminders
+
+Service purchase orders and service billing (work
+completion certificate)
+
+PR / MR / PO status tracking for requesters
+
+Purchase analysis: price trends, vendor performance,
+spend by category
+
+1.3 Conventions used in this document
+
+Item                Meaning
+
+Screen code         PR-nn main screens; PR-nn-n sub-screens (tabs, steps, panels); PR-Pnn pop-up windows;
+                    PR-Xnn background (off-screen) processes; PR-Rnn reports; PR-Onn outputs (prints, PDFs,
+                    messages). Codes are proposed and can be renumbered.
+
+Req.                M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                    automatic (system-filled, read-only).
+
+Field types         Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                    Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                    master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                    upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date       The hotel's working date set by the night audit. All "today" checks use the business date, not
+                    the computer clock.
+
+Web app             The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                    and above; screens marked Mobile also work on a phone (360 px and above).
+
+                                                   Page 4 of 26
+                                                                      Purchase Module - Functional Specification
+
+Item             Meaning
+Shared screens
+                 CM-nn codes are common screens of the whole system (login, global search, notifications,
+                 profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                 specified.
+
+1.4 Users and roles
+
+Role                     Typical person          Main use of the module
+                                                 Raises PRs, sees status
+Requester                Department user (HOD's
+                         team)                   First approval of PRs
+
+Head of Department       Department head         RFQs, quotes, POs, rate contracts, follow-up
+(HOD)
+                                                 Approval by value, budget control
+Purchase Manager /       Purchase                Final approval above limits
+Officer                                          Raises stock PRs from reorder levels; receives against PO
+
+Financial Controller     Finance head
+
+General Manager          GM
+
+Stores Keeper            Stores
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Stores (ST)              Reorder-level PRs, material requisitions converted to PRs; GRN against PO.
+
+Receivables, Payables &  Bill passing against PO and GRN (3-way match); advances to vendors.
+Banking (FN)
+
+Departments (HK, LN,     Raise PRs; engineering service jobs become service POs.
+MT, RT, BQ...)
+
+Purchase Setup (PRS)     Vendors, approval matrix, terms, templates, budgets link.
+
+MIS & Budgeting (MS)     Budget available by department and account.
+
+Dashboards & Approvals   Approval inbox for PR / PO.
+(DA)
+
+                                             Page 5 of 26
+                                                                    Purchase Module - Functional Specification
+
+2. Screen Inventory
+
+The Purchase Module has 11 main screens, 0 sub-screens, 2 pop-up windows, 5 background processes
+and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                 Type         Purpose                                      Opened from
+PR-01   Purchase Dashboard     Dashboar     Purchase work today.                         Menu
+PR-02   Purchase Requisitions  d                                                         PR-01
+PR-03   Purchase Requisition   List         All PRs with status.                         PR-01, PR-02, PR-10
+PR-04   My Approvals           Form         Request goods or services for a              PR-01
+PR-P01  Reject / Send Back                  department.                                  PR-04
+PR-05   Quotations &           List         PRs and POs waiting for my approval, also    PR-02
+PR-06   Comparison             (Mobile)     on the phone.                                PR-01
+PR-07   Purchase Orders        Pop-up       Reject a document or send it back for        PR-02, PR-05,
+PR-P02  Purchase Order                      changes.                                     PR-06, PR-10
+PR-08   PO Amendment           Form         Request quotes from vendors and              PR-07
+        Rate Contracts                      compare them.                                Menu
+PR-09                          List         All POs with delivery and bill status.
+        Service Billing        Form         Order to a vendor for goods or services.     Menu
+PR-10
+PR-11   PR / MR / PO Status    Pop-up       Change an approved PO.                       Menu
+        Purchase Analysis      List / Form  Agreed rates with vendors for a period       Menu
+                                            (fresh produce weekly, dry goods monthly,
+                               List / Form  chemicals yearly).
+                                            Completion of service POs (contractors,
+                               List         AMC visits, repairs) before the vendor bill
+                                            is passed.
+                               Report       Where any request stands: requisition,
+                               library      approval, order, receipt, bill.
+                                            Purchase reports.
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when                 What it does
+PR-X01  Approval router        Submit
+                                                         Routes PR / PO through levels by value, department
+                                                         and category (PRS); escalates after the time limit
+
+PR-X02  Budget check           PR save / approval        Checks budget available (MS); warns or blocks per
+                                                         setting
+
+PR-X03  Price variance check PO line                     Compares with contract / last rate; flags above
+                                                         tolerance
+
+PR-X04  Delivery follow-up     Daily                     Reminds vendors and purchase for due / overdue
+                                                         deliveries
+
+PR-X05  Reorder PR             Daily (from Stores)       Creates draft PRs for items below reorder level
+        generator
+
+2.2 Outputs and reports
+
+Code    Name                   Content                              Format / filters
+PR-O01  Request for quotation  Items, quantities, terms             Email / PDF
+                                                                    Email / PDF
+PR-O02  Purchase order         PO with GST, terms, signature        PDF
+                                                                    Report: Period
+PR-O03  Comparative statement Quotes compared
+
+PR-R01  Purchase register      POs by vendor, category, department
+
+                                            Page 6 of 26
+Code    Name                 Content                              Purchase Module - Functional Specification
+PR-R02  Pending PRs and POs  Ageing
+PR-R03  Price trend          Item rates over time                               Format / filters
+PR-R04  Vendor performance   On-time delivery, rejections, price                Report: Date
+PR-R05  Spend vs budget      By department / category                           Report: Period
+PR-R06  Approval turnaround  Time per level                                     Report: Period
+PR-R07  Rate contract        Purchases off contract                             Report: Month
+        compliance                                                              Report: Period
+                                                                                Report: Period
+
+                             Page 7 of 26
+                                                                                                                                     Purchase Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Purchase Module connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                         Figure 1. Purchase Module screen flow
+
+3.1 Main menu of the module
+
+Menu item        Screen  Sub-items
+
+Dashboard        PR-01   Pending approvals, POs due, spend
+
+Requisitions     PR-02   Purchase requisitions; PR-03 form
+
+Approvals        PR-04   My approvals
+
+Quotations       PR-05   RFQ and comparison
+
+Purchase Orders  PR-06   PO list; PR-07 PO form
+
+Rate Contracts   PR-08   Contracts
+
+Service Billing  PR-09   Service POs completion
+
+Status           PR-10   PR / MR / PO status
+
+Analysis         PR-11   Purchase analysis
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+· Document status chip on PR / PO: Draft, Submitted, Approved, Rejected, Ordered, Part received,
+
+   Received, Closed, Cancelled.
+
+                             Page 8 of 26
+                                                            Purchase Module - Functional Specification
+
+4. Workflows
+
+4.1 Purchase requisition
+
+Status      Meaning               Figure 2. Purchase requisition                         Can move to
+Draft       Being prepared                                                    Set by     Submitted
+Submitted   In approval                                                       Requester  Approved, Rejected,
+                                                                              Requester  Sent back
+                                                                                         Submitted
+Sent back   Returned for changes                            Approver                     Ordered (PO),
+Approved    Ready for PO                                    Last approver                Cancelled
+                                                                                         Closed
+Ordered     Converted to PO                                 Purchase                     --
+            End                                             --
+Closed /
+Rejected /
+Cancelled
+
+4.2 Purchase order
+
+                                  Figure 3. Purchase order
+
+Status      Meaning                                         Set by                       Can move to
+Draft       Being prepared                                  Purchase                     Pending approval
+Pending     In approval                                     System                       Approved, Rejected
+approval
+Approved    Ready to send                                   Approver                     Ordered
+Ordered     Sent to vendor                                  Purchase                     Part received,
+                                                                                         Received, Cancelled
+
+                                  Page 9 of 26
+                                                 Purchase Module - Functional Specification
+
+Status         Meaning                           Set by      Can move to
+Part received  Some GRNs                         Stores      Received,
+                                                             Short-closed
+Received       Fully received                    Stores      Closed
+               Billed and closed                 Accounts /  --
+Closed /                                         Purchase
+Short-closed
+
+4.3 Requisition to purchase order
+
+                                                                   Figure 4. Requisition to purchase order
+
+1. The department raises a PR (PR-03), or Stores' reorder levels create one (PR-X05); budget is checked
+     (PR-X02).
+
+2. The PR goes through approvals by the PRS matrix (HOD  Financial Controller  GM by value) on the
+     web or phone (PR-04).
+
+3. Purchase checks for a rate contract; if none, an RFQ is sent and quotes compared (PR-05); minimum
+     quotes as per policy.
+
+4. The PO is created (PR-07), approved by value, and sent to the vendor.
+5. Stores receive goods against the PO (ST-03); the vendor bill is passed with 3-way match in FN.
+
+Screen path: PR-03  PR-04  PR-05  PR-07  ST-03  FN
+
+4.4 Service purchase
+
+1. Engineering or another department needs a contractor service; a service PR / PO is raised (often from
+     MT-P04).
+
+2. After the work, the HOD certifies completion (PR-09); the vendor bill is passed against the certified
+     amount.
+
+Screen path: MT-P04  PR-07  PR-09  FN
+
+                                  Page 10 of 26
+                                                             Purchase Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+PR-01 Purchase Dashboard
+
+Type             Dashboard
+Purpose          Purchase work today.
+Used by          Purchase Manager, Financial Controller, GM
+Opened from      Menu: Dashboard
+Leads to         PR-02, PR-04, PR-06, PR-03
+
+Item                     What it shows / does
+Approvals pending        PRs and POs waiting, by approver and age
+PRs to process           Approved PRs without PO
+POs due today / overdue  Deliveries expected and late
+Spend this month         By category vs budget
+Price alerts             Items bought above contract or last price by more than tolerance
+
+Buttons and options (action flow)
+
+                 PR-01 Purchase Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                              Goes to
+Tile click       Opens PR-02, PR-04 or PR-06 filtered
+                                                                                           PR-02, PR-04,
+New PR           Opens PR-03 Purchase Requisition                                          PR-06
+
+                                                                                           PR-03
+
+Data flow of this screen
+
+Reads            Shows: Approvals pending; PRs to process; POs due today / overdue; Spend this month; Price
+                 alerts
+
+Writes           Nothing (view only)
+
+Sends to         PR-02, PR-04, PR-06, PR-03
+
+                                             Page 11 of 26
+PR-02 Purchase Requisitions                               Purchase Module - Functional Specification
+
+Type             List                                                            Default / source
+Purpose          All PRs with status.                                            --
+Used by          Requester (own), HOD, Purchase
+Opened from      Menu: Requisitions; PR-01
+Leads to         PR-03, PR-07, PR-05
+
+Field                   Type     Req  Rules / validation
+                                 .    --
+PR no. / date /         Display
+department /                     A
+requester / items /
+estimated value /
+required by / status /
+PO no.
+
+Buttons and options (action flow)
+
+                 PR-02 Purchase Requisitions: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                           Goes to
+New                     Opens PR-03 Purchase Requisition                       PR-03
+Open                    Opens PR-03 for the PR                                 PR-03
+Create PO               Opens PR-07 Purchase Order from selected approved PRs  PR-07
+Send RFQ                Opens PR-05 Quotations for selected PR lines           PR-05
+
+Data flow of this screen
+
+Reads            Shows: PR no. / date / department / requester / items / estimated value / required by / status / PO
+                 no.
+
+Writes           Nothing (view only)
+
+Sends to         PR-03, PR-07, PR-05
+
+                                      Page 12 of 26
+                                                                            Purchase Module - Functional Specification
+
+PR-03 Purchase Requisition
+
+Type                Form
+
+Purpose             Request goods or services for a department.
+
+Used by             Requester, HOD, Stores Keeper
+
+Opened from         PR-01, PR-02, PR-10
+
+Header                    Type      Req  Rules / validation                         Default / source
+                                    .                                               Generated
+ Field                    Auto           PR-YYYY-nnnnn                              User's department
+                          Dropdown  A    User's departments                         Stock items
+ PR no.                                                                             +3 days
+ Department / cost                  M                                               Normal
+ centre                                                                             --
+ Type                     Radio     M    Stock items, Non-stock / direct, Service,
+                                                                                    Default / source
+ Required by              Date           Capital (asset)                            --
+ Priority                 Radio                                                     --
+ Justification            Text      M    Not in the past                            --
+                                                                                    --
+                                    M    Normal, Urgent (reason)                    --
+                                                                                    Last rate
+                                    C    Required for capital, urgent and           --
+                                                                                    --
+                                         non-budgeted                               --
+
+Lines                     Type      Req  Rules / validation
+                                    .    Item master (STS) or service description
+ Field                    Lookup /
+                          Text      M
+ Item / service           Text
+                          Number /  O    Brand, size, grade
+ Specification            Display
+ Quantity / unit          Display   M    --
+
+ Stock on hand /          Display   A    For stock items
+ reorder level
+ Last purchase rate /     Currency  A    --
+ vendor
+ Estimated rate /         Lookup    M    Defaults to contract or last rate
+ value
+ Account / budget         Display   A    From item category / department
+ head
+ Budget available         File      A    From MS budget for the month / year;
+
+ Attachment                              warning when exceeded
+
+                                    O    Quote, photo, specification
+
+                                                   Page 13 of 26
+                                                                          Purchase Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 PR-03 Purchase Requisition: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                            Goes to
+Save draft            Saves                                                   --
+Submit                Sends for approval by the PRS matrix; status Submitted  --
+Cancel                Cancels the PR (before PO)                              --
+Copy                  Copies a previous PR                                    --
+
+Data flow of this screen
+
+Reads            Items, stock (ST), rates, budgets (MS)
+
+Writes           PR, lines
+
+Sends to         PR-04 approvals, Purchase
+
+PR-04 My Approvals
+
+Type             List (Mobile)
+Purpose          PRs and POs waiting for my approval, also on the phone.
+Used by          HOD, Financial Controller, GM
+Opened from      Menu: Approvals; PR-01
+Leads to         PR-P01
+
+Field                 Type     Req  Rules / validation                        Default / source
+                               .    --                                        --
+Document /            Display
+department / value /  Display  A                                              --
+budget status /
+requester / age                A    Lines, last rates, quotes, attachments,
+
+Detail
+
+                                    approval history
+
+                                            Page 14 of 26
+                                                                        Purchase Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 PR-04 My Approvals: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                               Goes to
+Approve              Moves to the next level or Approved                                        --
+Reject               Opens PR-P01 Reject / Send Back                                            PR-P01
+Approve with change  Reduce quantity (only reduce) with note                                    --
+
+Sub-screens and pop-ups
+
+Code      Name                        Type    Purpose
+                                      Pop-up  Reject or return with comment
+PR-P01    Reject / Send Back
+
+Data flow of this screen
+
+Reads            Shows: Document / department / value / budget status / requester / age; Detail
+
+Writes           Nothing (view only)
+
+Sends to         PR-P01
+
+PR-P01 Reject / Send Back
+
+Type             Pop-up
+Purpose          Reject a document or send it back for changes.
+Used by          Approvers
+Part of          PR-04 My Approvals
+Opened from      PR-04
+
+Field                Type     Req        Rules / validation                  Default / source
+                              .                                              --
+Action               Radio               Reject, Send back for changes       --
+Comment              Text     M          --
+                                                                                  Goes to
+                              M                                                   --
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Confirm              Updates status; requester notified
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Action; Comment
+
+Sends to         --
+
+                                              Page 15 of 26
+                                                                   Purchase Module - Functional Specification
+
+PR-05 Quotations & Comparison
+
+Type                Form
+Purpose             Request quotes from vendors and compare them.
+Used by             Purchase Manager
+Opened from         Menu: Quotations; PR-02
+Leads to            PR-O01, PR-07
+
+Field                 Type         Req  Rules / validation                          Default / source
+                                   .                                                --
+RFQ no. / PR lines    Display      A    --                                          --
+Vendors               Multi-selec  M    At least the PRS minimum (e.g. 3 quotes     --
+                      t                 above 50,000)                               --
+Due date              Date         M    --                                          --
+Quotes                Grid         M    Vendor × item: rate, tax, delivery days,    Lowest
+                                        payment terms, validity, brand
+Comparison            Display      A    Lowest total landed cost highlighted; last
+                                        rate shown
+Selected vendor /     Lookup / M        Reason required if not the lowest
+reason                Text
+
+Buttons and options (action flow)
+
+             PR-05 Quotations & Comparison: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option       What happens                                                  Goes to
+Send RFQ              Emails the RFQ to vendors (PR-O01)                            PR-O01
+Enter quotes          Records vendor quotes                                         --
+Select and create PO  Opens PR-07 Purchase Order with the selected vendor           PR-07
+
+Data flow of this screen
+
+Reads               Shows: RFQ no. / PR lines; Comparison
+
+Writes              Saves: Vendors; Due date; Quotes; Selected vendor / reason
+
+Sends to            PR-O01, PR-07
+
+                                        Page 16 of 26
+PR-06 Purchase Orders                                    Purchase Module - Functional Specification
+
+Type         List                                                               Default / source
+Purpose      All POs with delivery and bill status.                             --
+Used by      Purchase, Stores, Accounts
+Opened from  Menu: Purchase Orders; PR-01
+Leads to     PR-07
+
+Field                  Type     Req  Rules / validation
+                                .    --
+PO no. / date /        Display
+vendor / value /                A
+delivery date /
+received % / billed %
+/ status
+
+Buttons and options (action flow)
+
+             PR-06 Purchase Orders: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                            Goes to
+New PO                 Opens PR-07 Purchase Order                                              PR-07
+Open                   Opens PR-07                                                             PR-07
+Reminder to vendor     Sends delivery reminder                                                 --
+
+Data flow of this screen
+
+Reads        Shows: PO no. / date / vendor / value / delivery date / received % / billed % / status
+
+Writes       Nothing (view only)
+
+Sends to     PR-07
+
+PR-07 Purchase Order
+
+Type         Form
+
+Purpose      Order to a vendor for goods or services.
+
+Used by      Purchase Manager / Officer
+
+Opened from  PR-02, PR-05, PR-06, PR-10
+
+Leads to     PR-O02, PR-P02
+
+Header                 Type     Req  Rules / validation                        Default / source
+                       Auto     .                                              Generated
+ Field                 Lookup   A    PO-YYYY-nnnnn                             --
+                       Radio    M    Active, approved vendor; GSTIN and state  Goods
+ PO no.                              shown
+ Vendor                         M    Goods, Service, Capital
+
+ Type
+
+                                         Page 17 of 26
+                                                                          Purchase Module - Functional Specification
+
+Field                   Type      Req  Rules / validation                                 Default / source
+                                  .
+Source                  Display        PR / RFQ / rate contract / direct                  --
+Delivery address /      Dropdown  A    Main store, kitchen, department                    Main store
+location
+Delivery date(s)                  M
+
+Payment terms           Date /    M    Schedule for split deliveries                      --
+
+                        Grid
+
+                        Dropdown M     From vendor (advance, 7 / 15 / 30 / 45 days) Vendor default
+
+Lines                   Type      Req  Rules / validation                                 Default / source
+                                  .    --                                                 --
+ Field                                                                                    --
+                                  M                                                       --
+Item / description /    Lookup /                                                          --
+HSN-SAC                 Text      M    Rate checked against contract / last rate
+Quantity / unit / rate
+                        Number /       (tolerance)
+Discount / tax (CGST,   Currency
+SGST / IGST)                      A    Tax by HSN and vendor state (place of
+Line total              Number /
+                        Display        supply)
+
+                        Display   A    --
+
+Totals and terms        Type      Req  Rules / validation                                 Default / source
+                                  .    --                                                 --
+ Field
+                                  A                                                       Standard
+Freight / other         Currency                                                          --
+charges / round-off /             M    PRS standard terms; editable
+total                   Text
+                        Display   A    By PRS matrix (value)
+Terms
+
+Approval
+
+Buttons and options (action flow)
+
+                    PR-07 Purchase Order: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                                 Goes to
+Submit for approval     Sends to approvers                                                           --
+Send to vendor          After approval: emails PDF (PR-O02); status Ordered                          PR-O02
+Amend                   Opens PR-P02 PO Amendment                                                    PR-P02
+Short-close / cancel    Closes remaining quantity or cancels (reason; approval if partly             --
+                        received)
+
+                                           Page 18 of 26
+                                                                Purchase Module - Functional Specification
+
+Sub-screens and pop-ups
+
+Code      Name                         Type          Purpose
+                                       Pop-up        Change quantity, rate or date after approval
+PR-P02    PO Amendment
+
+Data flow of this screen
+
+Reads            Vendors, items, contracts, tax
+
+Writes           PO, lines, approvals
+
+Sends to         Vendor, ST-03 GRN, FN bill passing
+
+PR-P02 PO Amendment
+
+Type             Pop-up
+Purpose          Change an approved PO.
+Used by          Purchase Manager
+Part of          PR-07 Purchase Order
+Opened from      PR-07
+
+Field                  Type      Req     Rules / validation                           Default / source
+Change                 Grid      .                                                    --
+Reason                 Text      M       Quantity, rate, delivery date, terms (old    --
+                                         new)
+                                 M       --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                   Goes to
+                                                                                      --
+Submit                 Amendment no. created; re-approval when value increases above
+                       the approver's limit
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Change; Reason
+
+Sends to         --
+
+PR-08 Rate Contracts
+
+Type             List / Form
+Purpose          Agreed rates with vendors for a period (fresh produce weekly, dry goods monthly, chemicals
+                 yearly).
+Used by          Purchase Manager, Financial Controller
+Opened from      Menu: Rate Contracts
+
+Field                  Type      Req     Rules / validation                           Default / source
+                                 .       --                                           --
+Contract no. / vendor  Text /
+/ period               Lookup /  M                                                    --
+                       Date                                                           --
+Items / rates / unit   range     M       --
+Approval
+                       Grid      A       --
+
+                       Display
+
+Buttons and options (action flow)
+
+                                                 Page 19 of 26
+                                                                              Purchase Module - Functional Specification
+
+Button / option        What happens                                                            Goes to
+New / renew            Creates a contract; approval required                                   --
+Compare market         Shows quotes from other vendors for the same items                      --
+
+Data flow of this screen
+
+Reads            Shows: Approval
+
+Writes           Saves: Contract no. / vendor / period; Items / rates / unit
+
+Sends to         --
+
+PR-09 Service Billing
+
+Type             List / Form
+Purpose          Completion of service POs (contractors, AMC visits, repairs) before the vendor bill is passed.
+Used by          Requesting HOD, Chief Engineer, Purchase
+Opened from      Menu: Service Billing
+
+Field                  Type       Req  Rules / validation                                Default / source
+                                  .    --                                                --
+Service PO / vendor /  Display                                                           --
+service                           A                                                      --
+                       Text                                                              --
+Work done / period     Toggle +   M    --
+                       File
+Completion             Currency   M    Signed by the requesting HOD
+certificate
+                                  M    Up to PO value
+Amount certified
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               --
+Certify                Service receipt recorded (like a GRN for services); bill can be passed
+                       in FN
+
+Data flow of this screen
+
+Reads            Shows: Service PO / vendor / service
+
+Writes           Saves: Work done / period; Completion certificate; Amount certified
+
+Sends to         --
+
+PR-10 PR / MR / PO Status
+
+Type             List
+Purpose          Where any request stands: requisition, approval, order, receipt, bill.
+Used by          All requesters, Purchase, Stores
+Opened from      Menu: Status
+Leads to         PR-03, PR-07, ST-03
+
+Field                  Type       Req  Rules / validation                                Default / source
+Document chain         Display    .                                                      --
+                                       MR  PR  RFQ  PO  GRN  Bill 
+                                  A    Payment with dates and status
+
+                                           Page 20 of 26
+                                                                      Purchase Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 PR-10 PR / MR / PO Status: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                     Goes to
+Open document        Opens the document screen (PR-03, PR-07, ST-03)
+                                                                      PR-03, PR-07,
+                                                                      ST-03
+
+Data flow of this screen
+
+Reads            Shows: Document chain
+
+Writes           Nothing (view only)
+
+Sends to         PR-03, PR-07, ST-03
+
+PR-11 Purchase Analysis
+
+Type             Report library
+Purpose          Purchase reports.
+Used by          Purchase Manager, Financial Controller, GM
+Opened from      Menu: Analysis
+
+Item                 What it shows / does
+Reports              PR-R01 to PR-R07
+
+Buttons and options (action flow)
+
+Button / option      What happens                                     Goes to
+                                                                      --
+Run                  Shows the report
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                        Page 21 of 26
+                                                         Purchase Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                          Figure 5. Purchase Module data flow with other modules
+
+From               To                     Data passed                                    When
+Departments        Purchase               Purchase requisitions                          On submit
+Stores                                    Reorder PRs, GRNs against POs                  Daily / on receipt
+MIS & Budgeting    Purchase               Budget available                               Live
+Purchase Setup                            Vendors, approval matrix, terms                On change
+Purchase           Purchase               RFQs, POs, reminders                           On send
+Purchase                                  POs and service certificates for bill passing  On approval /
+                   Purchase                                                              certify
+Purchase                                  Approval requests
+                   Vendors                                                               On submit
+
+                   Receivables,
+                   Payables &
+                   Banking
+
+                   Dashboards &
+                   Approvals
+
+Event                    Data written                    Who uses it
+PR approved              Approval trail                  Purchase
+PO sent                  PO                              Vendor, Stores
+Service certified        Service receipt                 Accounts
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+PurchaseRequisition / PRLine
+
+Requisitions.
+
+Field                     Type            Notes
+                                          --
+pr_no / department_id /   --
+                                          item_id or text, spec, qty, unit, est_rate, account_id, budget_check
+type / required_by /
+
+priority / justification
+
+/ status
+
+PRLine                    record
+
+                                          Page 22 of 26
+                                           Purchase Module - Functional Specification
+
+PurchaseOrder / POLine / RFQ / Quote / RateContract / ServiceCertificate / Approval
+
+Purchase records.
+
+Field               Type    Notes
+
+PurchaseOrder       record  po_no, vendor_id, type, source, location, delivery, terms, totals,
+                            status, amendments
+
+POLine              record  po_id, item_id, hsn_sac, qty, rate, discount, tax, received_qty,
+                            billed_qty
+
+RFQ / Quote         record  rfq_no, vendors, lines; quote: vendor, item, rate, tax, delivery, terms,
+                            validity
+
+RateContract        record  vendor_id, period, lines (item, rate), status
+
+ServiceCertificate  record  po_id, work_done, period, amount, certified_by, file
+
+Approval            record  doc_type, doc_id, level, approver, action, comment, at
+
+                            Page 23 of 26
+                                                          Purchase Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  No PO without an approved PR except direct POs by users with permission (emergency) with post-facto
+       approval.
+BR-02  Approval levels by value / department / category from PRS; an approver cannot approve their own request.
+BR-03  Minimum quotations by value (e.g. 1 up to 10,000; 3 above 50,000) unless a rate contract exists.
+BR-04  PO rate above contract / last rate by more than tolerance needs a reason and higher approval.
+BR-05  Budget exceeded: warning or block as set; override only by Financial Controller / GM.
+BR-06  GST on PO by HSN / SAC and vendor state (CGST + SGST within Kerala; IGST inter-state); unregistered
+       vendors flagged (RCM where applicable).
+BR-07  PO amendments increasing value need re-approval; cancelled POs cannot receive goods.
+BR-08  Service bills only after a completion certificate.
+
+8. Notifications and Messages
+
+Trigger                             Who is notified       Channel
+Approval needed / escalated         Approver              Mobile push, email
+PR approved / rejected / sent back  Requester             In-app
+PO sent / delivery due / overdue    Purchase, Stores      In-app
+Price above tolerance               Financial Controller  In-app
+
+                                    Page 24 of 26
+                                                                Purchase Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Requester  HOD          Purchase     Stores     Fin. Ctrl  GM
+Raise PR
+Approve PR                                                                        --         --
+RFQ, quotes, POs                  --          L           --           --          L         
+Approve PO                        --         --                        --         R          R
+Rate contracts                    --         --            L           --          L         
+Service certificate               --         --                        --    Approve    Approve
+Reports                           --                      R            --         R          --
+                                  O          O                         R                     
+
+10. Reports
+
+Code    Report             Content                              Filters / format  Used by
+PR-R01  Purchase register  POs by vendor, category, department  Period
+                                                                Date              Purchase,
+PR-R02  Pending PRs and    Ageing                               Period            Accounts
+PR-R03  POs                Item rates over time
+                                                                Period            Purchase
+        Price trend                                             Month             Manager
+                                                                Period
+PR-R04  Vendor             On-time delivery, rejections, price                    Financial
+PR-R05  performance        By department / category                               Controller, Cost
+                                                                                  Controller
+        Spend vs budget
+                                                                                  Purchase
+PR-R06  Approval           Time per level                                         Manager
+PR-R07  turnaround         Purchases off contract
+                                                                                  GM, Financial
+        Rate contract                                                             Controller
+        compliance
+                                                                                  GM
+
+                                                                Period            Financial
+                                                                                  Controller
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+Audit
+Usability     Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+              Every create, change, status change, approval, print and export is written to the audit log with
+              user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+              Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+              column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+              screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                                      Page 25 of 26
+                                                      Purchase Module - Functional Specification
+
+Area            Requirement
+Availability
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+Multi-property  outages.
+
+Integrations    One login can see several hotels by permission; masters can be shared across properties or kept
+ready           per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Approval matrix by value (proposed: HOD up to 25,000; Financial Controller up to 1,00,000; GM
+     above).
+
+2. Minimum quotations policy.
+3. Rate contracts in use (fish, meat, vegetables, dairy, dry goods).
+4. Budget control: warn or block?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from        How it is covered here
+                           Presentation slide 13 (PR  PR-03, PR-04, PR-07, PR-09, PR-08
+Purchase requisition,      module)
+multi-level approval,                                 PR-03, PR-04, PR-07, PR-09, PR-10, PR-11
+purchase order, service    Presentation slide 13
+billing and vendor                                    PR-04 / DA-03
+agreements                 Presentation slide 15 (DA  PR workflows
+                           module)
+Key screens: PR,           SetupMyHotel finance SOP
+approvals (PR / MR / PO),
+PO, service billing, PR /
+MR / PO status, purchase
+analysis
+
+Approvals inbox
+
+Purchase requisition and
+PO SOP
+
+13.1 Research sources
+
+· SetupMyHotel - SOP Purchase Requisitions and Purchase Orders - https://setupmyhotel.com/?p=2585
+· FutureLog - Hospitality P2P buyer's guide - https://futurelog.com/fileadmin/website/03-service-support/resources/Future
+
+    Log_Hospitality_P2P_Buyers_Guide_eBook_2025.pdf
+
+                           Page 26 of 26
+

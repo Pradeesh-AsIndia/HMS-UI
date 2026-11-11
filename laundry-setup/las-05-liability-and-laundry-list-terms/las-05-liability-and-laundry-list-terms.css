@@ -29,8 +29,7 @@ body:has(#pending:target) #t-pend {
 .l5-prev {
   margin: 0;
   padding: 12px 14px;
-  border-left: 3px solid var(--br-400);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
   background: var(--br-50);
   font-size: 12.5px;
   font-style: italic;

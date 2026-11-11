@@ -1,0 +1,355 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Cost Control Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   CC
+Module group:  Department
+Application:   Hotel PMS web application
+                                                         Screen Inventory & Flows · Cost Control Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Cost Control Module, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Cost Control Module Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main       Sub-scre  Pop-up   Off-screen                      Outputs &  Total
+                           screens    ens       windows  processes                       reports    22
+ Module
+                           9          0         1        4                               8
+ Cost Control Module (CC)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           CC-01
+Main screen      A full page opened from the menu or another screen. Has its own address   CC-01-1
+                 in the web app.                                                           CC-P01
+                                                                                           CC-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  CC-O01 / CC-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+CC               Cost Control Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 10
+                                                                                                                              Screen Inventory & Flows · Cost Control Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Cost Control Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                   When
+                        Item sales, covers                                            Day close
+Restaurant POS /                                                                      Daily / month end
+Banquets  Cost Control  Issues, transfers, rates, closing stock                       On cancel
+                        Wastage from cancellations                                    Month end
+Stores  Cost Control                                                                  Monthly
+                        Cost of sales adjustments
+Kitchen Display  Cost                                            Who uses it
+Control                 Cost %                                   Dashboard, reports
+                                                                 Potential consumption
+Cost Control  General
+Ledger
+
+Cost Control  MIS &
+Budgeting
+
+Events and the data they write
+
+Event          Data written
+
+Day finalised  Daily cost
+
+Recipe saved   Recipe version
+
+                                Page 3 of 10
+                                                          Screen Inventory & Flows · Cost Control Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen         Who             What happens         Data written  Next
+1     CC-02                          Recipes              Recipes       CC-X02
+                     Chef / Cost
+2     CC-03 / CC-07  Ctrl            Daily cost, credits  Daily cost    CC-05
+                                     Variances            Explanations  CC-04
+3     CC-05 / CC-06  Cost Ctrl
+                                     Monthly cost         Journal       AC
+4     CC-04          Cost Ctrl,
+                     Chef, Bar
+
+                     Cost Ctrl / FC
+
+                                     Page 4 of 10
+                                                                                                                              Screen Inventory & Flows · Cost Control Module
+
+SECTION 3
+
+Cost Control Module - screen flow
+
+9 main screens · 0 sub-screens · 1 pop-up windows · 4 off-screen processes · 8 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Daily cost record
+
+Status     Meaning                                   Set by              Can move to
+Draft      Compiled automatically                    CC-X03              Finalised
+Finalised  Checked by cost controller                Cost Controller     Locked (month close)
+Locked     Month closed                              Stores month close  --
+
+Workflows                Screen path
+                         RT-10 / ST-04  CC-03  CC-07  CC-05  CC-04  AC
+ Workflow
+ Daily and monthly cost
+
+Daily and monthly cost
+
+                                       Page 5 of 10
+                                                        Screen Inventory & Flows · Cost Control Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                             Writes                       Sends to
+CC-01 Cost Control                                      Nothing (view only)          CC-03, CC-05, CC-02, CC-07
+Dashboard             Shows: Food cost % today /
+                      MTD vs target; Beverage           Nothing (view only)          CC-P01, CC-O01
+CC-02 Recipe Cards    cost % today / MTD vs                                          --
+                      target; Top variances;            Saves: Recipe name / type;   --
+CC-P01 Recipe Card    Recipes out of date;              Linked menu item(s); Yield;  --
+                      Wastage MTD                       Ingredients; Method / photo
+CC-03 Daily F&B Cost                                    / allergens                  --
+                      Shows: Recipe / menu item /       Saves: Date                  --
+CC-04 Monthly F&B     outlet / yield / portion cost /
+Cost                  selling price (excl. tax) / cost  Nothing (view only)          CC-03, CC-04
+                      % / last reviewed                                              --
+CC-05 Consumption                                       Saves: Explanation           --
+Variance              Shows: Portion cost; Selling      Nothing (view only)
+CC-06 Beverage        price / target cost %
+Control                                                 Saves: Type; Items /
+                      Shows: Issues from stores;        quantity / cost; Reason /
+CC-07 Wastage, Staff  Direct purchases; Transfers       approved by
+Meals & Transfers     in / out; Credits; Net cost;      Nothing (view only)
+CC-08 Menu            Sales; Cost % today / MTD         Nothing (view only)
+Engineering
+CC-09 Expense         Shows: Opening stock +
+Analysis              purchases ± transfers -
+                      closing stock - credits =
+                      cost of sales; Sales / cost % /
+                      target / variance
+
+                      Shows: Ingredient lines
+
+                      Shows: Brand; Opening (full
+                      + open bottle in ml) / issues
+                      / sales in pegs (30 / 60 ml) /
+                      closing (counted, open
+                      bottle measured); Variance
+                      ml / pegs / value
+
+                      --
+
+                      Shows: Item
+
+                      Shows: Department /
+                      account / month
+
+                      Page 6 of 10
+                                                                                                                              Screen Inventory & Flows · Cost Control Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+CC-01 Cost Control Dashboard
+
+Button / option     What happens                                            Goes to
+Tile click          Opens CC-03, CC-05, CC-02 or CC-07
+                                                                            CC-03 Daily F&B Cost, CC-05
+                                                                            Consumption Variance, CC-02
+                                                                            Recipe Cards, CC-07 Wastage,
+                                                                            Staff Meals & Transfers
+
+CC-02 Recipe Cards
+
+Button / option     What happens                                            Goes to
+New / edit          Opens CC-P01 Recipe Card                                CC-P01 Recipe Card
+Recost all          Recalculates portion cost with latest purchase rates    stays on screen
+Print               Prints CC-O01 recipe card with photo                    CC-O01 Recipe card
+
+CC-P01 Recipe Card                                                          Goes to
+                                                                            stays on screen
+Button / option     What happens
+
+Save                Saves version; used for potential consumption from the
+                    next day
+
+                                  Page 7 of 10
+                                                              Screen Inventory & Flows · Cost Control Module
+
+CC-03 Daily F&B Cost
+
+Button / option  What happens                                              Goes to
+Finalise day     Locks the day's figures                                   stays on screen
+Export           Excel / PDF                                               stays on screen
+
+CC-04 Monthly F&B Cost
+
+Button / option  What happens                                              Goes to
+Post to GL       Sends the cost of sales journal (with Stores close)       stays on screen
+
+CC-05 Consumption Variance
+
+Button / option  What happens                                              Goes to
+Drill down       Shows recipes and sales behind an ingredient's potential  stays on screen
+
+CC-06 Beverage Control
+
+Button / option  What happens                                              Goes to
+                                                                           stays on screen
+Enter count      Opens the bar count for the day                           stays on screen
+
+Export           Excel (also supports excise register needs)
+
+                                          Page 8 of 10
+                                                              Screen Inventory & Flows · Cost Control Module
+
+CC-07 Wastage, Staff Meals & Transfers
+
+Button / option  What happens                                 Goes to
+Save             Credits / transfers used in CC-03 and CC-04  CC-03 Daily F&B Cost, CC-04
+                                                              Monthly F&B Cost
+CC-08 Menu Engineering
+                                                              Goes to
+Button / option  What happens                                 stays on screen
+
+Export           Excel / PDF                                  Goes to
+                                                              stays on screen
+CC-09 Expense Analysis
+
+Button / option  What happens
+
+Drill down       Opens the source documents
+
+                               Page 9 of 10
+                                                                     Screen Inventory & Flows · Cost Control Module
+
+SECTION 6
+
+Full lists
+
+Main screens (9)
+
+Code    Screen               Purpose                                 Opened from        Leads to
+                                                                     Menu: Dashboard    CC-03, CC-05,
+CC-01   Cost Control         Food and beverage cost today and                           CC-02, CC-07
+        Dashboard            month to date.                          Menu: Recipes;     CC-P01, CC-O01
+                                                                     CC-01              --
+CC-02   Recipe Cards         Standard recipes with cost and selling  Menu: Daily Cost;  --
+                             price.                                  CC-01, CC-07       --
+CC-03   Daily F&B Cost                                               Menu: Monthly
+                             Daily food and beverage cost.           Cost; CC-07        --
+CC-04   Monthly F&B Cost                                             Menu: Variance;    CC-03, CC-04
+                             Month cost with opening and closing     CC-01
+CC-05   Consumption          stock.                                                     --
+        Variance                                                     Menu: Beverage
+                             Potential consumption from sales ×      Menu: Wastage &    --
+CC-06   Beverage Control     recipes compared with actual            Meals; CC-01
+CC-07                        consumption.
+        Wastage, Staff                                               Menu: Menu
+        Meals & Transfers    Bottle and peg control for liquor.      Engineering
+
+CC-08   Menu Engineering     Record wastage, staff and officers'     Menu: Expenses
+                             meals, entertainment and
+CC-09   Expense Analysis     inter-department transfers.
+
+                             Popularity and contribution margin of
+                             each menu item (stars, plough horses,
+                             puzzles, dogs).
+
+                             Expenses by department, cost centre
+                             and account against budget.
+
+Pop-up windows (1)
+
+Code    Pop-up                   Opened from         Purpose
+                                 CC-02               Create or edit a standard recipe.
+CC-P01  Recipe Card
+
+Off-screen processes (4)
+
+Code    Process              Runs when               What it does
+                                                     Recalculates recipe cost with latest purchase rates
+CC-X01  Recipe recost        Daily / on demand       Sales × recipes (incl. sub-recipes) by ingredient
+                                                     Builds the daily cost report
+CC-X02  Potential consumption Daily
+                                                     Flags ingredients and cost % above tolerance
+CC-X03  Daily cost compiler  After POS / stores day
+                             close
+
+CC-X04  Variance alert       Daily
+
+Outputs and reports (8)
+
+Code    Name                 Content                                 Format / filters
+CC-O01  Recipe card          Ingredients, method, photo, cost        PDF
+                                                                     Date
+CC-R01  Daily F&B cost       --                                      Month
+                                                                     Period
+CC-R02  Monthly F&B cost     --                                      Period
+                                                                     Period
+CC-R03  Consumption variance --
+                                                                     Period
+CC-R04  Beverage variance    --                                      Month
+
+CC-R05  Wastage and staff    --
+
+        meals
+
+CC-R06  Menu engineering     --
+
+CC-R07  Expense vs budget    --
+
+                                        Page 10 of 10
+

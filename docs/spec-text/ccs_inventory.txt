@@ -1,0 +1,238 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Cost Control Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   CCS
+Module group:  Department
+Application:   Hotel PMS web application
+                                                        Screen Inventory & Flows · Cost Control Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Cost Control Setup, with the screen flow, action flow, workflows and data flow between
+them. It is built from the Cost Control Setup Functional Specification and the GM approval document,
+and uses the same codes.
+
+Count at a glance          Main      Sub-scre  Pop-up   Off-screen                       Outputs &  Total
+                           screens   ens       windows  processes                        reports    6
+ Module
+                           5         0         0        1                                0
+ Cost Control Setup (CCS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           CCS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           CCS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  CCS-P01
+                 own.
+                                                                                           CCS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 CCS-O01 /
+                                                                                           CCS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+CCS              Cost Control Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                     Page 2 of 8
+                                                                                                                                Screen Inventory & Flows · Cost Control Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Cost Control Setup reads from other modules, what it writes, and who uses it.
+
+From  To             Data passed                                                  When
+                     Items, stores                                                On change
+Stores Setup  Cost                                                                On save
+Control Setup        Targets, yields, credits, bar, periods
+                                                             Who uses it
+Cost Control Setup                                           CC dashboards
+Cost Control
+
+Events and the data they write
+
+Event                Data written
+
+Targets approved     Targets
+
+                                   Page 3 of 8
+                                                                  Screen Inventory & Flows · Cost Control Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen       Who             What happens                   Data written  Next
+1     CCS-01                       Targets                        Targets       CCS-02
+2     CCS-02 - 05  Cost Ctrl / FC  Yields, credits, bar, periods  Settings      CC go-live
+
+                   Cost Ctrl,
+                   Chef
+
+                                   Page 4 of 8
+                                                                                                                                Screen Inventory & Flows · Cost Control Setup
+
+SECTION 3
+
+Cost Control Setup - screen flow
+
+5 main screens · 0 sub-screens · 0 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Target version
+
+Status      Meaning                    Set by                            Can move to
+Draft       Proposed                   Cost Controller                   Active
+Active      In use                     Financial                         Superseded
+                                       Controller
+Superseded  Replaced                   System                            --
+
+Workflows                 Screen path
+                          CCS-01  CCS-02  CCS-03  CCS-04  CCS-05  CC-02
+ Workflow
+ Setting up cost control
+
+                          Page 5 of 8
+                                            Screen Inventory & Flows · Cost Control Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen            Reads  Writes                                       Sends to
+                  --                                                  --
+CCS-01 Targets &         Saves: Outlet × category;
+Tolerances               Variance tolerance; Recost                   --
+                         basis; Recipe review
+CCS-02 Yield      --
+                         Saves: Item; Yield %
+
+Standards
+
+CCS-03 Credit Types --   Saves: Credit type; GL                       --
+
+                         account; Approval
+
+CCS-04 Bar Control --    Saves: Peg sizes; Bottle                     --
+Settings
+                         sizes; Open bottle measure
+CCS-05 Cost Periods --
+& Store Mapping          Saves: Cost period; Kitchen / --
+                         bar stores; Sales sources
+
+                         Page 6 of 8
+                                                  Screen Inventory & Flows · Cost Control Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+CCS-01 Targets & Tolerances
+
+Button / option  What happens                     Goes to
+                                                  stays on screen
+Add              Adds a row                       stays on screen
+
+Save             Saves
+
+CCS-02 Yield Standards
+
+Button / option  What happens                     Goes to
+                                                  stays on screen
+Add              Adds a row                       stays on screen
+
+Save             Saves
+
+CCS-03 Credit Types
+
+Button / option  What happens                     Goes to
+                                                  stays on screen
+Add              Adds a row                       stays on screen
+
+Save             Saves
+
+CCS-04 Bar Control Settings
+
+Button / option  What happens                     Goes to
+                                                  stays on screen
+Add              Adds a row                       stays on screen
+
+Save             Saves
+
+CCS-05 Cost Periods & Store Mapping
+
+Button / option  What happens                     Goes to
+                                                  stays on screen
+Add              Adds a row                       stays on screen
+
+Save             Saves
+
+                                     Page 7 of 8
+                                                               Screen Inventory & Flows · Cost Control Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (5)
+
+Code    Screen              Purpose                            Opened from    Leads to
+CCS-01                      Cost targets and tolerances.       Menu: Targets  --
+        Targets &
+        Tolerances          Usable yield of raw items.         Menu: Yields   --
+                            Credits reducing cost of sales.    Menu: Credits  --
+CCS-02 Yield Standards      Peg and bottle sizes.              Menu: Bar      --
+
+CCS-03 Credit Types         Periods and stores used for cost.  Menu: Periods  --
+
+CCS-04  Bar Control
+        Settings
+
+CCS-05  Cost Periods &
+        Store Mapping
+
+Off-screen processes (1)
+
+Code    Process             Runs when                  What it does
+                                                       Old and new values
+CCS-X01 Setup audit logger  Every change
+
+                                          Page 8 of 8
+

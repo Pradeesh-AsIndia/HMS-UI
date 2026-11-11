@@ -393,3 +393,61 @@
   color: var(--ink-3);
   font-size: 13px;
 }
+
+
+/* ── 2026-11-04: company code, seasonal rate grid, upload ── */
+.rs19-code { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.06em; color: var(--br-600); }
+.rs19-code-in { text-transform: uppercase; letter-spacing: 0.06em; }
+.rs19-gridcard { margin-bottom: 14px; }
+.rs19-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.rs19-seasons-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.rs19-seasons-sum li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.rs19-seasons-sum b { margin-right: 6px; color: var(--ink); }
+.rs19-sbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.rs19-range { display: flex; gap: 10px; }
+.rs19-sbar__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.rs19-gridscroll { max-height: 520px; }
+.rs19-gt .rg-in { width: 104px; text-align: right; }
+.rs19-gt td, .rs19-gt th { white-space: nowrap; }
+.rs19-savebar { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.rs19-more { align-self: start; }
+.rs19-sub { margin: 14px 0 6px; font-family: var(--font-display); font-size: 15px; font-weight: 500; }
+.rs19-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.rs19-upl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.rs19-upl .field__hint { flex: 1 1 260px; }
+.rs19-check { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; }
+.rs19-check ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-3); }
+.ra-rule { position: relative; margin-top: 10px; padding-left: 22px; color: var(--ink-3); font-size: 12.5px; line-height: 1.5; }
+.ra-rule .icon { position: absolute; left: 0; top: 2px; color: var(--br-600); }
+@media (max-width: 760px) {
+  .rs19-sbar__acts { margin-left: 0; }
+  .rs19-gt .rg-in { width: 100%; }
+}
+
+.rs19-vis { display: grid; gap: 4px; }
+.rs19-vis label { display: flex; align-items: flex-start; gap: 8px; }
+.rs19-vis input { margin-top: 3px; flex: none; }

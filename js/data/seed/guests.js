@@ -10,10 +10,10 @@ import { at, pad } from "./helpers.js";
 
 const MALAYALI_M = ["Arun", "Anil", "Biju", "Deepak", "Gopan", "Harikrishnan", "Jayan", "Kiran", "Manoj", "Nikhil", "Prakash", "Rajesh", "Sanjay", "Suresh", "Vishnu", "Abhilash", "Sreejith", "Unni", "Vivek", "Rahul", "Arjun", "Jithin", "Dileep", "Shibu"];
 const MALAYALI_F = ["Anjali", "Divya", "Lakshmi", "Maya", "Neethu", "Parvathy", "Rekha", "Sreelakshmi", "Meera", "Sindhu", "Aswathy", "Athira", "Remya", "Deepthi", "Gayathri", "Anitha", "Sheela", "Nimisha"];
-const MALAYALI_L = ["Nair", "Menon", "Pillai", "Kurup", "Panicker", "Varma", "Namboothiri", "Iyer", "Mathew", "Thomas", "Joseph", "George", "Varghese", "Kurian", "Abraham", "Philip", "Jacob", "Rahman", "Khan", "Das", "Warrier", "Unnithan"];
+const MALAYALI_L = ["Nathan", "Mohan", "Prem", "Krish", "Pranav", "Vijay", "Nirav", "Ishaan", "Mathew", "Thomas", "Joseph", "George", "Varghese", "Kurian", "Abraham", "Philip", "Jacob", "Rahman", "Khan", "Dev", "Wilson", "Uday"];
 const OTHER_M = ["Rohit", "Amit", "Sandeep", "Vikas", "Karthik", "Sunil", "Naveen", "Ravi", "Ajay", "Manish", "Rakesh", "Prasad", "Srinivas", "Ganesh", "Faisal", "Imran"];
 const OTHER_F = ["Priya", "Neha", "Pooja", "Kavita", "Sunita", "Swathi", "Radhika", "Shruti", "Nandini", "Ayesha", "Farah", "Isha", "Ritu", "Jyoti"];
-const OTHER_L = ["Sharma", "Verma", "Gupta", "Singh", "Patel", "Shah", "Mehta", "Reddy", "Rao", "Naidu", "Iyengar", "Chatterjee", "Banerjee", "Kapoor", "Malhotra", "Desai", "Joshi", "Kulkarni", "Shetty", "Hegde"];
+const OTHER_L = ["Sagar", "Vihaan", "Gautam", "Siddharth", "Pavan", "Sahil", "Manav", "Rishi", "Ranjan", "Neil", "Ivan", "Chirag", "Bijoy", "Kabir", "Mihir", "Dhruv", "Jatin", "Kunal", "Shaan", "Harsh"];
 const FOREIGN = [
   ["US", "James", "Carter", "male"], ["US", "Emily", "Brooks", "female"], ["GB", "Oliver", "Hughes", "male"], ["GB", "Charlotte", "Fraser", "female"], ["DE", "Hans", "Mueller", "male"], ["DE", "Anna", "Schneider", "female"],
   ["FR", "Claire", "Dubois", "female"], ["FR", "Luc", "Moreau", "male"], ["AU", "Liam", "Walker", "male"], ["AU", "Olivia", "Clark", "female"], ["AE", "Omar", "Al Farsi", "male"], ["AE", "Fatima", "Al Mansoori", "female"],
@@ -31,7 +31,7 @@ const CITIES = [
  * @param {string} today
  */
 export function buildGuests(today) {
-  const rng = createRandom("aviv-guests-v1");
+  const rng = createRandom("zeno-guests-v1");
   /** @type {import("../../domain/models.js").GuestProfile[]} */
   const guests = [];
   const FOREIGN_CITY = /** @type {Record<string, string>} */ ({ US: "New York", GB: "London", DE: "Berlin", FR: "Paris", AU: "Sydney", AE: "Dubai", SG: "Singapore", CA: "Toronto", NL: "Amsterdam", IT: "Milan", SE: "Stockholm", CH: "Zurich", JP: "Tokyo", LK: "Colombo", QA: "Doha", SA: "Riyadh", RU: "Moscow" });
@@ -119,7 +119,7 @@ const ACCOUNT_SPECS = [
  * @returns {{ accounts: import("../../domain/models.js").Account[], contracts: import("../../domain/models.js").Contract[] }}
  */
 export function buildAccounts(today) {
-  const rng = createRandom("aviv-accounts-v1");
+  const rng = createRandom("zeno-accounts-v1");
   const typeLetter = "CPHFATBLJG";
   /** @type {import("../../domain/models.js").Account[]} */
   const accounts = ACCOUNT_SPECS.map(([name, type, stateCode, city, state, pin], i) => {
@@ -131,7 +131,7 @@ export function buildAccounts(today) {
     const a = {
       id: `AC-${pad(i + 1, 3)}`, code: `AC${pad(i + 1, 3)}`, name, type: /** @type {any} */ (type), gstin: makeGstin(stateCode, pan, 1), pan, stateCode,
       address: { line1: `${rng.int(1, 90)}/${rng.int(1, 12)}, ${rng.pick(["MG Road", "Marine Drive", "Palarivattom Junction", "Kaloor Road", "Edappally Bypass", "Church Landing Road"])}`, city, state, pin, country: "IN" },
-      contacts: [{ name: `${rng.pick(["Ravi", "Suma", "Joseph", "Preethi", "Kabir", "Leena", "Anand"])} ${rng.pick(["Menon", "Iyer", "Thomas", "Varma", "Nair", "Rao"])}`, role: company ? "Travel desk" : "Reservations", email: `bookings${i + 1}@example.com`, phone: `+91 ${rng.int(6, 9) * 1000000000 + rng.int(10000000, 99999999)}` }],
+      contacts: [{ name: `${rng.pick(["Ravi", "Suma", "Joseph", "Preethi", "Kabir", "Leena", "Anand"])} ${rng.pick(["Mohan", "Ishaan", "Thomas", "Vijay", "Nathan", "Ranjan"])}`, role: company ? "Travel desk" : "Reservations", email: `bookings${i + 1}@example.com`, phone: `+91 ${rng.int(6, 9) * 1000000000 + rng.int(10000000, 99999999)}` }],
       creditLimit: company ? rupees(rng.pick([100000, 250000, 500000, 750000, 1000000])) : rupees(rng.pick([0, 50000, 150000])), creditDays: company ? rng.pick([15, 30, 45]) : rng.pick([0, 15, 30]),
       status: "active", createdAt: at(addDays(today, -rng.int(60, 900)), 11, 0),
     };

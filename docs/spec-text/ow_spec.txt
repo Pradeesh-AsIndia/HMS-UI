@@ -1,0 +1,784 @@
+HOTEL PMS / HMS
+
+Owner App & Multi-property Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Owner App & Multi-property Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   OW
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                        Owner App & Multi-property Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Owner approval . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Owner's daily and monthly view . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    OW-01 Owner Home . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    OW-02 Revenue & Statistics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    OW-03 Business on the Books . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    OW-04 Money . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    OW-05 Owner Approvals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    OW-06 Owner Alerts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    OW-07 Owner Pack & Documents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    OW-08 Portfolio View . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    OW-09 Group Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+                                                                                         Page 2 of 18
+                                                                                                        Owner App & Multi-property Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                          Owner App & Multi-property Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Owner App & Multi-property module: the owner's mobile app (and web
+view) with live KPIs, revenue, bookings on the books, collections, outstanding and cash, approvals
+above GM limits, the monthly owner pack, documents, and the group (portfolio) view across several
+hotels with comparisons and consolidated figures. It also covers the cross-property functions used by
+group management: property switcher, shared guest profiles and company accounts (where enabled),
+group-level reports and central rate overview.
+
+Properties, groups, owner access, shared-data settings and consolidation rules come from Owner App
+& Multi-property Setup (OWS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                      Out of scope (other modules, interfaces only)
+                                                          Day-to-day operations (each hotel's modules)
+ In scope (Owner App & Multi-property Module)
+ Owner app home: today and MTD KPIs for one hotel or      Consolidated statutory accounts (each hotel files its own;
+ the group                                                consolidation for management view only)
+ Revenue and statistics (day, MTD, YTD vs budget and LY)
+
+ Business on the books for the next 30 / 90 days
+ Collections, outstanding, cash and bank position
+ Approvals for the owner (above GM limits) with mobile
+ decision
+ Alerts selected for the owner
+ Owner pack and documents (MIS pack, budget, audit
+ reports, licences, contracts)
+ Group / portfolio view: hotels side by side, rankings,
+ consolidated totals
+ Property switcher and cross-property search (for group
+ users)
+ Shared guest profiles / company accounts across
+ properties (when enabled)
+ Group reports (consolidated statistics, revenue,
+ outstanding)
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    OW-nn main screens; OW-nn-n sub-screens (tabs, steps, panels); OW-Pnn pop-up windows;
+               OW-Xnn background (off-screen) processes; OW-Rnn reports; OW-Onn outputs (prints, PDFs,
+               messages). Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                        Page 4 of 18
+                                                           Owner App & Multi-property Module - Functional Specification
+
+Item              Meaning
+Shared screens
+                  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                      Typical person     Main use of the module
+                                             Owner app: KPIs, approvals, pack, documents
+Owner / Director          Owner              Portfolio view, group reports, property switcher
+                                             Consolidated figures, outstanding, cash
+Group Head / Area GM Group management        Sees what the owner sees for own hotel; prepares pack
+
+Group Finance             Group FC
+
+General Manager           GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                    What is shared
+
+Dashboards & Approvals    Owner approvals and alerts; same inbox routed to the owner level.
+(DA)
+
+Analytics & Reports (AN)  Flash, manager's report, MIS pack.
+/ MIS & Budgeting (MS)
+
+Revenue Management        OTB and forecast.
+(RV)
+
+Receivables, Payables &   Collections, outstanding, cash.
+Banking (FN)
+
+Super Admin - Property    Properties and shared-data settings.
+Administration
+
+Owner App &               Owner access, groups, consolidation.
+Multi-property Setup
+(OWS)
+
+                                             Page 5 of 18
+                                                     Owner App & Multi-property Module - Functional Specification
+
+2. Screen Inventory
+
+The Owner App & Multi-property Module has 9 main screens, 0 sub-screens, 0 pop-up windows, 4
+background processes and 6 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen                 Type            Purpose                                    Opened from
+OW-01   Owner Home             Mobile          Today and month at a glance for one hotel  OW-08
+OW-02                          dashboard       or the group.                              OW-01
+OW-03   Revenue & Statistics   Mobile          Revenue and statistics for day, MTD and    OW-01
+OW-04                          report          YTD vs budget and last year.               OW-01
+OW-05   Business on the Books  Mobile          Forward bookings for 30 / 90 days.         OW-01
+OW-06                          report                                                     Menu
+OW-07   Money                  Mobile          Collections, outstanding and cash.         Menu
+OW-08                          report                                                     Menu
+OW-09   Owner Approvals        Mobile list     Requests needing the owner's decision      Menu
+                                               (above GM limits).
+        Owner Alerts           Mobile list     Alerts chosen for the owner.
+        Owner Pack &           Mobile list     Monthly MIS packs and important
+        Documents                              documents.
+        Portfolio View         Dashboar        All hotels of the group side by side.
+                               d
+        Group Reports          Report          Consolidated reports across properties.
+                               library
+
+2.1 Background (off-screen) processes
+
+Code    Process                Runs when             What it does
+OW-X01  Group aggregator
+                               Night audit of each   Collects KPIs from each property into the group data
+                               property / hourly     set
+
+OW-X02  Currency and           Aggregation           Aligns business dates (and currency if any property
+        calendar alignment                           uses another)
+
+OW-X03  Owner notifier         Approval / alert / pack Push notifications to the owner app
+
+OW-X04  Shared profile sync    Profile change        Shares guest / company profiles across properties
+        (optional)                                   when enabled in OWS
+
+2.2 Outputs and reports
+
+Code    Name                   Content                       Format / filters
+OW-O01  Portfolio summary      Group KPIs                    PDF
+                                                             Report: Date
+OW-R01  Group flash            All hotels yesterday          Report: Period
+
+OW-R02  Group revenue and      MTD / YTD vs budget           Report: Date
+        statistics                                           Report: Next 90 days
+                                                             Report: Month
+OW-R03  Group outstanding      By hotel and ageing
+
+OW-R04  Group forward business OTB by hotel
+
+OW-R05  Group GOP              After month close
+
+                                               Page 6 of 18
+                                                                                                        Owner App & Multi-property Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Owner App & Multi-property Module connect. The
+sidebar menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with
+each screen in section 5. Every button and its target is listed in each screen's action-flow table in
+section 5.
+
+               Figure 1. Owner App & Multi-property Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Home           OW-01   KPIs
+
+Revenue        OW-02   Revenue and statistics
+
+On the Books   OW-03   Forward business
+
+Money          OW-04   Collections, outstanding, cash
+
+Approvals      OW-05   Owner approvals
+
+Alerts         OW-06   Owner alerts
+
+Owner Pack     OW-07   Packs and documents
+
+Portfolio      OW-08   Group view
+
+Group Reports  OW-09   Consolidated reports
+
+3.2 Global elements on every screen
+
+· Mobile-first layout (phone), also web; property / group selector at the top; date selector (today, MTD,
+   YTD).
+
+· Biometric unlock on the phone; session limited to the owner's properties.
+· All figures read-only except approvals; figures after the night audit are marked "final for the day".
+
+                             Page 7 of 18
+                                    Owner App & Multi-property Module - Functional Specification
+
+4. Workflows
+
+4.1 Owner approval
+
+                                Figure 2. Owner approval
+
+Status          Meaning                                   Set by  Can move to
+Waiting         With owner                                DA-X01  Approved, Rejected,
+                                                                  Question asked
+Question asked  Owner asked GM                            Owner   Waiting (answered)
+                Decided                                   Owner   --
+Approved /
+Rejected
+
+4.2 Owner's daily and monthly view
+
+                                                                 Figure 3. Owner's daily and monthly view
+
+1. After each hotel's night audit, OW-X01 aggregates KPIs; the owner gets a push with the flash
+     summary.
+
+2. The owner checks OW-01 / OW-08, opens alerts and decides approvals routed above the GM's limit
+     (OW-05).
+
+3. Each month the MIS pack is published by the GM (MS-08) and appears in OW-07; the owner can
+     comment.
+
+Screen path: FD-21  OW-X01  OW-01  OW-05  OW-07
+
+                                Page 8 of 18
+                                                         Owner App & Multi-property Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+OW-01 Owner Home
+
+Type             Mobile dashboard
+
+Purpose          Today and month at a glance for one hotel or the group.
+
+Used by          Owner, Group Head
+
+Opened from      Menu: Home; OW-08
+
+Leads to         OW-02, OW-03, OW-04, OW-05
+
+Field                Type          Req    Rules / validation                        Default / source
+                     Dropdown      .                                                Last used
+Property / group     Display       M      Owner's properties or group               --
+KPI cards                          A      Occupancy, ADR, RevPAR, total revenue,
+                     Display              GOP MTD (after month close), collections  --
+Trend                Display       A      today, outstanding > 60 days, cash        --
+Pending approvals /                A      30-day occupancy and revenue sparkline
+alerts                                    Counts
+
+Buttons and options (action flow)
+
+                 OW-01 Owner Home: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                             Goes to
+Tap a card           Opens OW-02, OW-03 or OW-04                                              OW-02, OW-03,
+                                                                                              OW-04
+Approvals            Opens OW-05 Owner Approvals                                              OW-05
+Switch property      Changes the selected hotel / group
+                                                                                              --
+
+Data flow of this screen
+
+Reads            Shows: KPI cards; Trend; Pending approvals / alerts
+
+Writes           Saves: Property / group
+
+Sends to         OW-02, OW-03, OW-04, OW-05
+
+                                             Page 9 of 18
+                                                     Owner App & Multi-property Module - Functional Specification
+
+OW-02 Revenue & Statistics
+
+Type             Mobile report
+Purpose          Revenue and statistics for day, MTD and YTD vs budget and last year.
+Used by          Owner, Group Head
+Opened from      Menu: Revenue; OW-01
+Leads to         AN-03
+
+Field            Type          Req    Rules / validation                               Default / source
+Lines            Display       .                                                       --
+                                      Rooms, F&B, banquets, other; occupancy,
+                               A      ADR, RevPAR, covers, average check; vs
+                                      budget and LY
+
+Buttons and options (action flow)
+
+                 OW-02 Revenue & Statistics: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                          Goes to
+Flash report     Opens the latest AN-03 flash (PDF)                                    AN-03
+
+Data flow of this screen
+
+Reads            Shows: Lines
+
+Writes           Nothing (view only)
+
+Sends to         AN-03
+
+OW-03 Business on the Books
+
+Type             Mobile report
+Purpose          Forward bookings for 30 / 90 days.
+Used by          Owner, Group Head
+Opened from      Menu: On the Books; OW-01
+
+Field            Type          Req    Rules / validation                               Default / source
+By month / week  Display       .                                                       --
+                                      Rooms OTB, occupancy, revenue OTB vs
+                               A      budget and STLY; group and banquet
+                                      business booked
+
+                                      Page 10 of 18
+                                                     Owner App & Multi-property Module - Functional Specification
+
+Buttons and options (action flow)
+
+                 OW-03 Business on the Books: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                            Goes to
+Change period        30 / 60 / 90 days                                                       --
+
+Data flow of this screen
+
+Reads            Shows: By month / week
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+OW-04 Money
+
+Type             Mobile report
+
+Purpose          Collections, outstanding and cash.
+
+Used by          Owner, Group Finance
+
+Opened from      Menu: Money; OW-01
+
+Field                Type       Req      Rules / validation                                  Default / source
+                                .
+Collections          Display    A        Today, MTD by mode                                  --
+Outstanding          Display    A        City ledger ageing buckets, top 10 debtors          --
+Cash and bank        Display    A        Balances by account; payments due this              --
+                                         week
+
+Buttons and options (action flow)
+
+Button / option      OW-04 Money: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Ageing detail          What happens                                                          --
+                       Shows debtor list
+
+Data flow of this screen
+
+Reads            Shows: Collections; Outstanding; Cash and bank
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                         Page 11 of 18
+                                                       Owner App & Multi-property Module - Functional Specification
+
+OW-05 Owner Approvals
+
+Type             Mobile list
+Purpose          Requests needing the owner's decision (above GM limits).
+Used by          Owner
+Opened from      Menu: Approvals; OW-01
+
+Field                   Type     Req  Rules / validation                      Default / source
+Request                 Display  .                                            --
+                                      Same as DA-04: module, title, amount,
+                                 A    reason, GM comment, attachments
+
+Buttons and options (action flow)
+
+                 OW-05 Owner Approvals: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                               Goes to
+Approve / reject / ask  Decision recorded in DA; module completes the action                       --
+
+Data flow of this screen
+
+Reads            Shows: Request
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+OW-06 Owner Alerts
+
+Type             Mobile list
+Purpose          Alerts chosen for the owner.
+Used by          Owner
+Opened from      Menu: Alerts
+
+Field                   Type     Req  Rules / validation                      Default / source
+Alert                   Display  .
+                                      e.g. daily revenue below 70% of budget, cash --
+                                 A    below threshold, major complaint, fire /
+                                      safety incident, licence expiry, large write-off
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                               Goes to
+                                                                                                   --
+Open                    Opens detail / related report
+
+                                               Page 12 of 18
+                                                        Owner App & Multi-property Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Alert
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+OW-07 Owner Pack & Documents
+
+Type             Mobile list
+Purpose          Monthly MIS packs and important documents.
+Used by          Owner, Group Head
+Opened from      Menu: Owner Pack
+
+Field                Type      Req        Rules / validation                           Default / source
+Packs                Display   .                                                       --
+Documents            Display   A          Monthly MIS pack (MS-08), budget book,       --
+                                          audit reports
+                               A          Licences, insurance, contracts, valuation;        Goes to
+                                          expiry dates                                      --
+                                                                                            --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Open / download      PDF
+
+Comment              Owner comment sent to GM / FC
+
+Data flow of this screen
+
+Reads            Shows: Packs; Documents
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+OW-08 Portfolio View
+
+Type             Dashboard
+Purpose          All hotels of the group side by side.
+Used by          Owner, Group Head, Group Finance
+Opened from      Menu: Portfolio
+Leads to         OW-01
+
+Field                Type      Req        Rules / validation                           Default / source
+Hotels               Display   .                                                       --
+                               A          Each hotel: occupancy, ADR, RevPAR,
+Ranking              Display              revenue, GOP %, collections, outstanding vs  --
+Consolidated totals  Display   A          budget                                       --
+                               A          Sort by any KPI; traffic-light vs budget
+                                          Group totals and weighted averages
+
+Buttons and options (action flow)
+
+                 OW-08 Portfolio View: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                    Page 13 of 18
+                                                          Owner App & Multi-property Module - Functional Specification
+
+Button / option      What happens                                              Goes to
+Open hotel           Switches to that hotel (OW-01)                            OW-01
+Export               PDF / Excel                                               --
+
+Data flow of this screen
+
+Reads            Shows: Hotels; Ranking; Consolidated totals
+
+Writes           Nothing (view only)
+
+Sends to         OW-01
+
+OW-09 Group Reports
+
+Type             Report library
+Purpose          Consolidated reports across properties.
+Used by          Group Head, Group Finance
+Opened from      Menu: Group Reports
+
+Field                Type        Req   Rules / validation                      Default / source
+Reports              Display     .                                             --
+                                       OW-R01 to OW-R05; filters by property,
+                                 A     period                                       Goes to
+                                                                                    --
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Run                  Shows the report
+
+Data flow of this screen
+
+Reads            Shows: Reports
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+                                       Page 14 of 18
+                                                                                                        Owner App & Multi-property Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                 Figure 4. Owner App & Multi-property Module data flow with other modules
+
+From             To              Data passed                                               When
+Each property                    KPIs, revenue, OTB, money                                 Night audit /
+                 Owner App &     Owner-level approvals and alerts                          hourly
+Dashboards &     Multi-property  MIS packs                                                 Live
+Approvals                        Owner decisions
+MIS & Budgeting  Owner App &     Groups, access, sharing                                   On publish
+                 Multi-property
+Owner App &                                                                                On decision
+Multi-property   Owner App &
+Owner App &      Multi-property                                                            On change
+Multi-property
+Setup            Dashboards &
+                 Approvals
+
+                 Owner App &
+                 Multi-property
+
+Event            Data written                                      Who uses it
+                 Decision                                          DA, module
+Owner decision   Comment                                           GM, FC
+
+Pack opened /
+commented
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+GroupKPI / OwnerComment
+
+Owner records.
+
+Field            Type            Notes
+                                 property, business_date, kpis (json), final
+GroupKPI         record          pack_id or ref, comment, at
+
+OwnerComment     record
+
+                                 Page 15 of 18
+                    Owner App & Multi-property Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Owners see only their properties; group heads only their group.
+BR-02  Owner app is read-only except approvals and comments.
+BR-03  Consolidated figures are management views; statutory accounts stay per property.
+BR-04  Shared guest profiles across properties only when enabled and allowed by privacy policy.
+
+8. Notifications and Messages
+
+Trigger             Who is notified  Channel
+Daily summary       Owner            Push
+Approval waiting    Owner            Push
+Owner alert         Owner            Push / SMS
+MIS pack published  Owner            Push, email
+
+                    Page 16 of 18
+                                                 Owner App & Multi-property Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Owner                 Group Head      Group Fin.        GM
+Own hotel KPIs
+Portfolio view                                                                                  
+Approvals (owner level)                                                                        --
+Owner pack                                                    L              --                --
+Group reports                                                                                   
+                                                                                               --
+
+10. Reports
+
+Code    Report             Content                               Filters / format  Used by
+OW-R01  Group flash        All hotels yesterday                  Date
+                                                                                   Owner, Group
+OW-R02  Group revenue      MTD / YTD vs budget                   Period            Head
+OW-R03  and statistics     By hotel and ageing
+OW-R04                     OTB by hotel                                            Owner
+OW-R05  Group outstanding  After month close
+                                                                 Date              Group Finance
+        Group forward                                            Next 90 days      Group Head
+        business
+                                                                 Month             Owner
+        Group GOP
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+Mobile          Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Owner app loads home in under 2 seconds on 4G; works offline with last figures.
+
+                                                 Page 17 of 18
+                                                      Owner App & Multi-property Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Is the hotel part of a group with other properties on this system?
+2. Which approvals go to the owner (limits above GM)?
+3. Which alerts does the owner want?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from        How it is covered here
+                           Presentation slide 15 (OW  OW-01, OW-03, OW-05, OW-07, OW-08
+Owner's mobile             module)
+dashboard, bookings,                                  OW module
+approvals, owner pack      Presentation slide 7       OW-08, OW-09, OWS
+and group view across
+hotels                     Reservation spec NFR
+                           (multi-property)
+Owner app touchpoint:
+KPIs, approvals, reports
+
+Multi-property: one login
+for several hotels;
+per-property inventory
+and numbering; shared
+profiles setting; group
+reports
+
+                           Page 18 of 18
+

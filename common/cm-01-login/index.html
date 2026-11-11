@@ -3,19 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in · Aviv PMS</title>
-  <meta name="description" content="Sign in to Aviv PMS – The Aviv Kochi.">
+  <title>Sign in · Zeno PMS</title>
+  <meta name="description" content="Sign in to Zeno PMS – The Zeno Kochi.">
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <script src="/js/core/boot.js"></script>
-  <link rel="stylesheet" href="/css/aviv/aviv.css">
-  <link rel="stylesheet" href="/css/aviv/legacy.css">
+  <script src="/js/theme/theme-boot.js"></script>
+  <link rel="stylesheet" href="/css/zeno/zeno.css">
+  <link rel="stylesheet" href="/css/zeno/legacy.css">
         <link rel="stylesheet" href="cm-01-login.css">
+        <link rel="stylesheet" href="/css/zeno/refresh.css">
+        <link rel="stylesheet" href="/css/zeno/responsive.css">
+        <link rel="stylesheet" href="/css/zeno/theme.css">
+        <script src="/js/theme/theme-studio.js" defer></script>
 
 </head>
 <body data-screen="CM-01">
   <main class="login" data-code="CM-01">
     <section class="login__art" aria-hidden="true">
-      <svg class="login__aviv" viewBox="0 0 320 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="login__zeno" viewBox="0 0 320 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M160 410V70" stroke-width="2.5"/>
         <g stroke-width="2">
           <path d="M160 360c-40-6-72-30-88-70 38 4 70 28 88 70z"/><path d="M160 360c40-6 72-30 88-70-38 4-70 28-88 70z"/>
@@ -27,8 +32,8 @@
         </g>
       </svg>
       <div class="login__brand">
-        <p class="login__eyebrow">Aviv Hotels</p>
-        <p class="login__name">The Aviv Kochi</p>
+        <p class="login__eyebrow">Zeno Hotels</p>
+        <p class="login__name">The Zeno Kochi</p>
         <p class="login__tag">Reservations, rates and guests – calm, quick and in one place.</p>
       </div>
     </section>
@@ -39,7 +44,7 @@
           <span class="login__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22V9M12 9C9 8 7 5 7 2c3 1 5 3 5 7zm0 0c3-1 5-4 5-7-3 1-5 3-5 7zm0 7c-3-.5-5-2.5-6-5 3 0 5 2 6 5zm0 0c3-.5 5-2.5 6-5-3 0-5 2-6 5z"/></svg></span>
           <div>
             <h1 class="login__title">Welcome back</h1>
-            <p class="login__sub">Sign in to Aviv PMS</p>
+            <p class="login__sub">Sign in to Zeno PMS</p>
           </div>
         </div>
 
@@ -56,7 +61,7 @@
           <div class="stack">
             <div class="field" id="email-field">
               <label class="field__label" for="email">Email <span class="field__req" aria-hidden="true">*</span></label>
-              <input class="field__input" id="email" name="email" type="email" autocomplete="username" required aria-required="true" aria-describedby="email-err" placeholder="name@avivkochi.example" autofocus>
+              <input class="field__input" id="email" name="email" type="email" autocomplete="username" required aria-required="true" aria-describedby="email-err" placeholder="name@zenokochi.example" autofocus>
               <p class="field__error" id="email-err" hidden></p>
             </div>
             <div class="field" id="password-field">
@@ -80,11 +85,11 @@
 
         <details class="login__demo" id="demo">
           <summary>Demo accounts</summary>
-          <p class="login__demo-note">This is a demo. Password <code>Aviv@2026</code>, one-time code <code>123456</code>, PIN <code>2026</code>. Pick a person to fill the form.</p>
+          <p class="login__demo-note">This is a demo. Password <code>Zeno@2026</code>, one-time code <code>123456</code>, PIN <code>2026</code>. Pick a person to fill the form.</p>
           <ul id="demo-list" class="login__demo-list"></ul>
         </details>
       </div>
-      <p class="login__foot">The Aviv Kochi · Bristow Road, Willingdon Island, Kochi</p>
+      <p class="login__foot">The Zeno Kochi · Bristow Road, Willingdon Island, Kochi</p>
     </section>
   </main>
 
@@ -99,7 +104,7 @@
         <button class="btn btn--ghost btn--icon" type="button" data-close aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#x"/></svg></button>
       </header>
       <div class="dialog__body stack">
-        <div class="field">
+        <div class="field" data-fw="s">
           <label class="field__label" for="otp-code" id="otp-label">One-time code</label>
           <input class="field__input otp__input num" id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="otp-err" placeholder="••••••">
           <p class="field__error" id="otp-err" role="alert" hidden></p>
@@ -131,7 +136,7 @@
           <p class="field__error" id="fp-email-err" hidden></p>
         </div>
         <div class="stack" id="fp-step2" hidden>
-          <div class="field">
+          <div class="field" data-fw="x">
             <label class="field__label" for="fp-code">6-digit code</label>
             <input class="field__input num" id="fp-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="fp-code-err">
             <p class="field__error" id="fp-code-err" hidden></p>

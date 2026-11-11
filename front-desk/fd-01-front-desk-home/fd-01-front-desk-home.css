@@ -326,8 +326,9 @@
 .ap__key li {
   display: grid;
   gap: 1px;
-  padding-left: 10px;
-  border-left: 3px solid var(--c);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
   color: var(--ink-3);
   font-size: 11.5px;
   line-height: 1.3;

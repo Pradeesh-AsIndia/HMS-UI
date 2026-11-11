@@ -1,0 +1,1152 @@
+HOTEL PMS / HMS
+
+General Ledger Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      General Ledger Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   AC
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                           General Ledger Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Voucher . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Accounting period . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Daily automatic posting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.4 Month close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.5 Year end . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    AC-01 GL Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    AC-02 Automatic Postings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AC-03 Vouchers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AC-04 Voucher . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    AC-05 Ledger Adjustments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    AC-06 Account Ledger / Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    AC-07 Trial Balance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    AC-08 Day Book, Cash Book & Bank Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    AC-09 Fixed Asset Register . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    AC-P01 Depreciation Run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    AC-10 Transaction Lock & Month Close . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    AC-11 Financial Year Closing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    AC-12 Export to External Package . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+                                                                                         Page 2 of 24
+                                                                                                                           General Ledger Module - Functional Specification
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 24
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 24
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+                                                                                         Page 3 of 24
+                                                          General Ledger Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the General Ledger module: automatic postings from every department
+(rooms, F&B, banquets, minibar, laundry, stores, payables, receivables, payroll), manual vouchers
+(journal, contra, payment, receipt) with approval, ledger adjustments, account and ledger enquiry, trial
+balance, day book, cash book and bank book, cost centre (department) accounting in USALI format,
+fixed asset register and depreciation, period and transaction lock, month-end and financial year
+closing, and export to an external accounting package when used.
+
+The chart of accounts, departments, posting rules and periods come from General Ledger Setup (ACS);
+financial statements and budgets are in MIS & Budgeting (MS).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                      Out of scope (other modules, interfaces only)
+                                                          Receivables, payables, bank (FN); tax returns (TX)
+ In scope (General Ledger Module)
+                                                          P&L, balance sheet, budget vs actual (MIS & Budgeting -
+ GL dashboard (posting status by source, suspense         MS)
+ balance, period status)                                  Chart of accounts setup (ACS)
+
+ Automatic posting journal from all modules (review
+ before / after posting)
+
+ Vouchers: journal, payment, receipt, contra; with
+ attachments and approval
+
+ Ledger adjustment entries (accruals, prepayments,
+ provisions, reclassifications)
+
+ Account ledger and summary enquiry with drill-down to
+ source documents
+
+ Trial balance (by period, department)
+
+ Day book, cash book, bank book
+
+ Cost centre / department accounting (USALI operated
+ and undistributed departments)
+
+ Fixed asset register, additions, disposals and
+ depreciation run (Companies Act and Income Tax rates)
+
+ Recurring journals
+
+ Transaction lock and period close
+
+ Financial year closing and opening
+
+ Export to external accounting package (e.g. Tally XML /
+ Excel) when the hotel keeps its books outside
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    AC-nn main screens; AC-nn-n sub-screens (tabs, steps, panels); AC-Pnn pop-up windows;
+               AC-Xnn background (off-screen) processes; AC-Rnn reports; AC-Onn outputs (prints, PDFs,
+               messages). Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+                        Page 4 of 24
+                                                                   General Ledger Module - Functional Specification
+
+Item               Meaning
+Web app
+                   The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+Shared screens     and above; screens marked Mobile also work on a phone (360 px and above).
+
+                   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                   profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                   specified.
+
+1.4 Users and roles
+
+Role                     Typical person        Main use of the module
+                                               Vouchers, adjustments, enquiries
+Accountant               Accounts team         Reviews daily revenue postings
+
+Income Auditor / Night   Accounts              Approvals, period lock, closing, depreciation
+Auditor                                        Reports (view)
+
+Financial Controller     Finance head          Read-only access for a period
+
+General Manager /        Management
+Owner
+
+Auditor (statutory /     External
+internal)
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+Front Desk (FD)          Night audit revenue, tax, payments, advance deposits, city ledger (FD-37, FD-X21).
+
+Restaurant POS /         Outlet revenue, tax, payments at day close.
+Banquets / Minibar /
+Laundry
+
+Stores (ST) / Cost Control Inventory and cost of sales.
+(CC)
+
+Receivables, Payables &  Receipts, bills, payments, bank entries.
+Banking (FN)
+
+HR & Payroll (HR)        Payroll journal.
+
+Tax & Compliance (TX)    GST and TDS ledgers.
+
+MIS & Budgeting (MS)     Financial statements from GL balances.
+
+                                               Page 5 of 24
+                                                             General Ledger Module - Functional Specification
+
+2. Screen Inventory
+
+The General Ledger Module has 12 main screens, 0 sub-screens, 1 pop-up windows, 5 background
+processes and 10 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                  Type           Purpose                                       Opened from
+AC-01   GL Dashboard            Dashboar       Accounting status.                            Menu
+AC-02                           d                                                            AC-01
+AC-03   Automatic Postings      List           Journals created automatically by other       AC-01
+AC-04                                          modules, grouped by source and date.          AC-03
+AC-05   Vouchers                List                                                         Menu
+        Voucher                 Form           Manual vouchers.
+AC-06                                                                                        Menu
+AC-07   Ledger Adjustments      List / Form    Create a journal, payment, receipt or         Menu
+AC-08                                          contra voucher.                               Menu
+AC-09   Account Ledger /        View
+AC-P01  Summary                                Month-end accruals, prepayments,
+AC-10   Trial Balance           Report         provisions and reclassifications, with
+AC-11                                          auto-reversal option.
+AC-12   Day Book, Cash Book     Report
+        & Bank Book                            Balances and transactions of accounts
+        Fixed Asset Register                   with drill-down.
+
+        Depreciation Run                       Trial balance for any period and
+        Transaction Lock &                     department.
+        Month Close
+        Financial Year Closing                 Books of account.
+
+        Export to External      List / Form    Fixed assets, additions, transfers,           Menu
+        Package                 Pop-up         disposals and depreciation.                   AC-09
+                                Wizard                                                       AC-01
+                                Wizard         Calculate and post depreciation.              Menu
+                                Form                                                         Menu
+                                               Close the month: check all sources posted,
+                                               run adjustments, lock the period.
+
+                                               Close the financial year (April-March) and
+                                               carry balances forward.
+
+                                               Export vouchers and masters to an
+                                               external accounting package when used.
+
+2.1 Background (off-screen) processes
+
+Code    Process                 Runs when                What it does
+AC-X01  Posting engine
+                                Each source event / day  Converts operational documents into balanced
+                                close                    journals using ACS posting rules (charge code 
+                                                         revenue account and department; payment mode 
+                                                         clearing account; tax  GST output ledgers)
+
+AC-X02  Suspense handler        Unmapped item            Posts to suspense and alerts the accountant
+
+AC-X03  Auto-reversal           Period start             Reverses accruals marked auto-reverse
+
+AC-X04  Recurring journals      Schedule                 Posts recurring entries
+
+AC-X05  Period lock guard       Every posting            Blocks posting into locked periods
+
+2.2 Outputs and reports
+
+Code    Name                    Content                                           Format / filters
+AC-O01  Voucher print           Voucher with approvals                            PDF
+                                                                                  PDF / Excel
+AC-O02  Ledger / trial balance  --
+                                                                                  PDF / Excel
+        prints                                                                    Report: Period
+                                                                                  Report: Period, account
+AC-O03  Fixed asset schedule    Companies Act format
+
+AC-R01  Trial balance           --
+
+AC-R02  General ledger          --
+
+                                               Page 6 of 24
+                                               General Ledger Module - Functional Specification
+
+Code    Name                     Content                                    Format / filters
+AC-R03                           --                                         Report: Period
+AC-R04  Day / cash / bank books  Rooms, F&B, other operated, undistributed  Report: Month
+
+AC-R05  Department revenue       --                                         Report: Date
+AC-R06  and expense (USALI       --                                         Report: Year
+AC-R07  schedules data)          --                                         Report: Period
+
+        Suspense and
+        unmapped
+
+        Fixed asset register
+        and depreciation
+
+        Voucher register with
+        approvals
+
+                                 Page 7 of 24
+                                                                                                                           General Ledger Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the General Ledger Module connect. The sidebar menu is
+on the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in
+section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                       Figure 1. General Ledger Module screen flow
+
+3.1 Main menu of the module
+
+Menu item      Screen  Sub-items
+
+Dashboard      AC-01   Posting status, suspense, periods
+
+Postings       AC-02   Automatic postings by source
+
+Vouchers       AC-03   Vouchers; AC-04 voucher form
+
+Adjustments    AC-05   Ledger adjustment entries
+
+Ledgers        AC-06   Account summary / ledger
+
+Trial Balance  AC-07   Trial balance
+
+Books          AC-08   Day book, cash book, bank book
+
+Fixed Assets   AC-09   Asset register and depreciation
+
+Period Lock    AC-10   Transaction lock and month close
+
+Year End       AC-11   Financial year closing
+
+Export         AC-12   Export to external package
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+� Every amount links to its source document (drill-down from ledger to voucher to folio / bill / GRN).
+
+                             Page 8 of 24
+                                                  General Ledger Module - Functional Specification
+
+4. Workflows
+
+4.1 Voucher
+
+                               Figure 2. Voucher
+
+Status    Meaning                                 Set by                          Can move to
+Draft     Being prepared                          Accountant                      Pending approval,
+                                                                                  Posted
+Pending   Waiting                                 System                          Posted, Rejected
+approval  In the books
+                                                  Approver / user                 Reversed
+Posted                                            within limit
+                                                  Accountant                      --
+Reversed  Cancelled by a reversing voucher        Approver                        Draft
+Rejected  Not approved
+
+4.2 Accounting period
+
+Status    Meaning              Figure 3. Accounting period                        Can move to
+Open      Postings allowed                                                Set by  Locked
+Locked    Only FC with reason                                             System  Open (unlock),
+                                                                          FC      Closed
+                                                                                  --
+Closed    Year closed                             FC
+
+4.3 Daily automatic posting
+
+                               Figure 4. Daily automatic posting
+                                               Page 9 of 24
+                                                                                                                           General Ledger Module - Functional Specification
+
+1. After the night audit (FD-21) and outlet day close (RT-10), AC-X01 creates journals: revenue by charge
+     code and department, GST output, payments by mode to clearing accounts, advance deposits, city
+     ledger transfers.
+
+2. The income auditor reviews AC-02; unmapped items in suspense are fixed in ACS-03 and re-posted.
+3. FN, ST and HR documents post as they are saved or closed.
+
+Screen path: FD-21 / RT-10  AC-X01  AC-02  ACS-03
+
+4.4 Month close
+
+                                                                                Figure 5. Month close
+
+1. The FC checks that every source is posted (AC-10 checklist): night audits, outlets, stores close, FN,
+     payroll, depreciation, BRS, GST / TDS reconciliation.
+
+2. Accruals and provisions are posted (AC-05); depreciation is run (AC-P01).
+3. Suspense is cleared; the trial balance is reviewed (AC-07).
+4. The period is locked; MIS statements (MS) for the month become final.
+
+Screen path: AC-10  AC-05  AC-P01  AC-07  MS
+
+4.5 Year end
+
+1. After all months are locked and audit adjustments posted, AC-11 closes the year and opens the new
+     one with carried-forward balances and new number series.
+
+Screen path: AC-10  AC-11
+
+                                                                                        Page 10 of 24
+                                                                  General Ledger Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+AC-01 GL Dashboard
+
+Type             Dashboard
+Purpose          Accounting status.
+Used by          Financial Controller, Accountant
+Opened from      Menu: Dashboard
+Leads to         AC-02, AC-03, AC-10
+
+Item                 What it shows / does
+Posting status       Each source (FD night audit, outlets day close, stores, FN, payroll) for the last 7 days:
+                     posted, pending, errors
+Suspense / unmapped  Balance in suspense and unmapped charge codes
+Periods              Open, locked, closed
+Approvals            Vouchers waiting
+
+Buttons and options (action flow)
+
+                 AC-01 GL Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                               Goes to
+Tile click           Opens AC-02, AC-03 or AC-10
+                                                                                                AC-02, AC-03,
+                                                                                                AC-10
+
+Data flow of this screen
+
+Reads            Shows: Posting status; Suspense / unmapped; Periods; Approvals
+
+Writes           Nothing (view only)
+
+Sends to         AC-02, AC-03, AC-10
+
+                                                   Page 11 of 24
+                                                                  General Ledger Module - Functional Specification
+
+AC-02 Automatic Postings
+
+Type             List
+Purpose          Journals created automatically by other modules, grouped by source and date.
+Used by          Accountant, Income Auditor
+Opened from      Menu: Postings; AC-01
+Leads to         ACS-03
+
+Field                    Type      Req  Rules / validation                    Default / source
+                                   .    --                                    --
+Date / source /          Display
+document range /         Display   A                                          --
+debit / credit / status
+(posted, error,                    A    Unmapped charge code, closed period,
+reversed)
+
+Error
+
+                                        missing department
+
+Buttons and options (action flow)
+
+                 AC-02 Automatic Postings: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                         Goes to
+Open journal             Shows lines with drill-down to source documents      --
+Fix mapping              Opens ACS-03 Posting Rules for the unmapped code     ACS-03
+Re-post                  Re-posts after the mapping is fixed                  --
+
+Data flow of this screen
+
+Reads            Shows: Date / source / document range / debit / credit / status (posted, error, reversed); Error
+
+Writes           Nothing (view only)
+
+Sends to         ACS-03
+
+AC-03 Vouchers
+
+Type             List
+
+Purpose          Manual vouchers.
+
+Used by          Accountant, Financial Controller
+
+Opened from      Menu: Vouchers; AC-01
+
+Leads to         AC-04
+
+                                                   Page 12 of 24
+Field                  Type     Req   Rules / validation  General Ledger Module - Functional Specification
+                                .     --                                                  Default / source
+Voucher no. / type /   Display                                                            --
+date / narration /              A
+amount / status
+(draft, pending
+approval, posted,
+reversed)
+
+Buttons and options (action flow)
+
+Button / option       AC-03 Vouchers: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+New voucher               What happens                                                           AC-04
+Reverse                   Opens AC-04 Voucher                                                    --
+                          Creates a reversing voucher (posted vouchers are never edited)
+
+Data flow of this screen
+
+Reads            Shows: Voucher no. / type / date / narration / amount / status (draft, pending approval, posted,
+                 reversed)
+
+Writes           Nothing (view only)
+
+Sends to         AC-04
+
+AC-04 Voucher
+
+Type             Form
+
+Purpose          Create a journal, payment, receipt or contra voucher.
+
+Used by          Accountant
+
+Opened from      AC-03
+
+Field                  Type     Req   Rules / validation                                         Default / source
+                                .
+Voucher no.            Auto     A     Series by type and year                                    Generated
+Type                   Radio    M     Journal, Payment, Receipt, Contra                          Journal
+Date                   Date     M     Open period only                                           Today
+Lines                  Grid     M     Account, department / cost centre, debit,                  --
+                                      credit, narration; total debit = total credit
+Party                  Lookup   C     For payment / receipt (vendor, customer,                   --
+                                      employee)
+Bank / cash account    Lookup   C     For payment / receipt / contra                             --
+Reference / cheque /   Text     O     --                                                         --
+UTR
+Narration              Text     M     --                                                         --
+Attachment             File                                                                      --
+                                C     Required above the ACS limit
+
+                                          Page 13 of 24
+                                                           General Ledger Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option      AC-04 Voucher: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Save draft              What happens                                                           --
+Submit                  Saves                                                                  --
+Post                    Approval as per ACS (by type and value); posted on approval            --
+                        Posts directly when within the user's limit
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Type; Date; Lines; Party; Bank / cash account; Reference / cheque / UTR; Narration;
+                 Attachment
+
+Sends to         --
+
+AC-05 Ledger Adjustments
+
+Type             List / Form
+Purpose          Month-end accruals, prepayments, provisions and reclassifications, with auto-reversal option.
+Used by          Accountant, Financial Controller
+Opened from      Menu: Adjustments
+
+Field                Type      Req  Rules / validation                                         Default / source
+                               .
+Adjustment type      Dropdown  M    Accrual, Prepayment amortisation, Provision,               --
+                                    Reclassification, Inter-department charge
+Lines                Grid      M    As AC-04                                                   --
+Auto-reverse on      Date      O    First day of next period (accruals)                        --
+Recurring            Toggle +  O    Monthly prepayment amortisation                            --
+                     schedule
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                              Goes to
+                                                                                               --
+Submit               Approval by FC; posts
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Adjustment type; Lines; Auto-reverse on; Recurring
+
+Sends to         --
+
+                                            Page 14 of 24
+                                                                   General Ledger Module - Functional Specification
+
+AC-06 Account Ledger / Summary
+
+Type              View
+Purpose           Balances and transactions of accounts with drill-down.
+Used by           Accountant, Financial Controller, Auditor
+Opened from       Menu: Ledgers
+
+Field                 Type         Req    Rules / validation                            Default / source
+                                   .      --                                            This month
+Account /             Filters                                                           --
+department / period   Display      M                                                    --
+
+Summary                            A      Opening, debits, credits, closing by account       Goes to
+                                                                                             --
+                                          (tree by group)                                    --
+
+Ledger                Display      A      Date, voucher, source, narration, debit,
+
+                                          credit, running balance
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Drill down            Opens the voucher or source document
+
+Export                Excel / PDF
+
+Data flow of this screen
+
+Reads             Shows: Summary; Ledger
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+AC-07 Trial Balance
+
+Type              Report
+Purpose           Trial balance for any period and department.
+Used by           Financial Controller, Accountant, Auditor
+Opened from       Menu: Trial Balance
+
+Field                 Type         Req    Rules / validation                            Default / source
+                      Filters      .      Group or ledger level                         Month to date
+Period / level /      Display                                                           --
+department                         M
+Lines                                                                                        Goes to
+                                   A      Account, opening, debit, credit, closing;          --
+
+                                          totals must agree
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Export                Excel / PDF
+
+Data flow of this screen
+
+Reads             Shows: Lines
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+                                          Page 15 of 24
+                                                        General Ledger Module - Functional Specification
+
+AC-08 Day Book, Cash Book & Bank Book
+
+Type             Report
+Purpose          Books of account.
+Used by          Accountant, Financial Controller
+Opened from      Menu: Books
+
+Field                   Type         Req  Rules / validation                         Default / source
+Book                                 .                                               Day book
+Period                  Radio        M    Day book, Cash book (per cash account),    Today
+                                          Bank book (per bank)
+                        Date         M    --                                              Goes to
+                        range                                                             --
+
+Buttons and options (action flow)
+
+Button / option         What happens
+
+Export                  Excel / PDF
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Book
+
+Sends to         --
+
+AC-09 Fixed Asset Register
+
+Type             List / Form
+Purpose          Fixed assets, additions, transfers, disposals and depreciation.
+Used by          Accountant, Financial Controller
+Opened from      Menu: Fixed Assets
+Leads to         AC-P01
+
+Field                   Type         Req  Rules / validation                         Default / source
+                                     .                                               --
+Asset no. / name /      Display /         Classes: Building, Plant & machinery,
+class / location /      Form         M    Furniture & fixtures, Kitchen equipment,   --
+department /                              Computers, Vehicles, Linen & crockery (if
+purchase date /         Lookup            capitalised)
+put-to-use date /
+cost / vendor bill /                 O    MT asset no.
+useful life / residual
+value / method (SLM
+/ WDV) /
+accumulated
+depreciation / book
+value
+
+Engineering asset
+link
+
+Buttons and options (action flow)
+
+                 AC-09 Fixed Asset Register: opened from (left) and leads to (right). Dashed = pop-up.
+                                                                         Page 16 of 24
+                                                                           General Ledger Module - Functional Specification
+
+Button / option         What happens                                                      Goes to
+Add asset               From a passed capital bill (FN) or manual                         --
+Run depreciation        Opens AC-P01 Depreciation Run                                     AC-P01
+Dispose / transfer      Records sale / scrap / transfer with gain or loss                 --
+
+Sub-screens and pop-ups
+
+Code      Name                      Type              Purpose
+                                    Pop-up            Calculate and post depreciation for a period
+AC-P01    Depreciation Run
+
+Data flow of this screen
+
+Reads               Shows: Asset no. / name / class / location / department / purchase date / put-to-use date / cost /
+                    vendor bill / useful life / residual value / method (SLM / WDV) / accumulated depreciation / book
+                    value
+
+Writes              Saves: Engineering asset link
+
+Sends to            AC-P01
+
+AC-P01 Depreciation Run
+
+Type                Pop-up
+Purpose             Calculate and post depreciation.
+Used by             Financial Controller
+Part of             AC-09 Fixed Asset Register
+Opened from         AC-09
+
+Field                   Type        Req  Rules / validation                               Default / source
+Period                  Dropdown    .                                                     Current month
+Book                    Radio       M    Month / year                                     Companies Act
+Preview                 Display     M    Companies Act (SLM / WDV by useful life,         --
+                                         Schedule II), Income Tax (block WDV rates)
+                                    A    By asset and class
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                      Goes to
+                                                                                          --
+Post                    Posts depreciation journal (Companies Act book); income-tax book
+                        kept for tax computation
+
+Data flow of this screen
+
+Reads               Shows: Preview
+
+Writes              Saves: Book
+
+Sends to            --
+
+                                                   Page 17 of 24
+                                                               General Ledger Module - Functional Specification
+
+AC-10 Transaction Lock & Month Close
+
+Type             Wizard
+
+Purpose          Close the month: check all sources posted, run adjustments, lock the period.
+
+Used by          Financial Controller
+
+Opened from      Menu: Period Lock; AC-01
+
+Checklist              Type        Req     Rules / validation                          Default / source
+                                   .       --                                          --
+ Field
+                                   A                                                   --
+Front Desk night       Display                                                         --
+audits posted for all              A       --                                          --
+days                   Display
+                       Display     A       ST-10                                       --
+Outlets day close      Display                                                         --
+posted                             A       --                                          --
+                       Display                                                         --
+Stores month close     Display     A       --
+done                   Display
+                       Display     A       --
+FN documents
+posted; BRS done for               A       --
+all banks
+                                   A       --
+Payroll journal
+posted
+
+Depreciation run
+
+Suspense = 0
+
+GST and TDS ledgers
+reconciled with TX
+
+Lock                   Type        Req     Rules / validation                          Default / source
+                       Date        .                                                   Month end
+ Field                                     Transactions on or before cannot be posted
+                                   M       (except FC with reason)
+ Lock date
+
+Buttons and options (action flow)
+
+            AC-10 Transaction Lock & Month Close: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                            Goes to
+Lock period            Locks; MS financial statements for the month become final               --
+Unlock                 FC with reason (logged); GM notified                                    --
+
+Data flow of this screen
+
+Reads            Shows: Front Desk night audits posted for all days; Outlets day close posted; Stores month close
+                 done; FN documents posted; BRS done for all banks; Payroll journal posted; Depreciation run;
+                 Suspense = 0; GST and TDS ledgers reconciled with TX
+
+Writes           Saves: Lock date
+
+                                               Page 18 of 24
+                                                                    General Ledger Module - Functional Specification
+
+Sends to          --
+
+AC-11 Financial Year Closing
+
+Type              Wizard
+Purpose           Close the financial year (April-March) and carry balances forward.
+Used by           Financial Controller
+Opened from       Menu: Year End
+
+Field                 Type        Req  Rules / validation                                 Default / source
+                      Display     .                                                       --
+Year                  Display     A    --                                                 --
+Checks                Lookup      A    All 12 months locked; audit adjustments            --
+                                       posted
+Profit transfer                   M    Retained earnings / P&L appropriation
+account
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                          Goes to
+                                                                                            --
+Close year            Transfers P&L balances, creates opening balances for the new year,
+                      starts new number series
+
+Data flow of this screen
+
+Reads             Shows: Year; Checks
+
+Writes            Saves: Profit transfer account
+
+Sends to          --
+
+AC-12 Export to External Package
+
+Type              Form
+Purpose           Export vouchers and masters to an external accounting package when used.
+Used by           Accountant
+Opened from       Menu: Export
+
+Field                 Type        Req  Rules / validation                                 Default / source
+Target                            .    Tally (XML), Generic Excel / CSV                   Tally
+Period / sources      Dropdown    M    --                                                 --
+                      Date        M
+Mapping               range / Mu       Ledger names mapped in ACS-05                      --
+                      lti-select  A
+                      Display
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                          Goes to
+                                                                                            --
+Export                Creates the file; marks vouchers as exported
+
+Data flow of this screen
+
+Reads             Shows: Mapping
+
+Writes            Saves: Target
+
+Sends to          --
+
+                                                  Page 19 of 24
+                                                   General Ledger Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                  Figure 6. General Ledger Module data flow with other modules
+
+From              To                Data passed                                     When
+Front Desk        General Ledger    Night audit revenue, tax, payments, deposits,   Daily
+                                    transfers                                       Day close
+Restaurant POS /  General Ledger    Outlet revenue, tax, payments
+Banquets /                                                                          Month close
+Minibar /         General Ledger    Inventory, cost of sales                        On save
+Laundry           General Ledger
+                                    Receipts, bills, payments, bank                 Monthly
+Stores / Cost     General Ledger                                                    On change
+Control           General Ledger    Payroll journal                                 Live / month close
+                  MIS & Budgeting   Chart of accounts, departments, posting rules,  Live
+Receivables,      Tax & Compliance  periods
+Payables &                          Balances by account and department
+Banking                             GST and TDS ledgers
+
+HR & Payroll
+
+General Ledger
+Setup
+
+General Ledger
+
+General Ledger
+
+Event             Data written                     Who uses it
+Journal posted    Journal lines                    Ledgers, MS
+Period locked     Lock                             All modules (postings blocked)
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+                                    Page 20 of 24
+                                                       General Ledger Module - Functional Specification
+
+Journal / JournalLine / Voucher / FixedAsset / Period
+
+Ledger records.
+
+Field            Type    Notes
+
+Journal          record  no, date, source, source_ref, status, created_by, approved_by
+
+JournalLine      record  journal_id, account_id, department_id, debit, credit, narration,
+                         party_id
+
+FixedAsset       record  no, name, class, location, department, dates, cost, life, residual,
+                         method, acc_dep, mt_asset_id
+
+Period           record  year, month, status, locked_by, locked_at
+
+                         Page 21 of 24
+                                                 General Ledger Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Every journal balances (debit = credit) and carries its source reference; posted journals are never edited,
+       only reversed.
+BR-02  Revenue is posted by charge code to USALI department accounts; payments by mode to clearing accounts;
+       GST to output ledgers by rate.
+BR-03  Unmapped items go to suspense; suspense must be zero before month close.
+BR-04  Manual vouchers above the user's limit need approval; attachments required above the ACS amount.
+BR-05  Locked periods accept no postings except by the FC with reason; unlocking is logged and the GM notified.
+BR-06  Financial year April-March; number series restart each year.
+BR-07  Depreciation per Companies Act Schedule II in the books; income-tax depreciation kept as a separate book.
+
+8. Notifications and Messages
+
+Trigger                         Who is notified  Channel
+Posting error / suspense entry  Accountant       In-app
+Voucher awaiting approval       FC               In-app, mobile
+Period unlocked                 GM               In-app
+
+                                Page 22 of 24
+                                                           General Ledger Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                         Accountant   Income Aud.    Fin. Ctrl          GM           Auditor
+View ledgers and TB
+Vouchers                                                                                             R
+Approve vouchers                                     --                                --            R
+Adjustments, depreciation               --           --                                             --
+Lock / unlock periods                 / --           --                                --            R
+Year close                              --           --                                 R           --
+Export                                  --           --                                 R           --
+                                                     --                                --           --
+
+10. Reports
+
+Code    Report             Content                                    Filters / format     Used by
+AC-R01                     --                                         Period               FC, auditors
+AC-R02  Trial balance      --                                         Period, account      FC
+AC-R03                     --                                         Period               FC
+AC-R04  General ledger                                                                     FC, GM
+                           Rooms, F&B, other operated, undistributed Month
+AC-R05  Day / cash / bank                                                                  Accountant
+AC-R06  books              --                                         Date                 FC, auditors
+
+AC-R07  Department         --                                         Year                 Internal audit
+        revenue and
+        expense (USALI     --                                         Period
+        schedules data)
+
+        Suspense and
+        unmapped
+
+        Fixed asset
+        register and
+        depreciation
+
+        Voucher register
+        with approvals
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security      under 10 seconds for one year of data.
+Audit
+Usability     Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+              Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+              only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+              Every create, change, status change, approval, print and export is written to the audit log with
+              user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+              Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+              column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+              screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                                            Page 23 of 24
+                                                           General Ledger Module - Functional Specification
+
+Area            Requirement
+Availability
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+Multi-property  outages.
+
+Integrations    One login can see several hotels by permission; masters can be shared across properties or kept
+ready           per property (setting).
+Integrity
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Ledger tables append-only; daily checksum of balances; full audit trail as required by the
+                Companies (Accounts) Rules (audit trail / edit log).
+
+12. Open Points to Confirm with the Hotel
+
+1. Will the hotel keep books in this system, or export to Tally / another package?
+2. Chart of accounts in use today; USALI department structure wanted?
+3. Approval limits for manual vouchers.
+4. Depreciation methods and rates used.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                        Where it comes from            How it is covered here
+                            Presentation slide 14 (AC      AC-X01, AC-04, AC-06, AC-07, AC-10, AC-11
+Automatic department        module)
+postings, vouchers,                                        AC-03/04, AC-05, AC-06, AC-07, AC-08, AC-10,
+ledgers, trial balance,     Presentation slide 14          AC-11
+transaction lock and
+year-end close              Front Desk FD-37, FD-X21       AC-X01 receives
+                            USALI 12th edition references  ACS departments; AC-R04
+Key screens:
+transactions (vouchers),
+ledger adjustment entry,
+account summary /
+ledger, trial balance, day
+/ cash / bank book,
+transaction lock,
+financial year closing
+
+Account posting from the
+front desk
+
+USALI 12th edition
+department schedules
+(Rooms, F&B, other
+operated, undistributed,
+new FTE and brand-cost
+schedules)
+
+13.1 Research sources
+
+� Docyt - USALI 12th edition chart of accounts mapping -
+
+    https://www.docyt.com/article/usali-12th-edition-chart-of-accounts-mapping-a-line-by-line-reference/
+
+� Hotel Management - 12th revised edition of USALI released - https://www.hotelmanagement.net/operate/12th-revised-e
+
+    dition-uniform-system-accounts-lodging-industry-usali-released
+
+                            Page 24 of 24
+

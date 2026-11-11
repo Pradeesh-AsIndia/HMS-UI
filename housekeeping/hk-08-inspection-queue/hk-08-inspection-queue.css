@@ -26,10 +26,10 @@
   padding: 20px 24px;
   border-radius: 18px;
   background:
-    radial-gradient(60% 140% at 100% 0%, rgb(200 169 106 / 0.2), transparent 60%),
+    radial-gradient(60% 140% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.2), transparent 60%),
     radial-gradient(50% 120% at 0% 100%, rgb(15 118 110 / 0.5), transparent 70%),
-    #0e1a2b;
-  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.9), 0 22px 44px -32px rgb(14 26 43 / 0.75);
+    var(--deep, #0e1a2b);
+  box-shadow: 0 0 0 1px rgb(var(--deep-rgb, 14 26 43) / 0.9), 0 22px 44px -32px rgb(var(--deep-rgb, 14 26 43) / 0.75);
   color: #fff;
 }
 
@@ -55,7 +55,7 @@
 }
 
 .iq-kick {
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.08em;

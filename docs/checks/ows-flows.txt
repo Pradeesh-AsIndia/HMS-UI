@@ -1,0 +1,13 @@
+# OWS – Owner App & Multi-property Setup workflows – python tools/flow-check.py docs/checks/ows-flows.txt
+F1a Setting up owner access: /owner-app-and-multi-property-setup/ows-01-property-groups/ -> /owner-app-and-multi-property-setup/ows-02-owner-and-group-users/ -> /owner-app-and-multi-property-setup/ows-03-owner-approvals-and-alerts/ -> /owner-app-and-multi-property-setup/ows-04-app-content-and-branding/ -> /owner-app-and-multi-property-setup/ows-05-sharing-and-consolidation/
+F1b Groups: /owner-app-and-multi-property-setup/ows-01-property-groups/ -> #added -> #saved
+F1c Owner users add: /owner-app-and-multi-property-setup/ows-02-owner-and-group-users/ -> #added -> #saved
+F1d Suspend and reactivate: /owner-app-and-multi-property-setup/ows-02-owner-and-group-users/ -> #susp-u02 -> #react-u02 -> #react-u10
+F1e Approvals and alerts: /owner-app-and-multi-property-setup/ows-03-owner-approvals-and-alerts/ -> #added -> #added2 -> #saved
+F1f Owner step in the inbox: /owner-app-and-multi-property-setup/ows-03-owner-approvals-and-alerts/ -> /dashboards-and-approvals/da-03-approvals-inbox/
+F1g Approval types: /owner-app-and-multi-property-setup/ows-03-owner-approvals-and-alerts/ -> /dashboards-and-approvals-setup/das-01-approval-types-and-escalation/
+F1h App content: /owner-app-and-multi-property-setup/ows-04-app-content-and-branding/ -> #added -> #saved
+F1i Pack template: /owner-app-and-multi-property-setup/ows-04-app-content-and-branding/ -> /mis-and-budgeting-setup/mss-05-mis-pack-template/
+F1j Sharing: /owner-app-and-multi-property-setup/ows-05-sharing-and-consolidation/ -> #added -> #saved
+F1k Financial year: /owner-app-and-multi-property-setup/ows-05-sharing-and-consolidation/ -> /general-ledger-setup/acs-04-vouchers-limits-and-periods/
+F2 Sidebar entry: /mis-and-budgeting-setup/mss-05-mis-pack-template/ -> /owner-app-and-multi-property-setup/ows-01-property-groups/

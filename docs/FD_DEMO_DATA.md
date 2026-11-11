@@ -5,7 +5,7 @@
 ## 1. Fixed facts
 | Item | Value |
 |---|---|
-| Hotel | The Aviv Kochi · Bristow Road, Willingdon Island, Kochi 682 003, Kerala · **GSTIN 32AACCE1226H1Z9** (state code 32) · 92 rooms (GDR 48, PDR 40, DLS 3, PRS 1) |
+| Hotel | The Zeno Kochi · Bristow Road, Willingdon Island, Kochi 682 003, Kerala · **GSTIN 32AACCE1226H1Z9** (state code 32) · 92 rooms (GDR 48, PDR 40, DLS 3, PRS 1) |
 | Business date | **Thu 22 Oct 2026** (clock on the top bar 09:42; the night audit of 22 Oct runs at 02:00 on 23 Oct) |
 | Shell user | Anita Menon (Reservation Manager) · approvers: Meera Pillai (Front Office Manager), Vikram Nair (General Manager) |
 | Front desk staff | Sneha Joseph (agent / cashier, Counter 1, Morning shift 07:00–15:00, opened 07:02, float ₹5,000), Rahul Varma (agent, Evening), Thomas Kurian (night auditor) |

@@ -1,3 +1,5 @@
+/* cm-03-address-book.css – styles of CM-03 Address Book (laptop rules; phone rules sit in max-width media queries). */
+
 .ab:has(#t-guest:target) .ab-r:not(.r-guest) {
   display: none;
 }

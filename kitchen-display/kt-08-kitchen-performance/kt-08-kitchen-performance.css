@@ -1,21 +1,4 @@
 /* kt-08-kitchen-performance.css: filters, figures, ticket times by station (average, 90th percentile, target, late, re-fires, cancels), report links, export. */
-.loc-k {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.loc-k li {
-  color: var(--ink-3);
-}
-
-.loc-k b {
-  color: var(--ink);
-}
 
 .kp-r {
   display: flex;

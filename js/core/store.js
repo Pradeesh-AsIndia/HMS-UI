@@ -37,15 +37,37 @@ function storage() {
   }
 }
 
+/** Demo surnames replaced on 2026-11-04 (same map as js/data/seed/); data saved before that still holds the old ones. */
+const RENAMED_SURNAMES = {
+  Nair: "Nathan", Menon: "Mohan", Pillai: "Prem", Kurup: "Krish", Panicker: "Pranav", Varma: "Vijay", Namboothiri: "Nirav", Iyer: "Ishaan",
+  Das: "Dev", Warrier: "Wilson", Unnithan: "Uday", Sharma: "Sagar", Verma: "Vihaan", Gupta: "Gautam", Singh: "Siddharth", Patel: "Pavan",
+  Shah: "Sahil", Mehta: "Manav", Reddy: "Rishi", Rao: "Ranjan", Naidu: "Neil", Iyengar: "Ivan", Chatterjee: "Chirag", Banerjee: "Bijoy",
+  Kapoor: "Kabir", Malhotra: "Mihir", Desai: "Dhruv", Joshi: "Jatin", Kulkarni: "Kunal", Shetty: "Shaan", Hegde: "Harsh",
+};
+
+/** Replace the old surnames in names and in email addresses built from them ("vikram.nair@…"). @param {Database} data @returns {Database} */
+function renameSurnames(data) {
+  const old = Object.keys(RENAMED_SURNAMES).join("|");
+  const text = JSON.stringify(data)
+    .replace(new RegExp(`\\b(${old})\\b`, "g"), (m) => RENAMED_SURNAMES[m])
+    .replace(new RegExp(`\\.(${old.toLowerCase()})(\\d*)@`, "g"), (_, name, digits) => {
+      const key = name[0].toUpperCase() + name.slice(1);
+      return `.${RENAMED_SURNAMES[key].toLowerCase()}${digits}@`;
+    });
+  return JSON.parse(text);
+}
+
 /**
  * Upgrade data saved by an older version of the app.
- *  - Versions before 3 only held a counter and a few notifications, so they are replaced by the full Aviv Kochi demo data
+ *  - Versions before 3 only held a counter and a few notifications, so they are replaced by the full Zeno Kochi demo data
  *    (around the business date that was saved).
  *  - Later versions keep everything the person already has and add any collection / meta key the new seed has.
+ *  - Versions before 4 also get the new demo surnames.
  * Add a step here whenever SCHEMA_VERSION goes up.
  */
-export function migrate(/** @type {Database} */ data) {
-  if ((data.version ?? 0) < 3) return buildSeed(data.meta?.businessDate);
+export function migrate(/** @type {Database} */ saved) {
+  if ((saved.version ?? 0) < 3) return buildSeed(saved.meta?.businessDate);
+  const data = saved.version < 4 ? renameSurnames(saved) : saved;
   const fresh = buildSeed(data.meta?.businessDate);
   for (const [name, rows] of Object.entries(fresh.collections)) data.collections[name] ??= rows;
   for (const [key, value] of Object.entries(fresh.meta)) data.meta[key] ??= value;
@@ -272,7 +294,7 @@ export const snapshot = () => JSON.stringify(load());
  */
 export function restore(json) {
   const data = JSON.parse(json);
-  if (!data || typeof data.version !== "number" || !data.collections) throw new Error("That is not a Aviv PMS backup.");
+  if (!data || typeof data.version !== "number" || !data.collections) throw new Error("That is not a Zeno PMS backup.");
   db = data.version === SCHEMA_VERSION ? data : migrate(data);
   persist();
 }

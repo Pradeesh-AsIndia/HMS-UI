@@ -1,0 +1,399 @@
+# Setup fields of `mis-and-budgeting-setup` and how far each label travels
+
+
+## mss-01-statement-lines-and-mapping
+
+Table columns: Statement; Line; Order; GL accounts / groups; Accounts; Status; Account; Name; Group; Version; Valid for; Active from; Set by; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, owner-app-and-multi-property-setup:5, restaurant-pos-setup:5
+- **Statement *** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → receivables-payables-and-banking:30, mis-and-budgeting:19, general-ledger:8, mis-and-budgeting-setup:4, finance-setup:3, owner-app-and-multi-property:3
+- **Line *** [text] = Non-operating – property tax → stores-and-inventory:70, user-and-access-management:53, purchase:42, general-ledger:39, mis-and-budgeting:31, engineering-and-maintenance:30
+- **Order *** [number] = 4 → purchase:63, engineering-and-maintenance:61, user-and-access-management:34, stores-and-inventory:32, integrations:23, housekeeping:19
+- **GL accounts / groups *** [text] = 6501 Property tax → NOWHERE
+- **Statement of Revenue – Rooms** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Rooms** [number] = 1 → NOWHERE
+- **GL accounts of Revenue – Rooms** [text] = 4101 transient rooms revenue,  → NOWHERE
+- **Statement of Revenue – Food & beverage** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Food & beverage** [number] = 2 → NOWHERE
+- **GL accounts of Revenue – Food & beverage** [text] = 4201 food revenue, 4202 bevera → NOWHERE
+- **Statement of Revenue – Other operated departments** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Other operated departments** [number] = 3 → NOWHERE
+- **GL accounts of Revenue – Other operated departments** [text] = 4301 Laundry revenue, 4302 Spa → NOWHERE
+- **Statement of Revenue – Miscellaneous income** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Miscellaneous income** [number] = 4 → NOWHERE
+- **GL accounts of Revenue – Miscellaneous income** [text] = 4402 Miscellaneous income → NOWHERE
+- **Statement of Expenses – Rooms** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Rooms** [number] = 5 → NOWHERE
+- **GL accounts of Expenses – Rooms** [text] = 5502 OTA commissions, 5201 Hou → NOWHERE
+- **Statement of Expenses – Food & beverage** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Food & beverage** [number] = 6 → NOWHERE
+- **GL accounts of Expenses – Food & beverage** [text] = 5101 Food cost, 5102 Beverage  → NOWHERE
+- **Statement of Expenses – Other operated departments** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Other operated departments** [number] = 7 → NOWHERE
+- **GL accounts of Expenses – Other operated departments** [text] =  + payroll share → NOWHERE
+- **Statement of Expenses – Administrative & general** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Administrative & general** [number] = 8 → NOWHERE
+- **GL accounts of Expenses – Administrative & general** [text] = 5501 Credit card commissions,  → NOWHERE
+- **Statement of Expenses – Information & telecom systems** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Information & telecom systems** [number] = 9 → NOWHERE
+- **GL accounts of Expenses – Information & telecom systems** [text] =  + payroll share → NOWHERE
+- **Statement of Expenses – Sales & marketing** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Sales & marketing** [number] = 10 → NOWHERE
+- **GL accounts of Expenses – Sales & marketing** [text] = 6202 Sales promotion expense,  → NOWHERE
+- **Statement of Expenses – Property operations & maintenance** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Property operations & maintenance** [number] = 11 → NOWHERE
+- **GL accounts of Expenses – Property operations & maintenance** [text] = 5301 spares + payroll share → NOWHERE
+- **Statement of Expenses – Utilities** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Expenses – Utilities** [number] = 12 → NOWHERE
+- **GL accounts of Expenses – Utilities** [text] = 5402 Fuel and power → NOWHERE
+- **Statement of Management fees** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Management fees** [number] = 13 → NOWHERE
+- **GL accounts of Management fees** [text] = none – the hotel pays no manag → NOWHERE
+- **Statement of Non-operating – interest income** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Non-operating – interest income** [number] = 14 → NOWHERE
+- **GL accounts of Non-operating – interest income** [text] = 4401 Interest income → NOWHERE
+- **Statement of Non-operating – depreciation** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Non-operating – depreciation** [number] = 15 → NOWHERE
+- **GL accounts of Non-operating – depreciation** [text] = 6301 Depreciation → NOWHERE
+- **Statement of Non-operating – bank charges and rounding** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Non-operating – bank charges and rounding** [number] = 16 → NOWHERE
+- **GL accounts of Non-operating – bank charges and rounding** [text] = 6401 Bank charges, 7101 Roundi → NOWHERE
+- **Statement of Revenue – Transient rooms revenue** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Transient rooms revenue** [number] = 1 → NOWHERE
+- **GL accounts of Revenue – Transient rooms revenue** [text] = 4101 transient rooms revenue → NOWHERE
+- **Statement of Revenue – Group rooms revenue** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Group rooms revenue** [number] = 2 → NOWHERE
+- **GL accounts of Revenue – Group rooms revenue** [text] = 4102 group rooms revenue → NOWHERE
+- **Statement of Revenue – Rooms allowances** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Rooms allowances** [number] = 3 → NOWHERE
+- **GL accounts of Revenue – Rooms allowances** [text] = 4190 allowances → NOWHERE
+- **Statement of Commissions – travel agents and OTAs** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Commissions – travel agents and OTAs** [number] = 10 → NOWHERE
+- **GL accounts of Commissions – travel agents and OTAs** [text] = 5502 OTA commissions → NOWHERE
+- **Statement of Housekeeping supplies** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Housekeeping supplies** [number] = 11 → NOWHERE
+- **GL accounts of Housekeeping supplies** [text] = 5201 Housekeeping supplies con → NOWHERE
+- **Statement of Guest amenities** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Guest amenities** [number] = 12 → NOWHERE
+- **GL accounts of Guest amenities** [text] = 5202 Guest amenities consumed → NOWHERE
+- **Statement of Linen** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Linen** [number] = 13 → NOWHERE
+- **GL accounts of Linen** [text] = 5203 Linen consumed → NOWHERE
+- **Statement of Payroll and related** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Payroll and related** [number] = 20 → NOWHERE
+- **GL accounts of Payroll and related** [text] = 5601 Salaries and wages + 5602 → NOWHERE
+- **Statement of Revenue – Food** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Food** [number] = 1 → NOWHERE
+- **GL accounts of Revenue – Food** [text] = 4201 food revenue → NOWHERE
+- **Statement of Revenue – Beverage** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Beverage** [number] = 2 → NOWHERE
+- **GL accounts of Revenue – Beverage** [text] = 4202 beverage revenue → NOWHERE
+- **Statement of Revenue – Banquet and room hire** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Banquet and room hire** [number] = 3 → NOWHERE
+- **GL accounts of Revenue – Banquet and room hire** [text] = 4203 banquet and room hire rev → NOWHERE
+- **Statement of Revenue – Minibar** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Minibar** [number] = 4 → NOWHERE
+- **GL accounts of Revenue – Minibar** [text] = 4210 Minibar revenue (reported → NOWHERE
+- **Statement of Food cost** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Food cost** [number] = 10 → NOWHERE
+- **GL accounts of Food cost** [text] = 5101 Food cost → NOWHERE
+- **Statement of Beverage cost** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Beverage cost** [number] = 11 → NOWHERE
+- **GL accounts of Beverage cost** [text] = 5102 Beverage cost → NOWHERE
+- **Statement of Liquor cost** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Liquor cost** [number] = 12 → NOWHERE
+- **GL accounts of Liquor cost** [text] = 5103 Liquor cost → NOWHERE
+- **Statement of Tobacco cost** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Tobacco cost** [number] = 13 → NOWHERE
+- **GL accounts of Tobacco cost** [text] = 5104 Tobacco cost → NOWHERE
+- **Statement of Bar and F&B consumables** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Bar and F&B consumables** [number] = 14 → NOWHERE
+- **GL accounts of Bar and F&B consumables** [text] = 5105 Bar and F&B consumables → NOWHERE
+- **Statement of Revenue – Laundry** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Laundry** [number] = 1 → NOWHERE
+- **GL accounts of Revenue – Laundry** [text] = 4301 Laundry revenue → NOWHERE
+- **Statement of Revenue – Spa** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Spa** [number] = 2 → NOWHERE
+- **GL accounts of Revenue – Spa** [text] = 4302 Spa revenue → NOWHERE
+- **Statement of Revenue – Transport** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Revenue – Transport** [number] = 3 → NOWHERE
+- **GL accounts of Revenue – Transport** [text] = 4303 Transport revenue → NOWHERE
+- **Statement of Credit card commissions** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Credit card commissions** [number] = 10 → NOWHERE
+- **GL accounts of Credit card commissions** [text] = 5501 Credit card commissions → NOWHERE
+- **Statement of Printing and stationery** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Printing and stationery** [number] = 11 → NOWHERE
+- **GL accounts of Printing and stationery** [text] = 5401 Printing and stationery → NOWHERE
+- **Statement of Staff meals and officers' mess** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Staff meals and officers' mess** [number] = 12 → NOWHERE
+- **GL accounts of Staff meals and officers' mess** [text] = 6101 staff meals, 6102 Officer → NOWHERE
+- **Statement of Entertainment** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Entertainment** [number] = 13 → NOWHERE
+- **GL accounts of Entertainment** [text] = 6201 Entertainment expense → NOWHERE
+- **Statement of Sales promotion** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Sales promotion** [number] = 10 → NOWHERE
+- **GL accounts of Sales promotion** [text] = 6202 Sales promotion expense → NOWHERE
+- **Statement of Guest complimentary** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Guest complimentary** [number] = 11 → NOWHERE
+- **GL accounts of Guest complimentary** [text] = 6203 Guest complimentary expen → NOWHERE
+- **Statement of Repairs and maintenance – spares** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Repairs and maintenance – spares** [number] = 10 → NOWHERE
+- **GL accounts of Repairs and maintenance – spares** [text] = 5301 spares → NOWHERE
+- **Statement of Fuel and power** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Fuel and power** [number] = 10 → NOWHERE
+- **GL accounts of Fuel and power** [text] = 5402 Fuel and power → NOWHERE
+- **Statement of Cash and bank** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Cash and bank** [number] = 1 → NOWHERE
+- **GL accounts of Cash and bank** [text] = 1101 – 1203 (10 accounts) → NOWHERE
+- **Statement of Fixed deposits and escrow** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Fixed deposits and escrow** [number] = 2 → NOWHERE
+- **GL accounts of Fixed deposits and escrow** [text] = 1210, 1215 → NOWHERE
+- **Statement of Inventory** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Inventory** [number] = 3 → NOWHERE
+- **GL accounts of Inventory** [text] = 1301 – 1311 (11 accounts) → NOWHERE
+- **Statement of Debtors and tax receivable** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Debtors and tax receivable** [number] = 4 → NOWHERE
+- **GL accounts of Debtors and tax receivable** [text] = 1401 – 1410 (6 accounts) → NOWHERE
+- **Statement of Fixed assets – cost** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Fixed assets – cost** [number] = 5 → NOWHERE
+- **GL accounts of Fixed assets – cost** [text] = 1501 – 1506 (6 accounts) → NOWHERE
+- **Statement of Accumulated depreciation** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Accumulated depreciation** [number] = 6 → NOWHERE
+- **GL accounts of Accumulated depreciation** [text] = 1550 → NOWHERE
+- **Statement of Overdraft** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Overdraft** [number] = 7 → NOWHERE
+- **GL accounts of Overdraft** [text] = 2101 → NOWHERE
+- **Statement of Trade creditors** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Trade creditors** [number] = 8 → NOWHERE
+- **GL accounts of Trade creditors** [text] = 2201 → NOWHERE
+- **Statement of Guest advance deposits** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Guest advance deposits** [number] = 9 → NOWHERE
+- **GL accounts of Guest advance deposits** [text] = 2202 → NOWHERE
+- **Statement of GST and TDS payable** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of GST and TDS payable** [number] = 10 → NOWHERE
+- **GL accounts of GST and TDS payable** [text] = 2301, 2302, 2303, 2310 → NOWHERE
+- **Statement of Salaries, PF and ESI payable** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Salaries, PF and ESI payable** [number] = 11 → NOWHERE
+- **GL accounts of Salaries, PF and ESI payable** [text] = 2320, 2330 → NOWHERE
+- **Statement of Suspense – unmapped postings** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Suspense – unmapped postings** [number] = 12 → NOWHERE
+- **GL accounts of Suspense – unmapped postings** [text] = 2999 → NOWHERE
+- **Statement of Share capital** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Share capital** [number] = 13 → NOWHERE
+- **GL accounts of Share capital** [text] = 3101 → NOWHERE
+- **Statement of Retained earnings brought forward** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Retained earnings brought forward** [number] = 14 → NOWHERE
+- **GL accounts of Retained earnings brought forward** [text] = 3201 → NOWHERE
+- **Statement of Net profit before tax** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Net profit before tax** [number] = 1 → NOWHERE
+- **GL accounts of Net profit before tax** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Add: depreciation** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Add: depreciation** [number] = 2 → NOWHERE
+- **GL accounts of Add: depreciation** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Increase in inventory** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Increase in inventory** [number] = 3 → NOWHERE
+- **GL accounts of Increase in inventory** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Increase in debtors and tax receivable** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Increase in debtors and tax receivable** [number] = 4 → NOWHERE
+- **GL accounts of Increase in debtors and tax receivable** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Increase in escrow – group deposits** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Increase in escrow – group deposits** [number] = 5 → NOWHERE
+- **GL accounts of Increase in escrow – group deposits** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Increase in trade creditors and guest deposits** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Increase in trade creditors and guest deposits** [number] = 6 → NOWHERE
+- **GL accounts of Increase in trade creditors and guest deposits** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Increase in GST, TDS, salaries, PF and ESI payable** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Increase in GST, TDS, salaries, PF and ESI payable** [number] = 7 → NOWHERE
+- **GL accounts of Increase in GST, TDS, salaries, PF and ESI payable** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Purchase of fixed assets – 3rd floor rooms, plant and kit** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Purchase of fixed assets – 3rd floor rooms, plant and kitchen** [number] = 8 → NOWHERE
+- **GL accounts of Purchase of fixed assets – 3rd floor rooms, plant and k** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Fixed deposits placed** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Fixed deposits placed** [number] = 9 → NOWHERE
+- **GL accounts of Fixed deposits placed** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Repayment of bank overdraft (SBI)** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Repayment of bank overdraft (SBI)** [number] = 10 → NOWHERE
+- **GL accounts of Repayment of bank overdraft (SBI)** [text] = calculated from the balance sh → NOWHERE
+- **Statement of Dividend paid to the owner (2025-26 final)** [select] {Summary operating statement / Rooms schedule / Food & beverage schedule / Other operated departments schedule / Executive lounge schedule (if any) / A} → NOWHERE
+- **Order of Dividend paid to the owner (2025-26 final)** [number] = 11 → NOWHERE
+- **GL accounts of Dividend paid to the owner (2025-26 final)** [text] = calculated from the balance sh → NOWHERE
+
+## mss-02-budget-templates-and-drivers
+
+Table columns: Department; Line; Default method; Default value; Based on; Driver; Unit; Comes from; Note; On; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, owner-app-and-multi-property-setup:5, restaurant-pos-setup:5
+- **Department *** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → user-and-access-management:215, hr-and-payroll:204, general-ledger:120, stores-and-inventory:44, mis-and-budgeting:29, purchase:26
+- **Line *** [text] = Property tax and insurance → stores-and-inventory:70, user-and-access-management:53, purchase:42, general-ledger:39, mis-and-budgeting:31, engineering-and-maintenance:30
+- **Default method *** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → housekeeping-setup:2
+- **Default value *** [text] = ₹1,10,000 a month → NOWHERE
+- **Default method of Room revenue (transient, group, allowances)** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Room revenue (transient, group, allowances)** [text] = Driver: occupancy and ADR → NOWHERE
+- **Default method of Commissions – travel agents and OTAs** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Commissions – travel agents and OTAs** [text] = 8.55 % of rooms revenue → NOWHERE
+- **Default method of Housekeeping supplies** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Housekeeping supplies** [text] = ₹455.47 per occupied room → NOWHERE
+- **Default method of Guest amenities** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Guest amenities** [text] = ₹199.34 per occupied room → NOWHERE
+- **Default method of Linen** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Linen** [text] = ₹98.51 per occupied room → NOWHERE
+- **Default method of Payroll (front office, housekeeping)** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Payroll (front office, housekeeping)** [text] = 47 employees × average cost → NOWHERE
+- **Default method of Outlet revenue (food, beverage, minibar)** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Outlet revenue (food, beverage, minibar)** [text] = Covers × average check by outl → NOWHERE
+- **Default method of Banquet and room hire revenue** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Banquet and room hire revenue** [text] = Banquet covers × rate + hall r → NOWHERE
+- **Default method of Food cost** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Food cost** [text] = 34.97 % of food revenue → NOWHERE
+- **Default method of Beverage and liquor cost** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Beverage and liquor cost** [text] = 64.46 % of beverage revenue → NOWHERE
+- **Default method of Tobacco, bar and F&B consumables** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Tobacco, bar and F&B consumables** [text] = 1.02 % of outlet revenue → NOWHERE
+- **Default method of Laundry, spa and transport revenue** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Laundry, spa and transport revenue** [text] = ₹355.48 per occupied room (lau → NOWHERE
+- **Default method of Credit card commissions** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Credit card commissions** [text] = 1.55 % of total revenue → NOWHERE
+- **Default method of Printing and stationery** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Printing and stationery** [text] = ₹1,02,050 a month → NOWHERE
+- **Default method of Staff meals and officers' mess** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Staff meals and officers' mess** [text] = ₹2,259 per employee a month → NOWHERE
+- **Default method of Entertainment** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Entertainment** [text] = last year + 0 % → NOWHERE
+- **Default method of Sales promotion** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Sales promotion** [text] = ₹1,41,033 a month → NOWHERE
+- **Default method of Guest complimentary** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Guest complimentary** [text] = 0.57 % of rooms revenue → NOWHERE
+- **Default method of Repairs and maintenance – spares** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Repairs and maintenance – spares** [text] = last year + 4 % (before the Oc → NOWHERE
+- **Default method of Fuel and power** [select] {Per occupied room / Per cover / Per cover + fixed / % of revenue / Headcount × cost / Fixed / Fixed + per occupied room / Last year + % / Driver: occu} → NOWHERE
+- **Default value of Fuel and power** [text] = 60 % fixed (₹10,52,840 a month → NOWHERE
+- **On** [checkbox] → user-and-access-management:229, hr-and-payroll:221, general-ledger:141, front-desk:102, stores-and-inventory:93, engineering-and-maintenance:73
+
+## mss-03-allocations
+
+Table columns: HR department; Employees; September gross; Share; MIS department; Cost · basis; Basis; Rooms; F&B; Other operated; A&G; IT; Property ops; Total; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, owner-app-and-multi-property-setup:5, restaurant-pos-setup:5
+- **Cost *** [text] = IT payroll and licences → hr-and-payroll:201, stores-and-inventory:75, user-and-access-management:66, engineering-and-maintenance:56, purchase:56, cost-control:36
+- **Basis *** [text] = Users (workstations) → setup:3, reservation:2, cost-control:1, cost-control-setup:1, mis-and-budgeting:1, revenue-management-setup:1
+- **Target departments and % *** [text] = Rooms 40, F&B 35, Other operat → NOWHERE
+- **MIS department of Front office** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Housekeeping** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of F&B service** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Kitchen** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Engineering** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Security** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Sales & marketing** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Accounts** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of HR** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of IT** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Stores & purchase** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Management** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Laundry** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **MIS department of Spa** [select] {Rooms / Food & beverage / Other operated departments / Administrative & general / Information & telecom systems / Sales & marketing / Property operati} → NOWHERE
+- **Show all details** [checkbox] → user-and-access-management:34, stores-and-inventory:28, mis-and-budgeting:23, purchase:23, receivables-payables-and-banking:15, front-desk:13
+- **Basis of Utilities – fuel and power (5402)** [text] = Floor area (m²) → NOWHERE
+- **Rooms share for Utilities – fuel and power (5402)** [number] = 54 → NOWHERE
+- **Food & beverage share for Utilities – fuel and power (5402)** [number] = 30 → NOWHERE
+- **Other operated departments share for Utilities – fuel and power (5402)** [number] = 6 → NOWHERE
+- **Administrative & general share for Utilities – fuel and power (5402)** [number] = 4 → NOWHERE
+- **Information & telecom systems share for Utilities – fuel and power (54** [number] = 3 → NOWHERE
+- **Property operations & maintenance share for Utilities – fuel and power** [number] = 3 → NOWHERE
+- **Basis of Property operations and maintenance (spares + payroll)** [text] = Work-order hours (MT) → NOWHERE
+- **Rooms share for Property operations and maintenance (spares + payroll)** [number] = 48 → NOWHERE
+- **Food & beverage share for Property operations and maintenance (spares ** [number] = 30 → NOWHERE
+- **Other operated departments share for Property operations and maintenan** [number] = 9 → NOWHERE
+- **Administrative & general share for Property operations and maintenance** [number] = 8 → NOWHERE
+- **Information & telecom systems share for Property operations and mainte** [number] = 5 → NOWHERE
+- **Property operations & maintenance share for Property operations and ma** [number] = 0 → NOWHERE
+- **Basis of Laundry payroll share** [text] = Pieces processed (LA) → NOWHERE
+- **Rooms share for Laundry payroll share** [number] = 71 → NOWHERE
+- **Food & beverage share for Laundry payroll share** [number] = 29 → NOWHERE
+- **Other operated departments share for Laundry payroll share** [number] = 0 → NOWHERE
+- **Administrative & general share for Laundry payroll share** [number] = 0 → NOWHERE
+- **Information & telecom systems share for Laundry payroll share** [number] = 0 → NOWHERE
+- **Property operations & maintenance share for Laundry payroll share** [number] = 0 → NOWHERE
+- **Show the allocated operational P&L in MS-05** [checkbox] → NOWHERE
+
+## mss-04-calendar-thresholds-and-ratios
+
+Table columns: Milestone; Date; Owner; Status; Order; Role; Person; Approves; Ratio; Formula; Unit; Shown in; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, owner-app-and-multi-property-setup:5, restaurant-pos-setup:5
+- **Ratio *** [text] = Revenue per available room → hr-and-payroll:192, general-ledger:134, integrations:30, engineering-and-maintenance:27, mis-and-budgeting:25, purchase:23
+- **Formula *** [text] = Total revenue ÷ rooms availabl → dashboards-and-approvals-setup:1, revenue-management-setup:1
+- **Unit *** [select] {% / ₹ / days / number} → hr-and-payroll:38, stores-and-inventory:36, lost-and-found:20, linen-and-amenities:14, housekeeping:11, purchase:11
+- **Milestone** [text] = Budget kick-off and guidelines → NOWHERE
+- **Date of Budget kick-off and guidelines** [date] = 2026-10-05 → NOWHERE
+- **Owner of Budget kick-off and guidelines** [text] = Financial Controller → NOWHERE
+- **Date of HODs start (template loaded from last year's latest estimate)** [date] = 2026-10-12 → NOWHERE
+- **Owner of HODs start (template loaded from last year's latest estimate)** [text] = Heads of department → NOWHERE
+- **Date of HOD submission deadline** [date] = 2026-10-30 → NOWHERE
+- **Owner of HOD submission deadline** [text] = Heads of department → NOWHERE
+- **Date of FC consolidation and review** [date] = 2026-11-02 → NOWHERE
+- **Owner of FC consolidation and review** [text] = Financial Controller → NOWHERE
+- **Date of GM review and approval (to DA-03)** [date] = 2026-11-13 → NOWHERE
+- **Owner of GM review and approval (to DA-03)** [text] = General Manager → NOWHERE
+- **Date of Owner presentation and approval (to DA-03)** [date] = 2026-11-20 → NOWHERE
+- **Owner of Owner presentation and approval (to DA-03)** [text] = Owner → NOWHERE
+- **Date of Lock and load into scorecards, revenue pace and purchase check** [date] = 2026-11-25 → NOWHERE
+- **Owner of Lock and load into scorecards, revenue pace and purchase chec** [text] = Financial Controller → NOWHERE
+- **Date of Monthly: MIS pack due** [text] = 10th of every month → NOWHERE
+- **Owner of Monthly: MIS pack due** [text] = Financial Controller → NOWHERE
+- **Person for General Manager** [text] = Vikram Nathan → NOWHERE
+- **Person for Owner** [text] = Mr. T. K. Varghese (Owner) → NOWHERE
+- **Variance threshold – percent *** [number] = 5 → NOWHERE
+- **Variance threshold – amount (₹) *** [number] = 50000 → NOWHERE
+- **Rule *** [select] {Both the percent and the amount are exceeded / Either is exceeded} → user-and-access-management:195, hr-and-payroll:192, front-desk-setup:23, purchase:18, dashboards-and-approvals:14, housekeeping-setup:13
+- **Comments are requested *** [select] {After the GL month lock / From the 1st working day} → NOWHERE
+- **Formula of GOP %** [text] = Gross operating profit ÷ total → NOWHERE
+- **Unit of GOP %** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of GOPPAR** [text] = Gross operating profit ÷ rooms → NOWHERE
+- **Unit of GOPPAR** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of Flow-through** [text] = Change in GOP ÷ change in reve → NOWHERE
+- **Unit of Flow-through** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of Departmental margin** [text] = Departmental profit ÷ departme → NOWHERE
+- **Unit of Departmental margin** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of Payroll %** [text] = Payroll and related cost (5601 → NOWHERE
+- **Unit of Payroll %** [select] {% / ₹ / days / number} → dashboards-and-approvals-setup:1
+- **Formula of Cost %** [text] = F&B cost of sales (5101 – 5105 → NOWHERE
+- **Unit of Cost %** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of CPOR** [text] = Cost per occupied room: housek → NOWHERE
+- **Unit of CPOR** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of Revenue per employee** [text] = Total revenue ÷ employees on p → NOWHERE
+- **Unit of Revenue per employee** [select] {% / ₹ / days / number} → NOWHERE
+- **Formula of Debtor days** [text] = City ledger balance ÷ (credit  → NOWHERE
+- **Unit of Debtor days** [select] {% / ₹ / days / number} → NOWHERE
+
+## mss-05-mis-pack-template
+
+Table columns: No.; Section; Contents; In the pack; Order; Recipient; Email; Channel; When; Who; What; Old → new
+
+- **Show the form** [checkbox] → hr-and-payroll-setup:7, engineering-setup:6, cost-control-setup:5, general-ledger-setup:5, owner-app-and-multi-property-setup:5, restaurant-pos-setup:5
+- **Section *** [text] = Banquet performance → hr-and-payroll:188, housekeeping:20, housekeeping-setup:9, front-desk:7, tax-and-compliance:6, front-desk-setup:5
+- **Contents *** [text] = Events, covers and revenue aga → lost-and-found:19, engineering-and-maintenance:2, analytics-and-reports-setup:1, mis-and-budgeting:1, owner-app-and-multi-property-setup:1
+- **In the pack** [checkbox] → banquets-and-events:1, general-ledger:1
+- **Hotel logo and name in the header** [checkbox] → NOWHERE
+- **GSTIN and address on the cover page** [checkbox] → NOWHERE
+- **Cover page with the month and the GM's signature block** [checkbox] → NOWHERE
+- **Footer with the user and the time of publishing** [checkbox] → NOWHERE
+- **Confidentiality note on every page** [checkbox] → NOWHERE
+- **Page numbers** [checkbox] → NOWHERE
+- **Draft watermark until published** [checkbox] → NOWHERE
+- **Order of Owner** [number] = 1 → NOWHERE
+- **Email of Owner** [email] = owner@zenokochi.example → NOWHERE
+- **Channel of Owner** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → owner-app-and-multi-property-setup:1
+- **Order of Owner's accounts desk** [number] = 2 → NOWHERE
+- **Email of Owner's accounts desk** [email] = accounts@zenokochi.example → NOWHERE
+- **Channel of Owner's accounts desk** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
+- **Order of Statutory auditor** [number] = 3 → NOWHERE
+- **Email of Statutory auditor** [email] = auditor@kochiaudit.example → NOWHERE
+- **Channel of Statutory auditor** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
+- **Order of General Manager** [number] = 4 → NOWHERE
+- **Email of General Manager** [email] = gm@zenokochi.example → NOWHERE
+- **Channel of General Manager** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
+- **Order of Financial Controller** [number] = 5 → NOWHERE
+- **Email of Financial Controller** [email] = fc@zenokochi.example → NOWHERE
+- **Channel of Financial Controller** [select] {Email + Owner App / Email / Owner App / Email (quarter-end packs only)} → NOWHERE
+- **Due day of the month *** [number] = 10 → NOWHERE
+- **Language** [select] {English} → user-and-access-management:181, property-administration:13, housekeeping-setup:4, housekeeping:3, setup:2, common:1

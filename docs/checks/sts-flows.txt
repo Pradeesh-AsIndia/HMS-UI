@@ -1,0 +1,11 @@
+# STS F1 – python tools/flow-check.py docs/checks/sts-flows.txt
+F1a Categories first: /stores-setup/sts-02-categories-and-gl-mapping/ -> #added
+F1b Units: /stores-setup/sts-02-categories-and-gl-mapping/ -> /stores-setup/sts-03-units-and-conversions/ -> #added
+F1c Items: /stores-setup/sts-03-units-and-conversions/ -> /stores-setup/sts-01-item-master/ -> #sts-p01 -> #added
+F1d Import items: /stores-setup/sts-01-item-master/ -> #sts-import -> #imported
+F1e Fix an item: /stores-setup/sts-01-item-master/ -> #if-stprn006 -> #sv-stprn006
+F1f Deactivate and activate: /stores-setup/sts-01-item-master/ -> #off-stfrp001
+F1g Activate: /stores-setup/sts-01-item-master/ -> #on-stlin127
+F1h Stores: /stores-setup/sts-01-item-master/ -> /stores-setup/sts-04-stores-and-sub-stores/ -> #added
+F1i Levels: /stores-setup/sts-04-stores-and-sub-stores/ -> /stores-setup/sts-05-reorder-and-par-levels/ -> #added
+F1j Valuation and close: /stores-setup/sts-05-reorder-and-par-levels/ -> /stores-setup/sts-06-valuation-tolerances-and-close/ -> #saved

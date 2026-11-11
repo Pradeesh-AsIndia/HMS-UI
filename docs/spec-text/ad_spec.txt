@@ -1,0 +1,871 @@
+HOTEL PMS / HMS
+
+Property Administration Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Property Administration Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   AD
+Module group:  Super Admin
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                               Property Administration Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up a new property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    AD-01 Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    AD-02 Property Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    AD-03 Property Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    AD-04 Modules & Licence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    AD-05 Common Masters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    AD-06 Number Series Registry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AD-07 Template Library . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    AD-P01 Template Editor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    AD-08 Go-live Checklist . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+    AD-09 Data Import Centre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 2 of 19
+                                                                                                               Property Administration Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 19
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 19
+
+                                                                                         Page 3 of 19
+                                                             Property Administration Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Property Administration module of Super Admin: properties (hotels) and
+their legal and contact details, property-level parameters (business date, time zone, currency, financial
+year, languages), modules enabled per property (licence), common masters shared by all modules
+(countries, states, cities, ID types, titles, nationalities, currencies, languages, salutations, reason code
+library), number series registry, document and message template library with branding, print and
+paper settings, the setup go-live checklist across modules, and data import tools for go-live.
+
+Module-specific settings stay in each module's setup (RSS, FDS, HKS...); this module holds what is
+common to all.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                         Out of scope (other modules, interfaces only)
+                                                             Users and permissions (User & Access Management)
+ In scope (Property Administration Module)                   Integrations (Integrations module)
+
+ Properties: create, edit, deactivate; legal entity, GSTIN,  Module-specific setups (RSS, FDS, HKS, ...)
+ addresses, contacts, logos, star category, licences
+
+ Property parameters: time zone, currency, financial year,
+ business-date rules, languages, units, date / number
+ formats
+
+ Modules enabled per property and licence status
+
+ Common masters: countries, states (with GST state
+ codes), cities / PIN, nationalities, ID types, titles,
+ languages, currencies, religions (optional), reason code
+ library
+
+ Number series registry (all modules' series in one view;
+ per property and year)
+
+ Template library: letters, emails, WhatsApp / SMS
+ templates, PDFs; branding, placeholders, versioning
+
+ Print settings: paper sizes, printers per document type
+ (links to devices)
+
+ Go-live checklist across all setup modules
+
+ Data import centre: templates and import logs (rooms,
+ guests, companies, items, vendors, employees, opening
+ balances)
+
+1.3 Conventions used in this document
+
+Item           Meaning
+
+Screen code    AD-nn main screens; AD-nn-n sub-screens (tabs, steps, panels); AD-Pnn pop-up windows;
+               AD-Xnn background (off-screen) processes; AD-Rnn reports; AD-Onn outputs (prints, PDFs,
+               messages). Codes are proposed and can be renumbered.
+
+Req.           M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+               automatic (system-filled, read-only).
+
+Field types    Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+               Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+               master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+               upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date  The hotel's working date set by the night audit. All "today" checks use the business date, not
+               the computer clock.
+
+Web app        The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+               and above; screens marked Mobile also work on a phone (360 px and above).
+
+                        Page 4 of 19
+                                                              Property Administration Module - Functional Specification
+
+Item            Meaning
+Shared screens
+                CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                    Typical person          Main use of the module
+                                                All property administration
+Super Administrator     IT head / vendor admin  Own property parameters, templates, imports
+                                                Approves property parameters and templates
+Property Administrator Hotel IT / FC
+
+GM                      General Manager
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+All modules             Use property parameters, common masters, number series and templates.
+
+Reservation Setup       Hotel details now stored here; RSS-01 shows and edits them for the property.
+(RSS-01 Hotel Details)
+
+Owner App &             Properties grouped for portfolio views.
+Multi-property (OW /
+OWS)
+
+Guest Communication     Templates used for messages.
+
+                                                Page 5 of 19
+                                                          Property Administration Module - Functional Specification
+
+2. Screen Inventory
+
+The Property Administration Module has 9 main screens, 0 sub-screens, 1 pop-up windows, 4
+background processes and 5 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen               Type        Purpose                                     Opened from
+AD-01   Properties           List                                                    Menu
+AD-02   Property Form        Form        Hotels on this system.                      AD-01
+AD-03   Property Parameters  Setup                                                   Menu
+                             form        Details of a property.
+AD-04   Modules & Licence    Setup list                                              Menu
+                                         Time, money and format settings of a
+AD-05   Common Masters       Setup list  property.                                   Menu
+AD-06   Number Series        Setup list                                              Menu
+        Registry                         Modules enabled for the property and
+AD-07   Template Library     Setup list  licence status.                             Menu
+
+AD-P01  Template Editor      Pop-up      Lists shared by all modules.                AD-07
+AD-08   Go-live Checklist    Wizard                                                  Menu
+                                         All document number series of all modules
+AD-09   Data Import Centre   List /      in one view.                                Menu
+                             Wizard
+                                         All document and message templates with
+                                         branding and versions.
+
+                                         Edit a template with live preview.
+
+                                         Readiness of every module's setup, data
+                                         imports and tests before go-live.
+
+                                         Import data with templates, validation and
+                                         logs.
+
+2.1 Background (off-screen) processes
+
+Code    Process              Runs when         What it does
+AD-X01  Parameter publisher  On save
+                                               Pushes parameters and masters to all modules and
+                                               apps
+
+AD-X02  Licence / document   Daily             Reminds before property licences expire
+        expiry monitor
+
+AD-X03  Number series guard Every document     Gives the next number atomically; reports gaps
+
+AD-X04  Import engine        Import            Validates and loads data in batches; logs
+
+2.2 Outputs and reports
+
+Code    Name                 Content                           Format / filters
+AD-O01  Property profile     Property details                  PDF
+                                                               PDF
+AD-O02  Go-live sign-off     Checklist results and signatures  Report: Date
+                                                               Report: Year
+AD-R01  Template versions    --
+                                                               Report: Period
+AD-R02  Number series and    --
+
+        gaps
+
+AD-R03  Import logs          --
+
+                                            Page 6 of 19
+                                                                                                               Property Administration Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Property Administration Module connect. The sidebar
+menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with each
+screen in section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                Figure 1. Property Administration Module screen flow
+
+3.1 Main menu of the module
+
+Menu item       Screen  Sub-items
+
+Properties      AD-01   Properties; AD-02 property form
+
+Parameters      AD-03   Property parameters
+
+Modules         AD-04   Modules and licence
+
+Common Masters  AD-05   Shared lists
+
+Number Series   AD-06   Series registry
+
+Templates       AD-07   Template library
+
+Go-live         AD-08   Go-live checklist
+
+Data Import     AD-09   Import centre
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 19
+                                             Property Administration Module - Functional Specification
+
+4. Workflows
+
+4.1 Property
+
+Status                                                    Figure 2. Property  Set by            Can move to
+Setup     Meaning                                                             Super Admin       Live
+Live      Being configured                                                    Go-live sign-off  Inactive
+Inactive  In operation                                                        Super Admin       --
+          Closed / sold; data kept read-only
+
+4.2 Setting up a new property
+
+                                                                     Figure 3. Setting up a new property
+
+1. The Super Administrator creates the property (AD-02) and parameters (AD-03); modules are enabled
+     (AD-04).
+
+2. Common masters and number series are checked (AD-05, AD-06); templates branded (AD-07).
+3. Each module's setup is completed; data are imported (AD-09).
+4. The go-live checklist (AD-08) shows all green; tests are signed off; the property becomes Live.
+
+Screen path: AD-02  AD-03  AD-04  AD-05  AD-06  AD-07  module setups  AD-09  AD-08
+
+                               Page 8 of 19
+                                                              Property Administration Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+AD-01 Properties
+
+Type             List
+Purpose          Hotels on this system.
+Used by          Super Administrator
+Opened from      Menu: Properties
+Leads to         AD-02
+
+Field                   Type     Req     Rules / validation                                          Default / source
+                                 .       --                                                          --
+Property code /         Display
+name / city / status /           A
+modules / go-live
+date
+
+Buttons and options (action flow)
+
+Button / option         AD-01 Properties: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+New property                What happens                                                             AD-02
+Edit                        Opens AD-02 Property Form                                                AD-02
+Deactivate                  Opens AD-02                                                              --
+                            Stops new transactions (data kept)
+
+Data flow of this screen
+
+Reads            Shows: Property code / name / city / status / modules / go-live date
+
+Writes           Nothing (view only)
+
+Sends to         AD-02
+
+AD-02 Property Form
+
+Type             Form
+Purpose          Details of a property.
+Used by          Super Administrator, Property Administrator
+Opened from      AD-01
+
+Field                   Type     Req     Rules / validation                                          Default / source
+                                 .       e.g. FKO, The Fern Kochi, Series by Marriott                --
+Property code /         Text                                                                         --
+name / brand            Text     M                                                                   --
+                        Text
+Legal entity name /              M       --
+PAN / CIN
+                                 M       32AACCE1226H1Z9, 32 Kerala
+GSTIN / state code
+
+                                             Page 9 of 19
+                                                              Property Administration Module - Functional Specification
+
+Field                  Type      Req       Rules / validation                            Default / source
+                       Text      .                                                       --
+Address / PIN /        Text      M         Bristow Road, Willingdon Island, Kochi 682    --
+geo-location                               003                                           --
+Phones / emails /                M         +91 484 353 1000                              --
+website                                                                                  --
+Star category /        Text / File O       Tourism classification, FSSAI, liquor, fire,
+licences                                   trade licence (validity tracked)
+Logos / photos         File      M
+Number of rooms                            For documents and apps
+                       Display   A
+                                           From RSS-04
+
+Buttons and options (action flow)
+
+                   AD-02 Property Form: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                Goes to
+Save                   Saves; GM approval for legal / tax fields                                   --
+
+Data flow of this screen
+
+Reads              Shows: Number of rooms
+
+Writes             Saves: Property code / name / brand; Legal entity name / PAN / CIN; GSTIN / state code; Address
+                   / PIN / geo-location; Phones / emails / website; Star category / licences; Logos / photos
+
+Sends to           --
+
+AD-03 Property Parameters
+
+Type               Setup form
+Purpose            Time, money and format settings of a property.
+Used by            Property Administrator, GM
+Opened from        Menu: Parameters
+
+Field                  Type      Req       Rules / validation                            Default / source
+                                 .
+Time zone              Dropdown  M         --                                            Asia/Kolkata
+Base currency          Dropdown  M         --                                            INR ()
+Financial year         Dropdown  M         --                                            April-March
+Business date          Display   A         Current business date (changed only by        --
+                                           night audit)
+Night audit window     Time      M         --                                            23:30-02:00
+                       range
+Date / number          Dropdown  M         --                                            DD-MM-YYYY; Indian
+format                                                                                   grouping (1,00,000)
+Languages for          Multi-selec M       --                                            English
+documents
+Units                  t                                                                 Metric
+
+                       Dropdown M          --
+
+Buttons and options (action flow)
+
+                                               Page 10 of 19
+                                                                 Property Administration Module - Functional Specification
+
+Button / option        What happens                                                        Goes to
+Save                   Saves with approval                                                 --
+
+Data flow of this screen
+
+Reads              Shows: Business date
+
+Writes             Saves: Time zone; Base currency; Financial year; Night audit window; Date / number format;
+                   Languages for documents; Units
+
+Sends to           --
+
+AD-04 Modules & Licence
+
+Type               Setup list
+Purpose            Modules enabled for the property and licence status.
+Used by            Super Administrator
+Opened from        Menu: Modules
+
+Field                  Type     Req         Rules / validation                             Default / source
+Module                 Display  .                                                          --
+                                A           RS, FD, HK, HM, LA, MB, LN, LF, MT, RT, KT,
+Enabled                Toggle               BQ, PR, ST, CC, FN, AC, TX, HR, RV, DA, AN,    --
+Licence / users /      Display  M           MS, OW, Channel Manager, Booking Engine,       --
+valid until            Date     A           Guest Communication                            --
+Go-live date                                Disabling hides menus; data kept
+                                            From SY licence
+
+                                O           --
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                        Goes to
+                                                                                           --
+Save                   Saves
+
+Data flow of this screen
+
+Reads              Shows: Module; Licence / users / valid until
+
+Writes             Saves: Enabled; Go-live date
+
+Sends to           --
+
+AD-05 Common Masters
+
+Type               Setup list
+Purpose            Lists shared by all modules.
+Used by            Property Administrator
+Opened from        Menu: Common Masters
+
+Field                  Type     Req         Rules / validation                             Default / source
+List                   Tabs     .                                                          --
+                                M           Countries (ISO), States (with GST state
+Entries                Grid                 codes), Cities / PIN codes, Nationalities, ID  --
+                                M           types (Aadhaar, passport, voter ID, driving
+                                            licence, PAN), Titles, Languages, Currencies,
+                                            Reason code library
+
+                                            Code, name, active, sort
+
+Buttons and options (action flow)
+
+                                                 Page 11 of 19
+                                                         Property Administration Module - Functional Specification
+
+Button / option      What happens                                                          Goes to
+                     Maintains entries (in-use entries cannot be deleted)                  --
+Add / edit /
+deactivate           Updates from standard lists                                           --
+
+Import
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Entries
+
+Sends to         --
+
+AD-06 Number Series Registry
+
+Type             Setup list
+Purpose          All document number series of all modules in one view.
+Used by          Property Administrator, FC
+Opened from      Menu: Number Series
+
+Field                Type         Req  Rules / validation                                  Default / source
+Series               Display /    .                                                        --
+                     Edit         M    Module, document, prefix, financial-year
+Owner setup                            reset, next number, padding (e.g.                   --
+Gaps check           Display      A    RES-2026-000001, INV/26-27/00001,                   --
+                     Display      A    PO-2026-00001)
+
+                                       Link to module setup
+
+                                       Missing numbers (should be none for tax
+                                       documents)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                          Goes to
+                                                                                           --
+Edit                 Changes prefix / reset rule (before first use or at year start only)
+
+Data flow of this screen
+
+Reads            Shows: Series; Owner setup; Gaps check
+
+Writes           Nothing (view only)
+
+Sends to         --
+
+AD-07 Template Library
+
+Type             Setup list
+Purpose          All document and message templates with branding and versions.
+Used by          Property Administrator, Front Office Manager, Marketing
+Opened from      Menu: Templates
+Leads to         AD-P01
+
+Field                Type         Req  Rules / validation                                  Default / source
+Template                          .                                                        --
+Editor               Display      A    Module, type (PDF, email, WhatsApp, SMS),           --
+                                       name, language, version, status
+                     Rich text /  M    Placeholders ({guest_name}, {arrival},
+                     HTML              {hotel_name}...), header / footer, logo,
+                                       terms
+
+                                       Page 12 of 19
+                                                               Property Administration Module - Functional Specification
+
+Field                Type         Req  Rules / validation                          Default / source
+                                  .                                                --
+WhatsApp templates Text                Must match approved templates of the
+                                  C    WhatsApp Business provider
+
+Buttons and options (action flow)
+
+                 AD-07 Template Library: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                   Goes to
+Edit / new version   Opens AD-P01 Template Editor                                                   AD-P01
+Preview / test send  Renders with sample data; sends a test                                         --
+
+Sub-screens and pop-ups
+
+Code      Name                    Type               Purpose
+                                  Pop-up             Edit a template with preview
+AD-P01    Template Editor
+
+Data flow of this screen
+
+Reads            Shows: Template
+
+Writes           Saves: Editor; WhatsApp templates
+
+Sends to         AD-P01
+
+AD-P01 Template Editor
+
+Type             Pop-up
+Purpose          Edit a template with live preview.
+Used by          Property Administrator
+Part of          AD-07 Template Library
+Opened from      AD-07
+
+Field                Type         Req  Rules / validation                          Default / source
+                                  .                                                --
+Content              Editor       M    --                                          --
+Placeholders         List         A    Available fields for the template type      Now
+Activate from        Date-time    O    --
+                                                                                        Goes to
+Buttons and options (action flow)                                                       --
+
+Button / option      What happens
+
+Save draft / activate Versioned; old versions kept
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Content; Activate from
+
+Sends to         --
+
+                                                Page 13 of 19
+                                                              Property Administration Module - Functional Specification
+
+AD-08 Go-live Checklist
+
+Type             Wizard
+
+Purpose          Readiness of every module's setup, data imports and tests before go-live.
+
+Used by          Super Administrator, GM, project team
+
+Opened from      Menu: Go-live
+
+Field                Type       Req      Rules / validation                                 Default / source
+Module rows          Display    .                                                           --
+                                A        Setup home status (complete / warnings /
+Data imports         Display             missing) from RSS-01, FDS-01, HKS-01,              --
+Tests                Checklist  A        LAS-01, MBS-01, LNS-01, LFS-01, MTS-01,            --
+Sign-off             Signature  M        RTS-01, BQS, PRS, STS, CCS, FNS, ACS, TXS,         --
+                                M        HRS, RVS, DAS, ANS, MSS, OWS
+
+                                         Rooms, guests, companies, future
+                                         reservations, items, vendors, employees,
+                                         opening balances - with counts and status
+
+                                         Test booking to check-out, night audit, POS
+                                         order to room, payment gateway, door lock,
+                                         e-invoice, WhatsApp, printers
+
+                                         GM and project lead
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                           Goes to
+                                                                                            --
+Open module setup Opens the module's setup home                                             --
+
+Sign off             Records go-live approval
+
+Data flow of this screen
+
+Reads            Shows: Module rows; Data imports
+
+Writes           Saves: Tests; Sign-off
+
+Sends to         --
+
+AD-09 Data Import Centre
+
+Type             List / Wizard
+Purpose          Import data with templates, validation and logs.
+Used by          Property Administrator
+Opened from      Menu: Data Import
+
+Field                Type       Req      Rules / validation                                 Default / source
+Import type          Dropdown   .                                                           --
+                                M        Rooms, guest profiles, companies / agents,
+Template             Download            future reservations, room blocks, items,           --
+File                 File       --       vendors, employees, opening balances,              --
+Mode                 Radio      M        assets                                             Validate only
+Result               Display    M        --                                                 --
+                                A        .xlsx / .csv
+                                         Validate only, Import
+                                         Rows OK, errors by row and column,
+                                         duplicates
+
+Buttons and options (action flow)
+
+                                               Page 14 of 19
+                                                                Property Administration Module - Functional Specification
+
+Button / option      What happens                                                   Goes to
+Validate                                                                            --
+Import               Checks the file                                                --
+
+                     Imports valid rows; log kept; rollback within 24 hours (if no
+                     transactions since)
+
+Data flow of this screen
+
+Reads            Shows: Result
+
+Writes           Saves: Import type; File; Mode
+
+Sends to         --
+
+                                                 Page 15 of 19
+                                                                                                               Property Administration Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                    Figure 4. Property Administration Module data flow with other modules
+
+From            To               Data passed                                               When
+                All modules      Property details, parameters, masters, series,            On save
+Property                         templates                                                 Live
+Administration  Property         Setup status for go-live                                  On save
+                Administration
+All setup       Owner App setup  Properties
+modules
+
+Property
+Administration
+
+Event               Data written                               Who uses it
+Parameter changed   Parameter                                  All modules
+Template activated  Template version                           Modules sending documents
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Property / Parameter / ModuleLicence / MasterList / NumberSeries / Template /
+ImportLog
+
+Admin records.
+
+Field               Type              Notes
+
+Property            record            code, name, brand, legal, pan, cin, gstin, state, address, contacts,
+                                      licences, logos, status
+
+Parameter           record            property_id, key, value
+
+NumberSeries        record            property_id, module, document, prefix, reset, next, padding
+
+Template            record            module, type, name, language, version, content, status
+
+ImportLog           record            type, file, rows_ok, errors, by, at
+
+                                      Page 16 of 19
+                                          Property Administration Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Legal and tax details changes need GM approval and apply to new documents only.
+BR-02  The business date is changed only by the night audit.
+BR-03  Number series for tax documents must be continuous and unique per financial year.
+BR-04  Masters in use are deactivated, not deleted.
+
+8. Notifications and Messages
+
+Trigger                    Who is notified                                                Channel
+Property licence expiring  GM, Admin                                                      In-app, email
+Import finished / failed   Admin                                                          In-app
+
+                           Page 17 of 19
+                                                              Property Administration Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                     Super Admin         Prop. Admin                  GM
+Properties
+Parameters                                                       R                            R
+Modules and licence                                                                      Approve
+Masters, series                                                  R
+Templates                                                                                     R
+Go-live sign-off                                                                              R
+Imports                                                          R                       Approve
+                                                                                              
+                                                                                              --
+
+10. Reports
+
+Code    Report             Content                                  Filters / format  Used by
+AD-R01  Template versions  --                                       Date              Admin
+AD-R02  Number series and  --                                       Year              FC, auditors
+        gaps
+AD-R03  Import logs        --                                       Period            Admin
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                               Page 18 of 19
+                                                          Property Administration Module - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Property legal details and licences; templates to brand; data to import and their sources.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from            How it is covered here
+                           Presentation slide 16 (AD      AD-02 to AD-07 (common); module setups for
+Property settings, room    module)                        specifics
+types and rooms, rate
+structures, taxes,         Reservation Setup GM approval  AD-02 (RSS-01 links)
+payment modes, policies    section 1                      AD-06 registry
+and masters                RSS numbering, FDS-11 series
+
+Hotel details
+
+Number formats
+(reservation, receipt...)
+
+                           Page 19 of 19
+

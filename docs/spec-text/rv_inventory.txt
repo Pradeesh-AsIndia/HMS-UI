@@ -1,0 +1,471 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Revenue Management Module
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   RV
+Module group:  Management
+Application:   Hotel PMS web application
+                                              Screen Inventory & Flows · Revenue Management Module
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Revenue Management Module, with the screen flow, action flow, workflows and data flow
+between them. It is built from the Revenue Management Module Functional Specification and the GM
+approval document, and uses the same codes.
+
+Count at a glance    Main       Sub-scre    Pop-up   Off-screen                          Outputs &  Total
+                     screens    ens         windows  processes                           reports    30
+ Module
+                     12         0           2        6                                   10
+ Revenue Management
+ Module (RV)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           RV-01
+Main screen      A full page opened from the menu or another screen. Has its own address   RV-01-1
+                 in the web app.                                                           RV-P01
+                                                                                           RV-X01
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  RV-O01 / RV-R01
+                 own.
+
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.
+
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+RV               Revenue Management Module
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                Page 2 of 13
+                                                                                                               Screen Inventory & Flows · Revenue Management Module
+
+SECTION 1
+
+Data flow between the modules
+
+What the Revenue Management Module reads from other modules, what it writes, and who uses it.
+
+From  To                Data passed                                                   When
+                        Bookings, rate plans, rate calendar, restrictions, inventory  Live / night audit
+Reservation /
+Reservation Setup       Actuals after night audit                                     Daily
+Revenue Management      Channel rates, comp-set rates                                 Schedule
+
+Front Desk  Revenue     Budget by date / segment                                      On change
+Management              Rate, restriction and overbooking changes                     On publish
+
+Channel Manager / rate  Forecast for staffing                                         Daily
+shopper  Revenue        KPIs                                                          Daily
+Management
+
+MIS & Budgeting 
+Revenue Management
+
+Revenue Management 
+Reservation Setup /
+Channel Manager
+
+Revenue Management 
+Housekeeping / F&B
+
+Revenue Management 
+Analytics & Owner App
+
+Events and the data they write
+
+Event            Data written                      Who uses it
+                                                   Pickup, pace
+OTB snapshot     Snapshot rows                     Channels, RS
+                                                   HK-18, F&B
+Rates published  Rate calendar, log
+
+Forecast saved   Forecast version
+
+                                     Page 3 of 13
+                                                Screen Inventory & Flows · Revenue Management Module
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen           Who        What happens                   Data written   Next
+1     RV-X01-X03       System     Snapshot, forecast, rules      Snapshots,     RV-01
+                                                                 forecast       RV-08
+2     RV-01 / RV-03    Revenue    Review KPIs and pace           --             RV-11
+                       Manager    Competitors, parity                           RV-X06
+3     RV-08 / RV-09               Decide rates and restrictions  --             CM
+                       Revenue    Publish to channels                           RS-14
+4     RV-11 / RV-06 /  Manager    Group evaluation               Changes
+
+      RV-07            Revenue                                   Rate calendar
+                       Manager                                   Evaluation
+5     RV-X06
+                       System
+6     RV-10
+                       Revenue /
+                       Sales
+
+                                  Page 4 of 13
+                                                                                                               Screen Inventory & Flows · Revenue Management Module
+
+SECTION 3
+
+Revenue Management Module - screen flow
+
+12 main screens · 0 sub-screens · 2 pop-up windows · 6 off-screen processes · 10 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Rate change
+
+Status       Meaning                            Set by           Can move to
+Draft        Edited on the grid, not published  Revenue Manager
+                                                                 Published, Pending
+Pending      Beyond limits                      System           approval
+approval
+Published    Written and sent                                    Published, Rejected
+
+Synced       Channel confirmed                  Revenue Manager  Synced, Sync failed
+Sync failed  Channel error                      / approver
+                                                                 --
+                                                Channel Manager  Published (retry)
+
+                                                Channel Manager
+
+             Page 5 of 13
+                                      Screen Inventory & Flows · Revenue Management Module
+
+Workflows               Screen path
+                        RV-01  RV-03  RV-08  RV-11  RV-06 / RV-07  DA-03  CM
+ Workflow               RS-14 / BQ-05  RV-10
+ Daily revenue routine
+ Group evaluation
+
+Daily revenue routine
+
+                        Page 6 of 13
+                                                    Screen Inventory & Flows · Revenue Management Module
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen                Reads                         Writes                         Sends to
+RV-01 Revenue                                       Nothing (view only)            RV-02, RV-11, RV-09, RV-06
+Dashboard             Shows: Yesterday actual;
+                      Month to date / forecast      Nothing (view only)            RS-06, RV-06, RV-07
+RV-02 Business on     month end; Next 90 days;
+the Books             Low pickup dates; High        Nothing (view only)            --
+                      demand dates; Parity          Saves: Manual override         RV-X02, HK-18
+RV-03 Pickup & Pace   breaches; Competitor          Saves: Impact; Note            RVS-03
+RV-04 Forecast        moves; Overbooked dates...                                   Channel Manager, booking
+RV-05 Demand                                                                       engine, RS rate grid
+Calendar              Shows: Capacity / OOO;                                       --
+RV-06 Rate Grid       Rooms OTB / occupancy %;                                     --
+                      Revenue OTB / ADR; Same                                      RSS-10, RSS-11
+RV-P01 Bulk Rate      time last year (STLY);
+Change                Budget; Pickup 1 / 7 days;                                   RV-X04
+RV-P02 Rate Change    Group blocks / picked up                                     --
+Log                                                                                --
+RV-07 Restrictions &  Shows: Pickup view; Pace
+Overbooking           curve; By dimension                                          --
+
+RV-08 Competitor      Shows: Method;                                               AN-P02
+Rates                 Unconstrained demand
+RV-09 Rate Parity
+RV-10 Group           Shows: Date / event
+Evaluation
+                      Rate calendar (RSS-08), rate  Rate calendar changes,
+RV-11 Pricing         plans (RSS-07), OTB, comp     change log
+Recommendations       set
+                      Shows: Preview                Saves: Room types / rate
+RV-12 Revenue                                       plans; Change; Reason
+Reports               Shows: Lines                  Nothing (view only)
+
+                      --                            Saves: Date / room type /
+                                                    rate plan / channel; Min stay
+                      Shows: Comp set; Rates by     / max stay; Closed to arrival
+                      date; Our rate / position;    / departure; Stop-sell;
+                      Last shopped                  Overbooking level
+                      Shows: Date / channel /       Nothing (view only)
+                      room type
+                      Shows: Forecast transient     Nothing (view only)
+                      displaced; Group value;
+                      Displacement result           Saves: Group / event; Dates
+                                                    / rooms per night / offered
+                      Shows: Date / room type;      rate / F&B and banquet
+                      Current BAR / recommended     spend; Decision
+                      BAR / reason; Restriction     Nothing (view only)
+                      suggestion
+                      Shows: Reports                Nothing (view only)
+
+                      Page 7 of 13
+                                                                                                               Screen Inventory & Flows · Revenue Management Module
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+RV-01 Revenue Dashboard
+
+Button / option     What happens                                      Goes to
+Click a date        Opens RV-02 On the Books for that date            RV-02 Business on the Books
+Recommendations     Opens RV-11 Pricing Recommendations               RV-11 Pricing
+                                                                      Recommendations
+Parity              Opens RV-09 Rate Parity                           RV-09 Rate Parity
+Rate grid           Opens RV-06 Rate Grid                             RV-06 Rate Grid
+
+RV-02 Business on the Books
+
+Button / option     What happens                                      Goes to
+Drill down          Opens the reservation list behind a cell (RS-06)  RS-06
+Change rate         Opens RV-06 Rate Grid for the date                RV-06 Rate Grid
+Change restriction  Opens RV-07 Restrictions for the date             RV-07 Restrictions &
+                                                                      Overbooking
+Export              Excel / PDF                                       stays on screen
+
+RV-03 Pickup & Pace                                                   Goes to
+                                                                      stays on screen
+Button / option     What happens
+
+Export              Excel / PDF
+
+                                             Page 8 of 13
+                                                     Screen Inventory & Flows · Revenue Management Module
+
+RV-04 Forecast
+
+Button / option   What happens                                               Goes to
+Recalculate       Runs RV-X02 Forecast engine                                RV-X02 Forecast engine
+Save forecast     Stores a forecast version (used for staffing in HK-18 and  HK-18
+                  F&B)
+Export            Excel / PDF                                                stays on screen
+
+RV-05 Demand Calendar
+
+ Button / option  What happens                                               Goes to
+ Add event        Opens RVS-03 Events in setup (or quick add here)           RVS-03
+
+RV-06 Rate Grid
+
+Button / option   What happens                                               Goes to
+Edit cell                                                                    stays on screen
+Bulk change       Changes BAR; derived plans update; change waits for        RV-P01 Bulk Rate Change
+Publish           Publish                                                    RSS-08
+
+Change log        Opens RV-P01 Bulk Rate Change                              RV-P02 Rate Change Log
+
+                  Writes rates to the rate calendar (RSS-08) and sends to    Goes to
+                  the channel manager; change log written; approvals for     stays on screen
+                  changes beyond limit
+
+                  Opens RV-P02 Rate Change Log
+
+RV-P01 Bulk Rate Change
+
+Button / option   What happens
+
+Apply             Applies to the grid (unpublished)
+
+RV-P02 Rate Change Log
+
+                                Page 9 of 13
+Button / option    What happens                  Screen Inventory & Flows · Revenue Management Module
+Export             Excel
+                                                                                Goes to
+                                                                                stays on screen
+
+RV-07 Restrictions & Overbooking
+
+Button / option    What happens                                                Goes to
+Publish                                                                        RSS-10, RSS-11
+Copy pattern       Writes to RSS-10 / RSS-11 and the channel manager           stays on screen
+
+                   Applies a restriction pattern (e.g. MLOS 2 on Saturdays in
+                   season)
+
+RV-08 Competitor Rates
+
+Button / option    What happens                                                Goes to
+Import / refresh   Imports the rate shopper file or API (RV-X04)               RV-X04 Rate shopper import
+Export             Excel                                                       stays on screen
+
+RV-09 Rate Parity
+
+Button / option    What happens                                                Goes to
+Investigate                                                                    stays on screen
+                   Opens the channel mapping / rate in the channel             stays on screen
+Mark resolved      manager (connection point)
+                                                                               Goes to
+                   Records action taken                                        stays on screen
+
+RV-10 Group Evaluation
+
+Button / option    What happens
+
+Save evaluation    Saves; result shown on the group / event
+
+                                  Page 10 of 13
+                                                             Screen Inventory & Flows · Revenue Management Module
+
+RV-11 Pricing Recommendations
+
+Button / option    What happens                              Goes to
+Accept             Applies to the rate grid (needs Publish)  stays on screen
+Reject             With reason (learning for rule tuning)    stays on screen
+Accept all within  Bulk accept                               stays on screen
+limit
+                                                             Goes to
+RV-12 Revenue Reports                                        stays on screen
+                                                             AN-P02
+Button / option    What happens
+Run                Shows the report
+Schedule           Opens AN-P02 Report Schedule
+
+                               Page 11 of 13
+                                                          Screen Inventory & Flows · Revenue Management Module
+
+SECTION 6
+
+Full lists
+
+Main screens (12)
+
+Code    Screen            Purpose                                 Opened from          Leads to
+                                                                  Menu: Dashboard      RV-02, RV-11,
+RV-01   Revenue           Key figures and alerts for today, this                       RV-09, RV-06
+        Dashboard         month and the next 90 days.             Menu: On the         RS-06, RV-06,
+                                                                  Books; RV-01         RV-07
+RV-02   Business on the   Rooms and revenue on the books for      Menu: Pickup &       --
+        Books             future dates by any dimension.          Pace                 RV-X02, HK-18
+                                                                  Menu: Forecast
+RV-03   Pickup & Pace     How fast bookings come in compared                           RVS-03
+                          with last year and budget.              Menu: Demand         RV-P01, RSS-08,
+RV-04   Forecast                                                  Calendar             RV-P02
+                          Forecast of rooms, ADR and revenue      Menu: Rate Grid;     RSS-10, RSS-11
+RV-05   Demand Calendar   by date and segment for the next 90 /   RV-01, RV-02
+RV-06   Rate Grid         365 days.                                                    RV-X04
+                                                                  Menu: Restrictions;  --
+RV-07   Restrictions &    Events, holidays and demand notes       RV-02                --
+        Overbooking       that affect pricing.
+RV-08                                                             Menu: Competitors    --
+RV-09   Competitor Rates  BAR by date and room type with
+RV-10                     derived rate plans; change rates for    Menu: Parity; RV-01  AN-P02
+        Rate Parity       one date or many.
+                                                                  Menu: Group
+        Group Evaluation  Minimum / maximum stay, closed to       Evaluation
+                          arrival / departure, stop-sell by
+RV-11   Pricing           channel, and overbooking levels.        Menu:
+RV-12   Recommendations                                           Recommendations;
+                          Comp-set rates from the rate shopper    RV-01
+        Revenue Reports   by date, with our rate position.        Menu: Reports
+
+                          Our rate on each channel against the
+                          brand site / booking engine.
+
+                          Decide whether a group or event room
+                          block is worth accepting
+                          (displacement).
+
+                          Rate and restriction suggestions from
+                          pricing rules for the Revenue Manager
+                          to accept or reject.
+
+                          Revenue reports.
+
+Pop-up windows (2)
+
+Code    Pop-up                Opened from              Purpose
+                              RV-06                    Change rates for many dates and room types.
+RV-P01  Bulk Rate Change      RV-06                    History of rate changes.
+
+RV-P02  Rate Change Log
+
+Off-screen processes (6)
+
+Code    Process               Runs when                What it does
+                                                       Stores OTB by stay date and dimension each night
+RV-X01  OTB snapshot          Night audit              (for pickup and pace history)
+                                                       Pickup-method forecast with day-of-week and event
+RV-X02  Forecast engine       Night audit / on         adjustments
+RV-X03  Pricing rules engine  demand                   Evaluates RVS rules and creates recommendations
+RV-X04  Rate shopper import
+RV-X05  Parity checker        Night audit and every 4  Imports comp-set rates by API or file
+                              hours
+                                                       Compares channel rates with public rate
+                              Schedule (e.g. twice
+                              daily)
+
+                              After rate shop /
+                              channel update
+
+                                           Page 12 of 13
+                                                             Screen Inventory & Flows · Revenue Management Module
+
+Code    Process                 Runs when               What it does
+RV-X06  Rate publisher          Publish
+                                                        Writes rate calendar and restrictions; sends to the
+                                                        channel manager; logs sync status
+
+Outputs and reports (10)
+
+Code    Name                    Content                                    Format / filters
+RV-O01  Daily revenue briefing  KPIs, pickup, alerts                       Email at 08:00
+                                                                           Date
+RV-R01  Daily KPI report        Occupancy, ADR, RevPAR, TRevPAR vs budget
+                                and LY                                     Period
+
+RV-R02  Segment and channel     Rooms, ADR, revenue by segment / channel   Period
+        mix                                                                Future months
+                                                                           Period
+RV-R03  Pickup report           Bookings made per day by stay month
+                                                                           Period
+RV-R04  Pace report             OTB vs STLY and budget                     Period
+                                                                           Period
+RV-R05  Forecast vs actual      --                                         Period
+
+        accuracy
+
+RV-R06  Rate change history     --
+
+RV-R07  Competitor position     Rank and gap
+
+RV-R08  Denials and regrets     Lost demand
+
+RV-R09  Top accounts            Companies and agents
+        production
+
+                                              Page 13 of 13
+

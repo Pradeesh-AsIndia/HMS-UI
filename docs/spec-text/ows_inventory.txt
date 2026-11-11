@@ -1,0 +1,240 @@
+HOTEL PMS · FOR DEVELOPMENT TEAM
+
+Screen Inventory
+& Flows
+
+Owner App & Multi-property Setup
+
+Screen flow · Action flow · Workflows · Data flow
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Version:       1.0 · 28 October 2026
+Module code:   OWS
+Module group:  Management
+Application:   Hotel PMS web application
+                                                   Screen Inventory & Flows · Owner App & Multi-property Setup
+
+Purpose
+
+This document lists every screen, sub-screen, pop-up window, background (off-screen) process and
+output of the Owner App & Multi-property Setup, with the screen flow, action flow, workflows and data
+flow between them. It is built from the Owner App & Multi-property Setup Functional Specification and
+the GM approval document, and uses the same codes.
+
+Count at a glance            Main     Sub-scre     Pop-up   Off-screen                   Outputs &  Total
+                             screens  ens          windows  processes                    reports    6
+ Module
+                             5        0            0        1                            0
+ Owner App & Multi-property
+ Setup (OWS)
+
+How to read this document
+
+Type             What it means                                                             Code example
+                                                                                           OWS-01
+Main screen      A full page opened from the menu or another screen. Has its own address
+                 in the web app.                                                           OWS-01-1
+
+Sub-screen       A tab, step, section or panel inside a main screen. Does not open on its  OWS-P01
+                 own.
+                                                                                           OWS-X01
+Pop-up window    A small window over the current screen for one task (enter, confirm,
+                 choose, warn). Closes back to the screen.                                 OWS-O01 /
+                                                                                           OWS-R01
+Off-screen       Work the system does by itself with no screen: calculations, automatic
+process          jobs, alerts, connections to other systems.
+
+Output / report  Documents, messages and reports the system produces (print, PDF,
+                 Excel, WhatsApp, email).
+
+Code prefix      Module
+OWS              Owner App & Multi-property Setup
+
+Contents
+
+· 1. Data flow between this module and the others
+· 2. End-to-end workflow, screen by screen
+· 3. Screen flow, status flows and workflows (diagrams)
+· 4. Data flow by screen (reads, writes, sends to)
+· 5. Action flow: every button on every screen and where it goes
+· 6. Full lists: main screens, sub-screens, pop-ups, off-screen processes, outputs and reports
+
+                                      Page 2 of 8
+                                                                                                        Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 1
+
+Data flow between the modules
+
+What the Owner App & Multi-property Setup reads from other modules, what it writes, and who uses
+it.
+
+From  To                Data passed                                           When
+                        Properties, users                                     On change
+Super Admin  Owner                                                            On save
+App & Multi-property    Access, limits, alerts, sharing
+Setup                                                    Who uses it
+                                                         OW
+Owner App &
+Multi-property Setup 
+Owner App &
+Multi-property /
+Dashboards & Approvals
+
+Events and the data they write
+
+Event           Data written
+
+Access changed  User access
+
+                                Page 3 of 8
+                               Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 2
+
+End-to-end workflow
+
+The normal day of work in this module, screen by screen.
+
+Step  Screen       Who         What happens               Data written  Next
+1     OWS-01 / 02  Admin       Groups, users              Access        OWS-03
+2     OWS-03 - 05  Group Head  Limits, content, sharing   Settings      OW go-live
+
+                               Page 4 of 8
+                                                                                                        Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 3
+
+Owner App & Multi-property Setup - screen flow
+
+5 main screens · 0 sub-screens · 0 pop-up windows · 1 off-screen processes · 0 outputs and reports
+
+   Screen flow. Sidebar menu on the left; arrows show which screen opens which. Pop-ups are shown per screen in section 5.
+
+Owner user
+
+Status     Meaning                       Set by                   Can move to
+Active     Can use the app               Admin                    Suspended
+Suspended  Blocked                       Admin                    Active
+
+Workflows                 Screen path
+                          OWS-01  OWS-02  OWS-03  OWS-04  OWS-05
+ Workflow
+ Setting up owner access
+
+                            Page 5 of 8
+                                   Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 4
+
+Data flow by screen
+
+What each screen reads, what it writes and where the data goes next.
+
+Screen              Reads          Writes                             Sends to
+                    --                                                --
+OWS-01 Property     Shows: Device  Saves: Group; Properties;          --
+Groups              --             Parent group                       --
+
+OWS-02 Owner &                     Saves: User; Role;                 --
+Group Users                        Properties / groups                --
+
+OWS-03 Owner                       Saves: Approval types to
+Approvals & Alerts                 owner; Owner alerts; Daily
+                                   summary time
+OWS-04 App Content --
+& Branding                         Saves: KPI tiles; Pack
+                                   visibility; Branding
+OWS-05 Sharing &    --
+                                   Saves: Share guest profiles;
+Consolidation                      Share company accounts /
+                                   contracts; Share blacklist;
+                                   Consolidation currency;
+                                   Include properties
+
+                                   Page 6 of 8
+                                 Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 5
+
+Action flow by screen
+
+Every button, link and option on every screen, what it does and the screen, pop-up or process it leads
+to.
+
+OWS-01 Property Groups
+
+Button / option  What happens                 Goes to
+                                              stays on screen
+Add              Adds a row                   stays on screen
+
+Save             Saves
+
+OWS-02 Owner & Group Users
+
+Button / option  What happens                 Goes to
+                                              stays on screen
+Add              Adds a row                   stays on screen
+
+Save             Saves
+
+OWS-03 Owner Approvals & Alerts
+
+Button / option  What happens                 Goes to
+                                              stays on screen
+Add              Adds a row                   stays on screen
+
+Save             Saves
+
+OWS-04 App Content & Branding
+
+Button / option  What happens                 Goes to
+                                              stays on screen
+Add              Adds a row                   stays on screen
+
+Save             Saves
+
+OWS-05 Sharing & Consolidation
+
+Button / option  What happens                 Goes to
+                                              stays on screen
+Add              Adds a row                   stays on screen
+
+Save             Saves
+
+                                 Page 7 of 8
+                                                            Screen Inventory & Flows · Owner App & Multi-property Setup
+
+SECTION 6
+
+Full lists
+
+Main screens (5)
+
+Code    Screen              Purpose                         Opened from         Leads to
+OWS-01  Property Groups     Groups of properties.           Menu: Groups        --
+                            Owner access.                   Menu: Owner Users   --
+OWS-02  Owner & Group
+        Users               Owner-level limits and alerts.
+
+OWS-03  Owner Approvals     What the owner app shows.       Menu: Approvals & --
+        & Alerts                                            Alerts
+                            Cross-property data rules.
+OWS-04  App Content &                                       Menu: App Content --
+        Branding
+
+OWS-05  Sharing &                                           Menu: Sharing &     --
+        Consolidation
+                                                            Consolidation
+
+Off-screen processes (1)
+
+Code    Process             Runs when                       What it does
+                                                            Old and new values
+OWS-X01 Setup audit logger  Every change
+
+                                          Page 8 of 8
+

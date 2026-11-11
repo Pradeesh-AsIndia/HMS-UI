@@ -1,0 +1,9 @@
+# RVS – Revenue Management Setup workflows – python tools/flow-check.py docs/checks/rvs-flows.txt
+F1a Setting up – path: /revenue-management-setup/rvs-01-segments-and-channel-groups/ -> /revenue-management-setup/rvs-02-competitor-set-and-rate-shopper/ -> /revenue-management-setup/rvs-03-events-calendar/ -> /revenue-management-setup/rvs-04-bar-floors-and-ceilings/ -> /revenue-management-setup/rvs-05-pricing-rules/ -> /revenue-management-setup/rvs-06-forecast-and-overbooking/ -> /revenue-management-setup/rvs-07-kpis-and-alerts/
+F1b Groupings: /revenue-management-setup/rvs-01-segments-and-channel-groups/ -> /revenue-management-setup/rvs-01-segments-and-channel-groups/#added -> /revenue-management-setup/rvs-01-segments-and-channel-groups/#saved
+F1c Comp set: /revenue-management-setup/rvs-02-competitor-set-and-rate-shopper/ -> /revenue-management-setup/rvs-02-competitor-set-and-rate-shopper/#added -> /revenue-management-setup/rvs-02-competitor-set-and-rate-shopper/#saved
+F1d Events: /revenue-management-setup/rvs-03-events-calendar/ -> /revenue-management-setup/rvs-03-events-calendar/#added
+F2a Limits approval: /revenue-management-setup/rvs-04-bar-floors-and-ceilings/ -> #ap-ok-dlxs-peak -> #ap-no-prms-peak -> /revenue-management-setup/rvs-04-bar-floors-and-ceilings/#added
+F2b Rules: /revenue-management-setup/rvs-05-pricing-rules/ -> /revenue-management-setup/rvs-05-pricing-rules/#added -> /revenue-management-setup/rvs-05-pricing-rules/#saved
+F3 Forecast and overbooking: /revenue-management-setup/rvs-06-forecast-and-overbooking/ -> /setup/rss-11-inventory-and-overbooking/
+F4 Setup link from RSS: /setup/rss-15-sources-segments-and-channels/ -> /revenue-management-setup/rvs-01-segments-and-channel-groups/

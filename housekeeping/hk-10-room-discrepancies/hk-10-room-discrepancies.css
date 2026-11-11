@@ -22,10 +22,10 @@
   padding: 20px 24px;
   border-radius: 18px;
   background:
-    radial-gradient(60% 140% at 100% 0%, rgb(200 169 106 / 0.2), transparent 60%),
+    radial-gradient(60% 140% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.2), transparent 60%),
     radial-gradient(50% 120% at 0% 100%, rgb(43 108 176 / 0.45), transparent 70%),
-    #0e1a2b;
-  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.9), 0 22px 44px -32px rgb(14 26 43 / 0.75);
+    var(--deep, #0e1a2b);
+  box-shadow: 0 0 0 1px rgb(var(--deep-rgb, 14 26 43) / 0.9), 0 22px 44px -32px rgb(var(--deep-rgb, 14 26 43) / 0.75);
   color: #fff;
 }
 
@@ -49,7 +49,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11.5px;
   font-weight: 650;
 }
@@ -71,11 +71,11 @@
   height: 36px;
   border-radius: 50%;
   background: var(--br-400);
-  color: #0e1a2b;
+  color: var(--deep, #0e1a2b);
 }
 
 .iq-kick {
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -317,9 +317,27 @@
   }
 }
 .dw:has(#dv-open:checked) .dr.is-resolved, .dw:has(#dv-resolved:checked) .dr.is-open { display: none; }
-.dw:has(#dv-open:checked) .hv__v[for="dv-open"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-resolved:checked) .hv__v[for="dv-resolved"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.dw:has(#dv-all:checked) .hv__v[for="dv-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.dw:has(#dv-open:checked) .hv__v[for="dv-open"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-resolved:checked) .hv__v[for="dv-resolved"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.dw:has(#dv-all:checked) .hv__v[for="dv-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 body:has(#resolved-313:target) #DS-20261022-01 > td { background: var(--ok-bg); }
 body:has(#resolved-313:target) #DS-20261022-01 .dr-now { display: flex; }
 body:has(#resolved-313:target) .tt-room::after { content: "313"; }

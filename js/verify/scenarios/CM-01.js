@@ -17,7 +17,7 @@ export default async function scenario(ctx) {
   ctx.click("#submit");
   await ctx.waitFor(() => visible($("#email-err")));
   ctx.check("empty form: asks for the email", $("#email-err")?.textContent === "Enter your email.", $("#email-err")?.textContent ?? "");
-  ctx.fill("#email", "anita.menon@avivkochi.example");
+  ctx.fill("#email", "anita.mohan@zenokochi.example");
   ctx.click("#submit");
   await ctx.waitFor(() => visible($("#password-err")));
   ctx.check("email filled, no password: asks for the password", $("#password-err")?.textContent === "Enter your password.");
@@ -30,7 +30,7 @@ export default async function scenario(ctx) {
   ctx.check("the error is announced (role=alert)", $("#login-error")?.getAttribute("role") === "alert");
 
   // 3 – correct password → CM-P01
-  ctx.fill("#password", "Aviv@2026");
+  ctx.fill("#password", "Zeno@2026");
   ctx.click("#submit");
   const dlg = /** @type {HTMLDialogElement | null} */ (ctx.doc.querySelector('dialog[data-code="CM-P01"]'));
   const opened = await ctx.waitFor(() => !!dlg?.open, 4000);
@@ -46,8 +46,8 @@ export default async function scenario(ctx) {
   ctx.fill("#otp-code", "123456");
   ctx.click("#otp-submit");
   const signedIn = await ctx.waitFor(() => currentUser() !== null, 4000);
-  ctx.check("right code signs in: session holds name, role and permissions", signedIn && currentUser()?.name === "Anita Menon" && currentUser()?.role === "Reservation Manager" && (currentUser()?.permissions?.length ?? 0) > 0, JSON.stringify(currentUser()));
-  ctx.check("the session does not contain a password", !JSON.stringify(currentUser()).toLowerCase().includes("aviv@2026"));
+  ctx.check("right code signs in: session holds name, role and permissions", signedIn && currentUser()?.name === "Anita Mohan" && currentUser()?.role === "Reservation Manager" && (currentUser()?.permissions?.length ?? 0) > 0, JSON.stringify(currentUser()));
+  ctx.check("the session does not contain a password", !JSON.stringify(currentUser()).toLowerCase().includes("zeno@2026"));
 
   // 5 – data flow: audit entry and last login
   await ctx.wait(300);

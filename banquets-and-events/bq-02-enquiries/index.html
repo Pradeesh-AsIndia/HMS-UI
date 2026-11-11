@@ -3,22 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Enquiries · Aviv PMS</title>
+    <title>Enquiries · Zeno PMS</title>
     <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/aviv/aviv.css">
-    <link rel="stylesheet" href="/css/aviv/fd.css">
-    <link rel="stylesheet" href="/css/aviv/fds.css">
-    <link rel="stylesheet" href="/css/aviv/housekeeping.css">
-    <link rel="stylesheet" href="/css/aviv/choices.css">
-    <link rel="stylesheet" href="/css/aviv/laundry.css">
-    <link rel="stylesheet" href="/css/aviv/linen.css">
-    <link rel="stylesheet" href="/css/aviv/lostfound.css">
-    <link rel="stylesheet" href="/css/aviv/engineering.css">
-    <link rel="stylesheet" href="/css/aviv/restaurant.css">
-    <link rel="stylesheet" href="/css/aviv/banquets.css">
+    <script src="/js/theme/theme-boot.js"></script>
+    <link rel="stylesheet" href="/css/zeno/zeno.css">
+    <link rel="stylesheet" href="/css/zeno/fd.css">
+    <link rel="stylesheet" href="/css/zeno/fds.css">
+    <link rel="stylesheet" href="/css/zeno/housekeeping.css">
+    <link rel="stylesheet" href="/css/zeno/choices.css">
+    <link rel="stylesheet" href="/css/zeno/laundry.css">
+    <link rel="stylesheet" href="/css/zeno/linen.css">
+    <link rel="stylesheet" href="/css/zeno/lostfound.css">
+    <link rel="stylesheet" href="/css/zeno/engineering.css">
+    <link rel="stylesheet" href="/css/zeno/restaurant.css">
+    <link rel="stylesheet" href="/css/zeno/banquets.css">
     <link rel="stylesheet" href="bq-02-enquiries.css">
-    <link rel="stylesheet" href="/css/aviv/responsive.css">
-    <link rel="stylesheet" href="/css/aviv/print.css" media="print">
+    <link rel="stylesheet" href="/css/zeno/refresh.css">
+    <link rel="stylesheet" href="/css/zeno/responsive.css">
+    <link rel="stylesheet" href="/css/zeno/theme.css">
+    <script src="/js/theme/theme-studio.js" defer></script>
+    <link rel="stylesheet" href="/css/zeno/print.css" media="print">
   </head>
   <body data-screen="BQ-02" data-code="BQ-02" data-static="1">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -27,11 +31,11 @@
       <!-- Sidebar: module navigation (the current screen carries .is-active) -->
       <aside class="sidebar" aria-label="Sidebar">
         <div class="sidebar__brand">
-          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Aviv PMS home">
+          <a class="sidebar__logo" href="/common/cm-06-home-launcher/" aria-label="Zeno PMS home">
             <span class="sidebar__mark">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#leaf"/></svg>
             </span>
-            <span class="sidebar__name">Aviv PMS</span>
+            <span class="sidebar__name">Zeno PMS</span>
           </a>
           <label class="sidebar__close" for="nav-toggle" title="Close the menu" aria-hidden="true"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></label>
         </div>
@@ -48,6 +52,10 @@
             <summary class="nav__item nav__group">Setup<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
             <div class="nav__list">
+<a class="nav__item" href="/common/cm-07-home-launcher-setup/" data-nav="CM-07" title="Home Launcher Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#image"/></svg>
+                <span class="nav__label">Home Launcher Setup</span>
+              </a>
               <a class="nav__item" href="/setup/rss-01-setup-home-checklist/" data-nav="RSS-01" title="Setup Home (checklist)">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
                 <span class="nav__label">Reservation Setup</span>
@@ -91,6 +99,54 @@
               <a class="nav__item" href="/banquets-and-events-setup/bqs-01-venues-and-set-ups/" data-nav="BQS-01" title="Banquets & Events Setup – Venues">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
                 <span class="nav__label">Banquets Setup</span>
+              </a>
+              <a class="nav__item" href="/purchase-setup/prs-01-vendor-master/" data-nav="PRS-01" title="Purchase Setup – Vendors">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+                <span class="nav__label">Purchase Setup</span>
+              </a>
+              <a class="nav__item" href="/stores-setup/sts-01-item-master/" data-nav="STS-01" title="Stores Setup – Items">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#warehouse"/></svg>
+                <span class="nav__label">Stores Setup</span>
+              </a>
+              <a class="nav__item" href="/cost-control-setup/ccs-01-targets-and-tolerances/" data-nav="CCS-01" title="Cost Control Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+                <span class="nav__label">Cost Control Setup</span>
+              </a>
+              <a class="nav__item" href="/finance-setup/fns-01-bank-accounts/" data-nav="FNS-01" title="Finance Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+                <span class="nav__label">Finance Setup</span>
+              </a>
+              <a class="nav__item" href="/general-ledger-setup/acs-01-chart-of-accounts/" data-nav="ACS-01" title="General Ledger Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+                <span class="nav__label">General Ledger Setup</span>
+              </a>
+              <a class="nav__item" href="/tax-setup/txs-01-gst-registrations/" data-nav="TXS-01" title="Tax Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+                <span class="nav__label">Tax Setup</span>
+              </a>
+              <a class="nav__item" href="/hr-and-payroll-setup/hrs-01-establishment/" data-nav="HRS-01" title="HR &amp; Payroll Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+                <span class="nav__label">HR &amp; Payroll Setup</span>
+              </a>
+              <a class="nav__item" href="/revenue-management-setup/rvs-01-segments-and-channel-groups/" data-nav="RVS-01" title="Revenue Management Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+                <span class="nav__label">Revenue Setup</span>
+              </a>
+              <a class="nav__item" href="/dashboards-and-approvals-setup/das-01-approval-types-and-escalation/" data-nav="DAS-01" title="Dashboards & Approvals Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+                <span class="nav__label">Approvals Setup</span>
+              </a>
+              <a class="nav__item" href="/analytics-and-reports-setup/ans-01-report-registry/" data-nav="ANS-01" title="Analytics & Reports Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+                <span class="nav__label">Reports Setup</span>
+              </a>
+              <a class="nav__item" href="/mis-and-budgeting-setup/mss-01-statement-lines-and-mapping/" data-nav="MSS-01" title="MIS & Budgeting Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+                <span class="nav__label">MIS Setup</span>
+              </a>
+              <a class="nav__item" href="/owner-app-and-multi-property-setup/ows-01-property-groups/" data-nav="OWS-01" title="Owner App & Multi-property Setup">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+                <span class="nav__label">Owner App Setup</span>
               </a>
             </div>
           </details>
@@ -145,6 +201,10 @@
             <a class="nav__item" href="/housekeeping/hk-19-log-book-and-handover/" data-nav="HK-19" title="Log Book">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
               <span class="nav__label">Log Book</span>
+            </a>
+            <a class="nav__item" href="/housekeeping/hk-24-shift-handover/" data-nav="HK-24" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
             </a>
             <a class="nav__item" href="/housekeeping/hk-21-housekeeping-reports/" data-nav="HK-21" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
@@ -372,6 +432,10 @@
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
               <span class="nav__label">Shift Log</span>
             </a>
+            <a class="nav__item" href="/engineering-and-maintenance/mt-15-shift-handover/" data-nav="MT-15" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
+            </a>
             <a class="nav__item" href="/engineering-and-maintenance/mt-13-engineering-reports/" data-nav="MT-13" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
               <span class="nav__label">Reports</span>
@@ -417,6 +481,10 @@
             <a class="nav__item" href="/restaurant-pos/rt-10-day-close/" data-nav="RT-10" title="Day Close">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
               <span class="nav__label">Day Close</span>
+            </a>
+            <a class="nav__item" href="/restaurant-pos/rt-12-shift-handover/" data-nav="RT-12" title="Shift Handover">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+              <span class="nav__label">Shift Handover</span>
             </a>
             <a class="nav__item" href="/restaurant-pos/rt-11-outlet-reports/" data-nav="RT-11" title="Reports">
               <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
@@ -496,6 +564,686 @@
             </a>
             </div>
           </details>
+          <details class="nav__sub" data-group="purchase">
+            <summary class="nav__item nav__group">Purchase<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/purchase/pr-01-purchase-dashboard/" data-nav="PR-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-02-purchase-requisitions/" data-nav="PR-02" title="Requisitions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Requisitions</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-04-my-approvals/" data-nav="PR-04" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-check"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-05-quotations-and-comparison/" data-nav="PR-05" title="Quotations">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#columns"/></svg>
+              <span class="nav__label">Quotations</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-06-purchase-orders/" data-nav="PR-06" title="Purchase Orders">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Purchase Orders</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-08-rate-contracts/" data-nav="PR-08" title="Rate Contracts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#tag"/></svg>
+              <span class="nav__label">Rate Contracts</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-09-service-billing/" data-nav="PR-09" title="Service Billing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Service Billing</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-10-pr-mr-po-status/" data-nav="PR-10" title="Status">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Status</span>
+            </a>
+            <a class="nav__item" href="/purchase/pr-11-purchase-analysis/" data-nav="PR-11" title="Analysis">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Analysis</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="stores">
+            <summary class="nav__item nav__group">Stores<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/stores-and-inventory/st-01-stores-dashboard/" data-nav="ST-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-02-material-requisitions/" data-nav="ST-02" title="Requisitions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span class="nav__label">Requisitions</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-03-goods-received-note/" data-nav="ST-03" title="Goods Received">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">Goods Received</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-04-issue/" data-nav="ST-04" title="Issues">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Issues</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-05-transfers-and-returns/" data-nav="ST-05" title="Transfers &amp; Returns">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Transfers &amp; Returns</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-06-stock-on-hand/" data-nav="ST-06" title="Stock">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Stock</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-07-physical-verification/" data-nav="ST-07" title="Verification">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Verification</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-08-stores-cash-book/" data-nav="ST-08" title="Cash Book">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Cash Book</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-09-document-detail-view/" data-nav="ST-09" title="Documents">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Documents</span>
+            </a>
+            <a class="nav__item" href="/stores-and-inventory/st-10-inventory-month-close/" data-nav="ST-10" title="Month Close">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Month Close</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="cost-control">
+            <summary class="nav__item nav__group">Cost Control<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/cost-control/cc-01-cost-control-dashboard/" data-nav="CC-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-02-recipe-cards/" data-nav="CC-02" title="Recipes">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Recipes</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-03-daily-fandb-cost/" data-nav="CC-03" title="Daily Cost">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Daily Cost</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-04-monthly-fandb-cost/" data-nav="CC-04" title="Monthly Cost">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Monthly Cost</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-05-consumption-variance/" data-nav="CC-05" title="Variance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Variance</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-06-beverage-control/" data-nav="CC-06" title="Beverage">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Beverage</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-07-wastage-staff-meals-and-transfers/" data-nav="CC-07" title="Wastage &amp; Meals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#utensils"/></svg>
+              <span class="nav__label">Wastage &amp; Meals</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-08-menu-engineering/" data-nav="CC-08" title="Menu Engineering">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#star"/></svg>
+              <span class="nav__label">Menu Engineering</span>
+            </a>
+            <a class="nav__item" href="/cost-control/cc-09-expense-analysis/" data-nav="CC-09" title="Expenses">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Expenses</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="finance">
+            <summary class="nav__item nav__group">Finance<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-01-finance-dashboard/" data-nav="FN-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-02-city-ledger/" data-nav="FN-02" title="City Ledger">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">City Ledger</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-04-receipt/" data-nav="FN-04" title="Receipts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">Receipts</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-05-bill-passing/" data-nav="FN-05" title="Bill Passing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Bill Passing</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-06-payments/" data-nav="FN-06" title="Payments">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">Payments</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-07-bank-reconciliation/" data-nav="FN-07" title="Banking">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Banking</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-08-petty-cash-and-cash-handovers/" data-nav="FN-08" title="Petty Cash">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Petty Cash</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-09-ageing/" data-nav="FN-09" title="Ageing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Ageing</span>
+            </a>
+            <a class="nav__item" href="/receivables-payables-and-banking/fn-10-finance-reports/" data-nav="FN-10" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="general-ledger">
+            <summary class="nav__item nav__group">General Ledger<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/general-ledger/ac-01-gl-dashboard/" data-nav="AC-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-02-automatic-postings/" data-nav="AC-02" title="Postings">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#refresh"/></svg>
+              <span class="nav__label">Postings</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-03-vouchers/" data-nav="AC-03" title="Vouchers">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Vouchers</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-05-ledger-adjustments/" data-nav="AC-05" title="Adjustments">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Adjustments</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-06-account-ledger-summary/" data-nav="AC-06" title="Ledgers">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
+              <span class="nav__label">Ledgers</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-07-trial-balance/" data-nav="AC-07" title="Trial Balance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#columns"/></svg>
+              <span class="nav__label">Trial Balance</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-08-day-book-cash-book-and-bank-book/" data-nav="AC-08" title="Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Books</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-09-fixed-asset-register/" data-nav="AC-09" title="Fixed Assets">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
+              <span class="nav__label">Fixed Assets</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-10-transaction-lock-and-month-close/" data-nav="AC-10" title="Period Lock">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Period Lock</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-11-financial-year-closing/" data-nav="AC-11" title="Year End">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Year End</span>
+            </a>
+            <a class="nav__item" href="/general-ledger/ac-12-export-to-external-package/" data-nav="AC-12" title="Export">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#upload"/></svg>
+              <span class="nav__label">Export</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="tax">
+            <summary class="nav__item nav__group">Tax & Compliance<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/tax-and-compliance/tx-01-tax-dashboard/" data-nav="TX-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-02-gst-outward-register/" data-nav="TX-02" title="GST Sales">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#receipt"/></svg>
+              <span class="nav__label">GST Sales</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-03-gst-inward-register/" data-nav="TX-03" title="GST Purchases">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#package"/></svg>
+              <span class="nav__label">GST Purchases</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-04-gstr-1-and-gstr-3b-data/" data-nav="TX-04" title="GSTR-1 / 3B">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">GSTR-1 / 3B</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-05-itc-reconciliation-gstr-2b/" data-nav="TX-05" title="ITC Reconciliation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">ITC Reconciliation</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-06-e-invoice-register/" data-nav="TX-06" title="E-invoices">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#qr-code"/></svg>
+              <span class="nav__label">E-invoices</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-07-tds-deducted-challans-and-returns/" data-nav="TX-07" title="TDS">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+              <span class="nav__label">TDS</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-08-tds-receivable-26as-ais/" data-nav="TX-08" title="TDS Receivable">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+              <span class="nav__label">TDS Receivable</span>
+            </a>
+            <a class="nav__item" href="/tax-and-compliance/tx-09-tax-reports/" data-nav="TX-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="hr">
+            <summary class="nav__item nav__group">HR & Payroll<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/hr-and-payroll/hr-01-hr-dashboard/" data-nav="HR-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-02-employees/" data-nav="HR-02" title="Employees">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Employees</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-04-joining-and-exit/" data-nav="HR-04" title="Joining & Exit">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-plus"/></svg>
+              <span class="nav__label">Joining & Exit</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-05-duty-roster/" data-nav="HR-05" title="Roster">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">Roster</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-06-attendance/" data-nav="HR-06" title="Attendance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Attendance</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-07-leave/" data-nav="HR-07" title="Leave">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Leave</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-08-advances-and-loans/" data-nav="HR-08" title="Advances">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Advances</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-09-payroll-run/" data-nav="HR-09" title="Payroll">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Payroll</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-10-statutory/" data-nav="HR-10" title="Statutory">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Statutory</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-11-employee-self-service/" data-nav="HR-11" title="Self-service">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smartphone"/></svg>
+              <span class="nav__label">Self-service</span>
+            </a>
+            <a class="nav__item" href="/hr-and-payroll/hr-12-hr-reports/" data-nav="HR-12" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="rv">
+            <summary class="nav__item nav__group">Revenue Management<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/revenue-management/rv-01-revenue-dashboard/" data-nav="RV-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-02-business-on-the-books/" data-nav="RV-02" title="On the Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">On the Books</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-03-pickup-and-pace/" data-nav="RV-03" title="Pickup & Pace">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Pickup & Pace</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-04-forecast/" data-nav="RV-04" title="Forecast">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Forecast</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-05-demand-calendar/" data-nav="RV-05" title="Demand Calendar">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar"/></svg>
+              <span class="nav__label">Demand Calendar</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-06-rate-grid/" data-nav="RV-06" title="Rate Grid">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#banknote"/></svg>
+              <span class="nav__label">Rate Grid</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-07-restrictions-and-overbooking/" data-nav="RV-07" title="Restrictions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Restrictions</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-08-competitor-rates/" data-nav="RV-08" title="Competitors">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Competitors</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-09-rate-parity/" data-nav="RV-09" title="Parity">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Parity</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-10-group-evaluation/" data-nav="RV-10" title="Group Evaluation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Group Evaluation</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-11-pricing-recommendations/" data-nav="RV-11" title="Recommendations">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sparkles"/></svg>
+              <span class="nav__label">Recommendations</span>
+            </a>
+            <a class="nav__item" href="/revenue-management/rv-12-revenue-reports/" data-nav="RV-12" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="da">
+            <summary class="nav__item nav__group">Dashboards & Approvals<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/dashboards-and-approvals/da-01-my-dashboard/" data-nav="DA-01" title="My Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">My Dashboard</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-02-gm-dashboard/" data-nav="DA-02" title="GM Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">GM Dashboard</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-03-approvals-inbox/" data-nav="DA-03" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-05-alerts/" data-nav="DA-05" title="Alerts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Alerts</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-06-kpi-scorecards/" data-nav="DA-06" title="Scorecards">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Scorecards</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-07-delegation/" data-nav="DA-07" title="Delegation">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Delegation</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-08-daily-management-briefing/" data-nav="DA-08" title="Briefing">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#mail"/></svg>
+              <span class="nav__label">Briefing</span>
+            </a>
+            <a class="nav__item" href="/dashboards-and-approvals/da-09-approval-reports/" data-nav="DA-09" title="Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="an">
+            <summary class="nav__item nav__group">Analytics & Reports<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/analytics-and-reports/an-01-report-library/" data-nav="AN-01" title="Library">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"/></svg>
+              <span class="nav__label">Library</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-02-report-viewer/" data-nav="AN-02" title="Viewer">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Viewer</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-03-flash-report/" data-nav="AN-03" title="Flash Report">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sparkles"/></svg>
+              <span class="nav__label">Flash Report</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-04-manager-s-report/" data-nav="AN-04" title="Manager's Report">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#briefcase"/></svg>
+              <span class="nav__label">Manager's Report</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-05-occupancy-and-revenue-statistics/" data-nav="AN-05" title="Statistics">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Statistics</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-06-guest-statistics/" data-nav="AN-06" title="Guests">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Guests</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-07-collections-and-outstanding/" data-nav="AN-07" title="Collections">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#coins"/></svg>
+              <span class="nav__label">Collections</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-08-audit-trail-reports/" data-nav="AN-08" title="Audit Trail">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Audit Trail</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-09-my-scheduled-reports/" data-nav="AN-09" title="Schedules">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clock"/></svg>
+              <span class="nav__label">Schedules</span>
+            </a>
+            <a class="nav__item" href="/analytics-and-reports/an-10-ad-hoc-analysis/" data-nav="AN-10" title="Analysis">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Analysis</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ms">
+            <summary class="nav__item nav__group">MIS & Budgeting<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/mis-and-budgeting/ms-01-mis-dashboard/" data-nav="MS-01" title="MIS Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layout-dashboard"/></svg>
+              <span class="nav__label">MIS Dashboard</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-02-budget-versions/" data-nav="MS-02" title="Budget">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Budget</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-04-reforecast/" data-nav="MS-04" title="Reforecast">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Reforecast</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-05-financial-statements/" data-nav="MS-05" title="Statements">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Statements</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-06-budget-vs-actual/" data-nav="MS-06" title="Variance">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Variance</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-07-kpi-ratios/" data-nav="MS-07" title="Ratios">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#percent"/></svg>
+              <span class="nav__label">Ratios</span>
+            </a>
+            <a class="nav__item" href="/mis-and-budgeting/ms-08-monthly-mis-pack/" data-nav="MS-08" title="MIS Pack">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>
+              <span class="nav__label">MIS Pack</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ow">
+            <summary class="nav__item nav__group">Owner App<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-01-owner-home/" data-nav="OW-01" title="Owner Home">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#home"/></svg>
+              <span class="nav__label">Owner Home</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-02-revenue-and-statistics/" data-nav="OW-02" title="Revenue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+              <span class="nav__label">Revenue</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-03-business-on-the-books/" data-nav="OW-03" title="On the Books">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>
+              <span class="nav__label">On the Books</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-04-money/" data-nav="OW-04" title="Money">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
+              <span class="nav__label">Money</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-05-owner-approvals/" data-nav="OW-05" title="Approvals">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>
+              <span class="nav__label">Approvals</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-06-owner-alerts/" data-nav="OW-06" title="Alerts">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Alerts</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-07-owner-pack-and-documents/" data-nav="OW-07" title="Owner Pack">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#folder"/></svg>
+              <span class="nav__label">Owner Pack</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-08-portfolio-view/" data-nav="OW-08" title="Portfolio">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Portfolio</span>
+            </a>
+            <a class="nav__item" href="/owner-app-and-multi-property/ow-09-group-reports/" data-nav="OW-09" title="Group Reports">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
+              <span class="nav__label">Group Reports</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="lg">
+            <summary class="nav__item nav__group">User & Access<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/user-and-access-management/lg-01-super-admin-home/" data-nav="LG-01" title="Super Admin Home">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield"/></svg>
+              <span class="nav__label">Super Admin Home</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-02-users/" data-nav="LG-02" title="Users">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#users"/></svg>
+              <span class="nav__label">Users</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-04-roles/" data-nav="LG-04" title="Roles">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#id-card"/></svg>
+              <span class="nav__label">Roles</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-06-limits-by-role/" data-nav="LG-06" title="Limits">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Limits</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-07-login-policy/" data-nav="LG-07" title="Login Policy">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#lock"/></svg>
+              <span class="nav__label">Login Policy</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-08-devices/" data-nav="LG-08" title="Devices">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#smartphone"/></svg>
+              <span class="nav__label">Devices</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-09-active-sessions/" data-nav="LG-09" title="Sessions">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#monitor"/></svg>
+              <span class="nav__label">Sessions</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-10-access-review/" data-nav="LG-10" title="Access Review">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Access Review</span>
+            </a>
+            <a class="nav__item" href="/user-and-access-management/lg-11-login-and-activity-history/" data-nav="LG-11" title="Activity">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Activity</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="ad">
+            <summary class="nav__item nav__group">Property Admin<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/property-administration/ad-01-properties/" data-nav="AD-01" title="Properties">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
+              <span class="nav__label">Properties</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-03-property-parameters/" data-nav="AD-03" title="Parameters">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#sliders"/></svg>
+              <span class="nav__label">Parameters</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-04-modules-and-licence/" data-nav="AD-04" title="Modules">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Modules</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-05-common-masters/" data-nav="AD-05" title="Common Masters">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Common Masters</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-06-number-series-registry/" data-nav="AD-06" title="Number Series">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#hash"/></svg>
+              <span class="nav__label">Number Series</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-07-template-library/" data-nav="AD-07" title="Templates">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>
+              <span class="nav__label">Templates</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-08-go-live-checklist/" data-nav="AD-08" title="Go-live">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-check"/></svg>
+              <span class="nav__label">Go-live</span>
+            </a>
+            <a class="nav__item" href="/property-administration/ad-09-data-import-centre/" data-nav="AD-09" title="Data Import">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#upload"/></svg>
+              <span class="nav__label">Data Import</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="in">
+            <summary class="nav__item nav__group">Integrations<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/integrations/in-01-integration-catalogue/" data-nav="IN-01" title="Catalogue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#layers"/></svg>
+              <span class="nav__label">Catalogue</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-02-connection-setup/" data-nav="IN-02" title="Connection">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#link"/></svg>
+              <span class="nav__label">Connection</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-03-code-mappings/" data-nav="IN-03" title="Mappings">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-left-right"/></svg>
+              <span class="nav__label">Mappings</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-04-integration-health/" data-nav="IN-04" title="Health">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#gauge"/></svg>
+              <span class="nav__label">Health</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-05-message-log/" data-nav="IN-05" title="Message Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
+              <span class="nav__label">Message Log</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-06-error-queue/" data-nav="IN-06" title="Error Queue">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>
+              <span class="nav__label">Error Queue</span>
+            </a>
+            <a class="nav__item" href="/integrations/in-07-api-keys-and-webhooks/" data-nav="IN-07" title="API & Webhooks">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>
+              <span class="nav__label">API & Webhooks</span>
+            </a>
+            </div>
+          </details>
+          <details class="nav__sub" data-group="sy">
+            <summary class="nav__item nav__group">System & Audit<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
+            </summary>
+            <div class="nav__list">
+            <a class="nav__item" href="/system-and-audit/sy-01-system-dashboard/" data-nav="SY-01" title="Dashboard">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#monitor"/></svg>
+              <span class="nav__label">Dashboard</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-02-audit-log-search/" data-nav="SY-02" title="Audit Log">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#history"/></svg>
+              <span class="nav__label">Audit Log</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-03-retention-schedules/" data-nav="SY-03" title="Retention">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
+              <span class="nav__label">Retention</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-04-privacy-centre/" data-nav="SY-04" title="Privacy">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#shield-check"/></svg>
+              <span class="nav__label">Privacy</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-05-backups/" data-nav="SY-05" title="Backups">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#download"/></svg>
+              <span class="nav__label">Backups</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-06-scheduled-jobs/" data-nav="SY-06" title="Jobs">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#timer"/></svg>
+              <span class="nav__label">Jobs</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-07-licence-and-releases/" data-nav="SY-07" title="Licence & Releases">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#key"/></svg>
+              <span class="nav__label">Licence & Releases</span>
+            </a>
+            <a class="nav__item" href="/system-and-audit/sy-08-announcements/" data-nav="SY-08" title="Announcements">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell-ring"/></svg>
+              <span class="nav__label">Announcements</span>
+            </a>
+            </div>
+          </details>
           <details class="nav__sub" data-group="front-desk">
             <summary class="nav__item nav__group">Front Desk<svg class="icon nav__chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
             </summary>
@@ -531,6 +1279,10 @@
               <a class="nav__item" href="/front-desk/fd-27-front-office-log-book/" data-nav="FD-27" title="Front Office Log Book">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#book-open"/></svg>
                 <span class="nav__label">Log Book</span>
+              </a>
+              <a class="nav__item" href="/front-desk/fd-39-shift-handover/" data-nav="FD-39" title="Shift Handover">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+                <span class="nav__label">Shift Handover</span>
               </a>
             </div>
           </details>
@@ -654,6 +1406,14 @@
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#list"/></svg>
                 <span class="nav__label">Reservations</span>
               </a>
+              <a class="nav__item" href="/reservation/rs-26-expected-arrivals/" data-nav="RS-26" title="Expected Arrivals">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#log-in"/></svg>
+                <span class="nav__label">Expected Arrivals</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-25-room-allocation/" data-nav="RS-25" title="Room Allocation">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#door-open"/></svg>
+                <span class="nav__label">Room Allocation</span>
+              </a>
               <a class="nav__item" href="/reservation/rs-04-availability-and-rate-search/" data-nav="RS-04" title="Availability &amp; Rate Search">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#search"/></svg>
                 <span class="nav__label">Availability</span>
@@ -694,6 +1454,14 @@
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building-2"/></svg>
                 <span class="nav__label">Corporate</span>
               </a>
+              <a class="nav__item" href="/reservation/rs-28-shift-handover/" data-nav="RS-28" title="Shift Handover">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#message-circle"/></svg>
+                <span class="nav__label">Shift Handover</span>
+              </a>
+              <a class="nav__item" href="/reservation/rs-27-pick-up-performance/" data-nav="RS-27" title="Pick-up Performance">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#trending-up"/></svg>
+                <span class="nav__label">Pick-up Performance</span>
+              </a>
               <a class="nav__item" href="/reservation/rs-21-reservation-reports/" data-nav="RS-21" title="Reservation Reports">
                 <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bar-chart"/></svg>
                 <span class="nav__label">Reports</span>
@@ -721,9 +1489,9 @@
         <!-- Top bar: property, business date, search, quick actions, notifications, user menu -->
         <header class="topbar">
           <label class="topbar__menu" for="nav-toggle" title="Menu" aria-hidden="true"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#menu"/></svg></label>
-          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Aviv Kochi. Switch property">
+          <button class="topbar__prop topbar__btn" type="button" popovertarget="pv-prop" aria-label="Property: The Zeno Kochi. Switch property">
             <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
-            <span>The Aviv Kochi</span>
+            <span>The Zeno Kochi</span>
             <svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg>
           </button>
           <div class="topbar__date" title="Business date – the hotel's working date">
@@ -740,12 +1508,6 @@
             <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>
             <span>New</span>
           </button>
-          <a class="topbar__shift" href="/front-desk/fd-18-cashier-shift/" title="Cashier shift open at Counter 1 – opens FD-18" aria-label="Cashier shift: open at Counter 1">
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#wallet"/></svg>
-            <span class="topbar__shift-dot" aria-hidden="true">
-            </span>
-            <span>Open · Counter 1</span>
-          </a>
           <button class="icon-link topbar__btn" type="button" popovertarget="pv-notif" aria-label="Notifications, 5 new">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#bell"/></svg>
             <span class="topbar__bell-badge badge" aria-hidden="true">5</span>
@@ -753,16 +1515,16 @@
           <a class="icon-link" href="/common/cm-04-help-support/" aria-label="Help and support">
             <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#help"/></svg>
           </a>
-          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Menon">
+          <button class="topbar__user topbar__btn" type="button" popovertarget="pv-user" aria-label="User menu: Anita Mohan">
             <span class="avatar" style="--av-h:150;width:32px;height:32px" aria-hidden="true">AM</span>
-            <span class="topbar__user-text"><span class="topbar__user-name">Anita Menon</span><span class="topbar__user-role">Reservation Manager</span></span>
+            <span class="topbar__user-text"><span class="topbar__user-name">Anita Mohan</span><span class="topbar__user-role">Reservation Manager</span></span>
           </button>
           <div class="pv pv--prop" id="pv-prop" popover data-code="CM-P09">
             <p class="pv__title">Property</p>
             <a class="pv__item is-current" href="/front-desk/fd-01-front-desk-home/">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#building"/></svg>
               <span>
-                <strong>The Aviv Kochi</strong>
+                <strong>The Zeno Kochi</strong>
                 <small>Bristow Road, Willingdon Island · 92 rooms</small>
               </span>
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>
@@ -797,6 +1559,10 @@
             <a class="pv__item" href="/lost-and-found/lf-02-found-items-register/#lf-p01">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#archive"/></svg>
               <span>Found Item</span>
+            </a>
+            <a class="pv__item" href="/purchase/pr-03-purchase-requisition/" data-leads-to="PR-03">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#clipboard-list"/></svg>
+              <span>Purchase Requisition</span>
             </a>
           </div>
           <div class="pv pv--notif" id="pv-notif" popover data-code="CM-P03">
@@ -834,7 +1600,7 @@
             </a>
           </div>
           <div class="pv pv--user" id="pv-user" popover>
-            <p class="pv__title">Anita Menon · Reservation Manager</p>
+            <p class="pv__title">Anita Mohan · Reservation Manager</p>
             <a class="pv__item" href="/common/cm-05-my-profile/">
               <svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user"/></svg>
               <span>My Profile</span>
@@ -884,23 +1650,23 @@
                   <input class="hfilter__tg" type="checkbox" id="bq02-f" aria-label="Show filters">
                   <form class="hfilter" method="get" action="/banquets-and-events/bq-02-enquiries/" role="search" aria-label="Filters">
                     <span class="hfilter__hic" title="Filters"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#filter"/></svg></span>
-                    <div class="hfilter__grid"><label class="hf-f"><span class="hf-f__l">Owner</span><select class="hf-f__c" name="owner"><option>All owners</option><option>Anjali Varma</option><option>Rohit Kumar</option><option>Sneha Thomas</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Event type</span><select class="hf-f__c" name="type"><option>All types</option><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Birthday</option><option>Conference</option><option>Seminar</option><option>Product launch</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Follow-up until</span><input class="hf-f__c" type="date" name="fu" value="2026-10-29" ></label></div>
-                    <div class="hfilter__acts"><button class="hfilter__clear" type="reset"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg><span>Clear</span></button><button class="hfilter__done" type="submit"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>Apply</button></div>
+                    <div class="hfilter__grid"><label class="hf-f"><span class="hf-f__l">Owner</span><select class="hf-f__c" name="owner"><option>All owners</option><option>Anjali Vijay</option><option>Rohit Kumar</option><option>Sneha Thomas</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Event type</span><select class="hf-f__c" name="type"><option>All types</option><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Birthday</option><option>Conference</option><option>Seminar</option><option>Product launch</option></select><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label><label class="hf-f"><span class="hf-f__l">Follow-up until</span><input class="hf-f__c" type="date" name="fu" value="2026-10-29" ></label><label class="hf-f"><span class="hf-f__l">From</span><input class="hf-f__c" type="date" name="from" value="2026-10-01"></label><label class="hf-f"><span class="hf-f__l">To</span><input class="hf-f__c" type="date" name="to" value="2026-10-22"></label><label class="hf-f"><span class="hf-f__l">Status</span><select class="hf-f__c" name="status"><option>All</option><option>New</option><option>Proposal sent</option><option>Follow-up</option><option>Converted</option><option>Lost</option></select><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></label></div>
+                    <div class="hfilter__acts"><button class="hfilter__clear" type="reset"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg><span>Clear</span></button><a class="hfilter__done" href="#flow-filter"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check"/></svg>Apply</a></div>
                   </form>
                 </div></div>
-              <div class="page-header__actions"><a class="btn btn--primary" href="#bq-p01" data-leads-to="BQ-P01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>New enquiry</a></div>
+              <div class="page-header__actions"><a class="btn" href="#bq-p02" data-flow="opener">Proposal</a><a class="btn btn--primary" href="#bq-p01" data-leads-to="BQ-P01"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#plus"/></svg>New enquiry</a></div>
             </div>
           </header>
           <div class="law eqw">
             <div class="hb-mks" aria-hidden="true"><i class="pm" id="v-all"></i><i class="pm" id="v-enq"></i><i class="pm" id="v-prop"></i><i class="pm" id="v-conv"></i><i class="pm" id="v-lost"></i><i class="pm" id="enq-saved"></i><i class="pm" id="lost-0"></i><i class="pm" id="ml-0"></i><i class="pm" id="lost-1"></i><i class="pm" id="ml-1"></i><i class="pm" id="lost-2"></i><i class="pm" id="ml-2"></i><i class="pm" id="lost-3"></i><i class="pm" id="ml-3"></i></div>
             <nav class="hv la-views" aria-label="Views"><a class="hv__v la-v--def" href="#v-all" data-v="v-all"><span>All</span><b class="num">10</b></a><a class="hv__v" href="#v-enq" data-v="v-enq"><span>Enquiry</span><b class="num">2</b></a><a class="hv__v" href="#v-prop" data-v="v-prop"><span>Proposal sent</span><b class="num">2</b></a><a class="hv__v" href="#v-conv" data-v="v-conv"><span>Converted</span><b class="num">4</b></a><a class="hv__v" href="#v-lost" data-v="v-lost"><span>Lost</span><b class="num">2</b></a></nav>
-            <div class="pgw"><div class="s-scroll"><table class="srt dt__table " data-code="BQ-02-list" style="--srt-cols:auto auto auto auto auto auto auto auto"><caption class="sr-only">Banquet enquiries</caption><thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="stbq020" id="stbq020-0a" aria-label="Sort by Enquiry, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stbq020" id="stbq020-0d" aria-label="Sort by Enquiry, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-0a">Enquiry</label><label class="srt-l srt-l--d" for="stbq020-0d" aria-hidden="true">Enquiry</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="stbq020" id="stbq020-1a" aria-label="Sort by Client, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stbq020" id="stbq020-1d" aria-label="Sort by Client, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-1a">Client</label><label class="srt-l srt-l--d" for="stbq020-1d" aria-hidden="true">Client</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="stbq020" id="stbq020-2a" aria-label="Sort by Event, lowest or A first"><input class="srt-i srt-d2" type="radio" name="stbq020" id="stbq020-2d" aria-label="Sort by Event, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-2a">Event</label><label class="srt-l srt-l--d" for="stbq020-2d" aria-hidden="true">Event</label></th><th scope="col" class="dt__th--right"><input class="srt-i srt-a3" type="radio" name="stbq020" id="stbq020-3a" aria-label="Sort by Pax / budget, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stbq020" id="stbq020-3d" aria-label="Sort by Pax / budget, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-3a">Pax / budget</label><label class="srt-l srt-l--d" for="stbq020-3d" aria-hidden="true">Pax / budget</label></th><th scope="col"><input class="srt-i srt-a4" type="radio" name="stbq020" id="stbq020-4a" aria-label="Sort by Owner, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stbq020" id="stbq020-4d" aria-label="Sort by Owner, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-4a">Owner</label><label class="srt-l srt-l--d" for="stbq020-4d" aria-hidden="true">Owner</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="stbq020" id="stbq020-5a" aria-label="Sort by Status, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stbq020" id="stbq020-5d" aria-label="Sort by Status, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-5a">Status</label><label class="srt-l srt-l--d" for="stbq020-5d" aria-hidden="true">Status</label></th><th scope="col"><input class="srt-i srt-a6" type="radio" name="stbq020" id="stbq020-6a" aria-label="Sort by Follow-up, lowest or A first"><input class="srt-i srt-d6" type="radio" name="stbq020" id="stbq020-6d" aria-label="Sort by Follow-up, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-6a">Follow-up</label><label class="srt-l srt-l--d" for="stbq020-6d" aria-hidden="true">Follow-up</label></th><th scope="col"><input class="srt-i srt-a7" type="radio" name="stbq020" id="stbq020-7a" aria-label="Sort by Actions, lowest or A first"><input class="srt-i srt-d7" type="radio" name="stbq020" id="stbq020-7d" aria-label="Sort by Actions, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-7a">Actions</label><label class="srt-l srt-l--d" for="stbq020-7d" aria-hidden="true">Actions</label></th></tr></thead><tbody><tr class="eq eq--enq la-new eq-added" style="--k0:11;--k1:10;--k2:11;--k3:5;--k4:2;--k5:2;--k6:3;--k7:3"><td class="dt__td nw"><strong>ENQ-2026-0222</strong><span class="fd-sub">22-10-2026 · Phone · just now</span></td><td class="dt__td"><strong>Mr Vivek Iyer</strong><span class="fd-sub">Periyar Hall · 25 rooms</span></td><td class="dt__td nw">Wedding<span class="fd-sub">17-01-2027</span></td><td class="dt__td dt__td--right num">350<span class="fd-sub">₹2,200.00 / head</span></td><td class="dt__td">Sneha Thomas</td><td class="dt__td"><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></td><td class="dt__td num">24-10-2026</td><td class="dt__td"></td></tr><tr class="eq eq--enq" id="eq-0" style="--k0:10;--k1:1;--k2:8;--k3:6;--k4:2;--k5:3;--k6:3;--k7:2"><td class="dt__td nw"><strong>ENQ-2026-0221</strong><span class="fd-sub">21-10-2026 · Website</span></td><td class="dt__td"><strong>Mrs Anjana Menon</strong><span class="fd-sub">Wants Poolside Lawn; 30 rooms</span></td><td class="dt__td nw">Reception<span class="fd-sub">14-02-2027</span></td><td class="dt__td dt__td--right num nw">400<span class="fd-sub">₹2,000.00 / head</span></td><td class="dt__td nw">Sneha Thomas</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">24-10-2026</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="#pp-0" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0221" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-0">Mark lost</a></span></td></tr><tr class="eq eq--prop" id="eq-1" style="--k0:9;--k1:8;--k2:10;--k3:9;--k4:1;--k5:5;--k6:2;--k7:2"><td class="dt__td nw"><strong>ENQ-2026-0220</strong><span class="fd-sub">20-10-2026 · Repeat client</span></td><td class="dt__td"><strong>Spice Route Hospitality Consultants (AC-009)</strong><span class="fd-sub">PRP-2026-0232 · Meenachil classroom</span></td><td class="dt__td nw">Seminar<span class="fd-sub">18-11-2026</span></td><td class="dt__td dt__td--right num nw">60<span class="fd-sub">₹1,500.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">23-10-2026</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="#pp-1" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0220" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-1">Mark lost</a></span></td></tr><tr class="eq eq--enq" id="eq-2" style="--k0:8;--k1:7;--k2:5;--k3:2;--k4:2;--k5:3;--k6:1;--k7:2"><td class="dt__td nw"><strong>ENQ-2026-0219</strong><span class="fd-sub">19-10-2026 · Phone</span></td><td class="dt__td"><strong>Ms Riya Joseph</strong><span class="fd-sub">Follow-up due today</span></td><td class="dt__td nw">Engagement<span class="fd-sub">06-12-2026</span></td><td class="dt__td dt__td--right num nw">150<span class="fd-sub">₹1,800.00 / head</span></td><td class="dt__td nw">Sneha Thomas</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">22-10-2026 <span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>today</span></td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="#pp-2" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0219" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-2">Mark lost</a></span></td></tr><tr class="eq eq--prop" id="eq-3" style="--k0:7;--k1:11;--k2:4;--k3:1;--k4:1;--k5:5;--k6:4;--k7:2"><td class="dt__td nw"><strong>ENQ-2026-0218</strong><span class="fd-sub">16-10-2026 · Phone</span></td><td class="dt__td"><strong>Willingdon Logistics LLP (AC-004)</strong><span class="fd-sub">PRP-2026-0230</span></td><td class="dt__td nw">Conference<span class="fd-sub">20-01-2027</span></td><td class="dt__td dt__td--right num nw">120<span class="fd-sub">₹1,700.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">26-10-2026</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="#pp-3" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0218" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-3">Mark lost</a></span></td></tr><tr class="eq eq--conv" id="eq-4" style="--k0:6;--k1:5;--k2:6;--k3:3;--k4:2;--k5:1;--k6:5;--k7:1"><td class="dt__td nw"><strong>ENQ-2026-0217</strong><span class="fd-sub">12-10-2026 · Referral</span></td><td class="dt__td"><strong>Mrs Lakshmi Nair</strong><span class="fd-sub">EVT-2026-0154 First option</span></td><td class="dt__td nw">Engagement<span class="fd-sub">12-11-2026</span></td><td class="dt__td dt__td--right num nw">220<span class="fd-sub">₹2,200.00 / head</span></td><td class="dt__td nw">Sneha Thomas</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0154.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--conv" id="eq-5" style="--k0:5;--k1:6;--k2:7;--k3:4;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw"><strong>ENQ-2026-0216</strong><span class="fd-sub">10-10-2026 · Repeat client</span></td><td class="dt__td"><strong>Malabar Spice Exports Pvt Ltd (AC-001)</strong><span class="fd-sub">EVT-2026-0156 Second option</span></td><td class="dt__td nw">Product launch<span class="fd-sub">12-11-2026</span></td><td class="dt__td dt__td--right num nw">250<span class="fd-sub">₹2,000.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0156.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--lost" id="eq-6" style="--k0:4;--k1:9;--k2:9;--k3:8;--k4:2;--k5:4;--k6:5;--k7:3"><td class="dt__td nw"><strong>ENQ-2026-0215</strong><span class="fd-sub">08-10-2026 · Website</span></td><td class="dt__td"><strong>TechPark Kochi Systems (AC-010)</strong><span class="fd-sub">Lost – price</span></td><td class="dt__td nw">Seminar<span class="fd-sub">05-11-2026</span></td><td class="dt__td dt__td--right num nw">90<span class="fd-sub">₹1,400.00 / head</span></td><td class="dt__td nw">Sneha Thomas</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"></span></td></tr><tr class="eq eq--lost" id="eq-7" style="--k0:3;--k1:4;--k2:2;--k3:7;--k4:1;--k5:4;--k6:5;--k7:3"><td class="dt__td nw"><strong>ENQ-2026-0214</strong><span class="fd-sub">07-10-2026 · Walk-in</span></td><td class="dt__td"><strong>Mr Hari Krishnan</strong><span class="fd-sub">Lost – date not available (Periyar Hall held)</span></td><td class="dt__td nw">Birthday<span class="fd-sub">30-10-2026</span></td><td class="dt__td dt__td--right num nw">40<span class="fd-sub">₹1,200.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"></span></td></tr><tr class="eq eq--conv" id="eq-8" style="--k0:2;--k1:3;--k2:1;--k3:10;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw"><strong>ENQ-2026-0213</strong><span class="fd-sub">05-10-2026 · Walk-in</span></td><td class="dt__td"><strong>Mr Faisal Rahman</strong><span class="fd-sub">EVT-2026-0155 First option</span></td><td class="dt__td nw">Birthday<span class="fd-sub">01-11-2026</span></td><td class="dt__td dt__td--right num nw">80<span class="fd-sub">₹1,700.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0155.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--conv" id="eq-9" style="--k0:1;--k1:2;--k2:3;--k3:11;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw"><strong>ENQ-2026-0212</strong><span class="fd-sub">01-10-2026 · Agent</span></td><td class="dt__td"><strong>Backwater Analytics Pvt Ltd</strong><span class="fd-sub">EVT-2026-0150 Tentative</span></td><td class="dt__td nw">Conference<span class="fd-sub">07-12-2026</span></td><td class="dt__td dt__td--right num nw">70<span class="fd-sub">₹2,500.00 / head</span></td><td class="dt__td nw">Rohit Kumar</td><td class="dt__td nw"><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num">–</td><td class="dt__td"><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0150.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr></tbody></table></div></div>
+            <div class="pgw"><div class="s-scroll"><table class="srt dt__table " data-code="BQ-02-list" style="--srt-cols:auto auto auto auto auto auto auto auto" data-mc><caption class="sr-only">Banquet enquiries</caption><thead><tr><th scope="col"><input class="srt-i srt-a0" type="radio" name="stbq020" id="stbq020-0a" aria-label="Sort by Enquiry, lowest or A first"><input class="srt-i srt-d0" type="radio" name="stbq020" id="stbq020-0d" aria-label="Sort by Enquiry, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-0a">Enquiry</label><label class="srt-l srt-l--d" for="stbq020-0d" aria-hidden="true">Enquiry</label></th><th scope="col"><input class="srt-i srt-a1" type="radio" name="stbq020" id="stbq020-1a" aria-label="Sort by Client, lowest or A first"><input class="srt-i srt-d1" type="radio" name="stbq020" id="stbq020-1d" aria-label="Sort by Client, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-1a">Client</label><label class="srt-l srt-l--d" for="stbq020-1d" aria-hidden="true">Client</label></th><th scope="col"><input class="srt-i srt-a2" type="radio" name="stbq020" id="stbq020-2a" aria-label="Sort by Event, lowest or A first"><input class="srt-i srt-d2" type="radio" name="stbq020" id="stbq020-2d" aria-label="Sort by Event, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-2a">Event</label><label class="srt-l srt-l--d" for="stbq020-2d" aria-hidden="true">Event</label></th><th scope="col" class="dt__th--right"><input class="srt-i srt-a3" type="radio" name="stbq020" id="stbq020-3a" aria-label="Sort by Pax / budget, lowest or A first"><input class="srt-i srt-d3" type="radio" name="stbq020" id="stbq020-3d" aria-label="Sort by Pax / budget, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-3a">Pax / budget</label><label class="srt-l srt-l--d" for="stbq020-3d" aria-hidden="true">Pax / budget</label></th><th scope="col"><input class="srt-i srt-a4" type="radio" name="stbq020" id="stbq020-4a" aria-label="Sort by Owner, lowest or A first"><input class="srt-i srt-d4" type="radio" name="stbq020" id="stbq020-4d" aria-label="Sort by Owner, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-4a">Owner</label><label class="srt-l srt-l--d" for="stbq020-4d" aria-hidden="true">Owner</label></th><th scope="col"><input class="srt-i srt-a5" type="radio" name="stbq020" id="stbq020-5a" aria-label="Sort by Status, lowest or A first"><input class="srt-i srt-d5" type="radio" name="stbq020" id="stbq020-5d" aria-label="Sort by Status, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-5a">Status</label><label class="srt-l srt-l--d" for="stbq020-5d" aria-hidden="true">Status</label></th><th scope="col"><input class="srt-i srt-a6" type="radio" name="stbq020" id="stbq020-6a" aria-label="Sort by Follow-up, lowest or A first"><input class="srt-i srt-d6" type="radio" name="stbq020" id="stbq020-6d" aria-label="Sort by Follow-up, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-6a">Follow-up</label><label class="srt-l srt-l--d" for="stbq020-6d" aria-hidden="true">Follow-up</label></th><th scope="col"><input class="srt-i srt-a7" type="radio" name="stbq020" id="stbq020-7a" aria-label="Sort by Actions, lowest or A first"><input class="srt-i srt-d7" type="radio" name="stbq020" id="stbq020-7d" aria-label="Sort by Actions, highest or Z first"><label class="srt-l srt-l--a" for="stbq020-7a">Actions</label><label class="srt-l srt-l--d" for="stbq020-7d" aria-hidden="true">Actions</label></th></tr></thead><tbody><tr class="eq eq--enq la-new eq-added" style="--k0:11;--k1:10;--k2:11;--k3:5;--k4:2;--k5:2;--k6:3;--k7:3"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0222</strong><span class="fd-sub">22-10-2026 · Phone · just now</span></td><td class="dt__td" data-label="Client"><strong>Mr Vivek Ishaan</strong><span class="fd-sub">Periyar Hall · 25 rooms</span></td><td class="dt__td nw" data-label="Event" data-w2>Wedding<span class="fd-sub">17-01-2027</span></td><td class="dt__td dt__td--right num" data-label="Pax / budget" data-w2>350<span class="fd-sub">₹2,200.00 / head</span></td><td class="dt__td" data-label="Owner" data-w2>Sneha Thomas</td><td class="dt__td" data-label="Status" data-s><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></td><td class="dt__td num" data-label="Follow-up" data-w2>24-10-2026</td><td class="dt__td" data-e></td></tr><tr class="eq eq--enq" id="eq-0" style="--k0:10;--k1:1;--k2:8;--k3:6;--k4:2;--k5:3;--k6:3;--k7:2"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0221</strong><span class="fd-sub">21-10-2026 · Website</span></td><td class="dt__td" data-label="Client"><strong>Mrs Anjana Mohan</strong><span class="fd-sub">Wants Poolside Lawn; 30 rooms</span></td><td class="dt__td nw" data-label="Event" data-w2>Reception<span class="fd-sub">14-02-2027</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>400<span class="fd-sub">₹2,000.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Sneha Thomas</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-label="Follow-up" data-w2>24-10-2026</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="#pp-0" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0221" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-0">Mark lost</a></span></td></tr><tr class="eq eq--prop" id="eq-1" style="--k0:9;--k1:8;--k2:10;--k3:9;--k4:1;--k5:5;--k6:2;--k7:2"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0220</strong><span class="fd-sub">20-10-2026 · Repeat client</span></td><td class="dt__td" data-label="Client" data-w><strong>Spice Route Hospitality Consultants (AC-009)</strong><span class="fd-sub">PRP-2026-0232 · Meenachil classroom</span></td><td class="dt__td nw" data-label="Event" data-w2>Seminar<span class="fd-sub">18-11-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>60<span class="fd-sub">₹1,500.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-label="Follow-up" data-w2>23-10-2026</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="#pp-1" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0220" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-1">Mark lost</a></span></td></tr><tr class="eq eq--enq" id="eq-2" style="--k0:8;--k1:7;--k2:5;--k3:2;--k4:2;--k5:3;--k6:1;--k7:2"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0219</strong><span class="fd-sub">19-10-2026 · Phone</span></td><td class="dt__td" data-label="Client"><strong>Ms Riya Joseph</strong><span class="fd-sub">Follow-up due today</span></td><td class="dt__td nw" data-label="Event" data-w2>Engagement<span class="fd-sub">06-12-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>150<span class="fd-sub">₹1,800.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Sneha Thomas</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--draft"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#inbox"/></svg>Enquiry</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-label="Follow-up" data-w2>22-10-2026 <span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#alert"/></svg>today</span></td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="#pp-2" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0219" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-2">Mark lost</a></span></td></tr><tr class="eq eq--prop" id="eq-3" style="--k0:7;--k1:11;--k2:4;--k3:1;--k4:1;--k5:5;--k6:4;--k7:2"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0218</strong><span class="fd-sub">16-10-2026 · Phone</span></td><td class="dt__td" data-label="Client"><strong>Willingdon Logistics LLP (AC-004)</strong><span class="fd-sub">PRP-2026-0230</span></td><td class="dt__td nw" data-label="Event" data-w2>Conference<span class="fd-sub">20-01-2027</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>120<span class="fd-sub">₹1,700.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-label="Follow-up" data-w2>26-10-2026</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="#pp-3" data-leads-to="BQ-P02"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#file-text"/></svg>Proposal</a><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/new.html?enquiry=ENQ-2026-0218" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Convert</a><a class="btn btn--sm" href="#ml-3">Mark lost</a></span></td></tr><tr class="eq eq--conv" id="eq-4" style="--k0:6;--k1:5;--k2:6;--k3:3;--k4:2;--k5:1;--k6:5;--k7:1"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0217</strong><span class="fd-sub">12-10-2026 · Referral</span></td><td class="dt__td" data-label="Client"><strong>Mrs Lakshmi Nathan</strong><span class="fd-sub">EVT-2026-0154 First option</span></td><td class="dt__td nw" data-label="Event" data-w2>Engagement<span class="fd-sub">12-11-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>220<span class="fd-sub">₹2,200.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Sneha Thomas</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0154.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--conv" id="eq-5" style="--k0:5;--k1:6;--k2:7;--k3:4;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0216</strong><span class="fd-sub">10-10-2026 · Repeat client</span></td><td class="dt__td" data-label="Client"><strong>Malabar Spice Exports Pvt Ltd (AC-001)</strong><span class="fd-sub">EVT-2026-0156 Second option</span></td><td class="dt__td nw" data-label="Event" data-w2>Product launch<span class="fd-sub">12-11-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>250<span class="fd-sub">₹2,000.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0156.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--lost" id="eq-6" style="--k0:4;--k1:9;--k2:9;--k3:8;--k4:2;--k5:4;--k6:5;--k7:3"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0215</strong><span class="fd-sub">08-10-2026 · Website</span></td><td class="dt__td" data-label="Client"><strong>TechPark Kochi Systems (AC-010)</strong><span class="fd-sub">Lost – price</span></td><td class="dt__td nw" data-label="Event" data-w2>Seminar<span class="fd-sub">05-11-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>90<span class="fd-sub">₹1,400.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Sneha Thomas</td><td class="dt__td nw" data-label="Status" data-w2 data-s><span class="eq-now"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-e><span class="bq-acts"></span></td></tr><tr class="eq eq--lost" id="eq-7" style="--k0:3;--k1:4;--k2:2;--k3:7;--k4:1;--k5:4;--k6:5;--k7:3"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0214</strong><span class="fd-sub">07-10-2026 · Walk-in</span></td><td class="dt__td" data-label="Client"><strong>Mr Hari Krishnan</strong><span class="fd-sub">Lost – date not available (Periyar Hall held)</span></td><td class="dt__td nw" data-label="Event" data-w2>Birthday<span class="fd-sub">30-10-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>40<span class="fd-sub">₹1,200.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-w2 data-s><span class="eq-now"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-e><span class="bq-acts"></span></td></tr><tr class="eq eq--conv" id="eq-8" style="--k0:2;--k1:3;--k2:1;--k3:10;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0213</strong><span class="fd-sub">05-10-2026 · Walk-in</span></td><td class="dt__td" data-label="Client"><strong>Mr Faisal Rahman</strong><span class="fd-sub">EVT-2026-0155 First option</span></td><td class="dt__td nw" data-label="Event" data-w2>Birthday<span class="fd-sub">01-11-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>80<span class="fd-sub">₹1,700.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0155.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr><tr class="eq eq--conv" id="eq-9" style="--k0:1;--k1:2;--k2:3;--k3:11;--k4:1;--k5:1;--k6:5;--k7:1"><td class="dt__td nw" data-label="Enquiry" data-w data-t><strong>ENQ-2026-0212</strong><span class="fd-sub">01-10-2026 · Agent</span></td><td class="dt__td" data-label="Client"><strong>Backwater Analytics Pvt Ltd</strong><span class="fd-sub">EVT-2026-0150 Tentative</span></td><td class="dt__td nw" data-label="Event" data-w2>Conference<span class="fd-sub">07-12-2026</span></td><td class="dt__td dt__td--right num nw" data-label="Pax / budget" data-w2>70<span class="fd-sub">₹2,500.00 / head</span></td><td class="dt__td nw" data-label="Owner" data-w2>Rohit Kumar</td><td class="dt__td nw" data-label="Status" data-s><span class="eq-now"><span class="pill hk-pill ls--ok"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Converted</span></span><span class="eq-pp"><span class="pill hk-pill ls--sub"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#send"/></svg>Proposal sent</span></span><span class="eq-lost"><span class="pill hk-pill ls--rej"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg>Lost</span></span></td><td class="dt__td nw num" data-e>–</td><td class="dt__td" data-a><span class="bq-acts"><a class="btn btn--sm" href="/banquets-and-events/bq-05-event-booking/evt-0150.html" data-leads-to="BQ-05"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#arrow-right"/></svg>Open event</a></span></td></tr></tbody></table></div></div>
             <details class="hk-sys"><summary><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#cog"/></svg>System – what runs automatically on this screen</summary><ul><li>Saving an enquiry sets a follow-up reminder for the owner on the follow-up date.</li><li>Convert to booking opens the event (BQ-05) pre-filled as Tentative; the venue is held until the option date (BQ-X01, BQ-X02).</li></ul></details>
-            <div class="modal modal--lg" id="bq-p01" data-code="BQ-P01" role="dialog" aria-modal="true" aria-labelledby="bq-p01-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#enq-saved" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="bq-p01-t">Enquiry entry <span class="code-chip">BQ-P01</span></h2><p class="modal__desc">Record a banquet enquiry; a follow-up reminder is set for the owner.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Client type <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="company" required><span class="check__box"></span>Company</label><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="individual" checked required><span class="check__box"></span>Individual</label><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="agency" required><span class="check__box"></span>Agency</label></div></fieldset><div class="field "><label class="field__label" for="p1-c">Client <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-c" name="client" type="text" value="Mr Vivek Iyer" required maxlength="60" list="bq-acc"><span class="field__hint">Company accounts of Corporate (RS-19) or a new client</span></div><datalist id="bq-acc"><option value="Cochin Marine Services Ltd (AC-002)"><option value="Periyar Infotech Solutions (AC-003)"><option value="Willingdon Logistics LLP (AC-004)"><option value="Malabar Spice Exports Pvt Ltd (AC-001)"><option value="Spice Route Hospitality Consultants (AC-009)"></datalist><div class="field "><label class="field__label" for="p1-n">Contact person <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-n" name="contact" type="text" value="Mr Vivek Iyer" required maxlength="60"></div><div class="field "><label class="field__label" for="p1-p">Phone <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-p" name="phone" type="tel" value="+91 98470 22816" required pattern="[+0-9 ]{10,16}"></div><div class="field "><label class="field__label" for="p1-e">Email <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-e" name="email" type="email" value="vivek.iyer@gmail.com" required ></div><div class="field "><label class="field__label" for="p1-t">Event type <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-t" name="type" required><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Birthday</option><option>Conference</option><option>Seminar</option><option>Product launch</option><option>Get-together</option><option>Exhibition</option><option>Social</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p1-d">Preferred date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-d" name="date" type="date" value="2027-01-17" required min="2026-10-22"></div><div class="field "><label class="field__label" for="p1-a">Alternate date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-a" name="alt" type="date" value="2027-01-24" required min="2026-10-22"></div><div class="field "><label class="field__label" for="p1-x">Expected pax <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-x" name="pax" type="number" value="350" required min="10" max="1000"></div><div class="field "><label class="field__label" for="p1-b">Budget per head (₹) <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-b" name="budget" type="number" value="2200" required min="100" step="50"></div><div class="field "><label class="field__label" for="p1-v">Venue preference</label><div class="field__wrap"><select class="field__input field__input--select" id="p1-v" name="venue"><option value="">No preference</option><option value="PER" selected>Periyar Hall – rounds 300</option><option value="MEE">Meenachil Hall – rounds 120</option><option value="PER+MEE">Periyar + Meenachil – rounds 420</option><option value="LAWN">Poolside Lawn – rounds 250</option><option value="VEM">Vembanad Boardroom – 16</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Venues and capacities of BQS-01</span></div><div class="field "><label class="field__label" for="p1-s">Set-up</label><div class="field__wrap"><select class="field__input field__input--select" id="p1-s" name="setup"><option>Banquet rounds</option><option>Theatre</option><option>Classroom</option><option>U-shape</option><option>Boardroom</option><option>Cocktail</option><option>Cluster</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field field--toggle"><label class="sw" for="p1-r"><input id="p1-r" type="checkbox" role="switch" name="rooms" checked><span class="sw__track"></span>Rooms needed</label><span class="field__hint">Creates a link to a Reservation group (RS-14)</span></div><div class="field bq-if bq-if--rooms"><label class="field__label" for="p1-rn">Rooms per night</label><input class="field__input" id="p1-rn" name="roomcount" type="number" value="25" min="1" max="92"></div><div class="field "><label class="field__label" for="p1-so">Source <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-so" name="source" required><option>Walk-in</option><option value="Phone" selected>Phone</option><option>Website</option><option>Agent</option><option>Repeat client</option><option>Referral</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p1-f">Follow-up date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-f" name="followup" type="date" value="2026-10-24" required min="2026-10-22"><span class="field__hint">Default today + 2 days</span></div><div class="field "><label class="field__label" for="p1-o">Owner <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-o" name="owner" required><option>Anjali Varma</option><option>Rohit Kumar</option><option value="Sneha Thomas" selected>Sneha Thomas</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div></div></div><div class="modal__foot"><a class="btn" href="/banquets-and-events/bq-03-venue-diary/" data-leads-to="BQ-03"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>Check availability</a><span class="fd-spacer"></span><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Save</button></div></form></div><div class="modal modal--lg" id="bq-p02" data-code="BQ-P02" role="dialog" aria-modal="true" aria-labelledby="bq-p02-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/banquets-and-events/bq-o01-proposal-quotation/#sent" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="bq-p02-t">Proposal <span class="code-chip">BQ-P02</span></h2><p class="modal__desc">Build and send a quotation; it opens as the proposal PDF (BQ-O01) and the enquiry becomes Proposal sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="hb-mks" aria-hidden="true"><i class="pm" id="pp-0"></i><i class="pm" id="pp-1"></i><i class="pm" id="pp-2"></i><i class="pm" id="pp-3"></i></div><div class="s-grid2"><div class="field field--wide pp-who"><span class="field__label">Enquiry</span><b class="pp-w pp-w--0">ENQ-2026-0221 · Mrs Anjana Menon · Reception 14-02-2027 · 400 pax</b><b class="pp-w pp-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009) · Seminar 18-11-2026 · 60 pax</b><b class="pp-w pp-w--2">ENQ-2026-0219 · Ms Riya Joseph · Engagement 06-12-2026 · 150 pax</b><b class="pp-w pp-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004) · Conference 20-01-2027 · 120 pax</b></div><div class="field "><label class="field__label" for="p2-v">Venue / session <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-v" name="venue" required><option value="LAWN-D" selected>Poolside Lawn – dinner 19:00–23:00 (free)</option><option value="PER-D">Periyar Hall – dinner (free)</option><option value="PER+MEE-D">Periyar + Meenachil – dinner (free)</option><option value="MEE-L">Meenachil Hall – lunch (free)</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Availability checked in the diary (BQ-X01)</span></div><div class="field "><label class="field__label" for="p2-s">Set-up <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-s" name="setup" required><option value="rounds" selected>Banquet rounds</option><option value="cocktail">Cocktail</option><option value="theatre">Theatre</option><option value="classroom">Classroom</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p2-p">Package or menu <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-p" name="package" required><option value="NVG" selected>Non-veg Gold – ₹1,750 per plate</option><option value="NVS">Non-veg Silver – ₹1,350</option><option value="NVP">Non-veg Platinum – ₹2,250</option><option value="VG">Veg Gold – ₹1,450</option><option value="SAD">Kerala Sadya – ₹950</option><option value="ALC">À la carte menu</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Packages of BQS-03</span></div><div class="field "><label class="field__label" for="p2-x">Pax <span class="field__req" title="Required">*</span></label><input class="field__input" id="p2-x" name="pax" type="number" value="400" required min="10" max="1000"></div><div class="field field--ro"><span class="field__label">Per-plate price</span><span class="la-ro">₹1,750.00</span><span class="field__hint">From BQS-03; discount up to 5 % within your limit</span></div><div class="field field--ro"><span class="field__label">Rental</span><span class="la-ro">₹0.00 – waived</span><span class="field__hint">Weekend ₹1,50,000 waived: 400 × ₹1,750 above ₹2,50,000</span></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Extras</legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="extras" value="stage" checked><span class="check__box"></span>Stage – ₹15,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="decor"><span class="check__box"></span>Flower decor – from ₹25,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="dj"><span class="check__box"></span>DJ – ₹18,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="av"><span class="check__box"></span>Projector and mic</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="photo"><span class="check__box"></span>Photography – from ₹30,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="valet" checked><span class="check__box"></span>Valet – ₹6,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="cake"><span class="check__box"></span>Cake – ₹1,600 / kg</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="wd" checked><span class="check__box"></span>Welcome drinks – ₹180 / person</label></div></fieldset><div class="field field--ro"><span class="field__label">Taxes</span><span class="la-ro">GST 18 % – ₹1,42,740.00</span><span class="field__hint">On ₹7,93,000.00 (food ₹7,00,000 + extras ₹93,000) per Tax Setup</span></div><div class="field field--ro"><span class="field__label">Estimated total</span><span class="la-ro"><b>₹9,35,740.00</b></span></div><div class="field "><label class="field__label" for="p2-d">Valid until <span class="field__req" title="Required">*</span></label><input class="field__input" id="p2-d" name="valid" type="date" value="2026-10-29" required min="2026-10-22"><span class="field__hint">Default + 7 days</span></div><div class="field "><label class="field__label" for="p2-t">Template <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-t" name="template" required><option>Proposal – English (PRP)</option><option>Proposal – Malayalam</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">BQS-06</span></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Send by</legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="send" value="email" checked><span class="check__box"></span>Email</label><label class="check"><input class="check__input" type="checkbox" name="send" value="wa" checked><span class="check__box"></span>WhatsApp</label></div></fieldset></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Save and send</button></div></form></div><div class="modal modal--sm" id="ml-f-0" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-0-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-0" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-0-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Menon</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field "><label class="field__label" for="ml-r-0">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-0" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-0">Note</label><textarea class="field__input" id="ml-n-0" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-1" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-1-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-1" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-1-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Menon</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field "><label class="field__label" for="ml-r-1">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-1" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-1">Note</label><textarea class="field__input" id="ml-n-1" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-2" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-2-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-2" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-2-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Menon</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field "><label class="field__label" for="ml-r-2">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-2" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-2">Note</label><textarea class="field__input" id="ml-n-2" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-3" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-3-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-3" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-3-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Menon</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field "><label class="field__label" for="ml-r-3">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-3" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-3">Note</label><textarea class="field__input" id="ml-n-3" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div>
-            <div class="fd-toast" id="t-enq-saved" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><div class="fd-toast__text">Enquiry saved<small>ENQ-2026-0222 · Mr Vivek Iyer – follow-up on 24-10-2026 for Sneha Thomas.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
+            <div class="modal modal--lg" id="bq-p01" data-code="BQ-P01" role="dialog" aria-modal="true" aria-labelledby="bq-p01-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#enq-saved" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="bq-p01-t">Enquiry entry <span class="code-chip">BQ-P01</span></h2><p class="modal__desc">Record a banquet enquiry; a follow-up reminder is set for the owner.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Client type <span class="field__req" title="Required">*</span></legend><div class="row fd-multi"><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="company" required><span class="check__box"></span>Company</label><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="individual" checked required><span class="check__box"></span>Individual</label><label class="check check--radio"><input class="check__input" type="radio" name="ctype" value="agency" required><span class="check__box"></span>Agency</label></div></fieldset><div class="field "><label class="field__label" for="p1-c">Client <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-c" name="client" type="text" value="Mr Vivek Ishaan" required maxlength="60" list="bq-acc"><span class="field__hint">Company accounts of Corporate (RS-19) or a new client</span></div><datalist id="bq-acc"><option value="Cochin Marine Services Ltd (AC-002)"><option value="Periyar Infotech Solutions (AC-003)"><option value="Willingdon Logistics LLP (AC-004)"><option value="Malabar Spice Exports Pvt Ltd (AC-001)"><option value="Spice Route Hospitality Consultants (AC-009)"></datalist><div class="field "><label class="field__label" for="p1-n">Contact person <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-n" name="contact" type="text" value="Mr Vivek Ishaan" required maxlength="60"></div><div class="field " data-fw="s"><label class="field__label" for="p1-p">Phone <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-p" name="phone" type="tel" value="+91 98470 22816" required pattern="[+0-9 ]{10,16}"></div><div class="field "><label class="field__label" for="p1-e">Email <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-e" name="email" type="email" value="vivek.ishaan@gmail.com" required ></div><div class="field " data-fw="s"><label class="field__label" for="p1-t">Event type <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-t" name="type" required><option>Wedding</option><option>Reception</option><option>Engagement</option><option>Birthday</option><option>Conference</option><option>Seminar</option><option>Product launch</option><option>Get-together</option><option>Exhibition</option><option>Social</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field " data-fw="s"><label class="field__label" for="p1-d">Preferred date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-d" name="date" type="date" value="2027-01-17" required min="2026-10-22"></div><div class="field " data-fw="s"><label class="field__label" for="p1-a">Alternate date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-a" name="alt" type="date" value="2027-01-24" required min="2026-10-22"></div><div class="field " data-fw="x"><label class="field__label" for="p1-x">Expected pax <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-x" name="pax" type="number" value="350" required min="10" max="1000"></div><div class="field " data-fw="x"><label class="field__label" for="p1-b">Budget per head (₹) <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-b" name="budget" type="number" value="2200" required min="100" step="50"></div><div class="field "><label class="field__label" for="p1-v">Venue preference</label><div class="field__wrap"><select class="field__input field__input--select" id="p1-v" name="venue"><option value="">No preference</option><option value="PER" selected>Periyar Hall – rounds 300</option><option value="MEE">Meenachil Hall – rounds 120</option><option value="PER+MEE">Periyar + Meenachil – rounds 420</option><option value="LAWN">Poolside Lawn – rounds 250</option><option value="VEM">Vembanad Boardroom – 16</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Venues and capacities of BQS-01</span></div><div class="field " data-fw="s"><label class="field__label" for="p1-s">Set-up</label><div class="field__wrap"><select class="field__input field__input--select" id="p1-s" name="setup"><option>Banquet rounds</option><option>Theatre</option><option>Classroom</option><option>U-shape</option><option>Boardroom</option><option>Cocktail</option><option>Cluster</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field field--toggle" data-fw="s"><label class="sw" for="p1-r"><input id="p1-r" type="checkbox" role="switch" name="rooms" checked><span class="sw__track"></span>Rooms needed</label><span class="field__hint">Creates a link to a Reservation group (RS-14)</span></div><div class="field bq-if bq-if--rooms" data-fw="x"><label class="field__label" for="p1-rn">Rooms per night</label><input class="field__input" id="p1-rn" name="roomcount" type="number" value="25" min="1" max="92"></div><div class="field " data-fw="s"><label class="field__label" for="p1-so">Source <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-so" name="source" required><option>Walk-in</option><option value="Phone" selected>Phone</option><option>Website</option><option>Agent</option><option>Repeat client</option><option>Referral</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field " data-fw="s"><label class="field__label" for="p1-f">Follow-up date <span class="field__req" title="Required">*</span></label><input class="field__input" id="p1-f" name="followup" type="date" value="2026-10-24" required min="2026-10-22"><span class="field__hint">Default today + 2 days</span></div><div class="field " data-fw="s"><label class="field__label" for="p1-o">Owner <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p1-o" name="owner" required><option>Anjali Vijay</option><option>Rohit Kumar</option><option value="Sneha Thomas" selected>Sneha Thomas</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div></div></div><div class="modal__foot"><a class="btn" href="/banquets-and-events/bq-03-venue-diary/" data-leads-to="BQ-03"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#calendar-range"/></svg>Check availability</a><span class="fd-spacer"></span><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Save</button></div></form></div><div class="modal modal--lg" id="bq-p02" data-code="BQ-P02" role="dialog" aria-modal="true" aria-labelledby="bq-p02-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="/banquets-and-events/bq-o01-proposal-quotation/#sent" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="bq-p02-t">Proposal <span class="code-chip">BQ-P02</span></h2><p class="modal__desc">Build and send a quotation; it opens as the proposal PDF (BQ-O01) and the enquiry becomes Proposal sent.</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="hb-mks" aria-hidden="true"><i class="pm" id="pp-0"></i><i class="pm" id="pp-1"></i><i class="pm" id="pp-2"></i><i class="pm" id="pp-3"></i></div><div class="s-grid2"><div class="field field--wide pp-who"><span class="field__label">Enquiry</span><b class="pp-w pp-w--0">ENQ-2026-0221 · Mrs Anjana Mohan · Reception 14-02-2027 · 400 pax</b><b class="pp-w pp-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009) · Seminar 18-11-2026 · 60 pax</b><b class="pp-w pp-w--2">ENQ-2026-0219 · Ms Riya Joseph · Engagement 06-12-2026 · 150 pax</b><b class="pp-w pp-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004) · Conference 20-01-2027 · 120 pax</b></div><div class="field "><label class="field__label" for="p2-v">Venue / session <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-v" name="venue" required><option value="LAWN-D" selected>Poolside Lawn – dinner 19:00–23:00 (free)</option><option value="PER-D">Periyar Hall – dinner (free)</option><option value="PER+MEE-D">Periyar + Meenachil – dinner (free)</option><option value="MEE-L">Meenachil Hall – lunch (free)</option><option>Vembanad Boardroom</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Availability checked in the diary (BQ-X01)</span></div><div class="field " data-fw="s"><label class="field__label" for="p2-s">Set-up <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-s" name="setup" required><option value="rounds" selected>Banquet rounds</option><option value="cocktail">Cocktail</option><option value="theatre">Theatre</option><option value="classroom">Classroom</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div></div><div class="field "><label class="field__label" for="p2-p">Package or menu <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-p" name="package" required><option value="NVG" selected>Non-veg Gold – ₹1,750 per plate</option><option value="NVS">Non-veg Silver – ₹1,350</option><option value="NVP">Non-veg Platinum – ₹2,250</option><option value="VG">Veg Gold – ₹1,450</option><option value="SAD">Kerala Sadya – ₹950</option><option value="ALC">À la carte menu</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Packages of BQS-03</span></div><div class="field " data-fw="x"><label class="field__label" for="p2-x">Pax <span class="field__req" title="Required">*</span></label><input class="field__input" id="p2-x" name="pax" type="number" value="400" required min="10" max="1000"></div><div class="field field--ro"><span class="field__label">Per-plate price</span><span class="la-ro">₹1,750.00</span><span class="field__hint">From BQS-03; discount up to 5 % within your limit</span></div><div class="field field--ro"><span class="field__label">Rental</span><span class="la-ro">₹0.00 – waived</span><span class="field__hint">Weekend ₹1,50,000 waived: 400 × ₹1,750 above ₹2,50,000</span></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Extras</legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="extras" value="stage" checked><span class="check__box"></span>Stage – ₹15,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="decor"><span class="check__box"></span>Flower decor – from ₹25,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="dj"><span class="check__box"></span>DJ – ₹18,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="av"><span class="check__box"></span>Projector and mic</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="photo"><span class="check__box"></span>Photography – from ₹30,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="valet" checked><span class="check__box"></span>Valet – ₹6,000</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="cake"><span class="check__box"></span>Cake – ₹1,600 / kg</label><label class="check"><input class="check__input" type="checkbox" name="extras" value="wd" checked><span class="check__box"></span>Welcome drinks – ₹180 / person</label></div></fieldset><div class="field field--ro"><span class="field__label">Taxes</span><span class="la-ro">GST 18 % – ₹1,42,740.00</span><span class="field__hint">On ₹7,93,000.00 (food ₹7,00,000 + extras ₹93,000) per Tax Setup</span></div><div class="field field--ro"><span class="field__label">Estimated total</span><span class="la-ro"><b>₹9,35,740.00</b></span></div><div class="field " data-fw="s"><label class="field__label" for="p2-d">Valid until <span class="field__req" title="Required">*</span></label><input class="field__input" id="p2-d" name="valid" type="date" value="2026-10-29" required min="2026-10-22"><span class="field__hint">Default + 7 days</span></div><div class="field "><label class="field__label" for="p2-t">Template <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="p2-t" name="template" required><option>Proposal – English (PRP)</option><option>Proposal – Malayalam</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">BQS-06</span></div><fieldset class="field fd-fieldset field--wide "><legend class="field__label">Send by</legend><div class="row fd-multi"><label class="check"><input class="check__input" type="checkbox" name="send" value="email" checked><span class="check__box"></span>Email</label><label class="check"><input class="check__input" type="checkbox" name="send" value="wa" checked><span class="check__box"></span>WhatsApp</label></div></fieldset></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Save and send</button></div></form></div><div class="modal modal--sm" id="ml-f-0" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-0-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-0" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-0-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Mohan</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field " data-fw="s"><label class="field__label" for="ml-r-0">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-0" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-0">Note</label><textarea class="field__input" id="ml-n-0" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-1" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-1-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-1" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-1-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Mohan</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field " data-fw="s"><label class="field__label" for="ml-r-1">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-1" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-1">Note</label><textarea class="field__input" id="ml-n-1" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-2" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-2-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-2" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-2-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Mohan</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field " data-fw="s"><label class="field__label" for="ml-r-2">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-2" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-2">Note</label><textarea class="field__input" id="ml-n-2" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div><div class="modal modal--sm" id="ml-f-3" data-code="BQ-02-lost" role="dialog" aria-modal="true" aria-labelledby="ml-f-3-t"><a class="modal__backdrop" href="#main" aria-label="Close without saving" tabindex="-1"></a><form class="modal__box" action="#lost-3" method="get"><div class="modal__head"><a class="modal__back" href="#main">← Back</a><div><h2 class="modal__title" id="ml-f-3-t">Mark as lost <span class="code-chip">BQ-02-lost</span></h2><p class="modal__desc">The enquiry closes and counts in the lost-reason analysis (BQ-R02).</p></div><a class="modal__close" href="#main" aria-label="Close"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="modal__body"><div class="s-grid2"><div class="field field--wide"><span class="field__label">Enquiry</span><b class="ml-w ml-w--0">ENQ-2026-0221 · Mrs Anjana Mohan</b><b class="ml-w ml-w--1">ENQ-2026-0220 · Spice Route Hospitality Consultants (AC-009)</b><b class="ml-w ml-w--2">ENQ-2026-0219 · Ms Riya Joseph</b><b class="ml-w ml-w--3">ENQ-2026-0218 · Willingdon Logistics LLP (AC-004)</b></div><div class="field " data-fw="s"><label class="field__label" for="ml-r-3">Lost reason <span class="field__req" title="Required">*</span></label><div class="field__wrap"><select class="field__input field__input--select" id="ml-r-3" name="reason" required><option>Price</option><option>Date not available</option><option>Venue size</option><option>Competitor</option><option>Event cancelled</option></select><svg class="icon field__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></div><span class="field__hint">Lost reasons of BQS-07</span></div><div class="field field--wide"><label class="field__label" for="ml-n-3">Note</label><textarea class="field__input" id="ml-n-3" name="note" rows="3" maxlength="200"></textarea></div></div></div><div class="modal__foot"><a class="btn" href="#main">Cancel</a><button class="btn btn--primary" type="submit">Mark lost</button></div></form></div>
+            <div class="fd-toast" id="t-enq-saved" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#check-circle"/></svg><div class="fd-toast__text">Enquiry saved<small>ENQ-2026-0222 · Mr Vivek Ishaan – follow-up on 24-10-2026 for Sneha Thomas.</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
             <div class="fd-toast" id="t-lost-0" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg><div class="fd-toast__text">Marked as lost<small>ENQ-2026-0221 – the reason is counted in Pipeline and conversion (BQ-R02).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-lost-1" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg><div class="fd-toast__text">Marked as lost<small>ENQ-2026-0220 – the reason is counted in Pipeline and conversion (BQ-R02).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-lost-2" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg><div class="fd-toast__text">Marked as lost<small>ENQ-2026-0219 – the reason is counted in Pipeline and conversion (BQ-R02).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div><div class="fd-toast" id="t-lost-3" role="status" aria-live="polite"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#user-x"/></svg><div class="fd-toast__text">Marked as lost<small>ENQ-2026-0218 – the reason is counted in Pipeline and conversion (BQ-R02).</small></div><a class="fd-toast__x" href="#main" aria-label="Dismiss"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons/sprite.svg#x"/></svg></a></div>
           </div>
-        </main>
+        <div class="modal modal--sm" id="flow-filter" data-flow="flow-filter" role="dialog" aria-modal="true" aria-labelledby="flow-filter-t"><a class="modal__backdrop" href="#" aria-label="Close" tabindex="-1"></a><div class="modal__box"><div class="modal__head"><div><h2 class="modal__title" id="flow-filter-t">Filter applied</h2></div><a class="modal__close" href="#" aria-label="Close"></a></div><div class="modal__body"><p class="field__hint">In the live system the list now shows only what matches your choices. The demo rows stay as they are until the system is connected.</p></div><div class="modal__foot"><a class="btn btn--primary" href="#">OK</a></div></div></div></main>
       </div>
     </div>
   </body>

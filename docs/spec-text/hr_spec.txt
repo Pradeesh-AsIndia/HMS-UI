@@ -1,0 +1,1439 @@
+HOTEL PMS / HMS
+
+HR & Payroll Module
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      HR & Payroll Module - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   HR
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                HR & Payroll Module - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.1 Payroll month . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.2 Leave application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    4.3 Monthly payroll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.4 Joining and exit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    4.5 Leave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    HR-01 HR Dashboard . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    HR-02 Employees . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    HR-03 Employee Profile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    HR-P01 Salary Revision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    HR-P02 Job Change . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    HR-04 Joining & Exit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+    HR-05 Duty Roster . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    HR-06 Attendance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+    HR-P03 Attendance Regularisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+    HR-P04 Overtime Approval . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    HR-07 Leave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+    HR-08 Advances & Loans . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+    HR-09 Payroll Run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+    HR-10 Statutory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+    HR-11 Employee Self-service . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+    HR-12 HR Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+                                                                                         Page 2 of 28
+                                                                                                                                HR & Payroll Module - Functional Specification
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 28
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 28
+
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+                                                                                         Page 3 of 28
+                                                             HR & Payroll Module - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the HR & Payroll module: employee master and documents, joining and exit,
+organisation by department and designation, duty roster and shifts, attendance (biometric / mobile),
+overtime, leave and holidays, staff advances and loans, salary structure, monthly payroll with statutory
+deductions (PF, ESI, Professional Tax of Kerala, TDS on salary, Labour Welfare Fund), service charge
+distribution (if any), payslips, bank payment file, statutory registers and returns data, and HR reports.
+
+Departments, designations, salary components, statutory settings, leave policy, shifts and holidays
+come from HR & Payroll Setup (HRS). Payroll posts to the General Ledger; salary TDS feeds Tax &
+Compliance (24Q).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                         Out of scope (other modules, interfaces only)
+                                                             Recruitment portals and performance appraisal (later
+ In scope (HR & Payroll Module)                              phase)
+                                                             Settings (HRS)
+ HR dashboard (headcount, attendance today, leave,
+ joiners, exits, payroll status)                             Filing on statutory portals (data / files prepared)
+
+ Employee master: personal, contact, ID (Aadhaar
+ masked), PAN, UAN, ESI no., bank, emergency contact,
+ documents, police verification, FSSAI medical (food
+ handlers)
+
+ Joining (offer, appointment, induction checklist, uniform,
+ ID card, system login request) and exit (resignation,
+ notice, clearance from departments, full and final
+ settlement)
+
+ Department and designation, reporting manager, grade
+
+ Duty roster by department (housekeeping uses HK-07;
+ others here) and weekly offs
+
+ Attendance: biometric import / mobile punch with
+ location, regularisation, late / early, absent
+
+ Overtime with approval
+
+ Leave application and approval; leave balances; holidays
+
+ Staff advances and loans with recovery schedule
+
+ Monthly payroll run: earnings, deductions, arrears, LOP,
+ statutory calculations, approvals, payslips, bank file,
+ journal
+
+ Service charge / tips distribution (if applicable)
+
+ Statutory: PF (ECR), ESI (contribution), PT (Kerala
+ half-yearly), LWF, TDS (24Q data, Form 16), Bonus,
+ Gratuity provision
+
+ Employee self-service (payslips, leave, attendance) on
+ mobile
+
+ HR reports
+
+1.3 Conventions used in this document
+
+Item         Meaning
+
+Screen code  HR-nn main screens; HR-nn-n sub-screens (tabs, steps, panels); HR-Pnn pop-up windows;
+             HR-Xnn background (off-screen) processes; HR-Rnn reports; HR-Onn outputs (prints, PDFs,
+             messages). Codes are proposed and can be renumbered.
+
+                      Page 4 of 28
+                                                                      HR & Payroll Module - Functional Specification
+
+Item               Meaning
+Req.
+Field types        M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                   automatic (system-filled, read-only).
+Business date
+Web app            Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+Shared screens     Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                   master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                   upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+                   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                   the computer clock.
+
+                   The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                   and above; screens marked Mobile also work on a phone (360 px and above).
+
+                   CM-nn codes are common screens of the whole system (login, global search, notifications,
+                   profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                   specified.
+
+1.4 Users and roles
+
+Role                     Typical person        Main use of the module
+                                               Self-service: attendance, leave, payslips, profile
+Employee                 All staff             Roster, approvals of leave, overtime, attendance
+                                               regularisation
+Head of Department       Department heads      Employee records, joining / exit, attendance, leave
+                                               Payroll run, statutory files
+HR Executive             HR                    Approvals, policies, F&F
+                                               Payroll approval, reports
+Payroll Executive        HR / Accounts
+
+HR Manager               HR head
+
+Financial Controller /   Finance / management
+GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                   What is shared
+
+All modules              Employee list for logins, rosters, technician / attendant profiles (HKS-04, MTS-04).
+
+Housekeeping (HK-07)     Housekeeping roster uses HR shifts and leave.
+
+Linen & Amenities        Uniform issue and deductions.
+(LN-10)
+
+General Ledger (AC)      Payroll journal by department.
+
+Tax & Compliance (TX)    Salary TDS for 24Q.
+
+Receivables, Payables &  Salary payment through bank file; advances.
+Banking (FN)
+
+HR & Payroll Setup (HRS) Departments, designations, structures, statutory, leave, shifts, holidays.
+
+                                               Page 5 of 28
+                                                           HR & Payroll Module - Functional Specification
+
+2. Screen Inventory
+
+The HR & Payroll Module has 12 main screens, 5 sub-screens, 4 pop-up windows, 6 background
+processes and 15 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen                 Type         Purpose                                      Opened from
+HR-01    HR Dashboard           Dashboar     People position.                             Menu
+                                d
+HR-02    Employees              List         All employees.                               HR-01
+HR-03    Employee Profile       Form         Everything about one employee.               HR-02
+HR-03-1  Personal tab           Tab          Personal details                             HR-03
+HR-03-2  Identity & statutory   Tab          IDs and statutory numbers                    HR-03
+         tab
+HR-03-3  Job tab                Tab          Department, designation, type                HR-03
+HR-03-4  Pay tab                Tab                                                       HR-03
+HR-03-5  Documents tab          Tab          Structure, bank, tax                         HR-03
+HR-P01   Salary Revision        Pop-up                                                    HR-03
+                                Pop-up       Files                                        HR-03
+HR-P02   Job Change             Wizard                                                    HR-02, HR-03
+                                             Revise salary with effective date (arrears
+HR-04    Joining & Exit         Planner      calculated).                                 Menu
+
+HR-05    Duty Roster            List         Transfer, promotion or designation           HR-01
+                                Pop-up       change.                                      HR-06
+HR-06    Attendance
+                                             Onboarding checklist for new staff and exit
+HR-P03   Attendance                          with clearance and full and final
+         Regularisation                      settlement.
+HR-P04   Overtime Approval
+HR-07    Leave                               Weekly roster by department with shifts
+                                             and weekly offs (housekeeping uses HK-07
+HR-08    Advances & Loans                    with the same data).
+HR-09    Payroll Run
+                                             Daily attendance from biometric devices
+HR-10    Statutory                           or mobile punch, with exceptions.
+HR-11    Employee Self-service
+                                             Correct attendance with reason.
+HR-12    HR Reports
+                                Pop-up       Approve overtime.                            HR-06
+                                List                                                      HR-01
+                                             Leave applications, approvals and
+                                List / Form  balances.                                    Menu
+                                Wizard                                                    HR-01
+                                             Salary advances and loans with recovery.
+                                Form                                                      Menu
+                                Mobile       Monthly payroll from attendance to           Menu
+                                             payment and posting.
+                                Report                                                    Menu
+                                library      Statutory contributions and returns data.
+
+                                             Staff phone screens: punch, roster, leave,
+                                             payslips, profile.
+
+                                             HR and payroll reports.
+
+2.1 Background (off-screen) processes
+
+Code     Process                Runs when         What it does
+HR-X01   Attendance import      Every 15 minutes
+                                                  Pulls punches from biometric devices and mobile;
+                                                  applies shift rules (grace, half day)
+
+HR-X02   Payroll engine         Calculate         Pro-rata earnings, LOP, overtime, statutory deductions
+                                                  by HRS rules, TDS projection, recoveries
+
+HR-X03   Leave accrual          Monthly           Credits leave per policy; year-end carry forward / lapse
+
+HR-X04   Document expiry        Daily             Police verification, medical fitness, contract end
+         monitor                                  reminders
+
+                                             Page 6 of 28
+                                                                 HR & Payroll Module - Functional Specification
+
+Code    Process                  Runs when      What it does
+HR-X05  Payroll journal poster   Post           Journal to GL by department and component
+HR-X06  Login sync               Join / exit    Requests user creation / deactivation in Super Admin
+
+2.2 Outputs and reports
+
+Code    Name                     Content                                       Format / filters
+HR-O01  Payslip                  Earnings, deductions, net, YTD                PDF / self-service
+                                                                               Bank format
+HR-O02  Bank salary file         Transfers                                     PDF
+
+HR-O03  Letters                  Offer, appointment, confirmation, increment,  Upload files
+                                 relieving, experience                         File / PDF
+                                                                               Report: Month
+HR-O04  Statutory files          ECR, ESI, PT                                  Report: Period
+
+HR-O05  Form 16 data             Annual TDS certificate data                   Report: Period
+                                                                               Report: Date
+HR-R01  Headcount and attrition By department                                  Report: Month
+                                                                               Report: Month
+HR-R02  Attendance and           By department
+        absenteeism                                                            Report: Month
+
+HR-R03  Overtime                 By department                                 Report: Date
+                                                                               Report: Date
+HR-R04  Leave balances           --                                            Report: Period
+
+HR-R05  Payroll register         Earnings and deductions
+
+HR-R06  Salary cost by           --
+
+        department (USALI
+
+        payroll schedule data /
+
+        FTE)
+
+HR-R07  Statutory register (PF, --
+        ESI, PT, LWF)
+
+HR-R08  Advances outstanding --
+
+HR-R09  Document expiry          --
+
+HR-R10  Joiners and exits        --
+
+                                               Page 7 of 28
+                                                                                                                                HR & Payroll Module - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the HR & Payroll Module connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                        Figure 1. HR & Payroll Module screen flow
+
+3.1 Main menu of the module
+
+Menu item       Screen  Sub-items
+
+Dashboard       HR-01   Headcount, attendance, payroll
+
+Employees       HR-02   Employee master; HR-03 employee profile
+
+Joining & Exit  HR-04   Onboarding and exit
+
+Roster          HR-05   Duty roster
+
+Attendance      HR-06   Daily attendance
+
+Leave           HR-07   Leave
+
+Advances        HR-08   Advances and loans
+
+Payroll         HR-09   Payroll run
+
+Statutory       HR-10   PF, ESI, PT, TDS, LWF
+
+Self-service    HR-11   Employee mobile
+
+Reports         HR-12   HR reports
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+� Personal data (Aadhaar, bank, salary) visible only to HR / payroll roles; Aadhaar stored masked except
+
+   last 4 digits.
+
+                               Page 8 of 28
+                                                                                  HR & Payroll Module - Functional Specification
+
+4. Workflows
+
+4.1 Payroll month
+
+Status                                                   Figure 2. Payroll month  Set by    Can move to
+Not started  Meaning                                                              System    Inputs
+Inputs       Month open                                                           Payroll   Calculated
+Calculated   Attendance locked, inputs entered                                    Payroll   Approved, Inputs
+             Engine run                                                                     (recalculate)
+                                                                                            Paid
+Approved     All approvals                                                        GM        Locked
+Paid         Bank file confirmed                                                  Finance   --
+Locked       Posted and locked                                                    Payroll
+
+4.2 Leave application
+
+                                  Figure 3. Leave application
+
+Status       Meaning                                                              Set by    Can move to
+Pending      Applied                                                              Employee  Approved, Rejected
+Approved     Approved                                                             HOD       Cancelled
+Rejected /   End                                                                  --        --
+Cancelled
+
+                                  Page 9 of 28
+                                    HR & Payroll Module - Functional Specification
+
+4.3 Monthly payroll
+
+                                                                              Figure 4. Monthly payroll
+
+1. Attendance is imported daily (HR-X01); exceptions are regularised and overtime approved by HODs.
+2. At month end HR locks attendance (HR-06) and enters variable inputs (HR-09 step 1).
+3. The payroll engine calculates earnings, statutory deductions and TDS (HR-X02); exceptions are
+
+     reviewed.
+4. The HR Manager, FC and GM approve; payslips are published; the bank file is generated and paid.
+5. The payroll journal posts to the GL; statutory files (PF ECR, ESI, PT) are generated and paid by due
+
+     dates; TDS goes to TX.
+
+Screen path: HR-06  HR-P03 / HR-P04  HR-09  HR-10  AC / TX / FN
+
+4.4 Joining and exit
+
+1. HR issues the offer and appointment letters; documents and police verification are collected;
+     induction, uniform, ID card and system login complete the joining (HR-04).
+
+2. On exit, departments clear uniforms, keys, advances and assets; access is removed; F&F is calculated
+     and paid; letters issued.
+
+Screen path: HR-04  LN-10 / HK-22  HR-09
+
+4.5 Leave
+
+1. The employee applies on the phone (HR-11); the HOD approves; the roster shows the leave; balances
+     update; LOP is applied in payroll when no balance.
+
+Screen path: HR-11  HR-07  HR-05  HR-09
+
+                     Page 10 of 28
+                                                            HR & Payroll Module - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+HR-01 HR Dashboard
+
+Type             Dashboard
+
+Purpose          People position.
+
+Used by          HR Manager, GM
+
+Opened from      Menu: Dashboard
+
+Leads to         HR-02, HR-06, HR-07, HR-09
+
+Item                        What it shows / does
+Headcount                   By department, permanent / contract / trainee / agency
+Today                       Present, absent, on leave, late, on weekly off
+Pending approvals           Leave, overtime, regularisation
+Joiners / exits this month
+Payroll status              Not started, Attendance locked, Calculated, Approved, Paid
+Expiring                    Documents (police verification, medical fitness, contracts) in 30 days
+
+Buttons and options (action flow)
+
+                 HR-01 HR Dashboard: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option  What happens                                                                   Goes to
+Tile click       Opens HR-02, HR-06, HR-07 or HR-09
+                                                                                                HR-02, HR-06,
+                                                                                                HR-07, HR-09
+
+Data flow of this screen
+
+Reads            Shows: Headcount; Today; Pending approvals; Joiners / exits this month; Payroll status; Expiring
+
+Writes           Nothing (view only)
+
+Sends to         HR-02, HR-06, HR-07, HR-09
+
+                                             Page 11 of 28
+HR-02 Employees                                                     HR & Payroll Module - Functional Specification
+
+Type             List                                                                           Default / source
+Purpose          All employees.                                                                 --
+Used by          HR Executive, HR Manager
+Opened from      Menu: Employees; HR-01
+Leads to         HR-04, HR-03
+
+Field                  Type      Req  Rules / validation
+                                 .    --
+Employee no. / name    Display
+/ photo / department             A
+/ designation / grade
+/ type / join date /
+status
+
+Buttons and options (action flow)
+
+Button / option  HR-02 Employees: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+New employee          What happens                                                           HR-04
+Open                  Opens HR-04 Joining for a new hire                                     HR-03
+Export                Opens HR-03 Employee Profile                                           --
+                      Excel (permission)
+
+Data flow of this screen
+
+Reads            Shows: Employee no. / name / photo / department / designation / grade / type / join date / status
+
+Writes           Nothing (view only)
+
+Sends to         HR-04, HR-03
+
+HR-03 Employee Profile
+
+Type             Form
+
+Purpose          Everything about one employee.
+
+Used by          HR Executive, HR Manager; Employee (own, limited)
+
+Opened from      HR-02
+
+Leads to         HR-P01, HR-P02, HR-04, HR-03-1, HR-03-2, HR-03-3, HR-03-4, HR-03-5
+
+Personal (HR-03-1)
+
+Field                  Type      Req  Rules / validation                                     Default / source
+                                 .
+Employee no.           Auto           --                                                     --
+                                 A    --                                                     --
+Name / father's or     Text /
+spouse's name / DOB    Date /    M
+/ gender / marital     Dropdown
+status / blood group
+
+                                           Page 12 of 28
+                                                           HR & Payroll Module - Functional Specification
+
+Field                   Type      Req  Rules / validation                               Default / source
+                                  .                                                     --
+Photo                   Image          --                                               --
+                        Text      M    --
+Mobile / email /                                                                        --
+present and             Text      M
+permanent address
+                                  M    --
+Emergency contact
+
+Identity & statutory (HR-03-2)
+
+Field                   Type      Req  Rules / validation                               Default / source
+                                  .
+                                       Masked; stored encrypted                         --
+Aadhaar                 Text      M    Required for TDS; without PAN higher TDS         --
+                                       When PF applicable                               --
+PAN                     Text      C    When ESI applicable                              --
+                                       Validity tracked                                 --
+UAN / PF no.            Text      C
+                                       FSSAI requirement for kitchen / service staff    --
+ESI IP no.              Text      C
+
+Police verification     File +    M
+
+                        Date
+
+Medical fitness (food File +      C
+
+handlers)               Date
+
+Job (HR-03-3)           Type      Req  Rules / validation                               Default / source
+                        Lookup    .    HRS masters                                      --
+ Field                  Dropdown  M                                                     --
+                        Date           Permanent, Probation, Contract, Trainee /        --
+ Department /           Dropdown  M    apprentice, Agency                               --
+ designation / grade /            M    --
+ reporting manager
+ Employment type                  M    --
+
+ Join date /
+ confirmation date /
+ contract end
+ Shift pattern /
+ weekly off
+
+Pay (HR-03-4)           Type      Req  Rules / validation                               Default / source
+                                  .
+ Field                            M    HRS structure with CTC break-up                  --
+                                  M    Verified                                         --
+Salary structure        Lookup    M    New (default) / Old with declarations            New
+Bank account / IFSC     Text      C    Old regime: 80C, 80D, HRA rent, etc. with        --
+Tax regime              Radio          proofs
+Declarations            Grid
+
+Documents (HR-03-5)
+
+Field                   Type      Req  Rules / validation                               Default / source
+                                  .    Offer, appointment, ID, certificates, contracts  --
+Files                   File
+                                  O
+
+                                           Page 13 of 28
+                                                           HR & Payroll Module - Functional Specification
+
+Buttons and options (action flow)
+
+                HR-03 Employee Profile: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option         What happens                                                               Goes to
+Save                    Saves; changes to pay and bank need HR Manager approval                    --
+Salary revision         Opens HR-P01 Salary Revision                                               HR-P01
+Transfer / promotion    Opens HR-P02 Job Change                                                    HR-P02
+Start exit              Opens HR-04 Joining & Exit with exit                                       HR-04
+
+Sub-screens and pop-ups
+
+Code      Name                      Type    Purpose
+                                    Tab     Personal details
+HR-03-1   Personal tab              Tab     IDs and statutory numbers
+                                    Tab     Department, designation, type
+HR-03-2   Identity & statutory tab  Tab     Structure, bank, tax
+                                    Tab     Files
+HR-03-3   Job tab                   Pop-up  Revise salary with effective date
+                                    Pop-up  Transfer, promotion, designation change
+HR-03-4   Pay tab
+
+HR-03-5   Documents tab
+
+HR-P01    Salary Revision
+
+HR-P02    Job Change
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Name / father's or spouse's name / DOB / gender / marital status / blood group; Photo;
+                   Mobile / email / present and permanent address; Emergency contact; Aadhaar; PAN; UAN / PF
+                   no.; ESI IP no....
+
+Sends to           HR-P01, HR-P02, HR-04, HR-03-1, HR-03-2, HR-03-3, HR-03-4, HR-03-5
+
+                                            Page 14 of 28
+                                                                          HR & Payroll Module - Functional Specification
+
+HR-P01 Salary Revision
+
+Type             Pop-up
+Purpose          Revise salary with effective date (arrears calculated).
+Used by          HR Manager
+Part of          HR-03 Employee Profile
+Opened from      HR-03
+
+Field                  Type      Req  Rules / validation                                Default / source
+Effective from                   .    Past dates create arrears                         --
+New structure / CTC    Date      M    --                                                --
+Reason                 Lookup /  M    Increment, Promotion, Correction                  --
+                       Currency
+                       Dropdown  M                                                           Goes to
+                                                                                             --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Submit                 GM / HR Manager approval; payroll applies from effective date
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Effective from; New structure / CTC; Reason
+
+Sends to         --
+
+HR-P02 Job Change
+
+Type             Pop-up
+Purpose          Transfer, promotion or designation change.
+Used by          HR Manager
+Part of          HR-03 Employee Profile
+Opened from      HR-03
+
+Field                  Type      Req  Rules / validation                                Default / source
+                                 .
+Effective from         Date           --                                                --
+                       Lookup    M    --                                                --
+New department /
+designation / grade /            M
+manager
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                     Goes to
+                                                                                        --
+Submit                 Approval; history kept
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Effective from; New department / designation / grade / manager
+
+Sends to         --
+
+                                               Page 15 of 28
+                                                           HR & Payroll Module - Functional Specification
+
+HR-04 Joining & Exit
+
+Type              Wizard
+
+Purpose           Onboarding checklist for new staff and exit with clearance and full and final settlement.
+
+Used by           HR Executive, HR Manager, HODs
+
+Opened from       Menu: Joining & Exit; HR-02, HR-03
+
+Joining              Type       Req  Rules / validation                                 Default / source
+                                .    HRS templates                                      --
+ Field
+                                M
+Offer / appointment  Template
+letter               Checklist  M    ID, address, education, previous                   --
+
+Documents collected
+
+                                     employment, photos, bank, PAN, UAN
+
+Induction            Checklist  M    Hotel tour, policies, fire safety, hygiene (food --
+
+                                     handlers), grooming
+
+Uniform and ID card  Checklist  M    Uniform issue (LN-10), ID card print               --
+System login         Checklist
+                                O    Request to Super Admin user management --
+
+                                     with role
+
+Exit                 Type       Req  Rules / validation                                 Default / source
+                     Date       .    Notice as per policy                               --
+ Field
+                                M
+ Resignation /
+ termination date /  Checklist M     Department, uniform (LN), keys (HK-22),            --
+ last working day
+ Clearance                           advances, cash, assets, system access
+
+ Full and final                      removed
+
+                     Display    A    Salary to date, leave encashment, notice           --
+
+                                     pay, gratuity (5 years+), bonus, recoveries
+
+Buttons and options (action flow)
+
+                     HR-04 Joining & Exit: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option      What happens                                                                     Goes to
+Complete joining                                                                                      --
+Complete exit        Activates the employee for attendance and payroll                                --
+
+                     Calculates F&F; approval; payment through payroll / FN; relieving
+                     and experience letters
+
+                                     Page 16 of 28
+                                                         HR & Payroll Module - Functional Specification
+
+Data flow of this screen
+
+Reads            Shows: Full and final
+
+Writes           Saves: Offer / appointment letter; Documents collected; Induction; Uniform and ID card; System
+                 login; Resignation / termination date / last working day; Clearance
+
+Sends to         --
+
+HR-05 Duty Roster
+
+Type             Planner
+Purpose          Weekly roster by department with shifts and weekly offs (housekeeping uses HK-07 with the
+                 same data).
+Used by          HODs, HR Executive
+Opened from      Menu: Roster
+
+Field                  Type       Req     Rules / validation                               Default / source
+Department / week      Filters    .                                                        User's department
+Cell                   Dropdown   M       --                                               --
+Coverage               Display    M       Shift code, weekly off, leave (from HR-07),      --
+                                          holiday
+                                  A       Staff per shift vs minimum (HRS)
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                         Goes to
+                                                                                            --
+Copy previous week Copies pattern                                                           --
+
+Publish                Publishes to staff self-service
+
+Data flow of this screen
+
+Reads            Shows: Coverage
+
+Writes           Saves: Cell
+
+Sends to         --
+
+HR-06 Attendance
+
+Type             List
+
+Purpose          Daily attendance from biometric devices or mobile punch, with exceptions.
+
+Used by          HR Executive, HODs
+
+Opened from      Menu: Attendance; HR-01
+
+Leads to         HR-X01, HR-P03, HR-P04
+
+Field                  Type       Req     Rules / validation                               Default / source
+Date / department      Filters    .                                                        Today
+Employee lines         Display    M       --                                               --
+                                  A       Shift, in, out, hours, status (present, absent,
+Exceptions             Display            half day, late, early leaving, on leave, weekly  --
+                                  A       off, holiday, on duty), overtime hours
+                                          Missing punch, unrostered, late > grace
+
+                                          Page 17 of 28
+                                                                  HR & Payroll Module - Functional Specification
+
+Buttons and options (action flow)
+
+                  HR-06 Attendance: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option          What happens                                                          Goes to
+Import punches           Imports from biometric devices (HR-X01)                               HR-X01
+Regularise               Opens HR-P03 Attendance Regularisation                                HR-P03
+Approve overtime         Opens HR-P04 Overtime Approval                                        HR-P04
+Lock month               Locks attendance for payroll                                          --
+
+Sub-screens and pop-ups
+
+Code      Name                         Type          Purpose
+                                       Pop-up        Correct a missing / wrong punch with approval
+HR-P03    Attendance
+          Regularisation               Pop-up        Approve overtime hours
+
+HR-P04    Overtime Approval
+
+Data flow of this screen
+
+Reads             Shows: Employee lines; Exceptions
+
+Writes            Nothing (view only)
+
+Sends to          HR-X01, HR-P03, HR-P04
+
+HR-P03 Attendance Regularisation
+
+Type              Pop-up
+Purpose           Correct attendance with reason.
+Used by           Employee (request), HOD (approve)
+Part of           HR-06 Attendance
+Opened from       HR-06
+
+Field                    Type      Req    Rules / validation                     Default / source
+                                   .      --                                     --
+Date / correct in / out  Date /    M                                             --
+/ status                 Time /           Forgot punch, Device failure, On duty
+                         Dropdown  M      outside, Other                              Goes to
+Reason                                                                                --
+                         Dropdown
+
+Buttons and options (action flow)
+
+Button / option          What happens
+
+Submit                   HOD approves; attendance updated
+
+                                               Page 18 of 28
+                                                                    HR & Payroll Module - Functional Specification
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Date / correct in / out / status; Reason
+
+Sends to           --
+
+HR-P04 Overtime Approval
+
+Type               Pop-up
+Purpose            Approve overtime.
+Used by            HOD, HR Manager
+Part of            HR-06 Attendance
+Opened from        HR-06
+
+Field                    Type         Req  Rules / validation                             Default / source
+                                      .                                                   --
+Employee / date /        Display /         Hours beyond shift; OT rate as per law (twice
+hours / reason           Number       M    the ordinary rate where applicable)
+
+Buttons and options (action flow)
+
+Button / option          What happens                                                         Goes to
+                                                                                              --
+Approve / reject         Approved hours go to payroll
+
+Data flow of this screen
+
+Reads              Shows: Employee / date / hours / reason
+
+Writes             Nothing (view only)
+
+Sends to           --
+
+HR-07 Leave
+
+Type               List
+
+Purpose            Leave applications, approvals and balances.
+
+Used by            Employee, HOD, HR Executive
+
+Opened from        Menu: Leave; HR-01
+
+Field                    Type         Req  Rules / validation                             Default / source
+Application              Form         .
+                                      M    Leave type (casual, sick, earned / privilege, --
+Balance                  Display           maternity, paternity, compensatory off, LOP),
+Status                   Display      A    from / to, half day, reason, attachment
+                                      A    (medical)
+
+                                           By type; accrual per HRS policy                --
+
+                                           Pending, Approved, Rejected, Cancelled         --
+
+                                                Page 19 of 28
+                                                                         HR & Payroll Module - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option        HR-07 Leave: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Apply                   What happens                                                           --
+Approve / reject        Sends to HOD                                                           --
+Leave encashment        HOD; roster updated                                                    --
+                        Per policy at year end / exit
+
+Data flow of this screen
+
+Reads            Shows: Balance; Status
+
+Writes           Saves: Application
+
+Sends to         --
+
+HR-08 Advances & Loans
+
+Type             List / Form
+Purpose          Salary advances and loans with recovery.
+Used by          HR Executive, HR Manager, Financial Controller
+Opened from      Menu: Advances
+
+Field                  Type          Req  Rules / validation                                   Default / source
+                                     .    Within policy limit; approval                        --
+Employee / type        Mixed
+(salary advance,                     M
+festival advance,
+loan) / amount / date
+/ instalments /
+balance / status
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                            Goes to
+                                                                                               --
+New request            Employee or HR raises; approval; paid through FN                        --
+
+Recovery               Deducted automatically in payroll
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Employee / type (salary advance, festival advance, loan) / amount / date / instalments /
+                 balance / status
+
+Sends to         --
+
+                                          Page 20 of 28
+                                                            HR & Payroll Module - Functional Specification
+
+HR-09 Payroll Run
+
+Type              Wizard
+
+Purpose           Monthly payroll from attendance to payment and posting.
+
+Used by           Payroll Executive, HR Manager, Financial Controller, GM
+
+Opened from       Menu: Payroll; HR-01
+
+Leads to          HR-X02, HR-O01
+
+Step 1 - Inputs     Type          Req   Rules / validation                           Default / source
+                                  .
+ Field              Dropdown      M     --                                           Last month
+                    Display       A     Required                                     --
+ Month              Grid          O     Overtime, incentives, arrears, deductions    --
+ Attendance locked                      (uniform, canteen, mess), service charge
+ Variable inputs                        share
+
+Step 2 - Calculate  Type          Req   Rules / validation                           Default / source
+                                  .
+ Field                            A
+
+Employee results    Display       A     Paid days, LOP, each earning, gross, PF (12% --
+                                        employee on PF wages up to ceiling / as set),
+                                        ESI (0.75% employee if gross  21,000), PT
+                                        (Kerala half-yearly slab), LWF, TDS (projected
+                                        annual tax, regime), advances recovery, net
+                                        pay; employer PF 12% (EPS 8.33% / EPF
+                                        3.67%), employer ESI 3.25%, gratuity and
+                                        bonus provisions
+
+Exceptions          Display             Negative net, missing bank, missing PAN      --
+
+                                        (TDS), new joiners / exits, changes vs last
+
+                                        month > 20%
+
+Step 3 - Approve and pay
+
+Field               Type          Req   Rules / validation                           Default / source
+                                  .
+Approval            Display       A     HR Manager  FC  GM                           --
+Bank file           Display       A     Salary transfer file for the bank            --
+Journal             Display       A     Salary expense by department, statutory      --
+                                        payables, net pay payable
+
+Buttons and options (action flow)
+
+Button / option     HR-09 Payroll Run: opened from (left) and leads to (right). Dashed = pop-up.  Goes to
+Calculate                What happens                                                             HR-X02
+                         Runs HR-X02 Payroll engine
+
+                                        Page 21 of 28
+                                                                   HR & Payroll Module - Functional Specification
+
+Button / option         What happens                                                              Goes to
+Approve                 Moves through approvers                                                   --
+Generate payslips       Payslips HR-O01 to self-service and email                                 HR-O01
+Generate bank file      Creates the bank file (FN payment)                                        --
+Post journal            Posts to GL (AC)                                                          --
+Lock payroll            Locks the month                                                           --
+
+Data flow of this screen
+
+Reads             Shows: Attendance locked; Employee results; Exceptions; Approval; Bank file; Journal
+
+Writes            Saves: Month; Variable inputs
+
+Sends to          HR-X02, HR-O01
+
+HR-10 Statutory
+
+Type              Form
+
+Purpose           Statutory contributions and returns data.
+
+Used by           Payroll Executive
+
+Opened from       Menu: Statutory
+
+Field                   Type         Req      Rules / validation                              Default / source
+                                     .                                                        --
+PF                      Display      A        ECR file data (UAN, wages, contributions);      --
+                                              challan due 15th                                --
+ESI                     Display      A        Contribution data; due 15th                     --
+                        Display      A        Half-yearly deduction by slab; return to local
+Professional Tax        Display               body
+(Kerala)                Display      A        As per HRS setting
+
+Labour Welfare Fund                  A        Monthly deduction; 24Q quarterly data to TX; --
+(Kerala)
+
+TDS on salary
+
+                                              Form 16 annual
+
+Bonus / gratuity        Display      A        Bonus (Payment of Bonus Act eligibility),       --
+
+                                              gratuity provision
+
+Buttons and options (action flow)
+
+Button / option         What happens                                                              Goes to
+                                                                                                  --
+Export ECR / ESI / PT   Creates upload files
+files                                                                                             --
+
+Send TDS to TX          Sends 24Q data
+
+Data flow of this screen
+
+Reads             Shows: PF; ESI; Professional Tax (Kerala); Labour Welfare Fund (Kerala); TDS on salary; Bonus /
+                  gratuity
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+                                                 Page 22 of 28
+                                                          HR & Payroll Module - Functional Specification
+
+HR-11 Employee Self-service
+
+Type              Mobile
+Purpose           Staff phone screens: punch, roster, leave, payslips, profile.
+Used by           Employee
+Opened from       Menu: Self-service
+
+Field                 Type         Req     Rules / validation                           Default / source
+                                   .                                                    --
+Punch in / out        Button       C       With geofence / selfie when mobile punch is  --
+                                           enabled (HRS)
+My roster /           Display      A       --                                           --
+attendance / leave    Form
+balance / payslips /               O       Leave, regularisation, advance, profile
+Form 16 / advances
+
+Requests
+
+                                           change
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Punch                 Records attendance                                                --
+                                                                                        --
+Apply leave           Opens leave request
+
+Download payslip      PDF
+
+Data flow of this screen
+
+Reads             Shows: My roster / attendance / leave balance / payslips / Form 16 / advances
+
+Writes            Saves: Requests
+
+Sends to          --
+
+HR-12 HR Reports
+
+Type              Report library
+Purpose           HR and payroll reports.
+Used by           HR Manager, FC, GM
+Opened from       Menu: Reports
+
+Item                       What it shows / does
+Reports                    HR-R01 to HR-R10
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                      Goes to
+                                                                                        --
+Run                   Shows the report
+
+Data flow of this screen
+
+Reads             Shows: Reports
+
+Writes            Nothing (view only)
+
+Sends to          --
+
+                                           Page 23 of 28
+                                                            HR & Payroll Module - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                   Figure 5. HR & Payroll Module data flow with other modules
+
+From               To                Data passed                                           When
+Biometric          HR & Payroll      Punches                                               Every 15 minutes
+devices / mobile
+HR & Payroll       HR & Payroll      Structures, statutory rules, leave, shifts, holidays  On change
+Setup
+HR & Payroll       All modules       Employees, departments, active / left                 On change
+HR & Payroll                         Payroll journal                                       Monthly
+HR & Payroll       General Ledger    Salary bank file, advances                            Monthly / on
+                                                                                           approval
+HR & Payroll       Receivables,      Salary TDS
+Linen &            Payables &        Uniform deductions                                    Monthly / quarterly
+Amenities          Banking                                                                 On save
+
+                   Tax & Compliance
+
+                   HR & Payroll
+
+Event              Data written                             Who uses it
+Employee joined /  Employee status                          Logins, rosters, profiles in other
+left                                                        modules
+Attendance locked  Attendance                               Payroll
+Payroll locked     Payroll results, journal                 GL, TX, FN
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Employee / Attendance / Leave / Advance / PayrollRun / PayrollLine
+
+HR records.
+
+Field              Type              Notes
+
+Employee           record            no, names, dob, contact, aadhaar (enc), pan, uan, esi, police_verif,
+                                     medical, dept, designation, grade, manager, type, dates, shift,
+                                     structure_id, bank (enc), regime, declarations, files, status
+
+Attendance         record            employee_id, date, shift, in, out, hours, status, ot_hours, source
+
+Leave              record            employee_id, type, from, to, days, status, approver
+
+Advance            record            employee_id, type, amount, instalments, balance, status
+
+PayrollRun         record            month, status, approvals, journal_ref, bank_file
+
+                                             Page 24 of 28
+Field        Type                                                  HR & Payroll Module - Functional Specification
+PayrollLine  record
+                     Notes
+                     run_id, employee_id, paid_days, lop, earnings (json), deductions
+                     (json), employer (json), net
+
+                     Page 25 of 28
+                                                               HR & Payroll Module - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01
+       Payroll runs only on locked attendance; locked payroll cannot change (corrections through arrears next
+BR-02  month).
+
+BR-03  PF on PF wages as set in HRS (12% employee; employer 12% split EPS / EPF; ceiling 15,000 unless
+BR-04  voluntary higher); ESI when gross  21,000 (0.75% / 3.25%); Kerala Professional Tax half-yearly by slab;
+BR-05  TDS by regime with declarations -- all rates from HRS, to be confirmed by the payroll adviser (labour codes
+BR-06  notified 2025 may change wage definitions).
+BR-07
+       Overtime only with HOD approval; paid at the legal rate.
+
+       Pay and bank changes need HR Manager approval; bank details verified before first salary.
+
+       Food handlers need valid medical fitness; staff need police verification; expiry alerts.
+
+       Personal data visible only to HR roles; Aadhaar masked.
+
+       Exit is completed only after all clearances.
+
+8. Notifications and Messages
+
+Trigger                                    Who is notified     Channel
+Leave / regularisation / overtime request  HOD                 Mobile push
+Payroll awaiting approval                  HR Manager, FC, GM  In-app, email
+Payslip published                          Employee            Self-service, SMS
+Document expiring                          HR                  In-app
+Statutory due date                         Payroll             In-app
+
+                                           Page 26 of 28
+                                                                 HR & Payroll Module - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                        Employee  HOD            HR Exec.  Payroll  HR Mgr       Fin. Ctrl    GM
+Own profile, payslips, leave
+Employee records                    O         O              O         O        O            O            O
+Roster                             --         R                        R                    --            R
+Attendance / regularise            --                                 --                    --            R
+approve                             O                                  R                    --           --
+Leave approve
+Advances approve              --                       --        --                         --      --
+Payroll run / approve
+Statutory files               --        --             --        --               L                 
+Reports
+                              --        --             --         / --             /        -- /    -- / 
+
+                              --        --             --                                   R       --
+
+                              --        O              R         R                                  
+
+10. Reports
+
+Code    Report                Content                                     Filters / format  Used by
+HR-R01                        By department                               Month             HR Manager, GM
+HR-R02  Headcount and         By department
+HR-R03  attrition             By department                               Period            HODs
+HR-R04                        --
+HR-R05  Attendance and        Earnings and deductions                     Period            GM
+HR-R06  absenteeism           --                                          Date              HR
+                                                                          Month             FC
+HR-R07  Overtime              --                                          Month             GM, FC
+HR-R08                        --
+HR-R09  Leave balances        --                                          Month             Payroll
+HR-R10                        --                                          Date              FC
+        Payroll register                                                  Date              HR
+                                                                          Period            HR Manager
+        Salary cost by
+        department (USALI
+        payroll schedule
+        data / FTE)
+
+        Statutory register
+        (PF, ESI, PT, LWF)
+
+        Advances
+        outstanding
+
+        Document expiry
+
+        Joiners and exits
+
+11. Non-functional Requirements
+
+Area          Requirement
+Platform
+              Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance   screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates  (PWA).
+Offline
+Concurrency   Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+              under 10 seconds for one year of data.
+
+              Status changes made by one user appear on every other open screen within 5 seconds, without
+              refreshing.
+
+              Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+              their time and sent when the connection returns; conflicts are shown to the supervisor.
+
+              Version check on every save; clear message when someone else changed the record first.
+
+                                        Page 27 of 28
+                                                      HR & Payroll Module - Functional Specification
+
+Area            Requirement
+Security
+Audit           Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+Usability       only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+Availability    Every create, change, status change, approval, print and export is written to the audit log with
+Multi-property  user, time, device, old and new values; kept at least 8 years; cannot be edited.
+Integrations
+ready           Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+Privacy         column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                Compliance with the Digital Personal Data Protection Act, 2023: purpose-limited use, access
+                logs, retention rules.
+
+12. Open Points to Confirm with the Hotel
+
+1. Headcount by department and employment types; agency staff included?
+2. Biometric devices in use (make / model) and mobile punch need.
+3. Salary structures; PF on actual or ceiling; ESI coverage; LWF.
+4. Leave policy and holidays; service charge distribution practice.
+5. Payroll currently in-house or outsourced?
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                       Where it comes from        How it is covered here
+                           Presentation slide 16 (HR  HR-03, HR-05, HR-06, HR-07, HR-08, HR-09
+Employee master,           module)
+attendance and roster,                                Uses HR shifts and leave
+leave, staff advances and  Housekeeping HK-07         HR deductions
+payroll export             Linen & Amenities LN-10    HRS statutory settings
+                           Kredily PT Kerala          HR-R06
+Housekeeping duty          USALI 12th edition
+roster
+
+Uniform issue and
+deductions
+
+Kerala Professional Tax
+half-yearly slabs
+
+Payroll FTE schedule
+(USALI 12th)
+
+13.1 Research sources
+
+� Kredily - Professional Tax Kerala - https://kredily.com/compliance/professional-tax-kerala/
+� Docyt - USALI 12th edition (Payroll FTE schedule) -
+
+    https://www.docyt.com/article/usali-12th-edition-chart-of-accounts-mapping-a-line-by-line-reference/
+
+                           Page 28 of 28
+

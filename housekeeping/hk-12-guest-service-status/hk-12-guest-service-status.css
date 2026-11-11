@@ -1,6 +1,6 @@
 /* hk-12-guest-service-status.css: Guest Service Status – hero (shared .hkh), flag views (shared .hv), flag table with
    coloured flag tags, welfare-check follow-up, after-state; HK-P12 entry, clear-flag and welfare-check pop-ups.
-   Shared patterns (.hkh, .hv, .pm, .pr) are in css/aviv/housekeeping.css. */
+   Shared patterns (.hkh, .hv, .pm, .pr) are in css/zeno/housekeeping.css. */
 .gsw {
   display: grid;
   gap: 16px;
@@ -71,13 +71,55 @@
 #hk-p12:has(input[value="later"]:checked) .p12-later {
   display: grid;
 }
-.gsw:has(#gs-all:checked) .hv__v[for="gs-all"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-dnd:checked) .hv__v[for="gs-dnd"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-mur:checked) .hv__v[for="gs-mur"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-later:checked) .hv__v[for="gs-later"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-ref:checked) .hv__v[for="gs-ref"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-green:checked) .hv__v[for="gs-green"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.gsw:has(#gs-other:checked) .hv__v[for="gs-other"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.gsw:has(#gs-all:checked) .hv__v[for="gs-all"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-dnd:checked) .hv__v[for="gs-dnd"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-mur:checked) .hv__v[for="gs-mur"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-later:checked) .hv__v[for="gs-later"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-ref:checked) .hv__v[for="gs-ref"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-green:checked) .hv__v[for="gs-green"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.gsw:has(#gs-other:checked) .hv__v[for="gs-other"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .gsw:has(#gs-dnd:checked) .gs:not(.is-dnd) { display: none; }
 .gsw:has(#gs-mur:checked) .gs:not(.is-mur) { display: none; }
 .gsw:has(#gs-later:checked) .gs:not(.is-later) { display: none; }

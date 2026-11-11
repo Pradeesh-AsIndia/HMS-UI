@@ -45,7 +45,12 @@
 
 .rp-side {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+
+.rp-side > * {
+  min-width: 0;
 }
 
 .rp-grp th {
@@ -78,7 +83,8 @@
   font-size: 12.5px;
 }
 
-.rp:has(.rp-fl:checked) :is(.rp-r, .rp-grp):not(:is(.rp:has(#rfl1:checked) .f1)):not(:is(.rp:has(#rfl2:checked) .f2)):not(:is(.rp:has(#rfl3:checked) .f3)):not(:is(.rp:has(#rfl4:checked) .f4)):not(:is(.rp:has(#rfl5:checked) .f5)) {
+.rp:has(.rp-fl:checked) :is(.rp-r,
+  .rp-grp):not(:is(.rp:has(#rfl1:checked) .f1)):not(:is(.rp:has(#rfl2:checked) .f2)):not(:is(.rp:has(#rfl3:checked) .f3)):not(:is(.rp:has(#rfl4:checked) .f4)):not(:is(.rp:has(#rfl5:checked) .f5)) {
   display: none;
 }
 
@@ -89,7 +95,7 @@ body:has(#refilled:target) .rp-r:has(input:checked) > td {
 body:has(#refilled:target) #t-refilled,
 body:has(#returned:target) #t-returned { display: flex; animation: av-rise 320ms var(--ease); }
 
-@media (max-width: 1240px) {
+@media (max-width: 1320px) {
   .rp-grid {
     grid-template-columns: 1fr;
   }

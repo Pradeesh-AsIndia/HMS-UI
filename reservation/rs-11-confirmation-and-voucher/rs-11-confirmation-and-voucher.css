@@ -510,3 +510,13 @@
 #FK-10224:target ~ .v-FK-10224 {
   display: block;
 }
+
+/* Day-wise rates on the confirmation documents */
+.rs11-nights { margin: 12px 0; }
+.rs11-nights__t { margin: 0 0 6px; color: var(--ink); font-size: 13px; font-weight: 600; }
+.rs11-tot > td { background: var(--surface-2); }
+.rs11-sub { display: block; color: var(--ink-3); font-size: 12px; white-space: normal; }
+.rs11-nights td.dt__td--right { white-space: nowrap; }
+.rs11-nights .dt__td { padding-inline: 10px; }
+.rs11-nights .dt__td:first-child { white-space: normal; }
+.rs11-nights .dt__td--right .rs11-sub { text-align: right; }

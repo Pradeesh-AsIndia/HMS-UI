@@ -95,7 +95,7 @@ async function run() {
   resultsBox.append(skeleton({ lines: 5 }));
   try {
     result = await search.search({ q: query });
-    document.title = `“${query}” · Search · Aviv PMS`;
+    document.title = `“${query}” · Search · Zeno PMS`;
     paint();
   } catch (err) {
     resultsBox.textContent = "";

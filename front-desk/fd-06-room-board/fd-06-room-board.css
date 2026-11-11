@@ -1,3 +1,5 @@
+/* fd-06-room-board.css – styles of FD-06 Room Board (laptop rules; phone rules sit in max-width media queries). */
+
 .rb:has(#f-ready:target) .rb-r:not(.g-ready) {
   display: none;
 }

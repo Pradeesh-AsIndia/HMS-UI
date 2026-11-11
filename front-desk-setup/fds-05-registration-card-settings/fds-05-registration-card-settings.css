@@ -21,7 +21,7 @@
 body[data-code^="FDS-"] .fds05-wrap .fd-sec:not(.modal .fd-sec) {
   grid-template-columns: minmax(0, 1fr);
   background:
-    radial-gradient(60% 90px at 0% 0%, rgb(200 169 106 / 0.10), transparent 70%),
+    radial-gradient(60% 90px at 0% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.10), transparent 70%),
     var(--surface);
 }
 

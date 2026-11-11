@@ -1,0 +1,14 @@
+# DA – Dashboards & Approvals workflows (Part F) – python tools/flow-check.py docs/checks/da-flows.txt
+F1a Approval – inbox to decision: /dashboards-and-approvals/da-02-gm-dashboard/ -> /dashboards-and-approvals/da-03-approvals-inbox/ -> /dashboards-and-approvals/da-04-approval-detail/ar-0481.html -> /dashboards-and-approvals/da-04-approval-detail/ar-0481.html#d-approved -> #d-back -> #d-rejected
+F1b Approval – refund: /dashboards-and-approvals/da-03-approvals-inbox/ -> /dashboards-and-approvals/da-04-approval-detail/ar-0482.html -> /dashboards-and-approvals/da-04-approval-detail/ar-0482.html#d-approved
+F1c Approval – escalated: /dashboards-and-approvals/da-03-approvals-inbox/ -> /dashboards-and-approvals/da-04-approval-detail/ar-0478.html -> /dashboards-and-approvals/da-04-approval-detail/ar-0478.html#d-change
+F1d Approval – quick: /dashboards-and-approvals/da-03-approvals-inbox/ -> #rq-ok-0484 -> #rq-no-0485 -> /dashboards-and-approvals/da-03-approvals-inbox/#bulk-ok
+F1e Approval – delegated: /dashboards-and-approvals/da-03-approvals-inbox/ -> /dashboards-and-approvals/da-04-approval-detail/ar-0486.html -> /dashboards-and-approvals/da-04-approval-detail/ar-0486.html#d-question
+F1f Approval from a module: /reservation/rs-20-approvals/ -> /dashboards-and-approvals/da-03-approvals-inbox/
+F2a Morning routine – briefing: /dashboards-and-approvals/da-08-daily-management-briefing/ -> #sent -> /dashboards-and-approvals/da-o01-management-briefing/ -> #exported
+F2b Morning routine – alerts: /dashboards-and-approvals/da-02-gm-dashboard/ -> /dashboards-and-approvals/da-05-alerts/ -> #al-ok-0241 -> #al-as-0241
+F2c Morning routine – scorecards: /dashboards-and-approvals/da-01-my-dashboard/ -> /dashboards-and-approvals/da-06-kpi-scorecards/ -> #cm-k-09 -> #exported
+F3 Personalise: /dashboards-and-approvals/da-01-my-dashboard/ -> /dashboards-and-approvals/da-01-my-dashboard/#personalised
+F4 Delegation: /dashboards-and-approvals/da-03-approvals-inbox/ -> /dashboards-and-approvals/da-07-delegation/ -> /dashboards-and-approvals/da-07-delegation/#saved -> #ended-0
+R1 Reports: /dashboards-and-approvals/da-09-approval-reports/ -> /dashboards-and-approvals/da-r01-approval-register/ -> #exported
+R2 Reports: /dashboards-and-approvals/da-09-approval-reports/ -> /dashboards-and-approvals/da-r04-alerts-summary/ -> #exported

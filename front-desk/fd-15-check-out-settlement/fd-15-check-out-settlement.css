@@ -1,3 +1,5 @@
+/* fd-15-check-out-settlement.css – styles of FD-15 Check-out & Settlement (laptop rules; phone rules sit in max-width media queries). */
+
 .variants > .variant:has(.fd-toast:target) {
   display: block;
 }

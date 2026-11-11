@@ -1,0 +1,492 @@
+HOTEL PMS / HMS
+
+Dashboards & Approvals Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Dashboards & Approvals Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   DAS (setup for DA)
+Module group:  Management
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                Dashboards & Approvals Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Alert rule . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Setting up management tools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    DAS-01 Approval Types & Escalation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    DAS-02 Dashboards & Widgets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    DAS-03 KPI Definitions & Targets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    DAS-04 Alert Rules & Briefing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 13
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 14
+
+                                                                                         Page 2 of 14
+                                                                        Dashboards & Approvals Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Dashboards & Approvals Setup module: approval types registry and
+common escalation settings, delegation rules, quick-approve settings, dashboard widgets per role, KPI
+definitions and monthly targets, alert rules, and the management briefing.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                      Out of scope (other modules, interfaces only)
+                                                          Module approval limits (in each module's setup)
+ In scope (Dashboards & Approvals Setup)
+ Approval types registry (from all modules) with
+ escalation time, night routing, quick-approve flag
+ Delegation rules
+ Widget library and dashboards per role
+ KPI definitions and monthly targets per department
+ Alert rules (condition, severity, recipients, channels)
+ Briefing content, recipients and time
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     DAS-nn main screens; DAS-nn-n sub-screens (tabs, steps, panels); DAS-Pnn pop-up windows;
+                DAS-Xnn background (off-screen) processes; DAS-Rnn reports; DAS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+Role                    Typical person                    Main use of the module
+                                                          Approves targets and alert rules
+GM                      General Manager                   KPI targets with GM
+                                                          Widgets, roles
+Financial Controller    Finance
+
+ System Administrator IT
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+Dashboards & Approvals  Uses all settings.
+(DA)
+
+Every module setup      Approval limits referenced.
+
+                                                          Page 3 of 14
+Module                                                                          Dashboards & Approvals Setup - Functional Specification
+MIS & Budgeting (MS)
+                      What is shared
+                      Budgets used as default targets.
+
+                      Page 4 of 14
+                                                              Dashboards & Approvals Setup - Functional Specification
+
+2. Screen Inventory
+
+The Dashboards & Approvals Setup has 4 main screens, 0 sub-screens, 0 pop-up windows, 1
+background processes and 0 reports and outputs. The table lists each screen, its type and where it is
+opened from.
+
+Code    Screen                  Type            Purpose                      Opened from
+DAS-01                          Setup list      Registry of approval types.  Menu
+        Approval Types &
+DAS-02  Escalation              Setup list      Widgets per role.            Menu
+DAS-03                          Setup list      KPIs and monthly targets.    Menu
+        Dashboards & Widgets
+DAS-04                          Setup list      Alert rules and briefing.    Menu
+        KPI Definitions &
+        Targets
+
+        Alert Rules & Briefing
+
+2.1 Background (off-screen) processes
+
+Code    Process                 Runs when       What it does
+
+DAS-X01 Registry sync           Module release  Registers new approval types from modules
+
+                                                Page 5 of 14
+                                                                                                                Dashboards & Approvals Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Dashboards & Approvals Setup connect. The sidebar
+menu is on the left; arrows show which screen opens which. Pop-up windows are drawn with each
+screen in section 5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                   Figure 1. Dashboards & Approvals Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item          Screen  Sub-items
+
+Approval Types     DAS-01  Registry and escalation
+
+Dashboards         DAS-02  Widgets per role
+
+KPI Targets        DAS-03  Targets
+
+Alerts & Briefing  DAS-04  Alert rules and briefing
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 14
+                                 Dashboards & Approvals Setup - Functional Specification
+
+4. Workflows
+
+4.1 Alert rule
+
+                   Figure 2. Alert rule
+
+Status    Meaning                        Set by  Can move to
+Active    Firing                         GM      Inactive
+Inactive  Off                            GM      Active
+
+4.2 Setting up management tools
+
+1. Approval types are reviewed for escalation times and night routing (DAS-01).
+2. Dashboards are set per role (DAS-02); KPI targets are loaded from the budget and adjusted (DAS-03).
+3. Alert rules and the briefing are set (DAS-04).
+
+Screen path: DAS-01  DAS-02  DAS-03  DAS-04
+
+                   Page 7 of 14
+                                                            Dashboards & Approvals Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+DAS-01 Approval Types & Escalation
+
+Type             Setup list
+Purpose          Registry of approval types.
+Used by          GM, Administrator
+Opened from      Menu: Approval Types
+
+Field                Type           Req  Rules / validation                               Default / source
+Approval type        Display        .                                                     --
+                                    A    All types registered by modules (rate
+Limits defined in    Display             override, discount, complimentary, refund,       --
+Escalate after       Number         A    allowance, void, write-off, PR, PO, payment,     30 min guest-facing;
+                     (minutes /     M    OOO, overbooking, setup change, salary           24 h others
+Night routing        hours)              advance, payroll, banquet discount, laundry      --
+Quick-approve on     Lookup         O    claim, minibar reversal...)                      On for small items
+mobile               Toggle         O    Module setup screen link                         On
+Delegation allowed                       --
+
+                                         Duty Manager between 23:00-07:00
+                                         --
+
+                     Toggle         M    --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                         Goes to
+                                                                                          --
+Add                  Adds a row                                                           --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            Shows: Approval type; Limits defined in
+
+Writes           Saves: Escalate after; Night routing; Quick-approve on mobile; Delegation allowed
+
+Sends to         --
+
+DAS-02 Dashboards & Widgets
+
+Type             Setup list
+Purpose          Widgets per role.
+Used by          Administrator, GM
+Opened from      Menu: Dashboards
+
+Field                Type           Req  Rules / validation                               Default / source
+Role                                .    --                                               --
+Widgets              Lookup         M    From the widget library (KPI tile, chart, list)  --
+Default period       Multi-selec    M    Today, MTD                                       Today
+                     t + order
+                     Dropdown       M
+
+                                              Page 8 of 14
+                                                          Dashboards & Approvals Setup - Functional Specification
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                           Goes to
+                                                                                            --
+Add                  Adds a row                                                             --
+
+Save                 Saves                                                             Default / source
+                                                                                       --
+Data flow of this screen                                                               --
+                                                                                       --
+Reads            --                                                                    --
+
+Writes           Saves: Role; Widgets; Default period                                       Goes to
+                                                                                            --
+Sends to         --                                                                         --
+
+DAS-03 KPI Definitions & Targets                                                       Default / source
+                                                                                       --
+Type             Setup list                                                            08:00 email
+Purpose          KPIs and monthly targets.
+Used by          GM, Financial Controller
+Opened from      Menu: KPI Targets
+
+Field                Type        Req        Rules / validation
+                                 .
+KPI                  Text        M          Definition, formula, source module
+Department           Lookup      M          --
+Monthly targets      Grid        M          12 months; default from budget
+Direction            Radio       M          Higher better / lower better
+
+Buttons and options (action flow)
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: KPI; Department; Monthly targets; Direction
+
+Sends to         --
+
+DAS-04 Alert Rules & Briefing
+
+Type             Setup list
+Purpose          Alert rules and briefing.
+Used by          GM
+Opened from      Menu: Alerts & Briefing
+
+Field                Type        Req        Rules / validation
+Alert rule           Builder     .
+                                 M          Event / condition (e.g. cash difference >
+Briefing             Grid                   500, parity breach, VIP room not ready,
+                                 M          OOO > 3 nights, payment overdue > 60
+                                            days), severity, recipients, channels
+                                            Sections, recipients, time, channel
+
+Buttons and options (action flow)
+
+                                            Page 9 of 14
+Button / option      What happens                            Dashboards & Approvals Setup - Functional Specification
+Add                  Adds a row
+Save                 Saves                                                                                   Goes to
+                                                                                                                --
+                                                                                                                --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Alert rule; Briefing
+
+Sends to         --
+
+                                              Page 10 of 14
+                                                                                                                Dashboards & Approvals Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                     Figure 3. Dashboards & Approvals Setup data flow with other modules
+
+From                 To               Data passed                                         When
+All modules                           Approval types, KPIs, events                        On release
+                     Dashboards &     Budgets for targets                                 On change
+MIS & Budgeting      Approvals Setup  Settings                                            On save
+
+Dashboards &         Dashboards &
+Approvals Setup      Approvals Setup
+
+                     Dashboards &
+                     Approvals
+
+Event                Data written                                   Who uses it
+Settings saved       Settings                                       DA
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+ApprovalType / RoleDashboard / KPI / AlertRule / Briefing
+
+Management masters.
+
+Field                Type             Notes
+
+ApprovalType         record           code, module, escalate_after, night_route, quick, delegation
+
+AlertRule            record           name, condition (json), severity, recipients, channels, active
+
+                                      Page 11 of 14
+                                                            Dashboards & Approvals Setup - Functional Specification
+
+7. Business Rules
+
+No.      Rule
+BR-01    Every approval type must have an escalation time.
+
+8. Notifications and Messages
+
+Trigger            Who is notified                          Channel
+--                 --                                       --
+
+                   Page 12 of 14
+                                                        Dashboards & Approvals Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action               GM                  Fin. Ctrl            Admin
+Approval types
+Dashboards                                                 R                    
+KPI targets                                                R                    
+Alerts and briefing                                                             --
+                                                           R                    --
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Escalation times; dashboard contents per role; KPI targets; alert rules.
+
+                                         Page 13 of 14
+                                               Dashboards & Approvals Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                    Where it comes from    How it is covered here
+                        Presentation slide 15  DAS-03, DAS-04
+KPI targets, exception
+alerts
+
+                        Page 14 of 14
+

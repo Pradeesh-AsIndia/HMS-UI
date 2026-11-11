@@ -1,0 +1,609 @@
+HOTEL PMS / HMS
+
+Purchase Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      Purchase Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   PRS (setup for PR)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                       Purchase Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.1 Vendor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    4.2 Vendor onboarding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    PRS-01 Vendor Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    PRS-P01 Vendor Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    PRS-02 Vendor Categories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    PRS-03 Approval Matrix . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    PRS-04 Purchase Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    PRS-05 Terms, Templates & Numbering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 15
+
+                                                                                         Page 2 of 15
+                                                           Purchase Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the Purchase Setup module: vendor master and registration, vendor
+categories, approval matrices for PR and PO, quotation rules, price tolerance, budget control settings,
+purchase terms and templates, payment terms and numbering used by Purchase (PR), Stores (ST) and
+Payables (FN).
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                 Out of scope (other modules, interfaces only)
+                                                     Item master (Stores Setup - STS)
+ In scope (Purchase Setup)
+ Vendor master (legal name, GSTIN, PAN, MSME, bank,  TDS rates (Tax Setup); bank accounts of the hotel (FN
+ contacts, categories, payment terms, TDS section)   setup)
+ Vendor registration / approval and blacklist
+
+ Vendor categories
+ Approval matrix for PR and PO (value, department,
+ category, levels, time limits)
+ Quotation rules and price tolerance
+ Budget control mode
+ Terms and conditions, RFQ and PO templates
+ Payment terms and numbering
+
+1.3 Conventions used in this document
+
+Item              Meaning
+
+Screen code       PRS-nn main screens; PRS-nn-n sub-screens (tabs, steps, panels); PRS-Pnn pop-up windows;
+                  PRS-Xnn background (off-screen) processes; PRS-Rnn reports; PRS-Onn outputs (prints, PDFs,
+                  messages). Codes are proposed and can be renumbered.
+
+Req.              M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                  automatic (system-filled, read-only).
+
+Field types       Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                  Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                  master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                  upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date     The hotel's working date set by the night audit. All "today" checks use the business date, not
+                  the computer clock.
+
+Web app           The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                  and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens    CM-nn codes are common screens of the whole system (login, global search, notifications,
+                  profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                  specified.
+
+1.4 Users and roles
+
+Role                  Typical person                 Main use of the module
+                                                     Vendors, templates
+Purchase Manager      Purchase                       Approval matrix, tolerance, budget mode, vendor approval
+                                                     Approves matrix
+Financial Controller  Finance
+
+GM                    General Manager
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+                                             Page 3 of 15
+                                                                Purchase Setup - Functional Specification
+
+Module                   What is shared
+Purchase (PR)            Uses all settings.
+Receivables, Payables &  Vendor master for bills and payments.
+Banking (FN)
+Tax Setup (TXS)          TDS sections, GST.
+
+                         Page 4 of 15
+                                                                 Purchase Setup - Functional Specification
+
+2. Screen Inventory
+
+The Purchase Setup has 5 main screens, 0 sub-screens, 1 pop-up windows, 2 background processes
+and 0 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code     Screen              Type          Purpose                                    Opened from
+PRS-01   Vendor Master       Setup list    Vendors with compliance and bank details.  Menu
+PRS-P01  Vendor Form         Pop-up        Create or edit a vendor.                   PRS-01
+PRS-02   Vendor Categories   Setup list    Vendor categories.                         Menu
+PRS-03   Approval Matrix     Setup         Who approves PRs and POs.                  Menu
+                             form
+PRS-04   Purchase Rules      Setup         Quotation, tolerance and budget rules.     Menu
+                             form
+PRS-05   Terms, Templates &  Setup list    Terms and templates.                       Menu
+         Numbering
+
+2.1 Background (off-screen) processes
+
+Code     Process             Runs when     What it does
+
+PRS-X01  GSTIN / PAN         Vendor save   Format and checksum; optional online verification
+         validation
+
+PRS-X02 Setup audit logger   Every change  Old and new values
+
+                                           Page 5 of 15
+                                                                                                                                       Purchase Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the Purchase Setup connect. The sidebar menu is on the
+left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section 5.
+Every button and its target is listed in each screen's action-flow table in section 5.
+
+                           Figure 1. Purchase Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item          Screen  Sub-items
+
+Vendors            PRS-01  Vendor master; PRS-P01
+
+Categories         PRS-02  Vendor categories
+
+Approval Matrix    PRS-03  PR / PO approvals
+
+Rules              PRS-04  Quotations, tolerance, budget
+
+Terms & Templates  PRS-05  Terms, templates, payment terms, numbering
+
+3.2 Global elements on every screen
+
+� Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+� Breadcrumb showing where the user is (module > screen > record).
+� Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+� Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+� Session timeout after the configured idle time, with a 60-second warning.
+� Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 6 of 15
+                                                    Purchase Setup - Functional Specification
+
+4. Workflows
+
+4.1 Vendor
+
+                                  Figure 2. Vendor
+
+Status       Meaning                                Set by      Can move to
+Pending      Created                                Purchase    Approved
+approval     Usable                                             On hold, Blacklisted
+Approved     Temporarily blocked                    Financial   Approved
+             Not usable                             Controller  --
+On hold                                             Financial
+                                                    Controller
+Blacklisted                                         Financial
+                                                    Controller
+
+4.2 Vendor onboarding
+
+1. Purchase creates the vendor with GSTIN, PAN, MSME, bank and documents (PRS-P01).
+2. The Financial Controller verifies documents and bank details and approves.
+3. Only approved vendors appear on RFQs and POs.
+
+Screen path: PRS-01  PRS-P01  approve
+
+                                  Page 7 of 15
+                                                                             Purchase Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+PRS-01 Vendor Master
+
+Type              Setup list
+
+Purpose           Vendors with compliance and bank details.
+
+Used by           Purchase Manager (create), Financial Controller (approve)
+
+Opened from       Menu: Vendors
+
+Leads to          PRS-P01
+
+Field                  Type      Req  Rules / validation                           Default / source
+                       Text      .                                                 --
+Vendor code / legal                   --                                           --
+name / trade name                M                                                 --
+GSTIN / state                         15-character check; unregistered allowed     --
+                       Text      C    (flag for RCM)                               --
+PAN                                   10-character check; PAN-GSTIN match          --
+MSME / Udyam no.       Text      M    MSME vendors paid within 45 days (MSMED      --
+                                      Act, sec. 43B(h))                            30 days
+Address / contacts /   Text      O    --                                           --
+email / phone                                                                      Pending approval
+Categories             Text      M    PRS-02                                       --
+
+Bank account / IFSC /  Multi-selec M  Verified before first payment
+cancelled cheque       t
+Payment terms                         PRS-05
+TDS section            Text / File M  194C, 194J, 194I, 194Q etc. (Tax Setup)
+Status                                Pending approval, Approved, On hold,
+                       Dropdown M     Blacklisted
+Documents              Dropdown O     GST certificate, PAN, FSSAI (food vendors),
+                       Dropdown M     agreement
+
+                       File      O
+
+Buttons and options (action flow)
+
+                  PRS-01 Vendor Master: opened from (left) and leads to (right). Dashed = pop-up.
+
+Button / option        What happens                                                                Goes to
+Add vendor             Opens PRS-P01 Vendor Form                                                   PRS-P01
+Approve                Financial Controller approves; vendor usable on POs                         --
+Blacklist / hold       With reason                                                                 --
+
+                                      Page 8 of 15
+                                                                           Purchase Setup - Functional Specification
+
+Sub-screens and pop-ups
+
+Code      Name                       Type     Purpose
+                                     Pop-up   Create or edit a vendor
+PRS-P01   Vendor Form
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Vendor code / legal name / trade name; GSTIN / state; PAN; MSME / Udyam no.; Address /
+                 contacts / email / phone; Categories; Bank account / IFSC / cancelled cheque; Payment terms...
+
+Sends to         PRS-P01
+
+PRS-P01 Vendor Form
+
+Type             Pop-up
+Purpose          Create or edit a vendor.
+Used by          Purchase Manager
+Part of          PRS-01 Vendor Master
+Opened from      PRS-01
+
+Field                  Type          Req   Rules / validation                          Default / source
+Fields                 Form          .     As listed on the parent screen              --
+
+                                     M                                                      Goes to
+                                                                                            --
+Buttons and options (action flow)                                                           --
+
+Button / option        What happens
+
+Save                   Saves the record
+
+Cancel                 Closes without saving
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Fields
+
+Sends to         --
+
+PRS-02 Vendor Categories
+
+Type             Setup list
+Purpose          Vendor categories.
+Used by          Purchase Manager
+Opened from      Menu: Categories
+
+Field                  Type          Req   Rules / validation                          Default / source
+Category               Text          .                                                 --
+                                           Fresh produce, Meat & seafood, Dairy, Dry
+                                     M     groceries, Beverages, Liquor, Housekeeping
+                                           supplies, Guest amenities, Linen,
+                                           Engineering spares, Printing & stationery,
+                                           Services / contractors, Capital
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                    Goes to
+                                                                                       --
+Add                    Adds a row                                                      --
+
+Save                   Saves
+
+                                              Page 9 of 15
+                                                                           Purchase Setup - Functional Specification
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Category
+
+Sends to         --
+
+PRS-03 Approval Matrix
+
+Type             Setup form
+Purpose          Who approves PRs and POs.
+Used by          Financial Controller (edit), GM (approve)
+Opened from      Menu: Approval Matrix
+
+Field                  Type         Req  Rules / validation                              Default / source
+                                    .                                                    --
+Document               Radio        M    PR, PO, Rate contract, Vendor                   --
+Rules                  Grid         M    From value, to value, department (all /
+                                         specific), category, level 1 / 2 / 3 approvers  24
+Time limit per level   Number       M    (role or user)                                  --
+Delegation             (hours)           Escalate after
+                                                                                              Goes to
+                       Grid         O    Approver on leave  delegate, from / to               --
+                                                                                              --
+Buttons and options (action flow)
+
+Button / option        What happens
+
+Save                   Saves; GM approval required
+
+Test                   Shows who would approve a sample document
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Document; Rules; Time limit per level; Delegation
+
+Sends to         --
+
+PRS-04 Purchase Rules
+
+Type             Setup form
+Purpose          Quotation, tolerance and budget rules.
+Used by          Financial Controller
+Opened from      Menu: Rules
+
+Field                  Type         Req  Rules / validation                              Default / source
+                                    .                                                    --
+Minimum quotes by      Grid         M    Up to 10,000: 1; 10,001-50,000: 2; above        5
+value                                    50,000: 3                                       Warn
+Price tolerance        Number       M    Above contract / last rate                      Purchase Manager
+                       (%)                                                               0
+Budget control         Radio        M    Off, Warn, Block
+Direct PO allowed for  Multi-selec  O    Roles
+                       t
+GRN over-receipt       Number       M    --
+tolerance              (%)
+
+Buttons and options (action flow)
+
+                                         Page 10 of 15
+                                                         Purchase Setup - Functional Specification
+
+Button / option      What happens                                                        Goes to
+Save                 Saves                                                               --
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Minimum quotes by value; Price tolerance; Budget control; Direct PO allowed for; GRN
+                 over-receipt tolerance
+
+Sends to         --
+
+PRS-05 Terms, Templates & Numbering
+
+Type             Setup list
+Purpose          Terms and templates.
+Used by          Purchase Manager, Financial Controller
+Opened from      Menu: Terms & Templates
+
+Field                Type        Req  Rules / validation                           Default / source
+                                 .
+Payment terms        List        M    Advance, On delivery, 7 / 15 / 30 / 45 days  --
+Standard PO terms    Text        M    Delivery, quality, rejection, invoice        --
+                                      requirements (GSTIN, PO no.), MSME clause
+RFQ / PO templates   Template    M    --                                           --
+Numbering            Text        M    PR-YYYY-nnnnn, PO-YYYY-nnnnn, RFQ-...        --
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                        Goes to
+                                                                                         --
+Add                  Adds a row                                                          --
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Payment terms; Standard PO terms; RFQ / PO templates; Numbering
+
+Sends to         --
+
+                                      Page 11 of 15
+                                                                  Purchase Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                   Figure 3. Purchase Setup data flow with other modules
+
+From               To              Data passed                                 When
+Purchase Setup                     Vendors, matrix, rules, terms               On save
+Purchase Setup     Purchase        Vendor master                               On save
+
+Tax Setup          Receivables,    TDS sections                                On change
+                   Payables &
+                   Banking
+
+                   Purchase Setup
+
+Event              Data written                                   Who uses it
+Vendor approved    Vendor                                         PR, FN
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Vendor / ApprovalRule / PurchaseRules
+
+Purchase masters.
+
+Field              Type            Notes
+
+Vendor             record          code, legal_name, gstin, state, pan, msme, address, contacts,
+                                   categories, bank (encrypted), terms, tds_section, status, files
+
+ApprovalRule       record          doc_type, from, to, department, category, levels (json), time_limit
+
+PurchaseRules      record          quotes (json), tolerance, budget_mode, direct_roles, grn_tolerance
+
+                                   Page 12 of 15
+                                               Purchase Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Vendors are usable only after approval; bank changes need re-approval.
+BR-02  PAN must match the GSTIN.
+BR-03  MSME vendors are flagged so payments are made within 45 days.
+BR-04  Matrix changes need GM approval.
+
+8. Notifications and Messages
+
+Trigger                  Who is notified                                       Channel
+Vendor waiting approval  Financial Controller                                  In-app
+
+                         Page 13 of 15
+                                                          Purchase Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                    Purchase Mgr     Fin. Ctrl      GM              Admin
+Vendors create / approve
+Approval matrix                      / --             /                R               R
+Rules                                  R                         Approve               
+Terms and templates                    R                                               
+                                                                       R               
+                                                                       R
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+12. Open Points to Confirm with the Hotel
+
+1. Vendor list with GSTIN, PAN, bank; approval matrix; quotation policy.
+
+                                           Page 14 of 15
+                                           Purchase Setup - Functional Specification
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item                Where it comes from    How it is covered here
+                    Presentation slide 13  PRS-01, PRS-03
+Vendor agreements,
+approvals
+
+                    Page 15 of 15
+

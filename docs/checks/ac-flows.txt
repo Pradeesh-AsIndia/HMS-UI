@@ -1,0 +1,22 @@
+# AC – General Ledger workflows (Part F) – python tools/flow-check.py docs/checks/ac-flows.txt
+F1a Daily posting – review: /general-ledger/ac-01-gl-dashboard/ -> /general-ledger/ac-02-automatic-postings/ -> #j-aj-26-27-01494
+F1b Daily posting – fix mapping: /general-ledger/ac-02-automatic-postings/ -> /general-ledger-setup/acs-03-posting-rules/#sec-un -> /general-ledger-setup/acs-03-posting-rules/#mapped
+F1c Daily posting – re-post: /general-ledger-setup/acs-03-posting-rules/ -> /general-ledger/ac-02-automatic-postings/#v-att -> #reposted
+F1d Missing department: /general-ledger/ac-02-automatic-postings/ -> #set-dept -> /general-ledger/ac-02-automatic-postings/#dept-fixed
+F1e Closed period: /general-ledger/ac-02-automatic-postings/ -> #fc-post -> /general-ledger/ac-02-automatic-postings/#fc-posted
+F1f Night audit waiting: /general-ledger/ac-02-automatic-postings/ -> /front-desk/fd-37-account-posting/
+F2a Month close – checklist: /general-ledger/ac-01-gl-dashboard/ -> /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-05-ledger-adjustments/ -> #submitted
+F2b Month close – depreciation: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-09-fixed-asset-register/#ac-p01 -> /general-ledger/ac-09-fixed-asset-register/#dep-posted
+F2c Month close – suspense and TB: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-02-automatic-postings/#v-att -> #reposted
+F2d Month close – trial balance: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-07-trial-balance/ -> /general-ledger/ac-o02-ledger-trial-balance-prints/
+F2e Month close – lock: /general-ledger/ac-09-fixed-asset-register/ -> /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-10-transaction-lock-and-month-close/#locked
+F2f Unlock: /general-ledger/ac-10-transaction-lock-and-month-close/ -> #unlock -> /general-ledger/ac-10-transaction-lock-and-month-close/#unlocked
+F3a Year end: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /general-ledger/ac-11-financial-year-closing/ -> /general-ledger/ac-11-financial-year-closing/#closed
+V1 Voucher – new and post: /general-ledger/ac-03-vouchers/ -> /general-ledger/ac-04-voucher/ -> /general-ledger/ac-04-voucher/#posted
+V2 Voucher – approve: /general-ledger/ac-01-gl-dashboard/ -> /general-ledger/ac-04-voucher/pv-26-27-00211.html -> #approved
+V3 Voucher – reverse: /general-ledger/ac-03-vouchers/ -> #rv-cv-26-27-00096 -> /general-ledger/ac-03-vouchers/#reversed-cv-26-27-00096
+V4 Voucher – print: /general-ledger/ac-03-vouchers/ -> /general-ledger/ac-o01-voucher-print/cv-26-27-00096.html -> #exported
+L1 Ledger drill-down: /general-ledger/ac-06-account-ledger-summary/ -> /general-ledger/ac-06-account-ledger-summary/a-1201.html -> /general-ledger/ac-04-voucher/cv-26-27-00096.html
+L2 Books: /general-ledger/ac-08-day-book-cash-book-and-bank-book/ -> /receivables-payables-and-banking/fn-07-bank-reconciliation/
+A1 Asset to engineering: /general-ledger/ac-09-fixed-asset-register/ -> #fa-fa-1104 -> /engineering-and-maintenance/mt-08-asset-detail/as-eng-002.html
+X1 Export: /general-ledger/ac-12-export-to-external-package/ -> /general-ledger/ac-12-export-to-external-package/#exported-file

@@ -15,6 +15,13 @@
   margin: 0;
 }
 
+/* the three Type options take the roomier share of the header row so they stay on one line */
+@media (min-width: 1025px) {
+  .lx-head:has(> .field) > .field.lx-type {
+    flex: 2 1 400px;
+  }
+}
+
 .lx-lines td,
 .lx-lines th {
   vertical-align: middle;

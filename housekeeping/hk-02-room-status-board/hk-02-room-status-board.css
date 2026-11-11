@@ -28,10 +28,10 @@
   padding: 18px 22px;
   border-radius: 18px;
   background:
-    radial-gradient(60% 140% at 100% 0%, rgb(200 169 106 / 0.22), transparent 60%),
-    radial-gradient(50% 120% at 0% 100%, rgb(31 61 51 / 0.9), transparent 70%),
-    #0e1a2b;
-  box-shadow: 0 0 0 1px rgb(14 26 43 / 0.9), 0 22px 44px -32px rgb(14 26 43 / 0.75);
+    radial-gradient(60% 140% at 100% 0%, rgb(var(--gold-rgb, 200 169 106) / 0.22), transparent 60%),
+    radial-gradient(50% 120% at 0% 100%, rgb(var(--forest-rgb, 31 61 51) / 0.9), transparent 70%),
+    var(--deep, #0e1a2b);
+  box-shadow: 0 0 0 1px rgb(var(--deep-rgb, 14 26 43) / 0.9), 0 22px 44px -32px rgb(var(--deep-rgb, 14 26 43) / 0.75);
   color: #fff;
 }
 
@@ -53,7 +53,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #e6d3a8;
+  color: var(--gold-light, #e6d3a8);
   font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -168,57 +168,22 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
   scroll-margin-top: 120px;
 }
 
-/* ───────── quick views ───────── */
-.hv {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-
-.hv__v {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 9px;
-  color: var(--ink-2);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.hv__v:hover {
-  background: var(--surface-2);
-}
-
-.hv__v b {
-  min-width: 22px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--line-2);
-  color: var(--ink);
-  font-size: 12px;
-  text-align: center;
-}
-
+/* ───────── quick views (the rail itself is in housekeeping.css) ───────── */
 .hb:has(#hv-all:checked):not(:has(.hb-tg:target)) .hv__v[for="hv-all"] {
-  background: var(--em-50);
-  color: var(--em-800);
-  box-shadow: inset 0 -2px 0 var(--em-600);
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
 }
 
 .hv__r:focus-visible + * {
   outline: none;
 }
 
-.hb:has(.hv__r:focus-visible) .hv {
-  box-shadow: inset 0 0 0 2px var(--br-400);
+.hv__r:focus-visible + .hv__v {
+  outline: 2px solid var(--br-400);
+  outline-offset: 2px;
 }
 
 .hv__clear {
@@ -336,16 +301,16 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
   padding: 10px 12px 9px;
   border-radius: 12px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--hk) 7%, var(--surface)), var(--surface) 46px);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk) 22%, var(--line)), inset 0 3px 0 var(--hk);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk) 22%, var(--line));
   transition: box-shadow 160ms ease-out;
 }
 
 .rt:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk) 45%, var(--line)), inset 0 3px 0 var(--hk), 0 10px 22px -16px rgb(16 24 40 / 0.45);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk) 45%, var(--line)), 0 10px 22px -16px rgb(16 24 40 / 0.45);
 }
 
 .rt:has(.rt__sel:checked) {
-  box-shadow: inset 0 0 0 2px var(--em-500), inset 0 3px 0 var(--hk);
+  box-shadow: inset 0 0 0 2px var(--em-500);
 }
 
 .rt__h {
@@ -547,7 +512,7 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
 .rt__f--green { background: var(--ok-bg); color: #2f855a; }
 .rt__f--sleepout { background: #f1eef9; color: #6b46c1; }
 .rt__f--linen { background: #e8f2fb; color: #2b6cb0; }
-.rt__f--cond { background: #eef5f1; color: var(--em-700); }
+.rt__f--cond { background: var(--em-50, #eef5f1); color: var(--em-700); }
 .rt__f--wo { background: #fdecec; color: #c53030; }
 
 .rt__ft {
@@ -735,8 +700,6 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
   overflow-x: auto;
   border-radius: 18px;
   background:
-    linear-gradient(rgb(14 26 43 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgb(14 26 43 / 0.04) 1px, transparent 1px) 0 0 / 24px 24px,
     #fbfaf6;
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -865,7 +828,7 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
   border-radius: 14px;
   background: var(--em-900);
   color: #fff;
-  box-shadow: 0 18px 40px -16px rgb(6 28 22 / 0.7);
+  box-shadow: 0 18px 40px -16px rgb(var(--em-950-rgb, 6 28 22) / 0.7);
 }
 
 .hb:has(.rt__sel:checked) .hb-bulk {
@@ -1015,15 +978,8 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
   .fl__sum {
     margin-left: 0;
   }
-
-  .hv__v {
-    padding: 0 8px;
-  }
 }
 
-.hv__v {
-  padding: 0 10px;
-}
 
 .hb-table td:nth-child(2) { min-width: 150px; }
 .hb-table td:nth-child(3) { min-width: 150px; }
@@ -1079,38 +1035,116 @@ main:not(:has(#hk-02-2:target, #hk-02-3:target)) #hk-02-1,
 /* ───────── generated: quick views, dashboard filters, per-room pop-up content and saved highlight ───────── */
 .hb:has(#hv-vd:checked) .rx:not(.is-vd),
 .hb:has(#hv-vd:checked) .fl:not(:has(.is-vd)) { display: none; }
-.hb:has(#hv-vd:checked) .hv__v[for="hv-vd"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-vd:checked) .hv__v[for="hv-vd"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-ready:checked) .rx:not(.is-ready),
 .hb:has(#hv-ready:checked) .fl:not(:has(.is-ready)) { display: none; }
-.hb:has(#hv-ready:checked) .hv__v[for="hv-ready"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-ready:checked) .hv__v[for="hv-ready"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-occ:checked) .rx:not(.is-occ),
 .hb:has(#hv-occ:checked) .fl:not(:has(.is-occ)) { display: none; }
-.hb:has(#hv-occ:checked) .hv__v[for="hv-occ"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-occ:checked) .hv__v[for="hv-occ"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-dot:checked) .rx:not(.is-dot),
 .hb:has(#hv-dot:checked) .fl:not(:has(.is-dot)) { display: none; }
-.hb:has(#hv-dot:checked) .hv__v[for="hv-dot"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-dot:checked) .hv__v[for="hv-dot"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-arr:checked) .rx:not(.is-arr),
 .hb:has(#hv-arr:checked) .fl:not(:has(.is-arr)) { display: none; }
-.hb:has(#hv-arr:checked) .hv__v[for="hv-arr"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-arr:checked) .hv__v[for="hv-arr"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-vip:checked) .rx:not(.is-vip),
 .hb:has(#hv-vip:checked) .fl:not(:has(.is-vip)) { display: none; }
-.hb:has(#hv-vip:checked) .hv__v[for="hv-vip"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-vip:checked) .hv__v[for="hv-vip"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-flag:checked) .rx:not(.is-flag),
 .hb:has(#hv-flag:checked) .fl:not(:has(.is-flag)) { display: none; }
-.hb:has(#hv-flag:checked) .hv__v[for="hv-flag"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-flag:checked) .hv__v[for="hv-flag"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#hv-ooo:checked) .rx:not(.is-ooo),
 .hb:has(#hv-ooo:checked) .fl:not(:has(.is-ooo)) { display: none; }
-.hb:has(#hv-ooo:checked) .hv__v[for="hv-ooo"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#hv-ooo:checked) .hv__v[for="hv-ooo"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#f-vd:target):has(#hv-all:checked) :is(.rx:not(.is-vd), .fl:not(:has(.is-vd))) { display: none; }
-.hb:has(#f-vd:target):has(#hv-all:checked) .hv__v[for="hv-vd"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#f-vd:target):has(#hv-all:checked) .hv__v[for="hv-vd"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#f-ready:target):has(#hv-all:checked) :is(.rx:not(.is-ready), .fl:not(:has(.is-ready))) { display: none; }
-.hb:has(#f-ready:target):has(#hv-all:checked) .hv__v[for="hv-ready"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#f-ready:target):has(#hv-all:checked) .hv__v[for="hv-ready"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#f-occupied:target):has(#hv-all:checked) :is(.rx:not(.is-occ), .fl:not(:has(.is-occ))) { display: none; }
-.hb:has(#f-occupied:target):has(#hv-all:checked) .hv__v[for="hv-occ"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#f-occupied:target):has(#hv-all:checked) .hv__v[for="hv-occ"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#f-dueout:target):has(#hv-all:checked) :is(.rx:not(.is-dot), .fl:not(:has(.is-dot))) { display: none; }
-.hb:has(#f-dueout:target):has(#hv-all:checked) .hv__v[for="hv-dot"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#f-dueout:target):has(#hv-all:checked) .hv__v[for="hv-dot"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#f-arrivals:target):has(#hv-all:checked) :is(.rx:not(.is-arr), .fl:not(:has(.is-arr))) { display: none; }
-.hb:has(#f-arrivals:target):has(#hv-all:checked) .hv__v[for="hv-arr"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.hb:has(#f-arrivals:target):has(#hv-all:checked) .hv__v[for="hv-arr"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 .hb:has(#sec-s1:target):has(#hv-all:checked) :is(.rx:not(.sec-s1), .fl:not(:has(.sec-s1))) { display: none; }
 .hb:has(#sec-s2:target):has(#hv-all:checked) :is(.rx:not(.sec-s2), .fl:not(:has(.sec-s2))) { display: none; }
 .hb:has(#sec-s3:target):has(#hv-all:checked) :is(.rx:not(.sec-s3), .fl:not(:has(.sec-s3))) { display: none; }
@@ -1756,24 +1790,24 @@ body:has(:is(#c-503, #s-503, #u-503, #m-503):target) .tt-room::after { content: 
 body:has(#u-503:target) .tt-who::after { content: "Lissy George and the supervisor Joseph Paul"; }
 body:has(:is(#c-504, #s-504, #m-504):target) .tt-room::after { content: "504"; }
 body:has(:is(#c-505, #s-505, #u-505, #m-505):target) .tt-room::after { content: "505"; }
-body:has(#u-505:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nair"; }
+body:has(#u-505:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nathan"; }
 body:has(:is(#c-506, #s-506, #m-506):target) .tt-room::after { content: "506"; }
 body:has(:is(#c-507, #s-507, #m-507):target) .tt-room::after { content: "507"; }
 body:has(:is(#c-508, #s-508, #m-508):target) .tt-room::after { content: "508"; }
 body:has(:is(#c-509, #s-509, #m-509):target) .tt-room::after { content: "509"; }
 body:has(:is(#c-510, #s-510, #u-510, #m-510):target) .tt-room::after { content: "510"; }
-body:has(#u-510:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nair"; }
+body:has(#u-510:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nathan"; }
 body:has(:is(#c-511, #s-511, #m-511):target) .tt-room::after { content: "511"; }
 body:has(:is(#c-512, #s-512, #u-512, #m-512):target) .tt-room::after { content: "512"; }
-body:has(#u-512:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nair"; }
+body:has(#u-512:target) .tt-who::after { content: "Saritha K and the supervisor Latha Nathan"; }
 body:has(:is(#c-513):target) .tt-room::after { content: "513"; }
 body:has(:is(#c-514, #s-514, #m-514):target) .tt-room::after { content: "514"; }
 body:has(:is(#c-515, #s-515, #u-515, #m-515):target) .tt-room::after { content: "515"; }
-body:has(#u-515:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Rao"; }
+body:has(#u-515:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Ranjan"; }
 body:has(:is(#c-516, #s-516, #u-516, #m-516):target) .tt-room::after { content: "516"; }
-body:has(#u-516:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Rao"; }
+body:has(#u-516:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Ranjan"; }
 body:has(:is(#c-517, #s-517, #u-517, #m-517):target) .tt-room::after { content: "517"; }
-body:has(#u-517:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Rao"; }
+body:has(#u-517:target) .tt-who::after { content: "the floor supervisor and the supervisor Sunita Ranjan"; }
 .hb-mks:has(.mk-s:target) ~ .hb-toast--s,
 .hb-mks:has(.mk-c:target) ~ .hb-toast--c,
 .hb-mks:has(.mk-cr:target) ~ .hb-toast--cr,

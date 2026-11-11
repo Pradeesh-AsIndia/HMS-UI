@@ -1,13 +1,23 @@
+/* three cards in a row; a card left alone on the last row grows to fill it, so no row is half empty */
 .fd-rep-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .fd-rep {
+  position: relative;
   display: grid;
+  flex: 1 1 calc((100% - 28px) / 3);
   gap: 8px;
   align-content: start;
+  min-width: 280px;
+  overflow: hidden;
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out;
+}
+
+.fd-rep:hover {
+  transform: translateY(-2px);
 }
 
 .fd-rep__h {

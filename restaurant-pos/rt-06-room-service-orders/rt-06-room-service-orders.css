@@ -1,20 +1,4 @@
 /* rt-06-room-service-orders.css: figures, orders with tracking status (Ordered … Tray cleared), Assign delivery / Delivered / Tray cleared after-states, new order form. */
-.loc-k {
-  display: flex;
-  margin: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.loc-k li {
-  color: var(--ink-3);
-}
-
-.loc-k b {
-  color: var(--ink);
-}
 
 .mr-acts {
   display: flex;

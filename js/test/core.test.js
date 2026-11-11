@@ -148,7 +148,7 @@ describe("events – bus", () => {
 });
 
 describe("store – mock database (isolated test key)", () => {
-  const fresh = () => { store._useKeyForTests("avivpms.test"); store._dropForTests(); };
+  const fresh = () => { store._useKeyForTests("zenopms.test"); store._dropForTests(); };
 
   test("seed loads: property with GSTIN and 92 rooms", () => {
     fresh();
@@ -182,7 +182,7 @@ describe("store – mock database (isolated test key)", () => {
   test("data survives a reload (reads back from localStorage)", () => {
     fresh();
     store.insert("things", { id: "keep", v: 42 });
-    store._useKeyForTests("avivpms.test"); // forget memory, keep storage
+    store._useKeyForTests("zenopms.test"); // forget memory, keep storage
     expect(store.get("things", "keep").v).toBe(42);
   });
   test("reset restores the seed", () => {
@@ -216,13 +216,26 @@ describe("store – mock database (isolated test key)", () => {
     expect(m.collections.things).toHaveLength(1);
     expect(m.collections.notifications.length).toBeGreaterThan(0);
   });
+  test("migrate replaces the old demo surnames in saved data and keeps other words", () => {
+    const m = store.migrate({ version: 3, meta: {}, collections: { users: [
+      { id: "u-gm", name: "Vikram Nair", email: "vikram.nair@zenokochi.example" },
+      { id: "u-das", name: "Arjun Das", email: "arjun.das12@example.com", note: "das module, Dashboards" },
+    ] } });
+    expect(m.version).toBe(SCHEMA_VERSION);
+    expect(m.collections.users[0].name).toBe("Vikram Nathan");
+    expect(m.collections.users[0].email).toBe("vikram.nathan@zenokochi.example");
+    expect(m.collections.users[1].id).toBe("u-das");
+    expect(m.collections.users[1].name).toBe("Arjun Dev");
+    expect(m.collections.users[1].email).toBe("arjun.dev12@example.com");
+    expect(m.collections.users[1].note).toBe("das module, Dashboards");
+  });
   test("demo seed is small (well under 5 MB)", () => {
     fresh();
     expect(store.sizeBytes()).toBeLessThan(5_000_000);
   });
   test("cleanup test storage", () => {
     store._dropForTests();
-    store._useKeyForTests("avivpms.v1");
+    store._useKeyForTests("zenopms.v1");
     expect(true).toBe(true);
   });
 });
@@ -230,7 +243,7 @@ describe("store – mock database (isolated test key)", () => {
 describe("services – mock system service", () => {
   test("setBusinessDate validates and stores", async () => {
     _setDelayScale(0);
-    store._useKeyForTests("avivpms.test");
+    store._useKeyForTests("zenopms.test");
     store._dropForTests();
     await system.setBusinessDate("2026-12-25");
     expect(await system.getBusinessDate()).toBe("2026-12-25");
@@ -248,7 +261,7 @@ describe("services – mock system service", () => {
     await system.resetData();
     expect(await system.getCounter()).toBe(0);
     store._dropForTests();
-    store._useKeyForTests("avivpms.v1");
+    store._useKeyForTests("zenopms.v1");
     _setDelayScale(1);
   });
 });

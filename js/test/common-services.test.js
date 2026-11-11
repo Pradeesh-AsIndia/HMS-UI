@@ -52,7 +52,7 @@ const signInAs = (/** @type {string} */ userId, /** @type {string} */ roleId) =>
 async function isolated(fn) {
   const previous = currentUser();
   _setDelayScale(0);
-  store._useKeyForTests("avivpms.test4");
+  store._useKeyForTests("zenopms.test4");
   store._dropForTests();
   resetEvents();
   clearSession();
@@ -60,7 +60,7 @@ async function isolated(fn) {
     await fn();
   } finally {
     store._dropForTests();
-    store._useKeyForTests("avivpms.v1");
+    store._useKeyForTests("zenopms.v1");
     _setDelayScale(1);
     setSession(previous);
     resetEvents();
@@ -146,18 +146,18 @@ describe("audit diff", () => {
 
 describe("passwords and codes", () => {
   test("policy tells what is missing, in plain words", () => {
-    expect(passwordProblems("Aviv@2026x")).toEqual([]);
+    expect(passwordProblems("Zeno@2026x")).toEqual([]);
     expect(passwordProblems("short")).toContain("Use at least 10 characters.");
     expect(passwordProblems("alllowercase1!")).toContain("Add a capital letter.");
     expect(passwordProblems("NoNumbersHere!")).toContain("Add a number.");
     expect(passwordProblems("NoSymbols12345")).toContain("Add a symbol such as @ or #.");
-    expect(passwordProblems("Anita.Menon@2026", { email: "anita.menon@avivkochi.example" })).toContain("Do not use your email name in the password.");
+    expect(passwordProblems("Anita.Mohan@2026", { email: "anita.mohan@zenokochi.example" })).toContain("Do not use your email name in the password.");
   });
   test("hashes are repeatable, salted and not the password", async () => {
-    const a = await hashPassword("Aviv@2026", "s1");
-    expect(a).toBe(await hashPassword("Aviv@2026", "s1"));
-    expect(a).not.toBe(await hashPassword("Aviv@2026", "s2"));
-    expect(a.includes("Aviv")).toBe(false);
+    const a = await hashPassword("Zeno@2026", "s1");
+    expect(a).toBe(await hashPassword("Zeno@2026", "s1"));
+    expect(a).not.toBe(await hashPassword("Zeno@2026", "s2"));
+    expect(a.includes("Zeno")).toBe(false);
     expect(a).toHaveLength(64);
     expect(isCodeShape("123456", 6)).toBe(true);
     expect(isCodeShape("12345", 6)).toBe(false);
@@ -234,7 +234,7 @@ describe("search (pure)", () => {
     expect(searchAll(data(), "a", { perKind: 3 }).guest.length).toBeLessThan(4);
   });
   test("highlighting splits the text around every matching word", () => {
-    expect(highlightParts("Priya Nair FK-10234", ["nair", "10234"]).filter((p) => p.match).map((p) => p.text)).toEqual(["Nair", "10234"]);
+    expect(highlightParts("Priya Nathan FK-10234", ["nathan", "10234"]).filter((p) => p.match).map((p) => p.text)).toEqual(["Nathan", "10234"]);
     expect(highlightParts("a.b (c)", ["a.b", "(c)"]).filter((p) => p.match)).toHaveLength(2);
     expect(highlightParts("plain", [])).toEqual([{ text: "plain", match: false }]);
   });
@@ -296,7 +296,7 @@ describe("services – the single write path", () => {
       expect(bad.code).toBe("VALIDATION");
       expect(Object.keys(bad.fields)).toContain("lastName");
       expect(store.count("guests")).toBe(400);
-      const g = W.createRecord("guests", { firstName: "Asha", lastName: "Menon", blacklisted: false, stays: 0, nights: 0, createdAt: "2026-10-22T10:00:00+05:30" });
+      const g = W.createRecord("guests", { firstName: "Asha", lastName: "Mohan", blacklisted: false, stays: 0, nights: 0, createdAt: "2026-10-22T10:00:00+05:30" });
       expect(g.id).toMatch(/^GP-/);
       expect(store.count("guests")).toBe(401);
       const entries = store.filter("auditLog", (a) => a.entityId === g.id);
@@ -372,7 +372,7 @@ describe("services – the single write path", () => {
 });
 
 describe("services – sign-in", () => {
-  const login = (/** @type {string} */ pw = "Aviv@2026", /** @type {string} */ email = "anita.menon@avivkochi.example") => authSvc.login({ email, password: pw });
+  const login = (/** @type {string} */ pw = "Zeno@2026", /** @type {string} */ email = "anita.mohan@zenokochi.example") => authSvc.login({ email, password: pw });
   test("right password → second step with the phone masked; the session starts only after the code", async () => {
     await isolated(async () => {
       const r = /** @type {any} */ (await login());
@@ -392,7 +392,7 @@ describe("services – sign-in", () => {
   });
   test("PIN users get a 4-digit PIN step", async () => {
     await isolated(async () => {
-      const r = /** @type {any} */ (await login("Aviv@2026", "rahul.varma@avivkochi.example"));
+      const r = /** @type {any} */ (await login("Zeno@2026", "rahul.vijay@zenokochi.example"));
       expect(r.method).toBe("pin");
       await expect(() => authSvc.verifySecondStep({ userId: r.userId, code: "12" })).rejects("VALIDATION");
       expect((await authSvc.verifySecondStep({ userId: r.userId, code: "2026" })).status).toBe("signed-in");
@@ -400,7 +400,7 @@ describe("services – sign-in", () => {
   });
   test("wrong passwords are counted; the message never says whether the email exists", async () => {
     await isolated(async () => {
-      const wrong = await authSvc.login({ email: "anita.menon@avivkochi.example", password: "nope" }).catch((e) => e);
+      const wrong = await authSvc.login({ email: "anita.mohan@zenokochi.example", password: "nope" }).catch((e) => e);
       const unknown = await authSvc.login({ email: "nobody@example.com", password: "nope" }).catch((e) => e);
       expect(wrong.code).toBe("INVALID_CREDENTIALS");
       expect(unknown.code).toBe("INVALID_CREDENTIALS");
@@ -409,11 +409,11 @@ describe("services – sign-in", () => {
   });
   test("five wrong passwords lock the account (and it says so); a correct password then still fails", async () => {
     await isolated(async () => {
-      for (let i = 1; i <= 4; i++) expect((await login("bad", "george.mathew@avivkochi.example").catch((e) => e)).code).toBe("INVALID_CREDENTIALS");
-      const fifth = await login("bad", "george.mathew@avivkochi.example").catch((e) => e);
+      for (let i = 1; i <= 4; i++) expect((await login("bad", "george.mathew@zenokochi.example").catch((e) => e)).code).toBe("INVALID_CREDENTIALS");
+      const fifth = await login("bad", "george.mathew@zenokochi.example").catch((e) => e);
       expect(fifth.code).toBe("LOCKED");
       expect(store.get("users", "u-george").locked).toBe(true);
-      expect((await login("Aviv@2026", "george.mathew@avivkochi.example").catch((e) => e)).code).toBe("LOCKED");
+      expect((await login("Zeno@2026", "george.mathew@zenokochi.example").catch((e) => e)).code).toBe("LOCKED");
       expect(store.all("auditLog").some((a) => a.entityId === "u-george" && a.note === "Locked after too many wrong passwords")).toBe(true);
     });
   });
@@ -449,29 +449,29 @@ describe("services – sign-in", () => {
     await isolated(async () => {
       await login();
       const raw = store.snapshot();
-      expect(raw.includes("Aviv@2026")).toBe(false);
+      expect(raw.includes("Zeno@2026")).toBe(false);
       expect(raw.includes("123456")).toBe(false);
     });
   });
   test("forgot password gives the same answer for unknown emails; reset enforces the policy, then the new password works and the old one does not", async () => {
     await isolated(async () => {
       expect((await authSvc.requestPasswordReset({ email: "nobody@example.com" })).sent).toBe(true);
-      expect((await authSvc.requestPasswordReset({ email: "anita.menon@avivkochi.example" })).sent).toBe(true);
-      await expect(() => authSvc.resetPassword({ email: "anita.menon@avivkochi.example", code: "000000", newPassword: "Another@Pass1" })).rejects("INVALID_CODE");
-      await expect(() => authSvc.resetPassword({ email: "anita.menon@avivkochi.example", code: "123456", newPassword: "weak" })).rejects("VALIDATION");
-      await authSvc.resetPassword({ email: "anita.menon@avivkochi.example", code: "123456", newPassword: "Another@Pass1" });
-      expect((await login("Aviv@2026").catch((e) => e)).code).toBe("INVALID_CREDENTIALS");
+      expect((await authSvc.requestPasswordReset({ email: "anita.mohan@zenokochi.example" })).sent).toBe(true);
+      await expect(() => authSvc.resetPassword({ email: "anita.mohan@zenokochi.example", code: "000000", newPassword: "Another@Pass1" })).rejects("INVALID_CODE");
+      await expect(() => authSvc.resetPassword({ email: "anita.mohan@zenokochi.example", code: "123456", newPassword: "weak" })).rejects("VALIDATION");
+      await authSvc.resetPassword({ email: "anita.mohan@zenokochi.example", code: "123456", newPassword: "Another@Pass1" });
+      expect((await login("Zeno@2026").catch((e) => e)).code).toBe("INVALID_CREDENTIALS");
       expect(/** @type {any} */ (await login("Another@Pass1")).status).toBe("second-step");
       expect(store.all("auditLog").some((a) => a.note?.startsWith("Password reset with"))).toBe(true);
     });
   });
   test("a locked account is unlocked by a password reset", async () => {
     await isolated(async () => {
-      for (let i = 0; i < 5; i++) await login("bad", "george.mathew@avivkochi.example").catch(() => {});
+      for (let i = 0; i < 5; i++) await login("bad", "george.mathew@zenokochi.example").catch(() => {});
       expect(store.get("users", "u-george").locked).toBe(true);
-      await authSvc.resetPassword({ email: "george.mathew@avivkochi.example", code: "123456", newPassword: "Fresh@Start99" });
+      await authSvc.resetPassword({ email: "george.mathew@zenokochi.example", code: "123456", newPassword: "Fresh@Start99" });
       expect(store.get("users", "u-george").locked).toBe(false);
-      expect(/** @type {any} */ (await login("Fresh@Start99", "george.mathew@avivkochi.example")).status).toBe("second-step");
+      expect(/** @type {any} */ (await login("Fresh@Start99", "george.mathew@zenokochi.example")).status).toBe("second-step");
     });
   });
   test("sign out ends the session and is logged; roles can be tried only by Admin or GM", async () => {
@@ -493,7 +493,7 @@ describe("services – sign-in", () => {
       expect(await authSvc.getSessionTimeoutMinutes()).toBe(20);
       const props = await authSvc.listDemoAccounts();
       expect(props).toHaveLength(10);
-      expect(props.every((p) => p.email.endsWith("@avivkochi.example"))).toBe(true);
+      expect(props.every((p) => p.email.endsWith("@zenokochi.example"))).toBe(true);
     });
   });
   test("hotels: one property now; switching to a hotel you cannot access is refused", async () => {
@@ -501,7 +501,7 @@ describe("services – sign-in", () => {
       authSvc.startSession("u-anita");
       const mine = await authSvc.listMyProperties();
       expect(mine.properties).toHaveLength(1);
-      expect(mine.currentId).toBe("prop-aviv-kochi");
+      expect(mine.currentId).toBe("prop-zeno-kochi");
       await expect(() => authSvc.setProperty("prop-other")).rejects("FORBIDDEN");
     });
   });
@@ -634,10 +634,10 @@ describe("services – notifications, search, backup, processes", () => {
     await isolated(async () => {
       signInAs("u-gm");
       await expect(() => searchSvc.search({ q: "a" })).rejects("VALIDATION");
-      const full = await searchSvc.search({ q: "Nair" });
+      const full = await searchSvc.search({ q: "Nathan" });
       expect(full.groups.guest.length).toBeGreaterThan(0);
       setSession({ ...sessionFor("u-rahul"), permissions: ["RS-07.view"] }); // may open bookings only
-      const limited = await searchSvc.search({ q: "Nair" });
+      const limited = await searchSvc.search({ q: "Nathan" });
       expect(limited.groups.guest).toEqual([]);
       expect(limited.groups.booking.length).toBeGreaterThan(0);
       expect(limited.total).toBe(Object.values(limited.groups).reduce((n, g) => n + g.length, 0));
@@ -645,7 +645,7 @@ describe("services – notifications, search, backup, processes", () => {
   });
   test("backup: saves a copy, restores it, once per business date", async () => {
     await isolated(async () => {
-      localStorage.removeItem("avivpms.backup");
+      localStorage.removeItem("zenopms.backup");
       expect(await backupSvc.getBackupInfo()).toBeNull();
       expect(await backupSvc.ensureDailyBackup()).toBe(true);
       expect(await backupSvc.ensureDailyBackup()).toBe(false); // already done for this date
@@ -656,7 +656,7 @@ describe("services – notifications, search, backup, processes", () => {
       expect(store.get("rooms", "R-101").status).not.toBe("out-of-order");
       store.setMeta("businessDate", "2030-01-01");
       expect(await backupSvc.ensureDailyBackup()).toBe(true); // a new day → a new backup
-      localStorage.removeItem("avivpms.backup");
+      localStorage.removeItem("zenopms.backup");
       await expect(() => backupSvc.restoreBackup()).rejects("NOT_FOUND");
     });
   });
@@ -672,10 +672,10 @@ describe("services – notifications, search, backup, processes", () => {
       expect(x2.permissionsDenied).toBeGreaterThan(20);
       signInAs("u-gm");
       expect((await runProcess("CM-X02")).screensHidden).toBe(0);
-      localStorage.removeItem("avivpms.backup");
+      localStorage.removeItem("zenopms.backup");
       const x3 = await runProcess("CM-X03");
       expect(x3.records).toBeGreaterThan(7000);
-      localStorage.removeItem("avivpms.backup");
+      localStorage.removeItem("zenopms.backup");
     });
   });
 });
@@ -786,7 +786,7 @@ describe("pop-ups CM-P04 … CM-P09 and the history timeline", () => {
       expect(printed).toBe(1);
       expect(printedHtml).toContain("Priya");
       expect(printedHtml).toContain("₹6,721.05");
-      expect(printedHtml).toContain("The Aviv Kochi");
+      expect(printedHtml).toContain("The Zeno Kochi");
       expect(document.getElementById("print-page-style")?.textContent).toContain("A4 portrait");
       expect(document.body.classList.contains("is-printing")).toBe(true);
       window.dispatchEvent(new Event("afterprint"));
@@ -803,7 +803,7 @@ describe("pop-ups CM-P04 … CM-P09 and the history timeline", () => {
       const p = openPropertySwitcher();
       await wait(30);
       const d = /** @type {HTMLDialogElement} */ (dlg("CM-P09"));
-      expect(d.textContent).toContain("The Aviv Kochi");
+      expect(d.textContent).toContain("The Zeno Kochi");
       expect(d.textContent).toContain("one hotel");
       clickIn(d, "Close");
       expect(await p).toBeNull();
@@ -845,8 +845,8 @@ describe("pop-ups CM-P04 … CM-P09 and the history timeline", () => {
     expect(auditValue("x", null)).toBe("–");
     expect(auditValue("active", false)).toBe("no");
     expect(fieldLabel("bookingWindow.minAdvanceDays")).toBe("Booking window › min advance days");
-    const el = auditTimeline([{ id: "AU-1", at: "2026-10-22T10:30:00+05:30", userId: "u-anita", entity: "rooms", entityId: "R-101", action: "update", changes: [{ field: "status", old: "ready", new: "dirty" }, { field: "rate2", old: 799900, new: 849900 }], note: "Housekeeping" }], { "u-anita": "Anita Menon" });
-    expect(el.textContent).toContain("Changed by Anita Menon");
+    const el = auditTimeline([{ id: "AU-1", at: "2026-10-22T10:30:00+05:30", userId: "u-anita", entity: "rooms", entityId: "R-101", action: "update", changes: [{ field: "status", old: "ready", new: "dirty" }, { field: "rate2", old: 799900, new: 849900 }], note: "Housekeeping" }], { "u-anita": "Anita Mohan" });
+    expect(el.textContent).toContain("Changed by Anita Mohan");
     expect(el.textContent).toContain("Housekeeping");
     expect(el.textContent).toContain("₹7,999");
     expect(el.textContent).toContain("₹8,499");

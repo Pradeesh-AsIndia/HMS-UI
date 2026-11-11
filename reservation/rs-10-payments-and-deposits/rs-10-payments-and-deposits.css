@@ -512,3 +512,8 @@
 }
 
 /* rs-10-payments-and-deposits.css: no screen-specific rules, this screen uses the shared styles. */
+
+/* the header shows each action once */
+.page-header__actions > a[data-flow="opener"]:nth-of-type(n + 3) {
+  display: none;
+}

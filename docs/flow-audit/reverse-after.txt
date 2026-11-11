@@ -1,0 +1,109 @@
+an-02-report-viewer | Layout | Grouped by week
+an-10-ad-hoc-analysis | Values * | Average stay
+an-10-ad-hoc-analysis | Filter | Channel = OTA / Stay in the next 90 days
+an-10-ad-hoc-analysis | Chart | Pie
+bq-02-enquiries | Package or menu * | À la carte menu
+bq-07-event-day-sheet | Event today Infosys | Kurian family get-together (Meenachil Ha
+bq-08-banquet-billing | Line * | Cordless microphones – 4 / Conference full day package
+da-03-approvals-inbox | Module / type | Rate / discount / Refund / allowance / write-off / OOO / overbooking
+mt-02-work-queue | Location type | Plant room
+mt-03-work-order-detail | Hold reason | Only when putting on hold
+mt-03-work-order-detail | Contractor * | Contractors and AMC vendors (MTS-10) / Mani K – painting contractor (one-off)
+mt-07-asset-register | Location | Plant room / Roof
+fd-04-walk-in-check-in | Rate plan * | Walk-in BAR (BAR-CP)
+fd-08-guest-folio | First payee * | Company / agent of the booking
+fd-08-guest-folio | Second payee | Company / agent of the booking
+fd-08-guest-folio | Frequency * | Selected dates
+fd-11-requests-complaints | Person | Duty supervisor
+fd-14-departures | Stay status In house and not c | In house and not checked in / In house only
+fd-14-departures | Balance | Balance to collect / Settled or billed
+fd-16-invoices-credit-notes | Dates apply to Invoice date Ch | Check-out date
+fd-20-form-c-form-iii-register | Nationality | Italian / Swedish / Canadian
+fd-22-front-desk-reports | VIP | VIP only
+fd-22-front-desk-reports | Group | Groups only
+fd-23-lost-found | Retention | Ends within 7 days / Past retention (0)
+fd-28-traces | Repeat | Daily during stay
+fd-31-loyalty-desk | Search by Member no. Mobile Em | Member no.
+fd-38-guest-communication | Recipients * | Selected arrivals (16 guests)
+ac-05-ledger-adjustments | Schedule | Quarterly on the 1st
+hk-01-housekeeping-dashboard | Section My sections (all 7) S1 | My sections (all 7)
+hk-02-room-status-board | Section My sections (all 7) S1 | My sections (all 7)
+hk-02-room-status-board | Occupancy | Departed
+hk-05-task-sheets | Section My sections (all 7) S1 | My sections (all 7)
+hk-08-inspection-queue | Section My sections (all 7) S1 | My sections (all 7)
+hk-10-room-discrepancies | State Open Resolved | Resolved
+hk-11-out-of-order-out-of-servic | State Scheduled + Active Sched | Scheduled + Active
+hk-11-out-of-order-out-of-servic | Work order | Create a work order (HK-P08)
+hk-12-guest-service-status | Section My sections (all 7) S1 | My sections (all 7)
+hk-12-guest-service-status | Checked by * | Duty manager Rahul Vijay + security Biju / Duty manager Rahul Vijay / Front office manager Meera Prem + securi
+hk-15-public-area-cleaning | Reassign to | Keep the same attendant
+hr-03-employee-profile | New structure * | G8 General manager / G7 Head of department
+kt-r02-re-fires-and-cancellation | What | Re-fire
+la-03-guest-laundry-order | Informed by / how * | Note in bag
+la-09-uniform-exchange | Uniform item, new line | Add a uniform item…
+la-10-machines-and-run-log | Operator | Operator 1 / Operator 2
+lf-02-found-items-register | Category * | Perishable food / drink
+lf-02-found-items-register | Found by * | Latha K
+lf-02-found-items-register | Witness (cash / jewellery) | Latha K
+lf-03-item-detail | Template | Courier options &amp; payment link
+lf-07-disposal | Method | Auction / sell
+lf-r03-disposal-register | Method | Auction / sell
+ms-02-budget-versions | Start from * | Template and last year's latest estimate / Copy of last year's budget / Copy of the last version
+pr-r06-approval-turnaround | Document PRs and POs PRs only  | PRs only / POs only
+fn-07-bank-reconciliation | Bank account | Operating account
+fn-r04-creditor-ageing | Vendors | MSME only
+rs-03-enquiry-list | Follow-up | Due today
+rs-05-new-reservation | Group block | Backwater Analytics annual conference / Cochin Marine Services – surveyors' visi
+rs-05-new-reservation | GST place | Outside India – export of service
+rs-05-new-reservation | Rates | Enter the rate for each room type (singl / Use the company rate grid / Use BAR
+rs-05-new-reservation | Reason | Likely cancellations / no-shows on these
+rs-06-reservation-search-list | Saved view | Unpaid arrivals this week / VIP arrivals
+rs-06-reservation-search-list | Balance | Advance pending / Fully paid / Balance due
+rs-06-reservation-search-list | Guarantee due | Due today / Due in 3 days
+rs-06-reservation-search-list | Payment state | Part paid / Paid in full / Refund pending / Needs reconciliation
+rs-06-reservation-search-list | Auto release | Releases today / Releases in 24 hours
+rs-06-reservation-search-list | What to export | Bookings made (created) in these dates / Tentative and waitlist
+rs-06-reservation-search-list | Dates apply to Arrival date De | Stay date (any night in the range) / Cancellation date
+rs-08-modify-reservation | Extra nights billed to | Same as the booking
+rs-10-payments-and-deposits | Allocate to | Group master bill / Another booking of this guest
+rs-10-payments-and-deposits | Guarantee evidence | Company undertaking letter
+rs-10-payments-and-deposits | Refund to | Original payment
+rs-13-no-show-and-reinstate | Price to use | Original rate
+rs-14-group-reservation | Fill from Group discount on BA | Group discount on BAR (12 %) / Company rate grid / Another group / Group discount on BAR (15 %) / Group discount on BAR (18 %)
+rs-14-group-reservation | Applies to on Sun 22 Nov | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Mon 23 Nov | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Tue 24 Nov | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Mon 7 Dec | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Tue 8 Dec | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Thu 22 Oct | Chosen room categories / Chosen rooms
+rs-14-group-reservation | Applies to on Fri 23 Oct | Chosen room categories / Chosen rooms
+rs-16-waitlist | When a room frees up | Tell staff only / Offer the guest and hold the room
+rs-18-guest-profile | Keep this profile | Until the guest asks us to remove it / Until a date I choose
+rs-19-company-travel-agent-accou | When the credit limit is reach | Ask a manager before saving / Block new bookings
+rs-19-company-travel-agent-accou | Collect payment | Advance for the first night
+rs-19-company-travel-agent-accou | Rate is | Percent off BAR-CP
+rs-19-company-travel-agent-accou | Parent account | Malabar Spice Exports Pvt Ltd / Cochin Marine Services Ltd / Periyar Infotech Solutions / Backwater Analytics Pvt Ltd / Kerala Heritage Foods Ltd / Ernakulam Pharma Distributors / Arabian Sea Shipping Agency / Spice Route Hospitality Consultants / TechPark Kochi Systems
+rs-19-company-travel-agent-accou | Commission payout | After each stay
+rs-19-company-travel-agent-accou | Rate type | Commissionable rate / BAR with commission
+rs-19-company-travel-agent-accou | GST TDS (section 51) | Deducted at 2 %
+rs-19-company-travel-agent-accou | Extras | Guest pays at check-out / Billed to the account
+rs-19-company-travel-agent-accou | Seasons in the file | Regular only / Shoulder only / Peak only
+rs-19-company-travel-agent-accou | When a rate already exists Rep | Replace it / Keep the existing rate / Ask me for each season
+rs-20-approvals | Request | Cancellation fee waiver
+rs-21-reservation-reports | Repeat | Every Monday / First day of month
+rs-21-reservation-reports | State | Arrivals only / In house only
+rs-24-service-view | Service Breakfast, lunch and d | Breakfast only / Lunch only / Dinner only
+rs-25-room-allocation | Allocate in this order VIP and | VIP and Zeno Club tier first / Earliest ETA first / Longest stay first
+rs-27-pick-up-performance | Pick-up since Yesterday (last  | A saved snapshot…
+rs-27-pick-up-performance | Compare with Same dates last y | Same dates last year / Saved snapshot
+rs-27-pick-up-performance | Source / channel | Phone, e-mail and walk-in
+rs-27-pick-up-performance | Keep | Until I delete it
+rt-02-table-layout | Steward * | Vipin R / Anju M
+rt-03-order-entry | Reason / authorised by * | Discount reasons (RTS-08) / Corporate agreement – Kiran Prem
+rt-09-open-checks | Steward | Vipin R / Anju M
+rt-r02-item-sales-menu-engineeri | Class | Plough horse / Puzzle / Dog
+rv-02-business-on-the-books | Dimension Room type Segment Ch | Group vs transient
+rv-02-business-on-the-books | Include Tentative and group bl | Tentative and group blocks / Definite only
+rv-04-forecast | Version Current (v36) v35 v34 | v35 / v34
+st-09-document-detail-view | Type | Dept return / Vendor return / Cash purchase
+st-r07-stores-cash-book-report | Stock | Into stock / Expense only

@@ -1,0 +1,15 @@
+# AN – Analytics & Reports workflows (Part F) – python tools/flow-check.py docs/checks/an-flows.txt
+F1a Daily reports – flash: /front-desk/fd-21-night-audit-console/ -> /analytics-and-reports/an-03-flash-report/ -> #sent -> /analytics-and-reports/an-o01-flash-report/ -> #exported
+F1b Daily reports – library to viewer: /analytics-and-reports/an-01-report-library/ -> /analytics-and-reports/an-02-report-viewer/ -> /analytics-and-reports/an-02-report-viewer/#ran
+F1c Viewer – exports and views: /analytics-and-reports/an-02-report-viewer/ -> #exp-pdf -> #exp-xls -> #exp-csv -> #an-p01 -> /analytics-and-reports/an-02-report-viewer/#view-saved
+F1d Viewer – schedule: /analytics-and-reports/an-02-report-viewer/ -> #an-p02 -> /analytics-and-reports/an-02-report-viewer/#sched-saved
+F1e Library – schedule: /analytics-and-reports/an-01-report-library/ -> #an-p02 -> /analytics-and-reports/an-01-report-library/#sched-saved
+F1f Manager's report: /analytics-and-reports/an-04-manager-s-report/ -> #exported -> /analytics-and-reports/an-o02-manager-s-report/ -> #exported
+F1g Schedules: /analytics-and-reports/an-09-my-scheduled-reports/ -> #an-p02 -> /analytics-and-reports/an-09-my-scheduled-reports/#sched-saved -> #pause-0101 -> #send-0108 -> #del-0102
+F1h Collections drill-down: /analytics-and-reports/an-07-collections-and-outstanding/ -> /receivables-payables-and-banking/fn-02-city-ledger/
+F1i Guest folio: /analytics-and-reports/an-07-collections-and-outstanding/ -> /front-desk/fd-08-guest-folio/
+F2a Analysis: /analytics-and-reports/an-10-ad-hoc-analysis/ -> /analytics-and-reports/an-10-ad-hoc-analysis/#ran -> #saved -> #exported
+F2b Statistics: /analytics-and-reports/an-05-occupancy-and-revenue-statistics/ -> #exported -> /analytics-and-reports/an-r03-statistics/ -> #exported
+F2c Guests: /analytics-and-reports/an-06-guest-statistics/ -> /front-desk/fd-20-form-c-form-iii-register/
+F2d Audit trail: /analytics-and-reports/an-08-audit-trail-reports/ -> #exported -> /analytics-and-reports/an-r06-audit-trail-set/ -> #exported
+R1 Reports: /analytics-and-reports/an-r07-report-usage/ -> #exported

@@ -48,6 +48,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 - 2026-11-01 Item price per level: the item stores the Normal price; Room service +10 %, Member −10 %, Happy hour −30 % on liquor, Staff −50 % on food are level rules (RTS-05) – shown as calculated IRD price on RTS-03.
 - 2026-11-01 Table positions (drag on the layout canvas) are shown as tiles per section – static equivalent.
 - 2026-11-01 Outputs live in `restaurant-pos-setup/rts-o01-…/` (project layout) instead of `print/`. Sidebar: one item **Restaurant POS Setup** (RTS-01, icon utensils) in the Setup group.
+- 2026-11-03 RTS-03: optional Sub-sub-category on every menu item (type or pick, shown as a chip in the list).
 
 ## Design issues
 

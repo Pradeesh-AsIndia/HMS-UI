@@ -1,0 +1,25 @@
+# MS – MIS & Budgeting workflows (Part F) – python tools/flow-check.py docs/checks/ms-flows.txt
+F1a Annual budget – versions: /mis-and-budgeting/ms-02-budget-versions/ -> /mis-and-budgeting/ms-02-budget-versions/#consolidated -> /mis-and-budgeting/ms-02-budget-versions/#created
+F1b Annual budget – department: /mis-and-budgeting/ms-02-budget-versions/ -> /mis-and-budgeting/ms-03-department-budget/ -> /mis-and-budgeting/ms-03-department-budget/rooms.html -> #recalc -> #submitted
+F1c Departments: /mis-and-budgeting/ms-03-department-budget/ -> /mis-and-budgeting/ms-03-department-budget/food-and-beverage.html -> #recalc -> #saved
+F1d Departments: /mis-and-budgeting/ms-03-department-budget/ -> /mis-and-budgeting/ms-03-department-budget/utilities.html -> #submitted
+F1e Approval: /mis-and-budgeting/ms-02-budget-versions/ -> /dashboards-and-approvals/da-03-approvals-inbox/
+F1f Budget book: /mis-and-budgeting/ms-02-budget-versions/ -> /mis-and-budgeting/ms-o02-annual-budget-book/ -> #exported
+F2a Monthly MIS – month close to statements: /general-ledger/ac-10-transaction-lock-and-month-close/ -> /mis-and-budgeting/ms-05-financial-statements/ -> #ex5
+F2b Monthly MIS – variances: /mis-and-budgeting/ms-01-mis-dashboard/ -> /mis-and-budgeting/ms-06-budget-vs-actual/ -> #requested -> #cm-saved
+F2c Monthly MIS – pack: /mis-and-budgeting/ms-08-monthly-mis-pack/ -> #draft8 -> /mis-and-budgeting/ms-o01-monthly-mis-pack/ -> #exported
+F2d Monthly MIS – publish: /mis-and-budgeting/ms-08-monthly-mis-pack/ -> #published
+F2e Reforecast: /mis-and-budgeting/ms-04-reforecast/ -> #rfsaved -> /mis-and-budgeting/ms-05-financial-statements/
+F3a Dashboard: /mis-and-budgeting/ms-01-mis-dashboard/ -> /mis-and-budgeting/ms-05-financial-statements/ -> /mis-and-budgeting/ms-05-financial-statements/rooms.html -> /mis-and-budgeting/ms-05-financial-statements/food-and-beverage.html
+F3b Dashboard export: /mis-and-budgeting/ms-01-mis-dashboard/ -> #ex1
+F3c Statements: /mis-and-budgeting/ms-05-financial-statements/ -> /mis-and-budgeting/ms-05-financial-statements/operational-pl.html -> /mis-and-budgeting/ms-05-financial-statements/balance-sheet.html -> /mis-and-budgeting/ms-05-financial-statements/cash-flow.html -> /mis-and-budgeting/ms-r01-summary-operating-statement/
+F3d Drill-down: /mis-and-budgeting/ms-05-financial-statements/ -> /general-ledger/ac-06-account-ledger-summary/a-4101.html
+F3e Drill-down: /mis-and-budgeting/ms-05-financial-statements/balance-sheet.html -> /general-ledger/ac-06-account-ledger-summary/a-1101.html
+F4 Ratios: /mis-and-budgeting/ms-07-kpi-ratios/ -> #trend -> /mis-and-budgeting/ms-r04-kpi-ratio-trends/ -> #exported
+F5a Reports: /mis-and-budgeting/ms-r01-summary-operating-statement/ -> #exported
+F5b Reports: /mis-and-budgeting/ms-r02-departmental-schedules/ -> #exported
+F5c Reports: /mis-and-budgeting/ms-r03-budget-vs-actual-report/ -> #exported
+F5d Reports: /mis-and-budgeting/ms-r05-balance-sheet-and-cash-flow/ -> #exported
+F6a Setup: /mis-and-budgeting/ms-06-budget-vs-actual/ -> /mis-and-budgeting-setup/mss-04-calendar-thresholds-and-ratios/
+F6b Setup: /mis-and-budgeting/ms-08-monthly-mis-pack/ -> /mis-and-budgeting-setup/mss-05-mis-pack-template/
+F6c Forecast: /mis-and-budgeting/ms-04-reforecast/ -> /revenue-management/rv-04-forecast/

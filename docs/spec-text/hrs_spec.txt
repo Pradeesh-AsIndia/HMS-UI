@@ -1,0 +1,763 @@
+HOTEL PMS / HMS
+
+HR & Payroll Setup
+
+Functional Specification
+
+Screens, fields, options, screen flow, action flow, workflows and data flow -- Phase 1
+
+The Fern Kochi, Series by Marriott
+
+Bristow Road, Willingdon Island, Kochi 682 003, Kerala
+
+Document:      HR & Payroll Setup - Functional Specification
+Version:       1.0 (cross-checked with earlier project documents)
+Date:          28 October 2026
+Module code:   HRS (setup for HR)
+Module group:  Department
+Application:   Web-based Hotel Property Management System
+Status:        For review by product owner and hotel GM
+                                                                                                                                  HR & Payroll Setup - Functional Specification
+
+Contents
+
+1. Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.1 Purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.2 Scope of phase 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.3 Conventions used in this document . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.4 Users and roles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+    1.5 Related modules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+2. Screen Inventory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.1 Background (off-screen) processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+    2.2 Outputs and reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3. Screen Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.1 Main menu of the module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+    3.2 Global elements on every screen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4. Workflows . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.1 Policy / rate version . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+    4.2 Setting up HR and payroll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+5. Screen Specifications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    HRS-01 Establishment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    HRS-02 Organisation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+    HRS-03 Pay Components & Structures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+    HRS-04 Statutory Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    HRS-05 Shifts & Attendance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+    HRS-06 Leave & Holidays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+    HRS-07 Overtime, Advances & Approvals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+    HRS-08 Documents, Templates & Numbering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+6. Data Flow and Data Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.1 Data flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+    6.2 Main data entities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+7. Business Rules . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+8. Notifications and Messages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+9. Roles and Permissions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+10. Reports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+11. Non-functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+12. Open Points to Confirm with the Hotel . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 2 of 18
+                                                                                                                                  HR & Payroll Setup - Functional Specification
+
+13. Cross-check with Project Documents and Research . . . . . . . . . . . . . . . . . . 18
+    13.1 Research sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+                                                                                         Page 3 of 18
+                                                           HR & Payroll Setup - Functional Specification
+
+1. Introduction
+
+1.1 Purpose
+
+This document specifies the HR & Payroll Setup module: company and establishment registrations (PF,
+ESI, PT, LWF, Shops & Establishments), departments, designations and grades, employment types,
+salary components and structures, statutory settings, shift codes and attendance rules, leave types
+and policy, holidays, overtime rules, advance policy, approval chains, document types, templates and
+numbering.
+
+It is written for the product owner, business analysts, UI/UX designers, developers and testers. Each
+screen section can be handed to a designer and a developer as it stands.
+
+1.2 Scope of phase 1                                       Out of scope (other modules, interfaces only)
+                                                           Users and roles (Super Admin)
+ In scope (HR & Payroll Setup)
+ Establishment registrations and statutory numbers
+ Departments, designations, grades, employment types
+ Salary components (earnings, deductions, employer
+ contributions) with formulas and taxability
+ Salary structures (templates by grade)
+ Statutory settings: PF (rates, ceiling, voluntary), ESI
+ (threshold, rates), PT Kerala slabs, LWF, TDS regime
+ defaults, bonus, gratuity
+ Shift codes, grace, half-day rules, weekly offs, minimum
+ staffing per shift
+ Biometric devices and mobile punch (geofence)
+ Leave types, accrual, carry forward, encashment
+ Holiday calendar
+ Overtime rules
+ Advance and loan policy
+ Approval chains, document types, letter templates,
+ numbering
+
+1.3 Conventions used in this document
+
+Item            Meaning
+
+Screen code     HRS-nn main screens; HRS-nn-n sub-screens (tabs, steps, panels); HRS-Pnn pop-up windows;
+                HRS-Xnn background (off-screen) processes; HRS-Rnn reports; HRS-Onn outputs (prints, PDFs,
+                messages). Codes are proposed and can be renumbered.
+
+Req.            M = mandatory, O = optional, C = conditional (mandatory only when the rule says so), A =
+                automatic (system-filled, read-only).
+
+Field types     Text, Number, Currency (, 2 decimals), Date (DD-MM-YYYY), Time (HH:MM, 24 h), Date-time,
+                Dropdown (single choice from a master list), Multi-select, Lookup (type-ahead search on a
+                master), Checkbox, Toggle, Radio, Text area, Phone (with country code), Email, File / photo
+                upload, Signature, Barcode / QR scan, Auto (generated by the system), Display (read-only).
+
+Business date   The hotel's working date set by the night audit. All "today" checks use the business date, not
+                the computer clock.
+
+Web app         The system runs in a browser on desktop, laptop or tablet. All screens work at 1280 px wide
+                and above; screens marked Mobile also work on a phone (360 px and above).
+
+Shared screens  CM-nn codes are common screens of the whole system (login, global search, notifications,
+                profile). RS, RSS, FD and FDS codes belong to the Reservation and Front Desk modules already
+                specified.
+
+1.4 Users and roles
+
+                         Page 4 of 18
+                                                            HR & Payroll Setup - Functional Specification
+
+Role                    Typical person        Main use of the module
+                                              All settings
+HR Manager              HR head               Components and statutory (with HR Manager)
+                                              Approve structures and policies
+Payroll Executive       Payroll
+
+Financial Controller /  Finance / management
+GM
+
+The full permission matrix is in section 9.
+
+1.5 Related modules
+
+Module                  What is shared
+
+HR & Payroll (HR)       Uses all settings.
+
+Housekeeping Setup      Use departments, designations and shift codes.
+(HKS-04), Engineering
+Setup (MTS-04)
+
+General Ledger Setup    Payroll heads mapped to accounts.
+(ACS)
+
+                                              Page 5 of 18
+                                                                  HR & Payroll Setup - Functional Specification
+
+2. Screen Inventory
+
+The HR & Payroll Setup has 8 main screens, 0 sub-screens, 0 pop-up windows, 2 background processes
+and 1 reports and outputs. The table lists each screen, its type and where it is opened from.
+
+Code    Screen                Type            Purpose                                     Opened from
+HRS-01  Establishment         Setup list      Registrations.                              Menu
+HRS-02  Organisation          Setup list      Departments, designations, grades,          Menu
+                                              employment types.
+HRS-03  Pay Components &      Setup list      Salary components and structures.           Menu
+        Structures
+HRS-04  Statutory Settings    Setup           Statutory rates and rules (to be confirmed  Menu
+                              form            by the payroll adviser).
+HRS-05  Shifts & Attendance   Setup list      Shift codes and attendance rules.           Menu
+HRS-06  Leave & Holidays      Setup list      Leave policy and holidays.                  Menu
+HRS-07  Overtime, Advances &  Setup list      Policies.                                   Menu
+        Approvals
+HRS-08  Documents,            Setup list      Document types and templates.               Menu
+        Templates &
+        Numbering
+
+2.1 Background (off-screen) processes
+
+Code    Process               Runs when             What it does
+
+HRS-X01 Statutory rate switch Effective date        Applies new statutory rates from the date
+
+HRS-X02 Setup audit logger    Every change          Old and new values
+
+2.2 Outputs and reports
+
+Code    Name                  Content                                             Format / filters
+                                                                                  PDF
+HRS-O01 Salary structure sheet Components by grade
+
+                                              Page 6 of 18
+                                                                                                                                  HR & Payroll Setup - Functional Specification
+
+3. Screen Flow
+
+The diagram shows how the main screens of the HR & Payroll Setup connect. The sidebar menu is on
+the left; arrows show which screen opens which. Pop-up windows are drawn with each screen in section
+5. Every button and its target is listed in each screen's action-flow table in section 5.
+
+                             Figure 1. HR & Payroll Setup screen flow
+
+3.1 Main menu of the module
+
+Menu item            Screen  Sub-items
+
+Establishment        HRS-01  Registrations
+
+Organisation         HRS-02  Departments, designations, grades, types
+
+Pay Components       HRS-03  Components and structures
+
+Statutory            HRS-04  PF, ESI, PT, LWF, TDS, bonus, gratuity
+
+Shifts & Attendance  HRS-05  Shifts, rules, devices
+
+Leave & Holidays     HRS-06  Leave policy, holidays
+
+Policies             HRS-07  Overtime, advances, approvals
+
+Templates            HRS-08  Documents, letters, numbering
+
+3.2 Global elements on every screen
+
+· Top bar: hotel name and property switcher, business date, global search (CM-02), notifications bell,
+   user menu (CM-05 My Profile, log out).
+
+· Breadcrumb showing where the user is (module > screen > record).
+· Every list: search, filters (saved per user), column chooser, sort, Excel / PDF export, print, row count,
+
+   paging of 50.
+· Unsaved changes guard: leaving a form with unsaved changes asks "Discard changes?".
+· Session timeout after the configured idle time, with a 60-second warning.
+· Keyboard shortcuts: Alt+S save, Esc close pop-up, Alt+F search, / focus search.
+
+                             Page 7 of 18
+                                            HR & Payroll Setup - Functional Specification
+
+4. Workflows
+
+4.1 Policy / rate version
+
+Status      Meaning           Figure 2. Policy / rate version                         Can move to
+Draft       Edited                                                        Set by      Pending approval
+Pending     Waiting                                                       HR Manager  Active
+approval                                                                  System
+Active      In use from date                                                          Superseded
+Superseded  Replaced                                                      FC / GM     --
+                                                                          System
+
+4.2 Setting up HR and payroll
+
+1. Registrations and organisation are entered (HRS-01, HRS-02).
+2. Components and structures are built and approved (HRS-03); statutory settings confirmed by the
+
+     payroll adviser (HRS-04).
+3. Shifts, devices, leave, holidays, policies and templates are set (HRS-05 to HRS-08).
+4. Employees are imported with structures and opening leave balances; a parallel payroll is run for one
+
+     month before go-live.
+
+Screen path: HRS-01  HRS-02  HRS-03  HRS-04  HRS-05  HRS-06  HRS-07  HRS-08  HR-02 import
+
+                              Page 8 of 18
+                                                                       HR & Payroll Setup - Functional Specification
+
+5. Screen Specifications
+
+Each screen lists its purpose, who uses it, where it opens from, the fields (with type, mandatory rule,
+validation and default), the information it shows, every button with where it goes, its sub-screens and
+pop-ups, and the data it reads and writes.
+
+HRS-01 Establishment
+
+Type             Setup list
+Purpose          Registrations.
+Used by          HR Manager
+Opened from      Menu: Establishment
+
+Field                   Type        Req  Rules / validation                        Default / source
+                                    .    --                                        --
+Legal entity / PAN /    Text        M    --                                        --
+TAN                     Text             --                                        --
+                        Text        M    --                                        --
+PF establishment        Text             --                                        --
+code                    Text        M
+                                    M
+ESI employer code
+                                    O
+PT registration (local
+body)
+
+Shops &
+Establishments /
+LWF registration
+
+Buttons and options (action flow)
+
+Button / option         What happens                                               Goes to
+                                                                                   --
+Add                     Adds a row                                                 --
+
+Save                    Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Legal entity / PAN / TAN; PF establishment code; ESI employer code; PT registration (local
+                 body); Shops & Establishments / LWF registration
+
+Sends to         --
+
+HRS-02 Organisation
+
+Type             Setup list
+Purpose          Departments, designations, grades, employment types.
+Used by          HR Manager
+Opened from      Menu: Organisation
+
+Field                   Type        Req  Rules / validation                        Default / source
+Departments             List        .                                              --
+                                    M    Front office, Housekeeping, F&B service,
+Designations            List             Kitchen, Engineering, Security, Sales &   --
+Grades                  List        M    marketing, Accounts, HR, IT, Stores &     --
+                                    M    purchase, Management
+                                         Linked to department and grade
+                                         e.g. G1 trainee ... G8 management
+
+                                         Page 9 of 18
+                                                                     HR & Payroll Setup - Functional Specification
+
+Field                Type        Req  Rules / validation                            Default / source
+Employment types     List        .                                                  --
+                                      Permanent, Probation, Contract, Trainee /
+                                 M    apprentice, Agency                                 Goes to
+                                                                                         --
+Buttons and options (action flow)                                                        --
+
+Button / option      What happens
+
+Add                  Adds a row
+
+Save                 Saves
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Departments; Designations; Grades; Employment types
+
+Sends to         --
+
+HRS-03 Pay Components & Structures
+
+Type             Setup list
+Purpose          Salary components and structures.
+Used by          HR Manager, Payroll Executive (edit), FC (approve)
+Opened from      Menu: Pay Components
+
+Field                Type        Req  Rules / validation                            Default / source
+Component            Text        .                                                  --
+                                 M    Basic, DA, HRA, Conveyance, Special
+Type / calculation   Dropdown         allowance, Uniform / washing allowance,       --
+Taxable / PF wage /  / Formula   M    Night shift allowance, Overtime, Incentive,   --
+ESI wage             Toggle      M    Service charge share, Bonus, Leave
+GL head                               encashment; Deductions: PF, ESI, PT, LWF,
+Structures                            TDS, Advance recovery, Canteen, Uniform
+                                      recovery
+                                      Fixed, % of another, attendance-based, input
+
+                                      --
+
+                     Lookup      M    ACS mapping                                   --
+                     Grid
+                                 M    Grade  components with values / formulas; --
+
+                                      CTC preview
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                       Goes to
+                                                                                        --
+Add component        Adds                                                               --
+
+Preview CTC          Shows break-up for a sample CTC
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: Component; Type / calculation; Taxable / PF wage / ESI wage; GL head; Structures
+
+Sends to         --
+
+                                      Page 10 of 18
+                                                               HR & Payroll Setup - Functional Specification
+
+HRS-04 Statutory Settings
+
+Type             Setup form
+
+Purpose          Statutory rates and rules (to be confirmed by the payroll adviser).
+
+Used by          HR Manager, Payroll Executive
+
+Opened from      Menu: Statutory
+
+Field                Type         Req  Rules / validation                              Default / source
+PF                   Grid         .
+                                  M    Employee 12%; employer 12% (EPS 8.33%           --
+
+                                  M    up to ceiling, EPF balance); wage ceiling
+                                  M
+                                  O    15,000; on actual wages option; EDLI and
+                                  M
+                                  M    admin charges
+                                  M
+ESI                  Grid         O    Coverage gross  21,000; employee 0.75%; --
+                     Grid              employer 3.25%; contribution periods
+Professional Tax     Grid
+(Kerala)             Grid              Half-yearly slabs (e.g. up to 11,999 nil ...    --
+LWF (Kerala)         Grid
+TDS                  Grid              above 1,25,000 1,250); deduction months
+                     Note
+Bonus                                  Rates and periodicity                           --
+
+Gratuity                               Default regime (new), standard deduction,       --
+
+Labour codes 2025                      declaration window, proof deadline
+
+                                       Eligibility wage, minimum 8.33% / maximum --
+                                       20%
+
+                                       15/26 × last drawn × years (5 years+);          --
+
+                                       provision monthly
+
+                                       Wage definition and other changes to be         --
+
+                                       applied when rules are notified for Kerala (to
+
+                                       confirm)
+
+Buttons and options (action flow)
+
+Button / option      What happens                                                          Goes to
+                                                                                           --
+Save                 Saves with effective date; FC approval
+
+Data flow of this screen
+
+Reads            --
+
+Writes           Saves: PF; ESI; Professional Tax (Kerala); LWF (Kerala); TDS; Bonus; Gratuity; Labour codes 2025
+
+Sends to         --
+
+HRS-05 Shifts & Attendance
+
+Type             Setup list
+Purpose          Shift codes and attendance rules.
+Used by          HR Manager
+Opened from      Menu: Shifts & Attendance
+
+Field                Type         Req  Rules / validation                              Default / source
+                     Grid         .                                                    --
+Shift codes          Number       M    Code, start, end, break, night shift flag       --
+                                       (shared with HKS-04)                            Rotating
+Grace / late / half               M    Grace 10 min; half day under 4 h                --
+day
+Weekly off pattern   Dropdown M        Fixed day, rotating
+Minimum staff per                      Department × shift
+shift                Grid         O
+
+                                                Page 11 of 18
+                                                              HR & Payroll Setup - Functional Specification
+
+Field                  Type        Req  Rules / validation                     Default / source
+                                   .
+Biometric devices      Grid             Device ID, location, IP / cloud key    --
+Mobile punch           Toggle +    O    Radius 150 m around the hotel; selfie  Off
+                       geofence
+                                   O
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                         Goes to
+                                                                                            --
+Add                    Adds a row                                                           --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Shift codes; Grace / late / half day; Weekly off pattern; Minimum staff per shift; Biometric
+                   devices; Mobile punch
+
+Sends to           --
+
+HRS-06 Leave & Holidays
+
+Type               Setup list
+Purpose            Leave policy and holidays.
+Used by            HR Manager
+Opened from        Menu: Leave & Holidays
+
+Field                  Type        Req  Rules / validation                     Default / source
+Leave types            Grid        .
+Holiday calendar       Grid        M    Casual, Sick, Earned / privilege, Maternity (26 --
+                                        weeks), Paternity, Compensatory off, LOP;
+                                   M    accrual, max carry forward, encashable
+
+                                        National and festival holidays for Kerala (e.g. --
+                                        Onam, Vishu, Christmas, Republic Day,
+                                        Independence Day, Gandhi Jayanti);
+                                        work-on-holiday compensation
+
+Buttons and options (action flow)
+
+Button / option        What happens                                                         Goes to
+                                                                                            --
+Add                    Adds a row                                                           --
+
+Save                   Saves
+
+Data flow of this screen
+
+Reads              --
+
+Writes             Saves: Leave types; Holiday calendar
+
+Sends to           --
+
+                                               Page 12 of 18
+                                                              HR & Payroll Setup - Functional Specification
+
+HRS-07 Overtime, Advances & Approvals
+
+Type              Setup list
+Purpose           Policies.
+Used by           HR Manager (edit), FC (approve)
+Opened from       Menu: Policies
+
+Field                 Type        Req  Rules / validation                            Default / source
+Overtime              Grid        .                                                  --
+Advances              Grid        M    Eligible grades; rate (2× ordinary); daily /  --
+Approval chains       Grid             weekly limits                                 --
+                                  M    Types, maximum (e.g. one month's net),
+                                       instalments                                        Goes to
+                                  M    Leave  HOD; OT  HOD  HR; advance                   --
+                                       HRM  FC; payroll  HRM  FC  GM                      --
+
+Buttons and options (action flow)
+
+Button / option       What happens
+
+Add                   Adds a row
+
+Save                  Saves
+
+Data flow of this screen
+
+Reads             --
+
+Writes            Saves: Overtime; Advances; Approval chains
+
+Sends to          --
+
+HRS-08 Documents, Templates & Numbering
+
+Type              Setup list
+Purpose           Document types and templates.
+Used by           HR Manager
+Opened from       Menu: Templates
+
+Field                 Type        Req  Rules / validation                            Default / source
+Document types        List        .                                                  --
+                                  M    ID, address, education, police verification
+Letter templates      Template         (validity 1-2 years), medical fitness (food   --
+Employee number       Text        M    handlers, yearly), contract                   FKO-nnnn
+format                                 Offer, appointment, confirmation, increment,
+                                  M    warning, relieving, experience
+                                       --
+
+Buttons and options (action flow)
+
+Button / option       What happens                                                   Goes to
+                                                                                     --
+Add                   Adds a row                                                     --
+
+Save                  Saves
+
+                                       Page 13 of 18
+                                         HR & Payroll Setup - Functional Specification
+
+Data flow of this screen
+
+Reads     --
+
+Writes    Saves: Document types; Letter templates; Employee number format
+
+Sends to  --
+
+                          Page 14 of 18
+                                                                       HR & Payroll Setup - Functional Specification
+
+6. Data Flow and Data Model
+
+6.1 Data flow
+
+                Figure 3. HR & Payroll Setup data flow with other modules
+
+From            To                  Data passed                                     When
+                HR & Payroll        All settings                                    On save / effective
+HR & Payroll                                                                        date
+Setup           Housekeeping /      Departments, designations, shifts               On save
+                Engineering Setup   GL accounts for components
+HR & Payroll                                                                        On change
+Setup           HR & Payroll Setup
+
+General Ledger
+Setup
+
+Event           Data written                                           Who uses it
+                Rates                                                  Payroll
+Statutory rate
+activated
+
+6.2 Main data entities
+
+Field types: str, int, dec (money / quantity, 2 decimals), date, datetime, bool, enum, FK (link to another
+entity), file. Every entity also has created_by, created_at, updated_by, updated_at and property_id.
+
+Department / Designation / Grade / Component / Structure / StatutoryRule / ShiftCode
+/ LeaveType / Holiday / Policy
+
+HR masters.
+
+Field           Type                Notes
+
+Component       record              name, type, formula, taxable, pf_wage, esi_wage, gl
+
+Structure       record              grade, components (json)
+
+StatutoryRule   record              type, params (json), effective_from
+
+LeaveType       record              name, accrual, carry_max, encash
+
+                                    Page 15 of 18
+                                             HR & Payroll Setup - Functional Specification
+
+7. Business Rules
+
+No.    Rule
+BR-01  Statutory settings and structures need FC approval and apply from their effective dates.
+BR-02  Payroll is not run until statutory settings are confirmed.
+
+8. Notifications and Messages
+
+Trigger                     Who is notified  Channel
+Settings awaiting approval  FC / GM          Approvals inbox
+
+                            Page 16 of 18
+                                                            HR & Payroll Setup - Functional Specification
+
+9. Roles and Permissions
+
+ = allowed, L = allowed within the role's limit (above limit needs approval), R = read only, O = own
+records only, -- = not allowed. Roles and permissions are configurable; this is the proposed default.
+
+Action                       HR Mgr         Payroll         Fin. Ctrl       GM
+Establishment, organisation
+Components, structures                                   R               R               R
+Statutory                                                          Approve               R
+Shifts, leave, holidays,                                           Approve               R
+templates                                                R                               R
+Policies                                                                 R
+                                                         R                         Approve
+                                                                   Approve
+
+10. Reports
+
+This module has no reports of its own; its data appears in the reports listed in the parent module.
+
+11. Non-functional Requirements
+
+Area            Requirement
+Platform
+                Web application; latest Chrome, Edge, Firefox and Safari; tablet layout for all list and board
+Performance     screens; screens marked Mobile work on Android and iOS phones as an installable web app
+Live updates    (PWA).
+Offline
+Concurrency     Lists and boards load in under 2 seconds for a 300-room hotel; saves under 1 second; reports
+Security        under 10 seconds for one year of data.
+Audit
+Usability       Status changes made by one user appear on every other open screen within 5 seconds, without
+                refreshing.
+Availability
+Multi-property  Mobile screens keep working without Wi-Fi in basements and corridors; actions are queued with
+Integrations    their time and sent when the connection returns; conflicts are shown to the supervisor.
+ready
+                Version check on every save; clear message when someone else changed the record first.
+
+                Role-based access; own login per user with password and optional OTP; session timeout; HTTPS
+                only; photos and documents stored encrypted; guest names shown only to roles that need them.
+
+                Every create, change, status change, approval, print and export is written to the audit log with
+                user, time, device, old and new values; kept at least 8 years; cannot be edited.
+
+                Keyboard-friendly forms; inline validation; Indian date and currency formats; search, filters,
+                column chooser and Excel / PDF export on every list; large touch targets (44 px) on mobile
+                screens; English first, Malayalam and Hindi labels on mobile screens (setting).
+
+                99.5% during business hours; daily backups kept 30 days; printable fallback sheets for internet
+                outages.
+
+                One login can see several hotels by permission; masters can be shared across properties or kept
+                per property (setting).
+
+                APIs for the other PMS modules and for outside systems listed in the data flow; every interface
+                call logged with status and retry.
+
+                                            Page 17 of 18
+                                        HR & Payroll Setup - Functional Specification
+
+12. Open Points to Confirm with the Hotel
+
+1. Registrations; salary structures; statutory choices (PF on actual or ceiling); leave policy and holidays;
+     devices.
+
+13. Cross-check with Project Documents and
+Research
+
+Each item below was checked against the earlier project documents (presentation, GM approval
+documents, Reservation and Front Desk specifications, screen inventory and walkthrough) and against
+published practice from PMS vendors and hotel operations sources.
+
+Item             Where it comes from    How it is covered here
+HR & Payroll     Presentation slide 16  HR uses HRS
+Kerala PT slabs  Kredily PT Kerala      HRS-04
+
+13.1 Research sources
+
+· Kredily - Professional Tax Kerala - https://kredily.com/compliance/professional-tax-kerala/
+
+                 Page 18 of 18
+

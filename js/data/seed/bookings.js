@@ -50,7 +50,7 @@ import { at, pad } from "./helpers.js";
  */
 export function buildBookings(src) {
   const { today, masters: M, aux, guests, accounts } = src;
-  const rng = createRandom("aviv-bookings-v1");
+  const rng = createRandom("zeno-bookings-v1");
   const params = M.reservationParameters[0];
   const rooms = /** @type {any[]} */ (M.rooms);
   const roomTypes = /** @type {any[]} */ (M.roomTypes);
@@ -90,8 +90,8 @@ export function buildBookings(src) {
 
   /* ───────── groups and room blocks ───────── */
   const groups = [
-    { id: "GRP-0001", name: "Varma–Nair wedding", type: "wedding", contactName: "Sunil Varma", contactPhone: "+91 9847012345", contactEmail: "sunil.varma@example.com", from: addDays(today, 31), to: addDays(today, 34), status: "definite", cutOffDate: addDays(today, 17), ratePlanId: "rp-group", hallIds: ["ol-meenachil"], salesPersonId: "u-farah", notes: "Two-day wedding celebrations with a reception in Meenachil Hall. Vegetarian catering for most guests.", createdAt: at(addDays(today, -26), 11, 30), blocks: { "rt-wgr": 14, "rt-fcr": 8 } },
-    { id: "GRP-0002", name: "Backwater Analytics annual conference", type: "conference", accountId: "AC-003", contactName: "Preethi Iyer", contactPhone: "+91 9847054321", contactEmail: "events@example.com", from: addDays(today, 46), to: addDays(today, 48), status: "tentative", cutOffDate: addDays(today, 30), ratePlanId: "rp-group", hallIds: ["ol-periyar"], salesPersonId: "u-farah", notes: "Two-day conference for 80 delegates in Periyar Hall. Rooming list expected before cut-off.", createdAt: at(addDays(today, -14), 15, 10), blocks: { "rt-wgr": 20, "rt-fcr": 15 } },
+    { id: "GRP-0001", name: "Vijay–Nathan wedding", type: "wedding", contactName: "Sunil Vijay", contactPhone: "+91 9847012345", contactEmail: "sunil.vijay@example.com", from: addDays(today, 31), to: addDays(today, 34), status: "definite", cutOffDate: addDays(today, 17), ratePlanId: "rp-group", hallIds: ["ol-meenachil"], salesPersonId: "u-farah", notes: "Two-day wedding celebrations with a reception in Meenachil Hall. Vegetarian catering for most guests.", createdAt: at(addDays(today, -26), 11, 30), blocks: { "rt-wgr": 14, "rt-fcr": 8 } },
+    { id: "GRP-0002", name: "Backwater Analytics annual conference", type: "conference", accountId: "AC-003", contactName: "Preethi Ishaan", contactPhone: "+91 9847054321", contactEmail: "events@example.com", from: addDays(today, 46), to: addDays(today, 48), status: "tentative", cutOffDate: addDays(today, 30), ratePlanId: "rp-group", hallIds: ["ol-periyar"], salesPersonId: "u-farah", notes: "Two-day conference for 80 delegates in Periyar Hall. Rooming list expected before cut-off.", createdAt: at(addDays(today, -14), 15, 10), blocks: { "rt-wgr": 20, "rt-fcr": 15 } },
   ];
   /** @type {any[]} */ const groupBlocks = [];
   for (const g of groups) {
@@ -509,7 +509,7 @@ export function buildBookings(src) {
       const g = guests.find((x) => x.id === h.guestId);
       const sent = stamp(rng.int(2, 40));
       const paidLink = false;
-      out.paymentLinks.push({ id: `PL-${pad(++linkSeq, 4)}`, reservationId: num, amount: advanceDue, status: paidLink ? "paid" : "sent", url: `https://pay.avivkochi.example/l/${num.toLowerCase()}`, sentTo: g.phone, channel: "whatsapp", createdAt: sent, expiresAt: ist(Date.parse(sent) + 86400000) });
+      out.paymentLinks.push({ id: `PL-${pad(++linkSeq, 4)}`, reservationId: num, amount: advanceDue, status: paidLink ? "paid" : "sent", url: `https://pay.zenokochi.example/l/${num.toLowerCase()}`, sentTo: g.phone, channel: "whatsapp", createdAt: sent, expiresAt: ist(Date.parse(sent) + 86400000) });
     }
 
     const updatedAt = status === "checked-out" ? at(d.departure, 11, 30) : status === "checked-in" ? at(d.arrival, 14, 30) : d.cancelAt ?? createdAt;

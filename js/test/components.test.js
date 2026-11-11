@@ -309,8 +309,8 @@ describe("components – display", () => {
     }
   });
   test("avatar initials and stable colour", () => {
-    expect(avatar("Anita Menon").textContent).toBe("AM");
-    expect(avatar("Anita Menon").getAttribute("style")).toBe(avatar("Anita Menon").getAttribute("style"));
+    expect(avatar("Anita Mohan").textContent).toBe("AM");
+    expect(avatar("Anita Mohan").getAttribute("style")).toBe(avatar("Anita Mohan").getAttribute("style"));
   });
   test("money and date text use tabular figures and Indian formats", () => {
     expect(moneyText(12345600).textContent).toBe("₹1,23,456");
@@ -517,7 +517,7 @@ describe("components – calendar grid", () => {
 describe("services – notifications", () => {
   test("list newest first; unread count; approvals and arrivals come from the real data; mark one / all read", async () => {
     _setDelayScale(0);
-    store._useKeyForTests("avivpms.test2");
+    store._useKeyForTests("zenopms.test2");
     store._dropForTests();
     const list = await notifications.listNotifications();
     expect(list).toHaveLength(5);
@@ -533,7 +533,7 @@ describe("services – notifications", () => {
     expect((await notifications.navCounts()).unread).toBe(0);
     await expect(() => notifications.markNotificationRead("nope")).rejects("NOT_FOUND");
     store._dropForTests();
-    store._useKeyForTests("avivpms.v1");
+    store._useKeyForTests("zenopms.v1");
     _setDelayScale(1);
   });
 });

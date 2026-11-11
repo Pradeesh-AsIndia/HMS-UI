@@ -259,7 +259,7 @@
   gap: 12px 20px;
   align-items: center;
   padding: 14px 18px;
-  background: linear-gradient(115deg, #eef5f1 0%, #f7f8f1 55%, #fbf6e8 100%);
+  background: linear-gradient(115deg, var(--em-50, #eef5f1) 0%, #f7f8f1 55%, #fbf6e8 100%);
   color: var(--ink);
   box-shadow: 0 0 0 1px var(--line), var(--sh-1);
 }
@@ -541,16 +541,6 @@
   overflow: hidden;
   cursor: pointer;
   transition: box-shadow var(--t-fast), transform var(--t-fast), background var(--t-fast);
-}
-
-.rc::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--st-ready);
 }
 
 .rc:hover {
@@ -12928,21 +12918,6 @@
   border-radius: var(--r-md);
 }
 
-.rq::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 10px;
-  bottom: 10px;
-  width: 3px;
-  border-radius: 3px;
-  background: var(--line-strong);
-}
-
-.rq:hover::before {
-  background: var(--em-500);
-}
-
 .rq__n {
   font-weight: 650;
 }
@@ -13013,7 +12988,7 @@
 }
 
 .gc__facts dt {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
 }
 
 .gc__facts dd {
@@ -13043,7 +13018,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--br-300);
-  box-shadow: 0 0 0 3px rgb(200 169 106 / 0.25);
+  box-shadow: 0 0 0 3px rgb(var(--gold-rgb, 200 169 106) / 0.25);
 }
 
 .gc__req,
@@ -13061,7 +13036,7 @@
 }
 
 .gc__k {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
 }
 
 .gc .chip {
@@ -13080,7 +13055,7 @@
 }
 
 .gc__cur .field__hint {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
 }
 
 .gc__cur strong {
@@ -13230,7 +13205,7 @@
 
 .rlist .rrow:hover {
   background: var(--surface-2);
-  box-shadow: inset 0 -1px 0 var(--line-2), inset 3px 0 0 var(--em-500);
+  box-shadow: inset 0 -1px 0 var(--line-2);
 }
 
 .rlist .rrow:hover .rrow__no {
@@ -13239,7 +13214,7 @@
 
 .rs9-in:checked + .rrow {
   background: var(--em-50);
-  box-shadow: inset 0 -1px 0 var(--em-100), inset 3px 0 0 var(--em-600);
+  box-shadow: inset 0 -1px 0 var(--em-100);
 }
 
 .rrow__no {
@@ -13282,14 +13257,14 @@
   bottom: 14px;
   padding: 12px 16px;
   border-radius: var(--r-xl);
-  background: rgb(11 42 34 / 0.96);
+  background: rgb(var(--em-900-rgb, 11 42 34) / 0.96);
   color: #fff;
-  box-shadow: 0 18px 40px -14px rgb(6 28 22 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  box-shadow: 0 18px 40px -14px rgb(var(--em-950-rgb, 6 28 22) / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 
 .sb .field__hint,
 .sb__none .field__hint {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
 }
 
 .sb__no {
@@ -13391,7 +13366,7 @@
   box-shadow: none;
 }
 
-/* ── RS-09 Allocation list (tab 1): the compact list uses .arl from css/aviv/aviv.css ── */
+/* ── RS-09 Allocation list (tab 1): the compact list uses .arl from css/zeno/zeno.css ── */
 
 main .ral-filters {
   display: grid;
@@ -13594,15 +13569,15 @@ main:has(select[name="ral-ag"] option[value="sunrise-tours-india"]:checked) .ral
   display: none;
 }
 
-main:has(select[name="ral-gc"] option[value="aviv-club-gold"]:checked) .ral-t > tbody > tr:not(.gc-aviv-club-gold) {
+main:has(select[name="ral-gc"] option[value="zeno-club-gold"]:checked) .ral-t > tbody > tr:not(.gc-zeno-club-gold) {
   display: none;
 }
 
-main:has(select[name="ral-gc"] option[value="aviv-club-member"]:checked) .ral-t > tbody > tr:not(.gc-aviv-club-member) {
+main:has(select[name="ral-gc"] option[value="zeno-club-member"]:checked) .ral-t > tbody > tr:not(.gc-zeno-club-member) {
   display: none;
 }
 
-main:has(select[name="ral-gc"] option[value="aviv-club-silver"]:checked) .ral-t > tbody > tr:not(.gc-aviv-club-silver) {
+main:has(select[name="ral-gc"] option[value="zeno-club-silver"]:checked) .ral-t > tbody > tr:not(.gc-zeno-club-silver) {
   display: none;
 }
 
@@ -13622,7 +13597,7 @@ main:has(select[name="ral-gc"] option[value="vip-b"]:checked) .ral-t > tbody > t
   display: none;
 }
 
-/* room chips of the allocation list (same chip as the Front Desk lists – css/aviv/fd.css is not loaded on reservation pages) */
+/* room chips of the allocation list (same chip as the Front Desk lists – css/zeno/fd.css is not loaded on reservation pages) */
 .fd-rm {
   --rmc: var(--st-ooo);
   display: inline-flex;

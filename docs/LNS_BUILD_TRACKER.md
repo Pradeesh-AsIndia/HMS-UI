@@ -44,6 +44,7 @@ Status values: `Not started` → `Building` → `Verifying` → `Done` (only wit
 - 2026-10-31 Bed sheets are counted as king for every room until the GM confirms the bed types (GM approval section 2) – shown as a warning on LNS-01.
 - 2026-10-31 Lost-uniform deduction left Off (GM approval: to confirm); the amount field shows when it is switched on.
 - 2026-10-31 Sidebar: one item **Linen Setup** (LNS-01) in the Setup group of every page and `js/core/nav.js`.
+- 2026-11-03 LNS-03 "Unit / pack size" split into Type, Unit (quantity + unit) and Pack size, with Category › Sub-category › Sub-sub-category from the Stores tree; LNS-02 gets Sub-category and Sub-sub-category under the linen Category (Bed, Bath …).
 
 ## Design issues
 

@@ -84,7 +84,7 @@
 .rs05-stay:has(.rs05-status option[value="tentative"]:checked) .ar {
   background: var(--warn-bg);
   border-style: solid;
-  border-color: #ecd9a8;
+  border-color: var(--gold-light, #ecd9a8);
 }
 
 .ar__head {
@@ -798,11 +798,10 @@
   display: grid;
   gap: 2px;
   padding: 10px 20px 20px;
-  box-shadow: inset 0 -3px 0 var(--br-400);
 }
 
 .rs05-ticket__tot > span {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
   font-size: 12px;
 }
 
@@ -814,7 +813,7 @@
 }
 
 .rs05-ticket__tot small {
-  color: #bcd9cc;
+  color: var(--em-200, #bcd9cc);
   font-size: 12px;
 }
 
@@ -1083,4 +1082,125 @@
 .rs05-chr .chr-master > td {
   background: var(--em-50);
   font-weight: 700;
+}
+
+/* ── 2026-11-04: contract rates of the chosen company, nightly rates, group conversion, over-booking ── */
+.rs05-cr__p { display: none; margin-top: 10px; padding: 12px 14px; border-radius: var(--r-lg); background: color-mix(in srgb, var(--br-500) 7%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--br-500) 22%, var(--line)); }
+.rs05-co:has(option[value="MSE"]:checked) .rs05-cr__p[data-co="MSE"] { display: block; }
+.rs05-co:has(option[value="CMS"]:checked) .rs05-cr__p[data-co="CMS"] { display: block; }
+.rs05-co:has(option[value="PIS"]:checked) .rs05-cr__p[data-co="PIS"] { display: block; }
+.rs05-co:has(option[value="WLIL"]:checked) .rs05-cr__p[data-co="WLIL"] { display: block; }
+.rs05-co:has(option[value="BAAC"]:checked) .rs05-cr__p[data-co="BAAC"] { display: block; }
+.rs05-co:has(option[value="KHF"]:checked) .rs05-cr__p[data-co="KHF"] { display: block; }
+.rs05-co:has(option[value="EPD"]:checked) .rs05-cr__p[data-co="EPD"] { display: block; }
+.rs05-co:has(option[value="ASSA"]:checked) .rs05-cr__p[data-co="ASSA"] { display: block; }
+.rs05-co:has(option[value="SRHC"]:checked) .rs05-cr__p[data-co="SRHC"] { display: block; }
+.rs05-co:has(option[value="TKS"]:checked) .rs05-cr__p[data-co="TKS"] { display: block; }
+.rs05-co:has(option[value="STAH"]:checked) .rs05-cr__p[data-co="STAH"] { display: block; }
+.rs05-co:has(option[value="CCI"]:checked) .rs05-cr__p[data-co="CCI"] { display: block; }
+.rs05-co:has(option[value="VEW"]:checked) .rs05-cr__p[data-co="VEW"] { display: block; }
+.rs05-co:has(option[value="TMHE"]:checked) .rs05-cr__p[data-co="TMHE"] { display: block; }
+.rs05-co:has(option[value="DCA"]:checked) .rs05-cr__p[data-co="DCA"] { display: block; }
+.rs05-co:has(option[value="PTT"]:checked) .rs05-cr__p[data-co="PTT"] { display: block; }
+.rs05-co:has(option[value="BHAC"]:checked) .rs05-cr__p[data-co="BHAC"] { display: block; }
+.rs05-co:has(option[value="KTT"]:checked) .rs05-cr__p[data-co="KTT"] { display: block; }
+.rs05-co:has(option[value="SCJ"]:checked) .rs05-cr__p[data-co="SCJ"] { display: block; }
+.rs05-co:has(option[value="HRT"]:checked) .rs05-cr__p[data-co="HRT"] { display: block; }
+.rs05-co:has(option[value="BTM"]:checked) .rs05-cr__p[data-co="BTM"] { display: block; }
+.rs05-co:has(option[value="MMH"]:checked) .rs05-cr__p[data-co="MMH"] { display: block; }
+.rs05-co:has(option[value="GKT"]:checked) .rs05-cr__p[data-co="GKT"] { display: block; }
+.rs05-co:has(option[value="STI"]:checked) .rs05-cr__p[data-co="STI"] { display: block; }
+.rs05-co:has(option[value="FKE"]:checked) .rs05-cr__p[data-co="FKE"] { display: block; }
+.rs05-co:has(option[value="GPD"]:checked) .rs05-cr__p[data-co="GPD"] { display: block; }
+.rs05-co:has(option[value="SST"]:checked) .rs05-cr__p[data-co="SST"] { display: block; }
+.rs05-co:has(option[value="KSDO"]:checked) .rs05-cr__p[data-co="KSDO"] { display: block; }
+.rs05-co:has(option[value="SACD"]:checked) .rs05-cr__p[data-co="SACD"] { display: block; }
+.rs05-co:has(option[value="MET"]:checked) .rs05-cr__p[data-co="MET"] { display: block; }
+
+.rs05-cr__h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: var(--st-ready); }
+.rs05-cr__h b { color: var(--ink); }
+.rs05-cr__d { display: grid; grid-template-columns: minmax(180px, 240px) minmax(0, 1fr); gap: 12px; margin: 10px 0 8px; }
+.rs05-cr .s-scroll { margin-top: 6px; }
+.rs05-nights { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--sh-1); }
+.rs05-nights__h { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rs05-tot > td { background: var(--surface-2); }
+.rs05-more__n { color: var(--ink-3); font-size: 12.5px; }
+.rs05-more__n b { color: var(--ink); }
+.rs05-nort-note { margin: 8px 0 12px; }
+.rs05-nort__s { display: grid; gap: 2px; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--r-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+.rs05-nort__s span { color: var(--ink-3); font-size: 12.5px; }
+.rs05-nort__flow { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; counter-reset: nf; }
+.rs05-nort__flow li { position: relative; display: grid; gap: 2px; padding: 8px 12px 8px 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); counter-increment: nf; font-size: 13px; }
+.rs05-nort__flow li::before { content: counter(nf); position: absolute; left: 12px; top: 8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--br-600); color: #fff; font-size: 12px; font-weight: 700; }
+.rs05-nort__flow span { color: var(--ink-3); font-size: 12.5px; }
+.rg-in { width: 96px; text-align: right; }
+@media (max-width: 760px) { .rs05-cr__d { grid-template-columns: 1fr; } .rg-in { width: 100%; } }
+
+
+/* Facts of the chosen room type and rate plan (RSS-03, RSS-07) */
+.rbi { margin-top: 12px; }
+.rbi__g { display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px 16px; margin: 0 0 8px; padding: 12px; border: 1px solid var(--line, #e7e3da); border-radius: 10px; }
+.rbi__g dt { font-size: 12px; color: var(--ink-3); }
+.rbi__g dd { margin: 0; font-size: 13px; }
+.rb:has(.rb__rt option[value="GDLX"]:checked) .rbi__t--GDLX { display: grid; }
+.rb:has(.rb__rt option[value="PDLX"]:checked) .rbi__t--PDLX { display: grid; }
+.rb:has(.rb__rt option[value="DLXS"]:checked) .rbi__t--DLXS { display: grid; }
+.rb:has(.rb__rt option[value="PRMS"]:checked) .rbi__t--PRMS { display: grid; }
+.rb:has(.rb__rp option[value="BAR-CP"]:checked) .rbi__p--BAR-CP { display: grid; }
+.rb:has(.rb__rp option[value="BAR-EP"]:checked) .rbi__p--BAR-EP { display: grid; }
+.rb:has(.rb__rp option[value="BAR-MAP"]:checked) .rbi__p--BAR-MAP { display: grid; }
+.rb:has(.rb__rp option[value="BAR-AP"]:checked) .rbi__p--BAR-AP { display: grid; }
+.rb:has(.rb__rp option[value="CLUB"]:checked) .rbi__p--CLUB { display: grid; }
+.rb:has(.rb__rp option[value="ADV15"]:checked) .rbi__p--ADV15 { display: grid; }
+.rb:has(.rb__rp option[value="CORP"]:checked) .rbi__p--CORP { display: grid; }
+.rb:has(.rb__rp option[value="AGENT"]:checked) .rbi__p--AGENT { display: grid; }
+.rb:has(.rb__rp option[value="GROUP"]:checked) .rbi__p--GROUP { display: grid; }
+.rb:has(.rb__rp option[value="PKG-AYUR"]:checked) .rbi__p--PKG-AYUR { display: grid; }
+.rb:has(.rb__rp option[value="COMP"]:checked) .rbi__p--COMP { display: grid; }
+.rb:has(.rb__rt option[value="GDLX"]:checked):has(.rb__rp option[value="GROUP"]:checked) .rb__r[data-k="GDLX-GROUP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="GDLX"]:checked):has(.rb__rp option[value="PKG-AYUR"]:checked) .rb__r[data-k="GDLX-PKG-AYUR"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="GDLX"]:checked):has(.rb__rp option[value="COMP"]:checked) .rb__r[data-k="GDLX-COMP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PDLX"]:checked):has(.rb__rp option[value="GROUP"]:checked) .rb__r[data-k="PDLX-GROUP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PDLX"]:checked):has(.rb__rp option[value="PKG-AYUR"]:checked) .rb__r[data-k="PDLX-PKG-AYUR"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PDLX"]:checked):has(.rb__rp option[value="COMP"]:checked) .rb__r[data-k="PDLX-COMP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="DLXS"]:checked):has(.rb__rp option[value="GROUP"]:checked) .rb__r[data-k="DLXS-GROUP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="DLXS"]:checked):has(.rb__rp option[value="PKG-AYUR"]:checked) .rb__r[data-k="DLXS-PKG-AYUR"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="DLXS"]:checked):has(.rb__rp option[value="COMP"]:checked) .rb__r[data-k="DLXS-COMP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PRMS"]:checked):has(.rb__rp option[value="GROUP"]:checked) .rb__r[data-k="PRMS-GROUP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PRMS"]:checked):has(.rb__rp option[value="PKG-AYUR"]:checked) .rb__r[data-k="PRMS-PKG-AYUR"] { display: inline-flex; align-items: baseline; gap: 6px; }
+.rb:has(.rb__rt option[value="PRMS"]:checked):has(.rb__rp option[value="COMP"]:checked) .rb__r[data-k="PRMS-COMP"] { display: inline-flex; align-items: baseline; gap: 6px; }
+
+/* the side column scrolls: leave room inside it so its overflow does not cut the outline and shadow of the cards */
+@media (min-width: 761px) {
+  .rs05-summary {
+    margin: -6px -8px -18px;
+    padding: 6px 8px 18px;
+  }
+}
+
+/* discount value and its % / ₹ switch on one row (the name .rb__disc is also the small text in the rate lines) */
+.field > .rb__disc:has(input) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 6px;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+
+/* 2026-11-11 · tax-inclusive price option, banner for bookings started from the room calendar */
+.rb-taxmode { display: grid; gap: 10px; margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: var(--sunken, #f6f4ee); }
+.rb-taxmode__r { gap: 18px; flex-wrap: wrap; }
+.rb-taxmode__x { display: none; }
+.rb-taxmode:has(input[value="incl"]:checked) .rb-taxmode__x--incl { display: grid; gap: 8px; }
+.rb-taxmode:has(input[value="excl"]:checked) .rb-taxmode__x--excl { display: block; }
+.rb-taxmode__t th, .rb-taxmode__t td { padding: 6px 12px; }
+.rs05-cal { display: none; align-items: center; gap: 12px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; background: var(--br-50); box-shadow: 0 0 0 1px var(--br-300); color: var(--ink); }
+.rs05-cal:target { display: flex; }
+.rs05-cal > span { flex: 1 1 auto; min-width: 0; }
+.rs05-cal > svg { flex: none; color: var(--em-600); }
+@media (max-width: 760px) {
+  .rs05-cal { flex-wrap: wrap; }
+  .rs05-cal .btn { flex: 1 1 100%; justify-content: center; }
 }

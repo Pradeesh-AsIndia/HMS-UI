@@ -44,23 +44,23 @@ export function buildPeople(today) {
 
   /** @type {(id: string, name: string, roleId: string, phone: string, mfa?: "otp" | "pin", daysAgo?: number) => import("../../domain/models.js").User} */
   const user = (id, name, roleId, phone, mfa = "otp", daysAgo = 400) => ({
-    id, name, email: `${name.toLowerCase().replace(/[^a-z ]/g, "").replace(/ +/g, ".")}@avivkochi.example`, phone, roleId, propertyIds: [PROPERTY_ID], mfaMethod: mfa, locked: false,
+    id, name, email: `${name.toLowerCase().replace(/[^a-z ]/g, "").replace(/ +/g, ".")}@zenokochi.example`, phone, roleId, propertyIds: [PROPERTY_ID], mfaMethod: mfa, locked: false,
     lastLoginAt: at(today, 9, 5), createdAt: at(addDays(today, -daysAgo), 10, 0), active: true,
   });
   const users = [
-    user("u-gm", "Vikram Nair", "role-gm", "+91 9847011001"),
-    user("u-fom", "Meera Pillai", "role-fom", "+91 9847011002"),
-    user("u-anita", "Anita Menon", "role-rm", "+91 9847011003"),
-    user("u-rahul", "Rahul Varma", "role-ra", "+91 9847011004", "pin"),
+    user("u-gm", "Vikram Nathan", "role-gm", "+91 9847011001"),
+    user("u-fom", "Meera Prem", "role-fom", "+91 9847011002"),
+    user("u-anita", "Anita Mohan", "role-rm", "+91 9847011003"),
+    user("u-rahul", "Rahul Vijay", "role-ra", "+91 9847011004", "pin"),
     user("u-sneha", "Sneha Joseph", "role-ra", "+91 9847011005"),
     user("u-thomas", "Thomas Kurian", "role-ra", "+91 9847011006", "pin", 250),
-    user("u-arjun", "Arjun Das", "role-rev", "+91 9847011007"),
+    user("u-arjun", "Arjun Dev", "role-rev", "+91 9847011007"),
     user("u-farah", "Farah Khan", "role-sm", "+91 9847011008"),
     user("u-george", "George Mathew", "role-acc", "+91 9847011009"),
     user("u-admin", "System Admin", "role-admin", "+91 9847011010", "otp", 600),
   ];
   // the user written into audit entries made by channels and background jobs (cannot sign in)
-  const system = { ...user("u-system", "Aviv PMS (automatic)", "role-admin", "+91 9847011011"), email: "system@avivkochi.example" };
+  const system = { ...user("u-system", "Zeno PMS (automatic)", "role-admin", "+91 9847011011"), email: "system@zenokochi.example" };
   delete (/** @type {any} */ (system)).lastLoginAt;
   system.active = false;
   users.push(system);

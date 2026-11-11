@@ -177,7 +177,7 @@
   overflow: hidden;
   border-radius: 6px;
   background: color-mix(in srgb, var(--c) 14%, var(--surface));
-  box-shadow: inset 3px 0 0 var(--c);
+
   color: color-mix(in srgb, var(--c) 85%, #000);
   font-size: 11px;
   text-decoration: none;
@@ -201,7 +201,7 @@
 .pb2--new {
   display: none;
   background: #fff1e6;
-  box-shadow: inset 3px 0 0 #c05621, 0 0 0 2px #c05621;
+  box-shadow: 0 0 0 2px #c05621;
 }
 
 .pt-side {
@@ -307,12 +307,48 @@
 .paw:has(#pg-3:checked) :is(.pt-row, .pt-grp):not([data-grp="Washrooms"]) { display: none; }
 .paw:has(#pg-4:checked) :is(.pt-row, .pt-grp):not([data-grp="Outdoor"]) { display: none; }
 .paw:has(#pg-5:checked) :is(.pt-row, .pt-grp):not([data-grp="Back of house"]) { display: none; }
-.paw:has(#pg-0:checked) .hv__v[for="pg-0"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.paw:has(#pg-1:checked) .hv__v[for="pg-1"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.paw:has(#pg-2:checked) .hv__v[for="pg-2"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.paw:has(#pg-3:checked) .hv__v[for="pg-3"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.paw:has(#pg-4:checked) .hv__v[for="pg-4"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
-.paw:has(#pg-5:checked) .hv__v[for="pg-5"] { background: var(--em-50); color: var(--em-800); box-shadow: inset 0 -2px 0 var(--em-600); }
+.paw:has(#pg-0:checked) .hv__v[for="pg-0"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.paw:has(#pg-1:checked) .hv__v[for="pg-1"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.paw:has(#pg-2:checked) .hv__v[for="pg-2"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.paw:has(#pg-3:checked) .hv__v[for="pg-3"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.paw:has(#pg-4:checked) .hv__v[for="pg-4"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
+.paw:has(#pg-5:checked) .hv__v[for="pg-5"] {
+  background: var(--hv-on-bg);
+  box-shadow: var(--hv-on-sh);
+  color: var(--hv-on-ink);
+  --hv-b-bg: var(--hv-on-b-bg);
+  --hv-b-ink: var(--hv-on-b-ink);
+}
 #pa-act:has(#pa-PA-001:target) :is(.pr--PA-001, .pb--PA-001) { display: flex; }
 #pa-act:has(#pa-PA-002:target) :is(.pr--PA-002, .pb--PA-002) { display: flex; }
 #pa-act:has(#pa-PA-003:target) :is(.pr--PA-003, .pb--PA-003) { display: flex; }
